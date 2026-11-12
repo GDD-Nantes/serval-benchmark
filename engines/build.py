@@ -39,9 +39,9 @@ def main():
     if ctx.exists():
         shutil.rmtree(ctx)
     ctx.mkdir(parents=True)
-    for x in PARTS:  # hard links (same file system, no copy), symbolic links followed
+    for x in PARTS:  # hard links (same file system, no copy); SOURCES may hold symbolic links to the releases
         (ctx / x).parent.mkdir(parents=True, exist_ok=True)
-        run(["cp", "-alL", str(src / x), str(ctx / x)])
+        run(["cp", "-al", str((src / x).resolve()), str(ctx / x)])
     javac = str(src / "jdk" / "bin" / "javac")
     jar_tool = str(src / "jdk" / "bin" / "jar")
     # the HeFQUIN patch, compiled against the release jar
