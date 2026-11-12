@@ -61,7 +61,11 @@ in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `e
 with it (the FeDivers queries are fetched with git; the LargeRDFBench authors' file, if given, adds the queries as
 written):
 
-    snakemake -c1 check_queries [--config lrb_file=PATH]
+    curl -sSL -o lrb-sparql11.txt "https://drive.google.com/uc?export=download&id=0BzemFAUFXpqON0tvZUoyVXNPdGM&resourcekey=0-YkSSfCzUECkgiZQ-QII9cA"
+    snakemake -c1 check_queries --config lrb_file=lrb-sparql11.txt
+
+(sha256 of the authors' file: `39a31b9a298615392bd627c2eca45f3e893fb2668b00ac384b2e3a547525063d`; all 800 queries are
+regenerated identical.)
 
 The runs resume where they stopped: run the same `snakemake` command again after an interruption (with the endpoint
 started). `snakemake -c1 -n largerdfbench` lists what remains to be done.
