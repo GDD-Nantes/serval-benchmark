@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Generate the workloads of queries/ from their sources, and check them (queries/README.md):
+
+  base/, gp-aware/, result-aware/  the FeDivers experiments at commit d3bca618 (queries/<federation>/{base,jou_id,
+                                   uoj_id}): SERVICE SILENT -> SERVICE (scripts/normalize_queries.py), and the member
+                                   IRIs of FeDivers (<http://localhost:99x0/sparql?default-graph-uri=G> or <G>) ->
+                                   the SERVAL proxy's (<http://localhost:<proxy port>/?default-graph-uri=G>);
+  service-iri/                     each GP-aware query unfolded (scripts/unfold_values.py), then the same IRIs;
+  as-written/                      (LargeRDFBench, with --lrb-file) the authors' SPARQL 1.1 query file, extracted by
+                                   scripts/extract_lrb_service.py, then the same IRIs.
+The base queries are kept for the queries that have the other workloads (FeDivers has no Value/Service query for
+FedShop200 q07).
+
+Without --fedivers, the queries/ directory of the FeDivers experiments at that commit is fetched with git (sparse,
+queries only) into DATA/sources/fedivers-experiments.
+
+Usage: python3 scripts/generate_queries.py [--fedivers DIR] [--lrb-file FILE] [--write]
+  DIR       a directory with <federation>/{base,jou_id,uoj_id}/*.sparql
+  --write   write queries/ instead of comparing with it
+Exit code 0 iff every generated query equals its file in queries/ (always 0 with --write).
+"""
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from common import CONFIG, ROOT, path, step
+from normalize_queries import normalize
+from unfold_values import unfold
+
+FEDIVERS = "https://github.com/GDD-Nantes/fedivers-experiments.git"
+COMMIT = "d3bca618b0da0984059cbfe5b9de12fcdc0fcd51"
+OLD_PREFIX = r"http://localhost:\d+/sparql\?default-graph-uri="
+
+
+def fetch():
+    """The queries/ directory of the FeDivers experiments at COMMIT (sparse, blobs of queries/ only)."""
+    d = path("data") / "sources" / "fedivers-experiments"
+    if not (d / "queries").exists():
+        step(f"fetch {FEDIVERS} at {COMMIT[:8]} (queries/ only)")
+        d.mkdir(parents=True, exist_ok=True)
+        for args in (["init", "-q"], ["remote", "add", "origin", FEDIVERS], ["sparse-checkout", "init"],
+                     ["sparse-checkout", "set", "queries"], ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin",
+                                                             COMMIT], ["checkout", "-q", "FETCH_HEAD"]):
+            subprocess.run(["git", "-C", str(d), *args], check=True)
+    return d / "queries"
+
+
+def rewriter(fed):
+    graphs = (ROOT / "endpoint" / f"graphs-{fed}.txt").read_text().split()
+    new = f"http://localhost:{CONFIG['federations'][fed]['proxy_port']}/?default-graph-uri="
+    members = re.compile(f"<(?:{OLD_PREFIX})?({'|'.join(map(re.escape, graphs))})>")
+    return lambda text: members.sub(lambda m: f"<{new}{m.group(1)}>", text)
+
+
+def generate(src, lrb_file):
+    """{path relative to queries/: text}"""
+    out = {}
+    for fed in CONFIG["federations"]:
+        rewrite = rewriter(fed)
+        names = sorted(p.stem for p in (src / fed / "jou_id").glob("*.sparql"))
+        for q in names:
+            jou = normalize((src / fed / "jou_id" / f"{q}.sparql").read_text())
+            out[f"{fed}/gp-aware/{q}.rq"] = rewrite(jou)
+            out[f"{fed}/result-aware/{q}.rq"] = rewrite(normalize((src / fed / "uoj_id" / f"{q}.sparql").read_text()))
+            out[f"{fed}/service-iri/{q}.rq"] = rewrite(unfold(jou)[0])
+            out[f"{fed}/base/{q}.sparql"] = normalize((src / fed / "base" / f"{q}.sparql").read_text())
+        if fed == "largerdfbench" and lrb_file:
+            with tempfile.TemporaryDirectory() as tmp:
+                subprocess.run([sys.executable, str(ROOT / "scripts" / "extract_lrb_service.py"), str(lrb_file), tmp],
+                               check=True, stdout=subprocess.DEVNULL)
+                for f in sorted(Path(tmp).glob("*.sparql")):
+                    if f.stem in names:
+                        out[f"{fed}/as-written/{f.stem}.rq"] = rewrite(f.read_text())
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--fedivers", type=Path)
+    p.add_argument("--lrb-file", type=Path)
+    p.add_argument("--write", action="store_true")
+    a = p.parse_args()
+    queries = generate(a.fedivers or fetch(), a.lrb_file)
+    if a.write:
+        for rel, text in queries.items():
+            (ROOT / "queries" / rel).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / "queries" / rel).write_text(text)
+        step(f"{len(queries)} queries written to queries/")
+        return
+    differ = [rel for rel, text in queries.items() if not (ROOT / "queries" / rel).exists()
+              or (ROOT / "queries" / rel).read_text() != text]
+    kinds = {"as-written", "base", "gp-aware", "result-aware", "service-iri"}
+    generated = {d for rel in queries for d in [rel.split("/")[1]]}
+    missing = [str(f.relative_to(ROOT / "queries")) for f in sorted((ROOT / "queries").glob("*/*/*"))
+               if f.parent.name in kinds & generated and str(f.relative_to(ROOT / "queries")) not in queries]
+    step(f"{len(queries)} queries generated: {len(queries) - len(differ)} identical to queries/, {len(differ)} different "
+         f"or new, {len(missing)} in queries/ but not generated"
+         + ("" if a.lrb_file else " (as-written not checked: no --lrb-file)"))
+    for rel in (differ + missing)[:20]:
+        print("  ", rel)
+    sys.exit(1 if differ or missing else 0)
+
+
+if __name__ == "__main__":
+    main()

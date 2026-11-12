@@ -34,7 +34,7 @@ the QLever and Virtuoso clients:
     python3 scripts/images.py
     python3 scripts/clients.py setup
 
-**2. Data and indexes.** Download the federations from Zenodo (checked by MD5) and build their QLever indexes:
+**2. Data and indexes.** Download the federations from Zenodo (checked by MD5; behind an HTTP proxy, set `https_proxy`) and build their QLever indexes:
 
     snakemake -c1 index
 
@@ -56,6 +56,12 @@ in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `e
 **5. Summary.** Outcome tables, the cactus plot and the trace metrics of both federations, in `output/summary/`:
 
     snakemake -c1 summary
+
+**Optional: the queries.** `queries/` holds the workloads; they can be regenerated from their sources and compared
+with it (the FeDivers queries are fetched with git; the LargeRDFBench authors' file, if given, adds the queries as
+written):
+
+    snakemake -c1 check_queries [--config lrb_file=PATH]
 
 The runs resume where they stopped: run the same `snakemake` command again after an interruption (with the endpoint
 started). `snakemake -c1 -n largerdfbench` lists what remains to be done.

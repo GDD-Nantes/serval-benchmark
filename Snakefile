@@ -7,6 +7,7 @@
 #                                  trace metrics
 #   snakemake -c1 fedshop200       the same for FedShop200
 #   snakemake -c1 summary          outcome tables and figures over both federations (output/summary/)
+#   snakemake -c1 check_queries    regenerate queries/ from its sources and compare (queries/README.md)
 configfile: "config/config.yaml"
 
 OUT = config["output"]
@@ -24,7 +25,7 @@ def base(fed):
     return f"http://localhost:{config['federations'][fed]['proxy_port']}/"
 
 
-localrules: index, summary, largerdfbench, fedshop200
+localrules: index, summary, largerdfbench, fedshop200, check_queries
 
 
 rule index:
@@ -34,6 +35,13 @@ rule index:
 rule build_index:
     output: DATA + "/qlever/{fed}/{fed}.meta-data.json"
     shell: "python3 scripts/index.py {wildcards.fed}"
+
+
+rule check_queries:
+    """Regenerate the workloads from FeDivers (and the LargeRDFBench authors' file, if given as --config lrb_file=...)
+    and compare them with queries/ (scripts/generate_queries.py)."""
+    params: lrb=lambda w: f"--lrb-file {config['lrb_file']}" if config.get("lrb_file") else ""
+    shell: "python3 scripts/generate_queries.py {params.lrb}"
 
 
 rule workdir:
