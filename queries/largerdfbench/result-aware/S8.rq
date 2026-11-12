@@ -1,0 +1,10 @@
+SELECT  ?drug ?melt
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> }
+    SERVICE ?__g1562431130
+      { SELECT  ?drug ?melt ?__g1562431130
+        WHERE
+          { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/meltingPoint>  ?melt }
+      }
+  }
+

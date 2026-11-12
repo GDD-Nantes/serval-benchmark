@@ -1,0 +1,34 @@
+SELECT  ?product ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.vendor6.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite30.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite7.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite40.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite43.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite41.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite21.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite20.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite31.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite14.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor4.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite39.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite72.fr/> }
+    SERVICE ?__g1562431130
+      { { ?localProduct
+                    <http://www.w3.org/2002/07/owl#sameAs>  ?product ;
+                    <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                    a                     ?localProductType .
+          ?localProductType
+                    <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductType400> .
+          ?localProduct
+                    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature1 .
+          ?localProductFeature1
+                    <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductFeature9164> .
+          ?localProduct
+                    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric1>  ?p1 ;
+                    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric3>  ?p3
+          OPTIONAL
+            { ?localProduct
+                        <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature2 .
+              ?localProductFeature2
+                        <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductFeature12662> .
+              ?localProduct
+                        <http://www.w3.org/2000/01/rdf-schema#label>  ?testVar
+            }
+        }
+        FILTER ( ?p1 > 651 )
+        FILTER ( ?p3 < 1170 )
+        FILTER ( ! bound(?testVar) )
+      }
+  }
+ORDER BY ?product ?label
+LIMIT   10
+

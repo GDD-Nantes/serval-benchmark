@@ -1,0 +1,33 @@
+SELECT  ?product ?rating1_1 ?prodFeature ?review2 ?product2 ?rating1_2 ?globalProduct ?product3 ?review3 ?rating1_3
+WHERE
+  { { { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite6.fr/> { <http://www.ratingsite6.fr/Review3553>
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_1 .
+            ?product  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?prodFeature .
+            ?review2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_2 .
+            ?product2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?prodFeature ;
+                      <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct}
+      }
+      { { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite45.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite18.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite96.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite41.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite84.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite78.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+            ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3} }
+      }
+    }
+    FILTER ( ?product3 != ?product2 )
+    FILTER ( <http://www.ratingsite6.fr/Review3553> != ?review2 )
+    FILTER ( ?rating1_3 < ?rating1_2 )
+  }
+

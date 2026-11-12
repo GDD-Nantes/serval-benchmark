@@ -1,0 +1,13 @@
+SELECT  ?property ?hasValue ?isValueOf
+WHERE
+  { SERVICE <http://localhost:7003/?default-graph-uri=http://www.vendor8.fr/> { SELECT  ?property ?hasValue ?isValueOf
+        WHERE
+          { <http://www.vendor8.fr/Offer992>
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product
+            { <http://www.vendor8.fr/Offer992>
+                        ?property  ?hasValue
+            }
+          }
+      }
+  }
+

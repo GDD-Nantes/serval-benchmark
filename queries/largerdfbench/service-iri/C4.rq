@@ -1,0 +1,33 @@
+SELECT  ?countryName ?countryCode ?locationMap ?population ?longitude ?latitude ?nationalAnthem ?foundingDate ?largestCity ?ethnicGroup ?motto
+WHERE
+  { SELECT DISTINCT  ?countryName ?countryCode ?locationMap ?population ?longitude ?latitude ?nationalAnthem ?foundingDate ?largestCity ?ethnicGroup ?motto
+    WHERE
+      { { { { { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?NYTplace  <http://www.geonames.org/ontology#population>  ?population} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?NYTplace  <http://www.geonames.org/ontology#population>  ?population} }
+                }
+                { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?NYTplace  <http://www.geonames.org/ontology#countryCode>  ?countryCode} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?NYTplace  <http://www.geonames.org/ontology#countryCode>  ?countryCode} }
+                }
+              }
+              { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?NYTplace  <http://www.geonames.org/ontology#name>  ?countryName} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?NYTplace  <http://www.geonames.org/ontology#name>  ?countryName} }
+              }
+            }
+            { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?NYTplace  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  ?longitude} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?NYTplace  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  ?longitude} }
+            }
+          }
+          { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?NYTplace  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  ?latitude} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?NYTplace  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  ?latitude} }
+          }
+        }
+        { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?NYTplace  <http://www.w3.org/2002/07/owl#sameAs>  ?geonameplace} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?NYTplace  <http://www.w3.org/2002/07/owl#sameAs>  ?geonameplace} }
+        }
+        OPTIONAL
+          { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { ?geonameplace
+                          <http://dbpedia.org/ontology/anthem>  ?nationalAnthem ;
+                          <http://dbpedia.org/ontology/ethnicGroup>  ?ethnicGroup ;
+                          <http://dbpedia.org/ontology/motto>  ?motto ;
+                          <http://dbpedia.org/ontology/largestCity>  ?largestCity ;
+                          <http://dbpedia.org/ontology/capital>  ?capital ;
+                          <http://dbpedia.org/ontology/foundingDate>  ?foundingDate}
+          }
+      }
+    LIMIT   50
+  }
+

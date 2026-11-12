@@ -1,0 +1,20 @@
+SELECT DISTINCT  ?drug ?drugDesc ?molecularWeightAverage ?compound ?ReactionTitle ?ChemicalEquation
+WHERE
+  { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugType>  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugtype/smallMolecule> ;
+                 <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/description>  ?drugDesc ;
+                 <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?compound}
+    }
+    { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> { ?enzyme   <http://bio2rdf.org/ns/kegg#xSubstrate>  ?compound .
+          ?Chemicalreaction
+                    <http://bio2rdf.org/ns/kegg#xEnzyme>  ?enzyme ;
+                    <http://bio2rdf.org/ns/kegg#equation>  ?ChemicalEquation ;
+                    <http://purl.org/dc/elements/1.1/title>  ?ReactionTitle}
+    }
+    OPTIONAL
+      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeightAverage>  ?molecularWeightAverage}
+        }
+        FILTER ( ?molecularWeightAverage > 114 )
+      }
+  }
+LIMIT   1000
+

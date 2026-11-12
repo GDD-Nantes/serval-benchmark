@@ -1,0 +1,12 @@
+SELECT  ?x
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?x ?__g1562431130
+        WHERE
+          { <http://www.ratingsite2.fr/Review10532>
+                      <http://purl.org/stuff/rev#reviewer>  ?x
+          }
+      }
+  }
+

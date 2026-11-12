@@ -1,0 +1,23 @@
+SELECT  ?drug ?keggUrl ?chebiImage
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?__g1467211248 ?drug ?keggUrl ?chebiImage
+    WHERE
+      { { { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> }
+            SERVICE ?__g1562431130
+              { ?drug  a                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugs> ;
+                       <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?keggDrug ;
+                       <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName>  ?drugBankName}
+          }
+          { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> }
+            SERVICE ?__g117392763
+              { ?keggDrug  <http://bio2rdf.org/ns/bio2rdf#url>  ?keggUrl}
+          }
+        }
+        { VALUES ?__g1467211248 { <http://localhost:7013/?default-graph-uri=http://example.org/ChEBI> }
+          SERVICE ?__g1467211248
+            { ?chebiDrug  <http://purl.org/dc/elements/1.1/title>  ?drugBankName ;
+                        <http://bio2rdf.org/ns/bio2rdf#image>  ?chebiImage}
+        }
+      }
+  }
+

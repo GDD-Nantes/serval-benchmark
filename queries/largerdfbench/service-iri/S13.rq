@@ -1,0 +1,14 @@
+SELECT  ?drug ?title
+WHERE
+  { SELECT  ?drug ?title
+    WHERE
+      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> { ?keggDrug  a                    <http://bio2rdf.org/ns/kegg#Drug> ;
+                        <http://bio2rdf.org/ns/bio2rdf#xRef>  ?id ;
+                        <http://purl.org/dc/elements/1.1/title>  ?title}
+        }
+        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber>  ?id ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugCategory>  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugcategory/micronutrient>}
+        }
+      }
+  }
+

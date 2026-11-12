@@ -1,0 +1,10 @@
+SELECT  ?x
+WHERE
+  { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> { SELECT  ?x
+        WHERE
+          { <http://www.ratingsite5.fr/Review3043>
+                      <http://purl.org/stuff/rev#reviewer>  ?x
+          }
+      }
+  }
+

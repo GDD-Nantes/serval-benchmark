@@ -1,0 +1,24 @@
+SELECT  ?drug ?transform ?mass
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?__g1467211248 ?drug ?transform ?mass
+    WHERE
+      { VALUES ( ?__g1562431130 ?__g117392763 ) {
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> )
+        }
+        { SERVICE ?__g1562431130
+            { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/affectedOrganism>  "Humans and other mammals" ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber>  ?cas}
+          SERVICE ?__g117392763
+            { ?keggDrug  <http://bio2rdf.org/ns/bio2rdf#xRef>  ?cas ;
+                        <http://bio2rdf.org/ns/bio2rdf#mass>  ?mass}
+        }
+        OPTIONAL
+          { VALUES ( ?__g1562431130 ?__g1467211248 ?__g117392763 ) {
+              ( <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> )
+            }
+            SERVICE ?__g1467211248
+              { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/biotransformation>  ?transform}
+          }
+      }
+  }
+

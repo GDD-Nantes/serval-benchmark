@@ -1,0 +1,21 @@
+SELECT  ?product ?offer ?days ?days2 ?offer2
+WHERE
+  { VALUES ( ?__g1562431130 ?__g117392763 ) {
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor9.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor4.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor9.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor9.fr/> )
+    }
+    { { SERVICE ?__g1562431130
+          { <http://www.vendor9.fr/Product104873>
+                      <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  <http://www.vendor9.fr/Product104873> ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/deliveryDays>  ?days}
+        SERVICE ?__g117392763
+          { ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?offer2   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/deliveryDays>  ?days2}
+      }
+      FILTER ( ?days2 < ?days )
+    }
+  }
+ORDER BY DESC(?days)
+

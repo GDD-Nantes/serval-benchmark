@@ -1,0 +1,13 @@
+http://example.org/Affymetrix
+http://example.org/ChEBI
+http://example.org/DBPedia-Subset
+http://example.org/DrugBank
+http://example.org/GeoNames
+http://example.org/Jamendo
+http://example.org/KEGG
+http://example.org/LMDB
+http://example.org/LinkedTCGA-A
+http://example.org/LinkedTCGA-E
+http://example.org/LinkedTCGA-M
+http://example.org/NYT
+http://example.org/SWDFood

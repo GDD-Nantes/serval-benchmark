@@ -1,0 +1,105 @@
+# SERVAL: the experiments, step by step (README.md). Snakemake 6.8 or later; run with one core (-c1): the runs
+# must not overlap, one engine at a time against the endpoint.
+#
+#   snakemake -c1 index            data from Zenodo and QLever indexes (scripts/index.py)
+#   snakemake -c1 largerdfbench    with its endpoint started (scripts/endpoint.py start largerdfbench): reference
+#                                  answers, every engine on every case and repetition, evaluation, execution times,
+#                                  trace metrics
+#   snakemake -c1 fedshop200       the same for FedShop200
+#   snakemake -c1 summary          outcome tables and figures over both federations (output/summary/)
+configfile: "config/config.yaml"
+
+OUT = config["output"]
+DATA = config["data"]
+FEDS = list(config["federations"])
+ENGINES = config["engines"]["list"]
+SERVERS = ["qlever", "virtuoso"]  # SPARQL servers used as engines (scripts/clients.py)
+
+
+def reps(fed):
+    return [f"r{i}" for i in range(1, config["federations"][fed]["repetitions"] + 1)]
+
+
+def base(fed):
+    return f"http://localhost:{config['federations'][fed]['proxy_port']}/"
+
+
+localrules: index, summary, largerdfbench, fedshop200
+
+
+rule index:
+    input: expand(DATA + "/qlever/{fed}/{fed}.meta-data.json", fed=FEDS)
+
+
+rule build_index:
+    output: DATA + "/qlever/{fed}/{fed}.meta-data.json"
+    shell: "python3 scripts/index.py {wildcards.fed}"
+
+
+rule workdir:
+    """The queries of a working directory (repetition r1, r2, ..., or truth)."""
+    input: "config/config.yaml", "queries/README.md"
+    output: touch(OUT + "/{fed}/{name}/queries.done")
+    shell: "python3 scripts/workdir.py {wildcards.fed} {wildcards.name}"
+
+
+rule truth:
+    """Reference answers: the flat version of every query, evaluated by the endpoint (scripts/ground_truth.py)."""
+    input: OUT + "/{fed}/truth/queries.done"
+    output: touch(OUT + "/{fed}/truth/reference/truth.done")
+    log: OUT + "/{fed}/truth/ground-truth.log"
+    params: base=lambda w: base(w.fed)
+    shell:
+        "python3 scripts/endpoint.py check {wildcards.fed} && "
+        "WORK={OUT}/{wildcards.fed}/truth python3 scripts/ground_truth.py {params.base} > {log} 2>&1"
+
+
+rule run:
+    """Every case of a repetition with one engine (scripts/run_engines.py); resumes where it stopped."""
+    input:
+        queries=OUT + "/{fed}/{rep}/queries.done",
+        truth=OUT + "/{fed}/truth/reference/truth.done",
+    output: touch(OUT + "/{fed}/{rep}/runs/{engine}.done")
+    log: OUT + "/{fed}/{rep}/runs-{engine}.log"
+    params: clients=lambda w: "python3 scripts/clients.py start && " if w.engine in SERVERS else ""
+    shell:
+        "python3 scripts/endpoint.py check {wildcards.fed} && {params.clients}"
+        "python3 scripts/run_engines.py {OUT}/{wildcards.fed}/{wildcards.rep} {wildcards.fed} {wildcards.engine} > {log} 2>&1"
+
+
+rule evaluate:
+    """Outcomes (REPORT.md, results.csv) and execution times (exec-times.csv) of a repetition."""
+    input: lambda w: expand(OUT + "/{fed}/{rep}/runs/{engine}.done", fed=w.fed, rep=w.rep, engine=ENGINES)
+    output: OUT + "/{fed}/{rep}/results.csv", OUT + "/{fed}/{rep}/exec-times.csv"
+    log: OUT + "/{fed}/{rep}/evaluate.log"
+    params:
+        engines=" ".join(ENGINES),
+        timeout=config["timeout"],
+    shell:
+        "python3 scripts/endpoint.py check {wildcards.fed} && "
+        "WORK={OUT}/{wildcards.fed}/{wildcards.rep} FED={wildcards.fed} T={params.timeout} ENGINES=\"{params.engines}\" "
+        "python3 scripts/evaluate.py {OUT}/{wildcards.fed}/endpoint/proxy.log > {log} 2>&1 && "
+        "python3 scripts/exec_times.py {OUT}/{wildcards.fed}/endpoint {OUT}/{wildcards.fed}/{wildcards.rep} >> {log} 2>&1"
+
+
+rule traces:
+    """Per run, what the endpoint did: requests, probes, repeated requests, endpoint work (scripts/trace_metrics.py)."""
+    input: OUT + "/{fed}/{rep}/results.csv"
+    output: OUT + "/{fed}/{rep}/trace-runs.csv"
+    shell:
+        "python3 scripts/trace_metrics.py runs {OUT}/{wildcards.fed}/endpoint/trace.jsonl {OUT}/{wildcards.fed}/{wildcards.rep} -o {output}"
+
+
+rule largerdfbench:
+    input: expand(OUT + "/largerdfbench/{rep}/trace-runs.csv", rep=reps("largerdfbench"))
+
+
+rule fedshop200:
+    input: expand(OUT + "/fedshop200/{rep}/trace-runs.csv", rep=reps("fedshop200"))
+
+
+rule summary:
+    input:
+        [OUT + f"/{fed}/{rep}/trace-runs.csv" for fed in FEDS for rep in reps(fed)]
+    output: OUT + "/summary/outcomes.md"
+    shell: "python3 scripts/summarize.py"

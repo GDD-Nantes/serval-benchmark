@@ -1,0 +1,19 @@
+SELECT DISTINCT  ?offer ?price
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.vendor4.fr/> }
+    SERVICE ?__g1562431130
+      { ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?localProductXYZ .
+        ?localProductXYZ
+                  <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product127797> .
+        ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/vendor>  ?vendor .
+        ?vendor   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  <http://downlode.org/rdf/iso-3166/countries#US> .
+        ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/deliveryDays>  ?deliveryDays ;
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price ;
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/validTo>  ?date
+        FILTER ( ?deliveryDays <= 3 )
+        FILTER ( ?date > "2008-05-04T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> )
+      }
+  }
+ORDER BY ?offer ?price
+LIMIT   10
+

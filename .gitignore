@@ -1,0 +1,6 @@
+# data (Zenodo downloads, QLever indexes, image archives) and results of the runs
+/serval-data/
+/output/
+__pycache__/
+.snakemake/
+.DS_Store

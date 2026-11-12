@@ -1,0 +1,14 @@
+SELECT  ?localProduct ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite67.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite92.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite45.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite54.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor88.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite10.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite53.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite71.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor59.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite88.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite36.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite75.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite25.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite49.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite20.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite3.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor19.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite85.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite55.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite80.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite6.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor71.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite72.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite76.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite18.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite73.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite44.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite79.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor87.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite14.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite52.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite87.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?localProduct ?label ?__g1562431130
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "pyrenees")
+          }
+      }
+  }
+

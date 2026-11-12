@@ -1,0 +1,18 @@
+SELECT  ?drug ?title
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?drug ?title
+    WHERE
+      { VALUES ( ?__g1562431130 ?__g117392763 ) {
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> )
+        }
+        { SERVICE ?__g1562431130
+            { ?keggDrug  a                    <http://bio2rdf.org/ns/kegg#Drug> ;
+                        <http://bio2rdf.org/ns/bio2rdf#xRef>  ?id ;
+                        <http://purl.org/dc/elements/1.1/title>  ?title}
+          SERVICE ?__g117392763
+            { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber>  ?id ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugCategory>  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugcategory/micronutrient>}
+        }
+      }
+  }
+

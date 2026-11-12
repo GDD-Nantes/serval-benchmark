@@ -1,0 +1,376 @@
+SELECT  ?product ?person ?person2 ?country ?rating ?rating2
+WHERE
+  { { { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite7.fr/> { <http://www.ratingsite7.fr/Person116>
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Person> .
+            ?review   <http://purl.org/stuff/rev#reviewer>  <http://www.ratingsite7.fr/Person116> ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product .
+            ?product  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal}
+      }
+      { { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite37.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite62.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite29.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite45.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite70.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite54.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite97.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite10.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite53.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite71.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite38.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite88.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite19.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite20.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite3.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite12.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite55.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite80.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite89.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite28.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite11.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite72.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite46.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite63.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite13.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite86.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite26.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite99.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite30.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite69.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite43.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite56.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite90.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite27.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite73.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite60.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite74.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite44.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite31.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite57.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite14.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite39.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite91.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite87.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite61.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite67.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite92.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite32.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite7.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite15.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite16.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite41.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite58.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite84.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite75.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite25.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite49.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite50.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite68.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite85.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite42.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite6.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite59.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite33.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite24.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite76.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite4.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite51.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite94.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite18.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite81.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite77.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite34.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite47.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite64.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite21.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite17.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite82.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite96.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite95.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite83.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite52.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite65.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite48.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite78.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite35.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite22.fr/> { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country} }
+      }
+    }
+    FILTER ( ?rating < ?rating2 )
+  }
+LIMIT   10
+

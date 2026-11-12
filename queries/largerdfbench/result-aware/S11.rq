@@ -1,0 +1,20 @@
+SELECT  ?drugDesc ?cpd ?equation
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?drugDesc ?cpd ?equation
+    WHERE
+      { VALUES ( ?__g1562431130 ?__g117392763 ) {
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> )
+        }
+        { SERVICE ?__g1562431130
+            { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugCategory>  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugcategory/cathartics> ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/description>  ?drugDesc ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?cpd}
+          SERVICE ?__g117392763
+            { ?enzyme   <http://bio2rdf.org/ns/kegg#xSubstrate>  ?cpd ;
+                        a                     <http://bio2rdf.org/ns/kegg#Enzyme> .
+              ?reaction  <http://bio2rdf.org/ns/kegg#xEnzyme>  ?enzyme ;
+                        <http://bio2rdf.org/ns/kegg#equation>  ?equation}
+        }
+      }
+  }
+

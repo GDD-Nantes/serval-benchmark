@@ -1,0 +1,25 @@
+SELECT  ?drug ?keggmass ?chebiIupacName
+WHERE
+  { SELECT  ?drug ?keggmass ?chebiIupacName
+    WHERE
+      { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  a                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugs> ;
+                       <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?keggDrug ;
+                       <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName>  ?drugBankName}
+          }
+          { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> { ?keggDrug  <http://bio2rdf.org/ns/bio2rdf#mass>  ?keggmass}
+          }
+        }
+        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/ChEBI> { ?chebiDrug  <http://purl.org/dc/elements/1.1/title>  ?drugBankName ;
+                        <http://bio2rdf.org/ns/chebi#iupacName>  ?chebiIupacName}
+        }
+        OPTIONAL
+          { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/inchiIdentifier>  ?drugbankInchi}
+              }
+              { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/ChEBI> { ?chebiDrug  <http://bio2rdf.org/ns/bio2rdf#inchi>  ?chebiInchi}
+              }
+            }
+            FILTER ( ?drugbankInchi = ?chebiInchi )
+          }
+      }
+  }
+

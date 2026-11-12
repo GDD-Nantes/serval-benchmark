@@ -1,0 +1,17 @@
+SELECT  ?product ?person ?person2 ?country ?rating ?rating2
+WHERE
+  { <http://www.ratingsite9.fr/Person119>
+              a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Person> .
+    ?review   <http://purl.org/stuff/rev#reviewer>  <http://www.ratingsite9.fr/Person119> ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product .
+    ?product  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+    ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country
+    FILTER ( ?rating < ?rating2 )
+  }
+LIMIT   10
+

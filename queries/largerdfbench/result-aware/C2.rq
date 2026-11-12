@@ -1,0 +1,31 @@
+SELECT  ?drug ?keggmass ?chebiIupacName
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?__g1467211248 ?__g102948884 ?__g662969970 ?drug ?keggmass ?chebiIupacName
+    WHERE
+      { VALUES ( ?__g1562431130 ?__g1467211248 ?__g117392763 ) {
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/ChEBI> <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> )
+        }
+        { SERVICE ?__g1562431130
+            { ?drug  a                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugs> ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?keggDrug ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName>  ?drugBankName}
+          SERVICE ?__g117392763
+            { ?keggDrug  <http://bio2rdf.org/ns/bio2rdf#mass>  ?keggmass}
+          SERVICE ?__g1467211248
+            { ?chebiDrug  <http://purl.org/dc/elements/1.1/title>  ?drugBankName ;
+                        <http://bio2rdf.org/ns/chebi#iupacName>  ?chebiIupacName}
+        }
+        OPTIONAL
+          { VALUES ( ?__g1562431130 ?__g662969970 ?__g102948884 ?__g1467211248 ?__g117392763 ) {
+              ( <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/ChEBI> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/ChEBI> <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> )
+            }
+            { SERVICE ?__g102948884
+                { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/inchiIdentifier>  ?drugbankInchi}
+              SERVICE ?__g662969970
+                { ?chebiDrug  <http://bio2rdf.org/ns/bio2rdf#inchi>  ?chebiInchi}
+            }
+            FILTER ( ?drugbankInchi = ?chebiInchi )
+          }
+      }
+  }
+

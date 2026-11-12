@@ -1,0 +1,17 @@
+SELECT  ?actor ?movie ?movieTitle ?movieDate ?birthDate ?spouseName
+WHERE
+  { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { ?actor    <http://www.w3.org/2000/01/rdf-schema#label>  ?actor_name_en ;
+                      <http://dbpedia.org/ontology/birthDate>  ?birthDate ;
+                      <http://dbpedia.org/ontology/spouse>  ?spouseURI .
+            ?spouseURI  <http://www.w3.org/2000/01/rdf-schema#label>  ?spouseName}
+      }
+      { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> { ?imdbactor  <http://data.linkedmdb.org/resource/movie/actor_name>  ?actor_name .
+            ?movie    <http://data.linkedmdb.org/resource/movie/actor>  ?imdbactor ;
+                      <http://purl.org/dc/terms/title>  ?movieTitle ;
+                      <http://purl.org/dc/terms/date>  ?movieDate}
+      }
+    }
+    FILTER ( str(?actor_name_en) = str(?actor_name) )
+  }
+LIMIT   500
+

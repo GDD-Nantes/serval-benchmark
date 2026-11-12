@@ -1,0 +1,31 @@
+SELECT DISTINCT  ?product ?localProductLabel
+WHERE
+  { { { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite62.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite74.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor44.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite81.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor60.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite6.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor76.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite87.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite22.fr/> }
+        SERVICE ?__g1562431130
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?localProductLabel ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProdFeature ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric1>  ?simProperty1 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric2>  ?simProperty2 ;
+                      <http://www.w3.org/2002/07/owl#sameAs>  ?product .
+            ?localProdFeature
+                      <http://www.w3.org/2002/07/owl#sameAs>  ?prodFeature}
+      }
+      { VALUES ?__g117392763 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite85.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite57.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite70.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor38.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite90.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite65.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite22.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite61.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor3.fr/> }
+        SERVICE ?__g117392763
+          { ?localProductXYZ
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProdFeatureXYZ ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric1>  ?origProperty1 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric2>  ?origProperty2 ;
+                      <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product136030> .
+            ?localProdFeatureXYZ
+                      <http://www.w3.org/2002/07/owl#sameAs>  ?prodFeature}
+      }
+    }
+    FILTER ( <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product136030> != ?product )
+    FILTER ( ( ?simProperty1 < ( ?origProperty1 + 20 ) ) && ( ?simProperty1 > ( ?origProperty1 - 20 ) ) )
+    FILTER ( ( ?simProperty2 < ( ?origProperty2 + 70 ) ) && ( ?simProperty2 > ( ?origProperty2 - 70 ) ) )
+  }
+ORDER BY ?product ?localProductLabel
+LIMIT   5
+

@@ -1,0 +1,19 @@
+SELECT  ?productURI ?ProductXYZ ?productlabel ?vendorURI ?vendorname ?vendorhomepage ?offerURL ?price ?deliveryDays ?validTo
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.vendor0.fr/> }
+    SERVICE ?__g1562431130
+      { <http://www.vendor0.fr/Offer2177>
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?productURI .
+        ?productURI  <http://www.w3.org/2002/07/owl#sameAs>  ?ProductXYZ ;
+                  <http://www.w3.org/2000/01/rdf-schema#label>  ?productlabel .
+        <http://www.vendor0.fr/Offer2177>
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/vendor>  ?vendorURI .
+        ?vendorURI  <http://www.w3.org/2000/01/rdf-schema#label>  ?vendorname ;
+                  <http://xmlns.com/foaf/0.1/homepage>  ?vendorhomepage .
+        <http://www.vendor0.fr/Offer2177>
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/offerWebpage>  ?offerURL ;
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price ;
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/deliveryDays>  ?deliveryDays ;
+                  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/validTo>  ?validTo}
+  }
+

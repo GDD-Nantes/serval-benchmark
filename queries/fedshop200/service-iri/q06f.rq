@@ -1,0 +1,54 @@
+SELECT  ?localProduct ?label
+WHERE
+  { { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite68.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite99.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite14.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite81.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.vendor88.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite78.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "imaginable")
+          }
+      } }
+  }
+

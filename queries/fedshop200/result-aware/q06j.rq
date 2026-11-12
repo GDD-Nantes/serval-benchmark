@@ -1,0 +1,14 @@
+SELECT  ?localProduct ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite14.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite21.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite25.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite46.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite57.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite65.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite85.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite99.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor7.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?localProduct ?label ?__g1562431130
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "protestants")
+          }
+      }
+  }
+

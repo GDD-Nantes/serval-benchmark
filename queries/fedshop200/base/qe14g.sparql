@@ -1,0 +1,13 @@
+SELECT  ?product ?offer ?days ?days2 ?offer2
+WHERE
+  { <http://www.vendor5.fr/Product111006>
+              <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  <http://www.vendor5.fr/Product111006> ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/deliveryDays>  ?days .
+    ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?offer2   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product2 ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/deliveryDays>  ?days2
+    FILTER ( ?days2 < ?days )
+  }
+ORDER BY DESC(?days)
+

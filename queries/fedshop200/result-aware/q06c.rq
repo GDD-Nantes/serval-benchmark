@@ -1,0 +1,14 @@
+SELECT  ?localProduct ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite11.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite35.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite44.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite51.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite52.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite58.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite66.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite67.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite81.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite95.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor1.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor28.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?localProduct ?label ?__g1562431130
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "fantastically")
+          }
+      }
+  }
+

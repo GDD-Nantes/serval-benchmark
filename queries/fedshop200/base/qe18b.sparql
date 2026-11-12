@@ -1,0 +1,18 @@
+SELECT  *
+WHERE
+  { <http://www.ratingsite6.fr/Review5336>
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_1 .
+    ?product  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?prodFeature .
+    ?review2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_2 .
+    ?product2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?prodFeature ;
+              <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+    ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?globalProduct .
+    ?review3  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product3 ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating1_3
+    FILTER ( ?product3 != ?product2 )
+    FILTER ( <http://www.ratingsite6.fr/Review5336> != ?review2 )
+    FILTER ( ?rating1_3 < ?rating1_2 )
+  }
+

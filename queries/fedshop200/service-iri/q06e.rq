@@ -1,0 +1,243 @@
+SELECT  ?localProduct ?label
+WHERE
+  { { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite62.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.vendor62.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite92.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.vendor6.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite70.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite54.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite97.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite15.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite41.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.vendor88.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite10.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite58.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite66.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite71.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite36.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite98.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite19.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite28.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite76.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite13.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite30.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite18.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite9.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite64.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite31.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite57.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite96.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite95.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite39.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite91.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite48.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite87.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.vendor17.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } } UNION { SERVICE <http://localhost:7003/?default-graph-uri=http://www.ratingsite61.fr/> { SELECT  ?localProduct ?label
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "avogadro")
+          }
+      } }
+  }
+

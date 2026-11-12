@@ -1,0 +1,15 @@
+SELECT  ?property ?hasValue ?isValueOf
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.vendor6.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?property ?hasValue ?isValueOf ?__g1562431130
+        WHERE
+          { <http://www.vendor6.fr/Offer886>
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product
+            { <http://www.vendor6.fr/Offer886>
+                        ?property  ?hasValue
+            }
+          }
+      }
+  }
+

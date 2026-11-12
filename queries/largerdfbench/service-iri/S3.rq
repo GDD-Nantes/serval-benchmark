@@ -1,0 +1,14 @@
+SELECT  ?president ?party ?page
+WHERE
+  { SELECT  ?president ?party ?page
+    WHERE
+      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { ?president  a                   <http://dbpedia.org/ontology/President> ;
+                        <http://dbpedia.org/ontology/nationality>  <http://dbpedia.org/resource/United_States> ;
+                        <http://dbpedia.org/ontology/party>  ?party}
+        }
+        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?x  <http://www.w3.org/2002/07/owl#sameAs>  ?president ;
+                  <http://data.nytimes.com/elements/topicPage>  ?page}
+        }
+      }
+  }
+

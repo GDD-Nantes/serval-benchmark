@@ -1,0 +1,82 @@
+SELECT  ?product ?offer ?price ?price2 ?offer2
+WHERE
+  { VALUES ( ?__g1562431130 ?__g117392763 ) {
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor0.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor10.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor11.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor12.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor14.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor15.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor17.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor18.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor21.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor24.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor26.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor27.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor3.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor30.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor31.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor33.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor34.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor35.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor37.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor39.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor4.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor41.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor43.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor44.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor45.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor47.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor48.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor49.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor5.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor50.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor51.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor52.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor55.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor57.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor58.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor60.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor62.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor63.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor65.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor67.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor69.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor72.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor73.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor74.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor76.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor77.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor79.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor81.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor85.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor87.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor88.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor89.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor9.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor91.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor94.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor97.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor98.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.vendor2.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor99.fr/> )
+    }
+    { { SERVICE ?__g1562431130
+          { ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  <http://www.vendor2.fr/Product118938> ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price .
+            <http://www.vendor2.fr/Product118938>
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?prodFeature .
+            ?product2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?prodFeature .
+            ?offer2   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal}
+        SERVICE ?__g117392763
+          { ?product3  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?offer3   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price3}
+      }
+      FILTER ( ?price3 < ?price2 )
+      FILTER ( ?product3 != ?product2 )
+      FILTER ( ?product2 != <http://www.vendor2.fr/Product118938> )
+    }
+  }
+

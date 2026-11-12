@@ -1,0 +1,17 @@
+SELECT  ?film ?director ?genre
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?film ?director ?genre
+    WHERE
+      { VALUES ( ?__g1562431130 ?__g117392763 ) {
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> )
+        }
+        { SERVICE ?__g1562431130
+            { ?director  <http://dbpedia.org/ontology/nationality>  <http://dbpedia.org/resource/Italy> .
+              ?film     <http://dbpedia.org/ontology/director>  ?director}
+          SERVICE ?__g117392763
+            { ?x  <http://www.w3.org/2002/07/owl#sameAs>  ?film ;
+                  <http://data.linkedmdb.org/resource/movie/genre>  ?genre}
+        }
+      }
+  }
+

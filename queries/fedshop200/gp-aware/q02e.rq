@@ -1,0 +1,39 @@
+SELECT  ?label ?comment ?producer ?ProductFeatureLabel ?propertyTextual1 ?propertyTextual2 ?propertyTextual3 ?propertyNumeric1 ?propertyNumeric2 ?propertyTextual4 ?propertyTextual5 ?propertyNumeric4
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite49.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite74.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite98.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite92.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite29.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite55.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite83.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite65.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite33.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite73.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?label ?comment ?producer ?ProductFeatureLabel ?propertyTextual1 ?propertyTextual2 ?propertyTextual3 ?propertyNumeric1 ?propertyNumeric2 ?propertyTextual4 ?propertyTextual5 ?propertyNumeric4 ?__g1562431130
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product73476> ;
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      <http://www.w3.org/2000/01/rdf-schema#comment>  ?comment ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/producer>  ?p .
+            ?p        <http://www.w3.org/2000/01/rdf-schema#label>  ?producer .
+            ?localProduct
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature1 .
+            ?localProductFeature1
+                      <http://www.w3.org/2002/07/owl#sameAs>  ?ProductFeature1 ;
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?ProductFeatureLabel .
+            ?localProduct
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyTextual1>  ?propertyTextual1 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyTextual2>  ?propertyTextual2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyTextual3>  ?propertyTextual3 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric1>  ?propertyNumeric1 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric2>  ?propertyNumeric2
+            OPTIONAL
+              { ?localProduct
+                          <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyTextual4>  ?propertyTextual4
+              }
+            OPTIONAL
+              { ?localProduct
+                          <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyTextual5>  ?propertyTextual5
+              }
+            OPTIONAL
+              { ?localProduct
+                          <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric4>  ?propertyNumeric4
+              }
+          }
+      }
+  }
+

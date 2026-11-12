@@ -1,0 +1,34 @@
+SELECT  ?product ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite4.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite57.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite69.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite53.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite72.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite46.fr/> }
+    SERVICE ?__g1562431130
+      { { ?localProduct
+                    <http://www.w3.org/2002/07/owl#sameAs>  ?product ;
+                    <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                    a                     ?localProductType .
+          ?localProductType
+                    <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductType651> .
+          ?localProduct
+                    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature1 .
+          ?localProductFeature1
+                    <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductFeature18675> .
+          ?localProduct
+                    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric1>  ?p1 ;
+                    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric3>  ?p3
+          OPTIONAL
+            { ?localProduct
+                        <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature2 .
+              ?localProductFeature2
+                        <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductFeature7846> .
+              ?localProduct
+                        <http://www.w3.org/2000/01/rdf-schema#label>  ?testVar
+            }
+        }
+        FILTER ( ?p1 > 825 )
+        FILTER ( ?p3 < 885 )
+        FILTER ( ! bound(?testVar) )
+      }
+  }
+ORDER BY ?product ?label
+LIMIT   10
+

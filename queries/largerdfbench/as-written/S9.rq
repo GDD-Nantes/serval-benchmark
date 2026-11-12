@@ -1,0 +1,15 @@
+SELECT ?predicate ?object
+ WHERE 
+ {
+ { 
+   SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/DB00201> ?predicate ?object . }
+ }
+   UNION
+   {
+   SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank>
+   {
+       <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/DB00201> <http://www.w3.org/2002/07/owl#sameAs> ?caff .
+	} 
+	SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset>{ ?caff ?predicate ?object . }
+	}
+}

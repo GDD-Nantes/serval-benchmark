@@ -1,0 +1,24 @@
+SELECT  ?author ?role ?paper ?place ?capital ?latitude ?longitude ?proceedings
+WHERE
+  { SELECT DISTINCT  ?__g1562431130 ?__g117392763 ?author ?role ?paper ?place ?capital ?latitude ?longitude ?proceedings
+    WHERE
+      { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> }
+        SERVICE ?__g1562431130
+          { ?proceedings  <http://data.semanticweb.org/ns/swc/ontology#relatedToEvent>  <http://data.semanticweb.org/conference/eswc/2010> .
+            ?paper    <http://data.semanticweb.org/ns/swc/ontology#isPartOf>  ?proceedings ;
+                      <http://swrc.ontoware.org/ontology#author>  ?author .
+            ?role     <http://data.semanticweb.org/ns/swc/ontology#heldBy>  ?author ;
+                      <http://data.semanticweb.org/ns/swc/ontology#isRoleAt>  <http://data.semanticweb.org/conference/eswc/2010> .
+            ?author   <http://xmlns.com/foaf/0.1/based_near>  ?place}
+        OPTIONAL
+          { VALUES ( ?__g1562431130 ?__g117392763 ) {
+              ( <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> )
+            }
+            SERVICE ?__g117392763
+              { ?place  <http://dbpedia.org/ontology/capital>  ?capital ;
+                        <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  ?latitude ;
+                        <http://www.w3.org/2003/01/geo/wgs84_pos#long>  ?longitude}
+          }
+      }
+  }
+

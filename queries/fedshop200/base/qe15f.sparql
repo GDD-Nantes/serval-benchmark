@@ -1,0 +1,18 @@
+SELECT  ?product ?rating4 ?offer ?price ?price2 ?offer2
+WHERE
+  { <http://www.vendor2.fr/Product81601>
+              <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  <http://www.vendor2.fr/Product81601> ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price .
+    ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?offer2   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?product2 ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price2 .
+    ?productReview
+              <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+    ?review   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?productReview ;
+              <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating4>  ?rating4
+    FILTER ( ?rating4 < 5 )
+    FILTER ( ?price2 < ?price )
+  }
+LIMIT   10
+

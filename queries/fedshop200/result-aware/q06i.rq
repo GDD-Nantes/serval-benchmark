@@ -1,0 +1,14 @@
+SELECT  ?localProduct ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite10.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite11.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite15.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite21.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite22.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite27.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite36.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite37.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite52.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite53.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite68.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite70.fr/> <http://localhost:7003/?default-graph-uri=http://www.vendor62.fr/> }
+    SERVICE ?__g1562431130
+      { SELECT  ?localProduct ?label ?__g1562431130
+        WHERE
+          { ?localProduct
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product>
+            FILTER regex(lcase(str(?label)), "cathay")
+          }
+      }
+  }
+

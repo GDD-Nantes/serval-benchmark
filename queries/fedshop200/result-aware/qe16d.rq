@@ -1,0 +1,111 @@
+SELECT  ?product ?person ?person2 ?country ?rating ?rating2
+WHERE
+  { VALUES ( ?__g1562431130 ?__g117392763 ) {
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite10.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite12.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite13.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite14.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite15.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite16.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite18.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite19.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite20.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite21.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite22.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite24.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite25.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite26.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite27.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite28.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite29.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite3.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite30.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite31.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite32.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite33.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite34.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite35.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite37.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite38.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite39.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite4.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite41.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite42.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite43.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite44.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite45.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite46.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite47.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite48.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite49.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite5.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite50.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite51.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite52.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite53.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite54.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite55.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite56.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite57.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite58.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite59.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite6.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite60.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite61.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite62.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite63.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite64.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite65.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite67.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite68.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite69.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite7.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite70.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite71.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite72.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite73.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite74.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite75.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite76.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite77.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite78.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite80.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite81.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite82.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite83.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite84.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite85.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite86.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite87.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite88.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite89.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite90.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite91.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite92.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite94.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite95.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite96.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite97.fr/> )
+      ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite0.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite99.fr/> )
+    }
+    { { SERVICE ?__g1562431130
+          { <http://www.ratingsite0.fr/Person345>
+                      a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Person> .
+            ?review   <http://purl.org/stuff/rev#reviewer>  <http://www.ratingsite0.fr/Person345> ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product .
+            ?product  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal}
+        SERVICE ?__g117392763
+          { ?review2  <http://purl.org/stuff/rev#reviewer>  ?person2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/rating1>  ?rating2 ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?product2 .
+            ?product2  <http://www.w3.org/2002/07/owl#sameAs>  ?productGlobal .
+            ?person2  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  ?country}
+      }
+      FILTER ( ?rating < ?rating2 )
+    }
+  }
+LIMIT   10
+

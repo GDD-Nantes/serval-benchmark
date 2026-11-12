@@ -1,0 +1,16 @@
+SELECT  ?drug ?transform ?mass
+WHERE
+  { SELECT  ?drug ?transform ?mass
+    WHERE
+      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/affectedOrganism>  "Humans and other mammals" ;
+                     <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber>  ?cas}
+        }
+        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> { ?keggDrug  <http://bio2rdf.org/ns/bio2rdf#xRef>  ?cas ;
+                        <http://bio2rdf.org/ns/bio2rdf#mass>  ?mass}
+        }
+        OPTIONAL
+          { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/biotransformation>  ?transform}
+          }
+      }
+  }
+

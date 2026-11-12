@@ -1,0 +1,19 @@
+SELECT  ?location ?news
+WHERE
+  { SELECT  ?__g1562431130 ?__g117392763 ?__g1467211248 ?location ?news
+    WHERE
+      { VALUES ( ?__g1562431130 ?__g1467211248 ?__g117392763 ) {
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
+          ( <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
+        }
+        { SERVICE ?__g1562431130
+            { ?parent  <http://www.geonames.org/ontology#name>  "California"}
+          SERVICE ?__g117392763
+            { ?location  <http://www.geonames.org/ontology#parentFeature>  ?parent}
+          SERVICE ?__g1467211248
+            { ?y  <http://www.w3.org/2002/07/owl#sameAs>  ?location ;
+                  <http://data.nytimes.com/elements/topicPage>  ?news}
+        }
+      }
+  }
+

@@ -1,0 +1,8 @@
+SELECT  ?drug ?melt
+WHERE
+  { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { SELECT  ?drug ?melt
+        WHERE
+          { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/meltingPoint>  ?melt }
+      }
+  }
+

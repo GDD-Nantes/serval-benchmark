@@ -1,0 +1,31 @@
+SELECT  ?patient ?gender ?country ?popDensity ?drugName ?indication ?formula ?compound
+WHERE
+  { SELECT DISTINCT  ?__g1562431130 ?__g117392763 ?__g1467211248 ?__g102948884 ?patient ?gender ?country ?popDensity ?drugName ?indication ?formula ?compound
+    WHERE
+      { { { { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A> <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-M> <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-E> }
+              SERVICE ?__g1562431130
+                { ?uri  <http://tcga.deri.ie/schema/bcr_patient_barcode>  ?patient}
+            }
+            { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A> }
+              SERVICE ?__g117392763
+                { ?patient  <http://tcga.deri.ie/schema/gender>  ?gender ;
+                            <http://dbpedia.org/ontology/country>  ?country ;
+                            <http://tcga.deri.ie/schema/bcr_drug_barcode>  ?drugbcr .
+                  ?drugbcr  <http://tcga.deri.ie/schema/drug_name>  ?drugName}
+            }
+          }
+          { VALUES ?__g1467211248 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> }
+            SERVICE ?__g1467211248
+              { ?country  <http://dbpedia.org/ontology/populationDensity>  ?popDensity}
+          }
+        }
+        { VALUES ?__g102948884 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> }
+          SERVICE ?__g102948884
+            { ?drgBnkDrg  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName>  ?drugName ;
+                        <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/indication>  ?indication ;
+                        <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalFormula>  ?formula ;
+                        <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?compound}
+        }
+      }
+  }
+

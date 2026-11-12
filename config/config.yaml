@@ -1,0 +1,51 @@
+# SERVAL: configuration of the experiments (Snakefile). Paths are relative to the repository root.
+
+# Downloads (Zenodo archives) and QLever indexes: about 30 GB (endpoint/build-index.sh)
+data: serval-data
+# Working directories, results, logs and traces of the runs
+output: output
+
+# Timeout of a run, in seconds (the engine is killed after it)
+timeout: 120
+
+endpoint:
+  # QLever (git a96c6ce) and the SERVAL proxy on these cores; the engines run on the others
+  cpus: "0-7"
+  # requests that the proxy sends to QLever at once; QLever runs as many queries in parallel (-j)
+  cap: 8
+  # seconds to wait, before each run, until no request of an earlier run is queued or executed (above
+  # QLever's own 600 s limit); after that, the endpoint is restarted once and the run waits again
+  idle_max: 660
+
+engines:
+  # image of the client engines (engines/README.md); engines/load.sh loads it from the archive
+  image: serval/engines:2026-11-12
+  archive: serval-data/images/serval-engines-2026-11-12.tar.gz
+  cpus: "8-15"
+  memory: 24g
+  # JVM heap of the Java engines: a quarter of the server's memory, as without container
+  java: "-Xmx16088m"
+  # the engines, in the order of the runs of each case; comunica-dev addresses the members by path
+  list: [jena, rdf4j, fedx, fedx-modified, hefquin, hefquin-patched, comunica-dev, qlever, virtuoso]
+
+federations:
+  largerdfbench:
+    qlever_port: 7011
+    proxy_port: 7013
+    # a member endpoint that must answer before the runs (endpoint/check_endpoint.py)
+    check_graph: http://example.org/GeoNames
+    repetitions: 3
+    workloads: [as-written, service-iri, gp-aware, result-aware]
+  fedshop200:
+    qlever_port: 7001
+    proxy_port: 7003
+    check_graph: http://www.vendor3.fr/
+    repetitions: 1
+    workloads: [service-iri, gp-aware, result-aware]
+
+# Description of the setting, copied into every REPORT.md
+setting: >-
+  QLever `a96c6ce` with `-j 8` and `disable-caching=true` (no result cache), proxy cap 8 (`--max-concurrent 8`)
+  writing a trace of every request; engines and endpoint on the same server: endpoint on cores 0-7, each client
+  engine in a container (serval/engines:2026-11-12) on cores 8-15 with 24 GB; one engine at a time, each run starting
+  once the endpoint is idle (restarted when still busy after 660 s)

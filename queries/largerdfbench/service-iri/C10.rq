@@ -1,0 +1,23 @@
+SELECT  ?patient ?gender ?country ?popDensity ?drugName ?indication ?formula ?compound
+WHERE
+  { SELECT DISTINCT  ?patient ?gender ?country ?popDensity ?drugName ?indication ?formula ?compound
+    WHERE
+      { { { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A> { ?uri  <http://tcga.deri.ie/schema/bcr_patient_barcode>  ?patient} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-M> { ?uri  <http://tcga.deri.ie/schema/bcr_patient_barcode>  ?patient} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-E> { ?uri  <http://tcga.deri.ie/schema/bcr_patient_barcode>  ?patient} }
+            }
+            { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A> { ?patient  <http://tcga.deri.ie/schema/gender>  ?gender ;
+                            <http://dbpedia.org/ontology/country>  ?country ;
+                            <http://tcga.deri.ie/schema/bcr_drug_barcode>  ?drugbcr .
+                  ?drugbcr  <http://tcga.deri.ie/schema/drug_name>  ?drugName}
+            }
+          }
+          { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { ?country  <http://dbpedia.org/ontology/populationDensity>  ?popDensity}
+          }
+        }
+        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drgBnkDrg  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/genericName>  ?drugName ;
+                        <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/indication>  ?indication ;
+                        <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/chemicalFormula>  ?formula ;
+                        <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?compound}
+        }
+      }
+  }
+

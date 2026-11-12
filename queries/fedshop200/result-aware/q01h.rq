@@ -1,0 +1,21 @@
+SELECT DISTINCT  ?product ?label
+WHERE
+  { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite59.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite70.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite91.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite94.fr/> }
+    SERVICE ?__g1562431130
+      { ?product  <http://www.w3.org/2000/01/rdf-schema#label>  ?label ;
+                  a                     ?localProductType .
+        ?localProductType
+                  <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductType468> .
+        ?product  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature1 .
+        ?localProductFeature1
+                  <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductFeature14314> .
+        ?product  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productFeature>  ?localProductFeature2 .
+        ?localProductFeature2
+                  <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/ProductFeature25883> .
+        ?product  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/productPropertyNumeric1>  ?value1
+        FILTER ( ?value1 > 770 )
+      }
+  }
+ORDER BY ?product ?label
+LIMIT   10
+
