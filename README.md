@@ -5,20 +5,27 @@ SERVAL measures how SPARQL engines execute federated queries whose source assign
 the data), so that the measures are about execution, not source selection. SERVAL runs engines as they are, on two frozen
 federations served by a single SPARQL endpoint behind a tracing proxy, and checks every answer against reference answers.
 
-- **Federations:** LargeRDFBench (Interoperable Edition, 13 members, 1.0 billion triples) and FedShop200 (200 members,
-  43 million quads), each loaded into one QLever index, every member a named graph.
-- **Workloads** (`queries/README.md`): each query in three formulations of the same exact assignment, SERVICE-IRI
-  (constant endpoints), GP-aware and result-aware Value/Service queries (`SERVICE ?g` bound by `VALUES`); for
-  LargeRDFBench, also the queries as written by its authors. LargeRDFBench: 4 × 24 cases; FedShop200: 3 × 170 cases.
-- **Engines** (`engines/README.md`): Jena, RDF4J, FedX, a modified FedX, HeFQUIN and a patched HeFQUIN, Comunica, and QLever
-  and Virtuoso used as clients.
+- **Federations:** [LargeRDFBench](https://github.com/dice-group/LargeRDFBench) [1] in its Interoperable Edition [2]
+  (13 members, 1.0 billion triples) and [FedShop200](https://github.com/GDD-Nantes/FedShop) [3] (200 members, 43 million
+  quads), each loaded into one [QLever](https://github.com/ad-freiburg/qlever) [4] index, every member a named graph.
+- **Workloads** (`queries/README.md`): each query in three formulations of the same exact source assignment, computed by
+  [FeDivers](https://hal.science/hal-05784639) [5, 6]: SERVICE-IRI (constant endpoints, the case that the
+  [SPARQL 1.1 Federated Query](https://www.w3.org/TR/sparql11-federated-query/) recommendation [7] specifies
+  normatively), GP-aware and result-aware Value/Service queries (`SERVICE ?g` bound by `VALUES`); for LargeRDFBench, also
+  the queries as written by its authors. LargeRDFBench: 4 × 24 cases; FedShop200: 3 × 170 cases.
+- **Engines** (`engines/README.md`): [Apache Jena](https://jena.apache.org/) [8], [Eclipse RDF4J](https://rdf4j.org/)
+  [9], [FedX](https://rdf4j.org/documentation/programming/federation/) [10] and the modified FedX of the FeDivers
+  experiments [6], [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) [11] and a patched HeFQUIN,
+  [Comunica](https://comunica.dev/) [12], and QLever [4] and [Virtuoso](https://github.com/openlink/virtuoso-opensource)
+  [13] used as clients.
 - **Measures:** outcome of every run (correct, wrong answers, error, timeout), execution time (from the engine's first
   request to its last answer, without start-up and exit), and every request the engine sends, with its full text, from
   the proxy's trace.
 
 ## Requirements
 
-Linux with Docker, Python 3.8 or later with PyYAML and matplotlib, Snakemake 6.8 or later, unzip. The settings of
+Linux with [Docker](https://www.docker.com/), Python 3.8 or later with PyYAML and matplotlib,
+[Snakemake](https://snakemake.github.io/) [14] 6.8 or later, unzip. The settings of
 `config/config.yaml` assume 16 cores (the endpoint on cores 0–7, the engines on 8–15) and 62 GB of memory. Disk: about
 30 GB for the data and indexes, a few GB for the results and traces. Duration: about 40 minutes to download and index the data, 16 hours
 for LargeRDFBench (three repetitions), 10 hours for FedShop200.
@@ -104,6 +111,42 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists |
 | `engines/` | the engine image (`Dockerfile`, `build.py`), the HeFQUIN patch, `Rdf4jRun`, the Virtuoso client's configuration |
 | `scripts/` | indexes, endpoint, clients, working directories, reference answers, runs, evaluation, execution times, traces, summary; the tools that generated the queries |
+
+## Citing
+
+SERVAL: Benchmarking the Execution of SPARQL SERVICE Queries. Pascal Molli, Olaf Hartig, Erwan Boisteau Desdevises,
+Gabriela Montoya, Brice Nédelec, Hala Skaf-Molli. Paper in preparation.
+
+## References
+
+1. M. Saleem, A. Hasnain, A.-C. Ngonga Ngomo. LargeRDFBench: A billion triples benchmark for SPARQL endpoint federation.
+   *Journal of Web Semantics* 48:85–125, 2018. <https://github.com/dice-group/LargeRDFBench>
+2. B.-E. Tam, M. Saleem, R. Taelman. Strengthening LargeRDFBench for Interoperable Federated SPARQL Evaluation. DMKG 2026
+   Workshop, co-located with ISWC 2026. arXiv:2608.30465. Data: <https://doi.org/10.5281/zenodo.22140177>
+3. M.-H. Dang, J. Aimonier-Davat, P. Molli, O. Hartig, H. Skaf-Molli, Y. Le Crom. FedShop: A Benchmark for Testing the
+   Scalability of SPARQL Federation Engines. *The Semantic Web – ISWC 2023*, LNCS 14266, Springer, 2023.
+   <https://github.com/GDD-Nantes/FedShop>; data: <https://zenodo.org/records/12204740>
+4. H. Bast, B. Buchhold. QLever: A Query Engine for Efficient SPARQL+Text Search. *CIKM 2017*, pp. 647–656, ACM, 2017.
+   <https://github.com/ad-freiburg/qlever>
+5. E. Boisteau-Desdevises, G. Montoya, B. Nédelec, H. Skaf, P. Molli, S. Tasan. FeDivers: Graph-Pattern-Aware Source
+   Selection for Scalable SPARQL Federations. *The Semantic Web – ISWC 2026, Part II*, LNCS 17127, 2026.
+   <https://hal.science/hal-05784639>
+6. GDD team, LS2N. FeDivers experiments. <https://github.com/GDD-Nantes/fedivers-experiments>, commit d3bca61.
+7. E. Prud'hommeaux, C. Buil-Aranda. SPARQL 1.1 Federated Query. W3C Recommendation, March 2013.
+   <https://www.w3.org/TR/sparql11-federated-query/>
+8. Apache Software Foundation. Apache Jena. <https://jena.apache.org/>
+9. Eclipse Foundation. Eclipse RDF4J. <https://rdf4j.org/>
+10. A. Schwarte, P. Haase, K. Hose, R. Schenkel, M. Schmidt. FedX: Optimization Techniques for Federated Query Processing
+    on Linked Data. *The Semantic Web – ISWC 2011*, LNCS 7031, pp. 601–616, Springer, 2011.
+11. LiU Semantic Web group. HeFQUIN: A Query Federation Engine for Heterogeneous Federations of Graph Data Sources.
+    <https://github.com/LiUSemWeb/HeFQUIN>
+12. R. Taelman, J. Van Herwegen, M. Vander Sande, R. Verborgh. Comunica: A Modular SPARQL Query Engine for the Web.
+    *The Semantic Web – ISWC 2018*, LNCS 11137, pp. 239–255, Springer, 2018. <https://comunica.dev/>
+13. O. Erling, I. Mikhailov. RDF Support in the Virtuoso DBMS. *Networked Knowledge – Networked Media*, Studies in
+    Computational Intelligence 221, pp. 7–24, Springer, 2009. <https://github.com/openlink/virtuoso-opensource>
+14. F. Mölder, K. P. Jablonski, B. Letcher, M. B. Hall, C. H. Tomkins-Tinch, V. Sochat, J. Forster, S. Lee, S. O. Twardziok,
+    A. Kanitz, A. Wilm, M. Holtgrewe, S. Rahmann, S. Nahnsen, J. Köster. Sustainable data analysis with Snakemake.
+    *F1000Research* 10:33, 2021. <https://snakemake.github.io/>
 
 ## Licence
 
