@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Download the data of a SERVAL federation from Zenodo and build its QLever index with the QLever image of the
-experiments (git a96c6ce).
+"""The data of a SERVAL federation: download its archive from Zenodo, then build its QLever index with the QLever image
+of the experiments (git a96c6ce).
 
   fedshop200     Zenodo record 12204740, fedshop_dataset.zip: 200 N-Quads files, one named graph per member
                  (http://www.vendorN.fr/, http://www.ratingsiteN.fr/); 43,159,410 quads.
@@ -8,11 +8,13 @@ experiments (git a96c6ce).
                  loaded as the named graph http://example.org/<dataset>, the member names of the queries. The datasets
                  are streamed from the zip through named pipes (extracted, they would take 42 GB).
 
-Writes DATA/download/<zip> (kept, checked by MD5) and the index in DATA/qlever/<federation>/ (DATA: config/config.yaml).
-Disk: FedShop200 2.1 GB + 1.1 GB; LargeRDFBench 5.1 GB + 20 GB. Time on 16 cores: about 2 min for FedShop200, 25 min
-for LargeRDFBench. Requires Docker on Linux (named pipes), unzip.
+  download  writes DATA/download/<zip> (DATA: config/config.yaml), checked by MD5; an archive already there with the
+            right MD5 is kept. Through an HTTP proxy, set https_proxy. FedShop200: 2.1 GB; LargeRDFBench: 5.1 GB.
+  build     builds the index from the archive in DATA/qlever/<federation>/ (FedShop200: 1.1 GB, 2 min on 16 cores;
+            LargeRDFBench: 20 GB, 25 min). Requires Docker on Linux (named pipes) and unzip.
 
-Usage: python3 scripts/index.py fedshop200|largerdfbench [--memory "20 GB"]   (LargeRDFBench: memory for sorting)
+Usage: python3 scripts/index.py download|build fedshop200|largerdfbench [--memory "20 GB"]
+       (--memory: LargeRDFBench, memory of the index builder for sorting)
 """
 import argparse
 import hashlib
@@ -40,9 +42,13 @@ def md5(file):
     return h.hexdigest()
 
 
+def archive_of(fed):
+    return path("data") / "download" / DATASETS[fed][1]
+
+
 def download(fed):
     record, name, checksum = DATASETS[fed]
-    archive = path("data") / "download" / name
+    archive = archive_of(fed)
     archive.parent.mkdir(parents=True, exist_ok=True)
     if archive.exists() and md5(archive) == checksum:
         step(f"{name}: present, MD5 checked")
@@ -112,10 +118,17 @@ def build(fed, archive, memory):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("command", choices=["download", "build"])
     p.add_argument("federation", choices=sorted(DATASETS))
     p.add_argument("--memory", default="20 GB")
     a = p.parse_args()
-    build(a.federation, download(a.federation), a.memory)
+    if a.command == "download":
+        download(a.federation)
+    else:
+        archive = archive_of(a.federation)
+        if not archive.exists() or md5(archive) != DATASETS[a.federation][2]:
+            sys.exit(f"no checked archive {archive}: run 'python3 scripts/index.py download {a.federation}' first")
+        build(a.federation, archive, a.memory)
 
 
 if __name__ == "__main__":

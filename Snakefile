@@ -1,7 +1,8 @@
 # SERVAL: the experiments, step by step (README.md). Snakemake 6.8 or later; run with one core (-c1): the runs
 # must not overlap, one engine at a time against the endpoint.
 #
-#   snakemake -c1 index            data from Zenodo and QLever indexes (scripts/index.py)
+#   snakemake -c1 download         the archives of the federations from Zenodo, checked by MD5 (scripts/index.py)
+#   snakemake -c1 index            the QLever indexes, built from the archives
 #   snakemake -c1 largerdfbench    with its endpoint started (scripts/endpoint.py start largerdfbench): reference
 #                                  answers, every engine on every case and repetition, evaluation, execution times,
 #                                  trace metrics
@@ -25,7 +26,20 @@ def base(fed):
     return f"http://localhost:{config['federations'][fed]['proxy_port']}/"
 
 
-localrules: index, summary, largerdfbench, fedshop200, check_queries
+localrules: download, index, summary, largerdfbench, fedshop200, check_queries
+
+
+ARCHIVES = {"largerdfbench": "rdf_datasets.zip", "fedshop200": "fedshop_dataset.zip"}
+
+
+rule download:
+    input: [f"{DATA}/download/{ARCHIVES[fed]}" for fed in FEDS]
+
+
+rule download_archive:
+    output: DATA + "/download/{archive}"
+    params: fed=lambda w: {v: k for k, v in ARCHIVES.items()}[w.archive]
+    shell: "python3 scripts/index.py download {params.fed}"
 
 
 rule index:
@@ -33,8 +47,9 @@ rule index:
 
 
 rule build_index:
+    input: lambda w: f"{DATA}/download/{ARCHIVES[w.fed]}"
     output: DATA + "/qlever/{fed}/{fed}.meta-data.json"
-    shell: "python3 scripts/index.py {wildcards.fed}"
+    shell: "python3 scripts/index.py build {wildcards.fed}"
 
 
 rule check_queries:
