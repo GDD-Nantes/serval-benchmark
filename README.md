@@ -105,7 +105,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 
 | Path | Content |
 |---|---|
-| `config/config.yaml` | federations, workloads, engines, repetitions, timeout, cores, ports |
+| `config/config.yaml` | federations, workloads, engines, repetitions, timeout, cores, ports (`config/README.md`) |
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists |
