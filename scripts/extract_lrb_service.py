@@ -8,11 +8,11 @@ Google Drive file 0BzemFAUFXpqON0tvZUoyVXNPdGM).
 
 Each query is written to OUT/<q>.sparql with its endpoints replaced by the graph IRI of the corresponding member of
 the Interoperable Edition (http://example.org/<Member>), as in the Value/Service queries of SERVAL, so that
-experiments/fedshop200-sample/prepare.py addresses the members of the SERVAL endpoint. The endpoints are identified
+scripts/generate_queries.py addresses the members of the SERVAL endpoint. The endpoints are identified
 by their port, as in the README's table of datasets (your.system.ip.address:<port>/sparql). The queries are
 otherwise kept as written, except that Windows line ends are removed.
 
-Usage: python3 tools/extract_lrb_service.py SPARQL11-FILE [OUT, default queries/largerdfbench-service/svc]
+Usage: python3 scripts/extract_lrb_service.py SPARQL11-FILE OUT   (called by scripts/generate_queries.py)
 """
 import hashlib
 import re
@@ -30,7 +30,7 @@ BLOCK = re.compile(r"^#{10,}", re.M)
 
 def main():
     source = Path(sys.argv[1])
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "queries" / "largerdfbench-service" / "svc"
+    out = Path(sys.argv[2])
     raw = source.read_bytes()
     text = raw.decode("utf-8").replace("\r", "")
     out.mkdir(parents=True, exist_ok=True)
@@ -53,6 +53,6 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 3:
         sys.exit(__doc__)
     main()

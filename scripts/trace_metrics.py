@@ -4,7 +4,7 @@ papier pour des lessons-learned, insight, recommandations basé sur l'analyse de
 
 The trace (serval_proxy.py --trace) has one record per request: its arrival (start) and completion (end) at the proxy,
 the time it waited for the proxy's cap before being forwarded (wait_ms), its member, status, response bytes and query
-text. Requests are assigned to runs and classified as in tools/infer_strategy.py (data request, COUNT or ASK probe,
+text. Requests are assigned to runs and classified as in scripts/infer_strategy.py (data request, COUNT or ASK probe,
 liveness probe, service description; repeated: the same query to the same member earlier in the run). For each run:
 
   exec        execution time (exec-times.csv: first request to last answer written); without it, first request to

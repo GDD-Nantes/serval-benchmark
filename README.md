@@ -110,7 +110,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists |
 | `engines/` | the engine image (`Dockerfile`, `build.py`), the HeFQUIN patch, `Rdf4jRun`, the Virtuoso client's configuration |
-| `scripts/` | indexes, endpoint, clients, working directories, reference answers, runs, evaluation, execution times, traces, summary; the tools that generated the queries |
+| `scripts/` | every step in Python: indexes, endpoint, clients, working directories, reference answers, runs, evaluation, execution times, traces, summary, and the generation of the queries (`scripts/README.md`) |
 
 ## Citing
 

@@ -14,7 +14,7 @@ which is how federated benchmarks write source assignments (e.g., the SPARQL 1.1
 service variable then disappears, and it is removed from the projections. The source assignment, and hence the
 answers, are unchanged. A query in which a service variable occurs anywhere else is reported and skipped.
 
-Usage: python3 tools/unfold_values.py IN-DIR OUT-DIR    (e.g., queries/serval/fedshop200/jou_id queries/serval/fedshop200/svc)
+Usage: python3 scripts/unfold_values.py IN-DIR OUT-DIR   (scripts/generate_queries.py uses its function unfold)
 Prints one line per query (endpoints, SERVICE clauses before and after, size before and after).
 """
 import re

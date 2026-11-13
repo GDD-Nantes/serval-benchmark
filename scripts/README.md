@@ -1,0 +1,40 @@
+# Scripts
+
+Python 3.8 or later; the settings and paths come from `config/config.yaml` (through `common.py`). The `Snakefile` calls
+the scripts of each step; they can also be run by hand, in the order of the main `README.md`. Each script prints its usage
+with `-h` or without arguments.
+
+## The steps, in order
+
+| Step (README) | Script | Snakemake rule | What it does | Writes |
+|---|---|---|---|---|
+| 1 | `images.py` | – | loads the engine image from its archive, and the QLever and Virtuoso images | Docker images |
+| 1 | `clients.py setup\|start\|stop` | `run` (start, for `qlever` and `virtuoso`) | QLever and Virtuoso as SPARQL engines without data: a one-triple index, an empty database, the grants that Virtuoso needs to execute `SERVICE` | `serval-data/clients/` |
+| 2 | `index.py download FED` | `download` | downloads the archive of a federation from Zenodo, checked by MD5 | `serval-data/download/` |
+| 3 | `index.py build FED` | `index` | builds the QLever index from the archive, every member a named graph | `serval-data/qlever/FED/` |
+| 4, 5 | `endpoint.py start\|stop\|restart\|status\|check FED` | – (`check` before each step that needs the endpoint) | QLever and the SERVAL proxy (`endpoint/serval_proxy.py`) on the endpoint's cores; `start` also reads the index once and runs `endpoint/check_endpoint.py` (no added delay, no refused call) | `output/FED/endpoint/proxy.log`, `trace.jsonl` |
+| 4, 5 | `workdir.py FED NAME` | `workdir` | a working directory: the queries of the federation's workloads as `<query>-<form>.rq` (forms `svc`, `pure`, `jou`, `uoj`), their copy with the members addressed by path for Comunica, and a link to the reference answers | `output/FED/{truth,r1,r2,…}/queries/`, `queries-paths/`, `reference` |
+| 4, 5 | `ground_truth.py` | `truth` | the reference answers: the flat version of every query (no `SERVICE`, no `VALUES` binding a service variable, no `GRAPH`) evaluated by the endpoint over the union of the members, with and without `LIMIT` | `output/FED/truth/reference/` |
+| 4, 5 | `run_engines.py WORKDIR FED ENGINE…` | `run` | the runs: one engine at a time, each case once, each client engine in a fresh container, after the endpoint is idle (restarted once if it stays busy), with a timeout | `output/FED/rN/runs/` (`runs.csv`, answers, standard error) |
+| 4, 5 | `evaluate.py` | `evaluate` | the outcome of every run (correct, wrong, error, timeout) against the reference answers, and its requests and bytes from the proxy log | `output/FED/rN/REPORT.md`, `results.csv` |
+| 4, 5 | `exec_times.py LOGDIR WORKDIR…` | `evaluate` | the execution time of every run, from the engine's first request to its last answer (without start-up and exit) | `output/FED/rN/exec-times.csv` |
+| 4, 5 | `trace_metrics.py runs\|summary` | `traces` | per run, from the proxy's trace: data requests, probes, repeated requests, the endpoint's work, waits for the proxy's cap, bytes per answer | `output/FED/rN/trace-runs.csv` |
+| 6 | `summarize.py` | `summary` | the median run of the repetitions of each case, outcome tables, the cactus plot, the trace metrics of both federations | `output/summary/` |
+
+## Queries
+
+| Script | What it does |
+|---|---|
+| `generate_queries.py [--fedivers DIR] [--lrb-file FILE] [--write]` | regenerates `queries/` from its sources (the FeDivers experiments at commit d3bca618, fetched with git; the LargeRDFBench authors' file) and compares the result with `queries/` (rule `check_queries`) |
+| `normalize_queries.py` | `SERVICE SILENT` → `SERVICE` (used by `generate_queries.py`) |
+| `unfold_values.py` | a GP-aware query unfolded into a SERVICE-IRI query: each `VALUES ?g { … } SERVICE ?g { P }` becomes the `UNION` of `SERVICE <m> { P }` over its members (used by `generate_queries.py`) |
+| `extract_lrb_service.py FILE OUT` | the `SERVICE` queries of the LargeRDFBench authors' SPARQL 1.1 file, their endpoints replaced by the members of the Interoperable Edition (used by `generate_queries.py`) |
+
+## Helpers and tools
+
+| Script | What it does |
+|---|---|
+| `common.py` | the configuration, paths, Docker images (QLever and Virtuoso by name or digest), the forms of the workloads, small helpers |
+| `make_federation.py` | the federation description that HeFQUIN reads (`run_engines.py` writes it into `runs/federation.ttl`) |
+| `infer_strategy.py features\|summary` | per run, the strategy of the engine inferred from its requests: binding mechanism (none, one binding per request, `VALUES` blocks), probes, repeated requests, parallelism, pushed-down operators (used by `trace_metrics.py`, and on its own for the strategy table) |
+| `void_estimator.py` | statistics of every member, their VoID descriptions, and the estimated cardinality of each `SERVICE` clause at each member (VoID, with the formulas of SPLENDID), compared with the exact counts |
