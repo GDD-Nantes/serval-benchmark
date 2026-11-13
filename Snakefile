@@ -77,6 +77,17 @@ rule truth:
         "WORK={OUT}/{wildcards.fed}/truth python3 scripts/ground_truth.py {params.base} > {log} 2>&1"
 
 
+rule check_assignment:
+    """SERVICE as GRAPH against the reference answers: the source assignment loses no answer (scripts/check_assignment.py).
+    With the endpoint started, not while engines run: snakemake -c1 output/<fed>/truth/assignment.md"""
+    input: OUT + "/{fed}/truth/reference/truth.done"
+    output: OUT + "/{fed}/truth/assignment.md"
+    log: OUT + "/{fed}/truth/check-assignment.log"
+    shell:
+        "python3 scripts/endpoint.py check {wildcards.fed} && "
+        "python3 scripts/check_assignment.py {wildcards.fed} > {log} 2>&1"
+
+
 rule run:
     """Every case of a repetition with one engine (scripts/run_engines.py); resumes where it stopped."""
     input:

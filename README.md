@@ -92,6 +92,50 @@ regenerated identical.)
 The runs resume where they stopped: run the same `snakemake` command again after an interruption (with the endpoint
 started). `snakemake -c1 -n largerdfbench` lists what remains to be done.
 
+## Reference answers
+
+The reference answers of a case (`scripts/ground_truth.py`, rule `truth`) are those of its **flat version**: the query
+that the engine receives, with its source assignment removed, evaluated by the endpoint as if the federation were one
+dataset.
+
+1. Every `SERVICE <member> { P }` and every `SERVICE ?g { P }` is replaced by its group `{ P }`, and every `VALUES`
+   clause that binds a service variable (`?__g…`) is removed. Groups left bare are then flattened where this keeps the
+   meaning, so that QLever plans the joins as for the original query.
+2. The flat query is sent to the endpoint without `default-graph-uri`: QLever's default graph is then the union of all
+   the members (a triple held by several members counts once).
+3. A query with `LIMIT` is also evaluated without it, for the inclusion checks of the evaluation. If the endpoint stops
+   it (600 s; LargeRDFBench C5), the answers of an engine are checked for inclusion in those of the base query on the
+   endpoint instead.
+
+The results are in `output/<federation>/truth/reference/`: `<query>-<form>.flat.json`, and `.flat-nolimit.json` (or
+`.flat-nolimit.invalid`). The flat version is the same for every formulation of a query: they encode one source
+assignment, and the flat version contains no `SERVICE` clause, so correctness does not depend on how an engine reads
+`SERVICE` with a variable endpoint, which the SPARQL 1.1 recommendation leaves informative [7].
+
+**The assignment loses no answer.** With an exact source assignment, a correct federated evaluation returns exactly the
+reference answers. `scripts/check_assignment.py` checks this: each SERVICE-IRI query and each LargeRDFBench query as
+written, with its `SERVICE` clauses replaced by `GRAPH` clauses on the same members, must have the same answers as the
+flat version (without `LIMIT`). Run it with the endpoint started, before or after the runs:
+
+    snakemake -c1 output/largerdfbench/truth/assignment.md
+
+In the experiments of the paper, every SERVICE-IRI query passed (FedShop200 170 of 170, LargeRDFBench 23 of 24, C5 not
+computed). The assignment of the LargeRDFBench authors loses 4,117 of the 74,936 answers of C4 without `LIMIT`, which
+its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
+
+## How a run is judged
+
+`scripts/evaluate.py` compares the answers of every run with the reference answers of its case:
+
+- **correct**: the same set of distinct solutions (the service variables `?__g…` ignored). Multiplicities are not
+  compared, since the union of the members counts a triple once while a federated evaluation finds it at every member
+  that holds it; duplicates are wrong only under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and
+  `32.0` as `xsd:decimal` are the same); the order of the answers is never compared; the parts of a `GROUP_CONCAT`
+  value are compared sorted. With a final `LIMIT`, the answers must be included in those without `LIMIT`, and either
+  fill the `LIMIT` or cover all of them (ties in `ORDER BY` make the exact prefix engine-dependent).
+- **wrong**: other answers; **error**: a non-zero exit code or answers that cannot be parsed; **timeout**: stopped
+  after 120 s.
+
 ## How a run is made
 
 `scripts/run_engines.py` runs one engine at a time, each case once per repetition, with a timeout of 120 s. Before
