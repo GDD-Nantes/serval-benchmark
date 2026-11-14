@@ -82,7 +82,7 @@ NUMERIC = {XSD + t for t in ("integer", "decimal", "double", "float", "int", "lo
 def number(value):
     """The canonical form of a numeric literal's value: "32", "32.0" and "3.2E1" are the same number. Virtuoso
     rewrites the lexical form of the decimals it receives ("32.0" -> "32"), and QLever stores numeric literals of
-    equal value once: the lexical form of a number is not part of the answer ."""
+    equal value once: the lexical form of a number is not part of the answer."""
     try:
         d = Decimal(value.strip())
     except InvalidOperation:

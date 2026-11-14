@@ -112,6 +112,10 @@ The results are in `output/<federation>/truth/reference/`: `<query>-<form>.flat.
 assignment, and the flat version contains no `SERVICE` clause, so correctness does not depend on how an engine reads
 `SERVICE` with a variable endpoint, which the SPARQL 1.1 recommendation leaves informative [7].
 
+A SERVICE-IRI query is unfolded from the GP-aware query, so its flat version only repeats the flat GP-aware query as
+`UNION` branches, once per member. Its reference files are copies of the GP-aware ones. Evaluated as such, the repeated
+branches exhaust QLever's memory on some FedShop200 queries, and with `LIMIT` they fill the `LIMIT` with duplicates.
+
 **The assignment loses no answer.** With an exact source assignment, a correct federated evaluation returns exactly the
 reference answers. `scripts/check_assignment.py` checks this: each SERVICE-IRI query and each LargeRDFBench query as
 written, with its `SERVICE` clauses replaced by `GRAPH` clauses on the same members, must have the same answers as the

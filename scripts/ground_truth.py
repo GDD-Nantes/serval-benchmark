@@ -22,11 +22,20 @@ A query that the endpoint rejects or that does not answer in time is reported, a
 as <file>.error. The ground truth is not part of the measurement, so it may be computed on a
 separate QLever instance of the same index with more memory and a longer timeout.
 
+A SERVICE-IRI query (form pure) is unfolded from the GP-aware query (form jou) of the same name:
+its flat version repeats the flat GP-aware query once per member, as UNION branches, so it has the
+same answers as sets. Its reference files are therefore copies of the GP-aware ones, as in the
+experiments of the paper. Evaluated as such, the repeated branches can exhaust QLever's memory
+(FedShop200 q05, qe15b, qe18a/b/h: "Tried to allocate …"), and with a LIMIT they fill the LIMIT
+with duplicates. Where both were computed (2026-11-13), the answers without LIMIT are the same:
+LargeRDFBench 27 of 27 files, FedShop200 every file without LIMIT.
+
 Usage: [WORK=dir] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
 """
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -238,15 +247,33 @@ def save(path, query):
     return f"{len(json.loads(data)['results']['bindings'])} rows"
 
 
+def copy_reference(source, target):
+    """The reference files of query `source` copied as those of query `target` (stems)."""
+    ref = WORK / "reference"
+    for kind in ("flat", "flat-nolimit"):
+        for suffix in (".json", ".invalid", ".error"):
+            (ref / f"{target}.{kind}{suffix}").unlink(missing_ok=True)
+        for suffix in (".json", ".invalid", ".error"):
+            if (ref / f"{source}.{kind}{suffix}").exists():
+                shutil.copyfile(ref / f"{source}.{kind}{suffix}", ref / f"{target}.{kind}{suffix}")
+
+
 def main():
     (WORK / "reference").mkdir(parents=True, exist_ok=True)
-    for qf in sorted((WORK / "queries").glob("*.rq")):
+    files = sorted((WORK / "queries").glob("*.rq"))
+    unfolded = [qf for qf in files if qf.stem.endswith("-pure") and qf.with_name(qf.stem[:-5] + "-jou.rq").exists()]
+    for qf in files:
+        if qf in unfolded:
+            continue
         query = flat_query(qf.read_text())
         out = [save(WORK / "reference" / f"{qf.stem}.flat.json", query)]
         if LIMIT.search(query.strip()):
             out.append("without LIMIT " + save(WORK / "reference" / f"{qf.stem}.flat-nolimit.json",
                                                 LIMIT.sub("", query.strip())))
         print(qf.stem, "; ".join(out), flush=True)
+    for qf in unfolded:
+        copy_reference(qf.stem[:-5] + "-jou", qf.stem)
+        print(qf.stem, "answers of", qf.stem[:-5] + "-jou", flush=True)
 
 
 if __name__ == "__main__":
