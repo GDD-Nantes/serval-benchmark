@@ -8,8 +8,13 @@
   service-iri/                     each GP-aware query unfolded (scripts/unfold_values.py), then the same IRIs;
   as-written/                      (LargeRDFBench, with --lrb-file) the authors' SPARQL 1.1 query file, extracted by
                                    scripts/extract_lrb_service.py, then the same IRIs.
-The base queries are kept for the queries that have the other workloads (FeDivers has no Value/Service query for
-FedShop200 q07).
+  FedShop200 q07                   FeDivers has no Value/Service query for this template. Its GP-aware queries come from
+                                   a separate generation with ASK-based source selection (2026-05-19), kept in
+                                   queries/sources/fedshop200-q07/: an OPTIONAL group with an empty VALUES clause is
+                                   removed (drop_empty_optional), then normalized and rewritten as above, unfolded into
+                                   SERVICE-IRI queries, and written in result-aware form by result_aware_optional; its
+                                   base queries come from FeDivers.
+The base queries are kept for the queries that have the other workloads.
 
 Without --fedivers, the queries/ directory of the FeDivers experiments at that commit is fetched with git (sparse,
 queries only) into DATA/sources/fedivers-experiments.
@@ -33,6 +38,52 @@ from unfold_values import unfold
 FEDIVERS = "https://github.com/GDD-Nantes/fedivers-experiments.git"
 COMMIT = "d3bca618b0da0984059cbfe5b9de12fcdc0fcd51"
 OLD_PREFIX = r"http://localhost:\d+/sparql\?default-graph-uri="
+Q07 = ROOT / "queries" / "sources" / "fedshop200-q07"
+VALUES1 = re.compile(r"VALUES (\?__g\d+) \{([^{}]*)\}")
+
+
+EMPTY_VALUES = re.compile(r"VALUES\s*\(\s*\)\s*\{\s*\}")
+
+
+def drop_empty_optional(jou):
+    """Remove each OPTIONAL group whose VALUES clause is empty, VALUES ( ) { }: the ASK-based selection of the q07 sources
+    writes it, followed by SERVICE with an unbound variable, when no member matches the pattern; the OPTIONAL then adds
+    no answer, and SERVICE with an unbound variable is one of the cases where readings of SERVICE diverge."""
+    while True:
+        m = EMPTY_VALUES.search(jou)
+        if not m:
+            return jou
+        start = jou.rfind("OPTIONAL", 0, m.start())
+        depth, end = 0, None
+        for j in range(jou.index("{", start), len(jou)):
+            depth += (jou[j] == "{") - (jou[j] == "}")
+            if depth == 0:
+                end = j + 1
+                break
+        assert start >= 0 and end > m.end(), "an empty VALUES clause outside an OPTIONAL group"
+        line = jou.rfind("\n", 0, start)
+        jou = jou[:line] + jou[end:]
+
+
+def result_aware_optional(jou):
+    """The result-aware form of a GP-aware query whose required part is one VALUES/SERVICE pair and whose OPTIONAL parts
+    each have their own VALUES/SERVICE pair (FedShop200 q07). As FeDivers writes the OPTIONAL parts of a result-aware
+    query (LargeRDFBench C3), each OPTIONAL repeats the service variable of the required part in its VALUES clause, one
+    row per combination of a required member and an optional member, so that each optional match stays consistent with
+    the member chosen outside. The parts share no variable but constants, so every combination of contributing members
+    contributes: the rows are the cross product of the GP-aware sets."""
+    blocks = list(VALUES1.finditer(jou))
+    first_optional = jou.find("OPTIONAL")
+    assert blocks and first_optional > blocks[0].end() and all(b.start() > first_optional for b in blocks[1:]), \
+        "expected one required VALUES clause before the OPTIONAL parts"
+    outer, members = blocks[0].group(1), blocks[0].group(2).split()
+    out, last = [], 0
+    for b in blocks[1:]:
+        indent = " " * (b.start() - jou.rfind("\n", 0, b.start()) - 1)
+        rows = "".join(f"\n{indent}    ( {m} {o} )" for m in members for o in b.group(2).split())
+        out.append(jou[last:b.start()] + f"VALUES ( {outer} {b.group(1)} ) {{{rows}\n{indent}  }}")
+        last = b.end()
+    return "".join(out) + jou[last:]
 
 
 def fetch():
@@ -67,6 +118,13 @@ def generate(src, lrb_file):
             out[f"{fed}/result-aware/{q}.rq"] = rewrite(normalize((src / fed / "uoj_id" / f"{q}.sparql").read_text()))
             out[f"{fed}/service-iri/{q}.rq"] = rewrite(unfold(jou)[0])
             out[f"{fed}/base/{q}.sparql"] = normalize((src / fed / "base" / f"{q}.sparql").read_text())
+        if fed == "fedshop200":
+            for f in sorted(Q07.glob("q07?.sparql")):
+                q, jou = f.stem, drop_empty_optional(normalize(f.read_text()))
+                out[f"{fed}/gp-aware/{q}.rq"] = rewrite(jou)
+                out[f"{fed}/result-aware/{q}.rq"] = rewrite(result_aware_optional(jou))
+                out[f"{fed}/service-iri/{q}.rq"] = rewrite(unfold(jou)[0])
+                out[f"{fed}/base/{q}.sparql"] = normalize((src / fed / "base" / f"{q}.sparql").read_text())
         if fed == "largerdfbench" and lrb_file:
             with tempfile.TemporaryDirectory() as tmp:
                 subprocess.run([sys.executable, str(ROOT / "scripts" / "extract_lrb_service.py"), str(lrb_file), tmp],

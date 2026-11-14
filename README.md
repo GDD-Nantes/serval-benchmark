@@ -12,7 +12,7 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   [FeDivers](https://hal.science/hal-05784639) [5, 6]: SERVICE-IRI (constant endpoints, the case that the
   [SPARQL 1.1 Federated Query](https://www.w3.org/TR/sparql11-federated-query/) recommendation [7] specifies
   normatively), GP-aware and result-aware Value/Service queries (`SERVICE ?g` bound by `VALUES`); for LargeRDFBench, also
-  the queries as written by its authors. LargeRDFBench: 4 × 24 cases; FedShop200: 3 × 170 cases.
+  the queries as written by its authors. LargeRDFBench: 4 × 24 cases; FedShop200: 3 × 180 cases.
 - **Engines** (`engines/README.md`): [Apache Jena](https://jena.apache.org/) [8], [Eclipse RDF4J](https://rdf4j.org/)
   [9], [FedX](https://rdf4j.org/documentation/programming/federation/) [10] and the modified FedX of the FeDivers
   experiments [6], [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) [11] and a patched HeFQUIN,
@@ -86,7 +86,7 @@ written):
     curl -sSL -o lrb-sparql11.txt "https://drive.google.com/uc?export=download&id=0BzemFAUFXpqON0tvZUoyVXNPdGM&resourcekey=0-YkSSfCzUECkgiZQ-QII9cA"
     snakemake -c1 check_queries --config lrb_file=lrb-sparql11.txt
 
-(sha256 of the authors' file: `39a31b9a298615392bd627c2eca45f3e893fb2668b00ac384b2e3a547525063d`; all 800 queries are
+(sha256 of the authors' file: `39a31b9a298615392bd627c2eca45f3e893fb2668b00ac384b2e3a547525063d`; all 840 queries are
 regenerated identical.)
 
 The runs resume where they stopped: run the same `snakemake` command again after an interruption (with the endpoint

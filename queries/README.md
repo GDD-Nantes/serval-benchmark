@@ -8,11 +8,13 @@ with the members addressed by path (`<http://localhost:7013/<name>/sparql>`) tha
 
 | Directory | Form | LargeRDFBench | FedShop200 | Source assignment |
 |---|---|---|---|---|
-| `base/` | – | 24 (S1–S14, C1–C10) | 170 (17 templates × 10 instances) | none: the benchmark's query |
+| `base/` | – | 24 (S1–S14, C1–C10) | 180 (18 templates × 10 instances) | none: the benchmark's query |
 | `as-written/` | `svc` | 24 | – | the authors' `SERVICE` clauses |
-| `service-iri/` | `pure` | 24 | 170 | exact, constant `SERVICE` IRIs joined by `UNION` |
-| `gp-aware/` | `jou` | 24 | 170 | exact, one set of members per graph pattern (join over union) |
-| `result-aware/` | `uoj` | 24 | 170 | exact, the combinations of members (union over join) |
+| `service-iri/` | `pure` | 24 | 180 | exact¹, constant `SERVICE` IRIs joined by `UNION` |
+| `gp-aware/` | `jou` | 24 | 180 | exact¹, one set of members per graph pattern (join over union) |
+| `result-aware/` | `uoj` | 24 | 180 | exact¹, the combinations of members (union over join) |
+
+¹ Except the offer part of FedShop200 q07 (below).
 
 ## Provenance
 
@@ -22,7 +24,20 @@ with the members addressed by path (`<http://localhost:7013/<name>/sparql>`) tha
   data, so the assignment has no false positive). Two changes: `SERVICE SILENT` becomes `SERVICE`, so that failed calls
   surface as errors instead of empty solutions (`scripts/normalize_queries.py`), and the member IRIs of FeDivers
   (`<http://localhost:99x0/sparql?default-graph-uri=G>`, or the bare graph IRI `<G>`) become those of the SERVAL proxy.
-  FeDivers provides no Value/Service query for FedShop200 template q07, so its 10 instances are missing.
+  FeDivers provides no Value/Service query for FedShop200 template q07 (base queries only).
+- **FedShop200 q07, GP-aware queries:** a separate generation of 2026-05-19 for the 10 instances of q07, by ASK-based
+  source selection: each `SERVICE` clause lists the members where an `ASK` query on its basic graph pattern succeeds,
+  without the `FILTER` of its group. Kept as received in `sources/fedshop200-q07/` (with the metadata of the
+  generation), and processed by `scripts/generate_queries.py`: an `OPTIONAL` group whose `VALUES` clause is empty
+  (`VALUES ( ) { }`, written when no member matches, followed by `SERVICE` with an unbound variable) is removed
+  (q07b, q07e, q07h: the offer part, which no member answers); then the same two changes as above. The result-aware
+  queries are written by the same script, as FeDivers writes `OPTIONAL` parts (LargeRDFBench C3): each `OPTIONAL`
+  repeats the service variable of the required part in its `VALUES` clause, one row per pair of a required member and
+  an optional member. Checked on the endpoint (2026-11-14), for every instance: the base query, the flat version and
+  the three formulations with `SERVICE` as `GRAPH` have the same answers, as bags (q07d: the SERVICE-IRI query; its
+  Value/Service queries as `GRAPH` exceed QLever's memory); every member of the product and review parts contributes
+  answers. The offer part is not exact: it lists the vendors whose offers match the pattern but not its date `FILTER`
+  (q07a, c, d, f, g, j: no vendor contributes; q07i: 1 of 2).
 - **SERVICE-IRI queries:** each GP-aware query with every `VALUES ?g { … } SERVICE ?g { P }` unfolded into the `UNION`
   of `SERVICE <m> { P }` over its members `m` (`scripts/unfold_values.py`): the same assignment with constant endpoints,
   the only case that the SPARQL 1.1 Federated Query recommendation specifies normatively.
