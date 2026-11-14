@@ -33,7 +33,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from infer_strategy import GROUPS, NAMES, ORDER, Query, classify, load_runs, open_trace  # noqa: E402
+from infer_strategy import GROUPS, NAMES, ORDER, Query, classify, load_runs, open_trace, query_file  # noqa: E402
 
 
 def union_length(intervals, lo, hi):
@@ -74,9 +74,9 @@ def runs_table(trace, workdirs, out):
         if i < 0 or rec["start"] > runs[i]["end"]:
             continue
         run = runs[i]
-        key = (run["work"], run["query"], run["form"])
+        key = query_file(run)
         if key not in queries:
-            queries[key] = Query((Path(run["work"]) / "queries" / f"{run['query']}-{run['form']}.rq").read_text())
+            queries[key] = Query(key.read_text())
         q = rec.get("query") or ""
         ck = (key, hashlib.blake2b(q.encode(), digest_size=8).digest())
         kind = cache.get(ck)

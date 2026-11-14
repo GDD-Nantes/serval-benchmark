@@ -240,6 +240,14 @@ def load_runs(workdirs):
     return runs
 
 
+def query_file(run):
+    """The query file a run executed: Comunica (comunica-dev) reads the copy with the members addressed by path
+    (queries-paths/) when its working directory has one, as run_engines.py of the benchmark does."""
+    name = f"{run['query']}-{run['form']}.rq"
+    paths = Path(run["work"]) / "queries-paths" / name
+    return paths if run["engine"] == "comunica-dev" and paths.exists() else Path(run["work"]) / "queries" / name
+
+
 def open_trace(path):
     return gzip.open(path, "rt", encoding="utf-8") if str(path).endswith(".gz") else open(path, encoding="utf-8")
 
@@ -265,10 +273,9 @@ def features(trace, workdirs, out):
         if i < 0 or rec["start"] > runs[i]["end"]:
             continue
         run = runs[i]
-        key = (run["work"], run["query"], run["form"])
+        key = query_file(run)
         if key not in queries:
-            path = Path(run["work"]) / "queries" / f"{run['query']}-{run['form']}.rq"
-            queries[key] = Query(path.read_text())
+            queries[key] = Query(key.read_text())
         q = rec.get("query")
         h = hashlib.blake2b(((rec.get("member") or "") + "\n" + (q or "")).encode(), digest_size=8).digest()
         ck = (key, hashlib.blake2b((q or "").encode(), digest_size=8).digest())
@@ -464,7 +471,7 @@ def write_latex(out, path):
     with open(path, "w") as file:
         file.write("""\\begin{table}[tp]
 \\centering
-\\caption{Strategies of the engines, inferred from the requests they send to the endpoint (trace campaign: FedShop200 instance a of each template and LargeRDFBench, one run; \\kw{SERVICE}-IRI includes LargeRDFBench as written). Runs: runs with at least one data request; requests: median number of data requests per run. A request is bound if it contains a constant that the query does not contain; each run is counted under the mechanism of most of its bound requests: none (no bound request: each \\kw{SERVICE} clause is fetched as it is), substitution (one binding per request), or a block of bindings in a \\kw{VALUES} clause (in parentheses: median block size).""" + absent_text + """ Probes: runs with cardinality probes (C: \\kw{COUNT}) or liveness probes (L: \\kw{LIMIT}~1 on a pattern unrelated to the query). Repeated: share of the requests identical to an earlier request of the run. Merged: runs with requests that combine several \\kw{SERVICE} clauses of the query. Parallel: median and maximum number of requests in progress at once. Pushed: runs whose requests contain a \\kw{FILTER} (F), \\kw{DISTINCT} (D), \\kw{LIMIT} (L), or \\kw{ORDER BY} (O) that no \\kw{SERVICE} clause of the query contains. \\texttt{*}: share of the requests that project all variables.}
+\\caption{Strategies of the engines, inferred from the requests they send to the endpoint (the runs given: e.g., the instance a of each FedShop200 template and the first run of each LargeRDFBench case; \\kw{SERVICE}-IRI includes LargeRDFBench as written). Runs: runs with at least one data request; requests: median number of data requests per run. A request is bound if it contains a constant that the query does not contain; each run is counted under the mechanism of most of its bound requests: none (no bound request: each \\kw{SERVICE} clause is fetched as it is), substitution (one binding per request), or a block of bindings in a \\kw{VALUES} clause (in parentheses: median block size).""" + absent_text + """ Probes: runs with cardinality probes (C: \\kw{COUNT}) or liveness probes (L: \\kw{LIMIT}~1 on a pattern unrelated to the query). Repeated: share of the requests identical to an earlier request of the run. Merged: runs with requests that combine several \\kw{SERVICE} clauses of the query. Parallel: median and maximum number of requests in progress at once. Pushed: runs whose requests contain a \\kw{FILTER} (F), \\kw{DISTINCT} (D), \\kw{LIMIT} (L), or \\kw{ORDER BY} (O) that no \\kw{SERVICE} clause of the query contains. \\texttt{*}: share of the requests that project all variables.}
 \\label{tab:strategies}
 \\scriptsize
 \\setlength{\\tabcolsep}{2.5pt}
