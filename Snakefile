@@ -8,6 +8,9 @@
 #                                  trace metrics
 #   snakemake -c1 fedshop200       the same for FedShop200
 #   snakemake -c1 summary          outcome tables and figures over both federations (output/summary/)
+#   snakemake -c1 motivation       with the LargeRDFBench endpoint started: LargeRDFBench S6 with the source assignment
+#                                  of its authors as Value/Service queries (Fig. 1 of the paper), in its own working
+#                                  directories (motivation-truth, motivation-r1, ...)
 #   snakemake -c1 check_queries    regenerate queries/ from its sources and compare (queries/README.md)
 configfile: "config/config.yaml"
 
@@ -26,7 +29,7 @@ def base(fed):
     return f"http://localhost:{config['federations'][fed]['proxy_port']}/"
 
 
-localrules: download, index, summary, largerdfbench, fedshop200, check_queries
+localrules: download, index, summary, largerdfbench, fedshop200, motivation, check_queries
 
 
 ARCHIVES = {"largerdfbench": "rdf_datasets.zip", "fedshop200": "fedshop_dataset.zip"}
@@ -77,6 +80,17 @@ rule truth:
         "WORK={OUT}/{wildcards.fed}/truth python3 scripts/ground_truth.py {params.base} > {log} 2>&1"
 
 
+rule motivation_truth:
+    """Reference answers of the motivation queries: their flat versions, as for the other queries."""
+    input: OUT + "/largerdfbench/motivation-truth/queries.done"
+    output: touch(OUT + "/largerdfbench/motivation-truth/reference/truth.done")
+    log: OUT + "/largerdfbench/motivation-truth/ground-truth.log"
+    params: base=base("largerdfbench")
+    shell:
+        "python3 scripts/endpoint.py check largerdfbench && "
+        "WORK={OUT}/largerdfbench/motivation-truth python3 scripts/ground_truth.py {params.base} > {log} 2>&1"
+
+
 rule check_assignment:
     """SERVICE as GRAPH against the reference answers: the source assignment loses no answer (scripts/check_assignment.py).
     With the endpoint started, not while engines run: snakemake -c1 output/<fed>/truth/assignment.md"""
@@ -92,7 +106,8 @@ rule run:
     """Every case of a repetition with one engine (scripts/run_engines.py); resumes where it stopped."""
     input:
         queries=OUT + "/{fed}/{rep}/queries.done",
-        truth=OUT + "/{fed}/truth/reference/truth.done",
+        truth=lambda w: f"{OUT}/{w.fed}/{'motivation-truth' if w.rep.startswith('motivation') else 'truth'}"
+                        "/reference/truth.done",
     output: touch(OUT + "/{fed}/{rep}/runs/{engine}.done")
     log: OUT + "/{fed}/{rep}/runs-{engine}.log"
     params: clients=lambda w: "python3 scripts/clients.py start && " if w.engine in SERVERS else ""
@@ -130,6 +145,10 @@ rule largerdfbench:
 
 rule fedshop200:
     input: expand(OUT + "/fedshop200/{rep}/trace-runs.csv", rep=reps("fedshop200"))
+
+
+rule motivation:
+    input: expand(OUT + "/largerdfbench/motivation-{rep}/trace-runs.csv", rep=reps("largerdfbench"))
 
 
 rule summary:

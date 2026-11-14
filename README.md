@@ -79,6 +79,15 @@ in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `e
 
     snakemake -c1 summary
 
+**Optional: the motivating example.** LargeRDFBench S6 with the source assignment of its authors (Jamendo and SWDFood
+for the artists, GeoNames and NYT for the places) as a GP-aware and a result-aware Value/Service query (Fig. 1 of the
+paper; `queries/largerdfbench/motivation/`), in its own working directories, with the LargeRDFBench endpoint started; S6
+as written is part of step 4:
+
+    python3 scripts/endpoint.py start largerdfbench
+    snakemake -c1 motivation
+    python3 scripts/endpoint.py stop largerdfbench
+
 **Optional: the queries.** `queries/` holds the workloads; they can be regenerated from their sources and compared
 with it (the FeDivers queries are fetched with git; the LargeRDFBench authors' file, if given, adds the queries as
 written):

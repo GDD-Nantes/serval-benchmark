@@ -9,6 +9,10 @@
                                the directory truth itself.
 The repetitions are r1, r2, ...; the reference answers are computed once, in truth/.
 
+A NAME that starts with "motivation" (motivation-truth, motivation-r1, ...) holds the queries of
+queries/<federation>/motivation/ instead, whose files are already named <q>-<form>.rq (LargeRDFBench S6 with the source
+assignment of its authors, Fig. 1 of the paper), and its reference answers are those of motivation-truth.
+
 Usage: python3 scripts/workdir.py FEDERATION NAME   (e.g. largerdfbench r1, or largerdfbench truth)
 """
 import argparse
@@ -38,22 +42,26 @@ def main():
         (work / d).mkdir(parents=True)
     graphs = (ROOT / "endpoint" / f"graphs-{a.federation}.txt").read_text().split()
     paths = {g: route for route, g in member_routes(graphs).items()}
-    n = 0
-    for workload in fed["workloads"]:
-        for q in sorted((ROOT / "queries" / a.federation / workload).glob("*.rq")):
-            text = q.read_text()
-            name = f"{q.stem}-{FORMS[workload]}.rq"
-            (work / "queries" / name).write_text(text)
-            (work / "queries-paths" / name).write_text(
-                MEMBER.sub(lambda m: f"<{m.group(1).rstrip('/')}{paths[m.group(2)]}>", text))
-            n += 1
-    if a.name != "truth":
+    motivation = a.name.startswith("motivation")
+    if motivation:
+        workloads = ["motivation"]
+        sources = [(q, q.name) for q in sorted((ROOT / "queries" / a.federation / "motivation").glob("*.rq"))]
+    else:
+        workloads = fed["workloads"]
+        sources = [(q, f"{q.stem}-{FORMS[w]}.rq") for w in workloads
+                   for q in sorted((ROOT / "queries" / a.federation / w).glob("*.rq"))]
+    for q, name in sources:
+        text = q.read_text()
+        (work / "queries" / name).write_text(text)
+        (work / "queries-paths" / name).write_text(
+            MEMBER.sub(lambda m: f"<{m.group(1).rstrip('/')}{paths[m.group(2)]}>", text))
+    if a.name not in ("truth", "motivation-truth"):
         link = work / "reference"
         if not link.is_symlink():
             if link.exists():
                 sys.exit(f"{link} exists and is not a link")
-            os.symlink("../truth/reference", link)
-    step(f"{work}: {n} queries ({', '.join(fed['workloads'])})")
+            os.symlink("../motivation-truth/reference" if motivation else "../truth/reference", link)
+    step(f"{work}: {len(sources)} queries ({', '.join(workloads)})")
 
 
 if __name__ == "__main__":

@@ -16,6 +16,11 @@ with the members addressed by path (`<http://localhost:7013/<name>/sparql>`) tha
 
 ¹ Except the offer part of FedShop200 q07 (below).
 
+`largerdfbench/motivation/` holds the motivating example of the paper (Fig. 1), outside the workloads: S6 with the
+source assignment of its authors as a GP-aware (`S6-jou.rq`) and a result-aware (`S6-uoj.rq`) Value/Service query,
+written by hand from S6 as written (`as-written/S6.rq`), with the same four endpoints; `snakemake -c1 motivation` runs
+them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
+
 ## Provenance
 
 - **Base, GP-aware and result-aware queries:** the FeDivers experiments, <https://github.com/GDD-Nantes/fedivers-experiments>,
