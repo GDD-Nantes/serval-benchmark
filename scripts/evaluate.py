@@ -43,12 +43,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("WORK", HERE)).resolve()
-if len(sys.argv) not in (2, 3):
-    sys.exit(__doc__)
-LOG = Path(sys.argv[1])
-# the endpoint setting: the argument, else the description of config/config.yaml
-SETTING = sys.argv[2] if len(sys.argv) == 3 else " ".join(
-    __import__("yaml").safe_load(open(HERE.parent / "config" / "config.yaml"))["setting"].split())
+LOG = SETTING = None  # the proxy log and the endpoint setting, from the command line (arguments()); the module can be
+# imported for its functions (scripts/failures.py)
+
+
+def arguments():
+    global LOG, SETTING
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    LOG = Path(sys.argv[1])
+    # the endpoint setting: the argument, else the description of config/config.yaml
+    SETTING = sys.argv[2] if len(sys.argv) == 3 else " ".join(
+        __import__("yaml").safe_load(open(HERE.parent / "config" / "config.yaml"))["setting"].split())
+
+
 FED = os.environ.get("FED", "fedshop200")
 TIMEOUT = float(os.environ.get("T", 120))  # the timeout of the runs, in seconds
 # DATA_DESCRIPTION replaces the description of the backend, e.g., for Virtuoso
@@ -221,6 +229,7 @@ def proxy_windows():
 
 
 def main():
+    arguments()
     runs = [r for r in csv.DictReader(open(WORK / "runs" / "runs.csv")) if r["engine"] in ENGINES]
     log = proxy_windows()
     times = [x[0] for x in log]

@@ -1,0 +1,9 @@
+SELECT ?name ?location
+WHERE {
+  VALUES ( ?__g1 ?__g2 ) {
+    ( <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> ) ( <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
+    ( <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> ) ( <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
+  }
+  SERVICE ?__g1 { ?artist <http://xmlns.com/foaf/0.1/name> ?name . ?artist <http://xmlns.com/foaf/0.1/based_near> ?location . }
+  SERVICE ?__g2 { ?location <http://www.geonames.org/ontology#parentFeature> ?germany . ?germany <http://www.geonames.org/ontology#name> 'Federal Republic of Germany' }
+}

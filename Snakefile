@@ -7,7 +7,7 @@
 #                                  answers, every engine on every case and repetition, evaluation, execution times,
 #                                  trace metrics
 #   snakemake -c1 fedshop200       the same for FedShop200
-#   snakemake -c1 summary          outcome tables and figures over both federations (output/summary/)
+#   snakemake -c1 summary          outcome tables, figures, and the explorer over both federations (output/summary/)
 #   snakemake -c1 motivation       with the LargeRDFBench endpoint started: LargeRDFBench S6 with the source assignment
 #                                  of its authors as Value/Service queries (Fig. 1 of the paper), in its own working
 #                                  directories (motivation-truth, motivation-r1, ...)
@@ -117,9 +117,10 @@ rule run:
 
 
 rule evaluate:
-    """Outcomes (REPORT.md, results.csv) and execution times (exec-times.csv) of a repetition."""
+    """Outcomes (REPORT.md, results.csv), execution times (exec-times.csv), and why the failed runs failed
+    (failures.csv) of a repetition."""
     input: lambda w: expand(OUT + "/{fed}/{rep}/runs/{engine}.done", fed=w.fed, rep=w.rep, engine=ENGINES)
-    output: OUT + "/{fed}/{rep}/results.csv", OUT + "/{fed}/{rep}/exec-times.csv"
+    output: OUT + "/{fed}/{rep}/results.csv", OUT + "/{fed}/{rep}/exec-times.csv", OUT + "/{fed}/{rep}/failures.csv"
     log: OUT + "/{fed}/{rep}/evaluate.log"
     params:
         engines=" ".join(ENGINES),
@@ -128,7 +129,8 @@ rule evaluate:
         "python3 scripts/endpoint.py check {wildcards.fed} && "
         "WORK={OUT}/{wildcards.fed}/{wildcards.rep} FED={wildcards.fed} T={params.timeout} ENGINES=\"{params.engines}\" "
         "python3 scripts/evaluate.py {OUT}/{wildcards.fed}/endpoint/proxy.log > {log} 2>&1 && "
-        "python3 scripts/exec_times.py {OUT}/{wildcards.fed}/endpoint {OUT}/{wildcards.fed}/{wildcards.rep} >> {log} 2>&1"
+        "python3 scripts/exec_times.py {OUT}/{wildcards.fed}/endpoint {OUT}/{wildcards.fed}/{wildcards.rep} >> {log} 2>&1 && "
+        "python3 scripts/failures.py {OUT}/{wildcards.fed}/{wildcards.rep} >> {log} 2>&1"
 
 
 rule traces:
@@ -154,5 +156,5 @@ rule motivation:
 rule summary:
     input:
         [OUT + f"/{fed}/{rep}/trace-runs.csv" for fed in FEDS for rep in reps(fed)]
-    output: OUT + "/summary/outcomes.md"
-    shell: "python3 scripts/summarize.py"
+    output: OUT + "/summary/outcomes.md", OUT + "/summary/explore/index.html"
+    shell: "python3 scripts/summarize.py && python3 scripts/explore.py"

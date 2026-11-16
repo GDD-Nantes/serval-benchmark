@@ -1,0 +1,96 @@
+C1-jou 1000 rows; without LIMIT 3690 rows
+C1-pure 1000 rows; without LIMIT 3690 rows
+C1-svc 1000 rows; without LIMIT 3690 rows
+C1-uoj 1000 rows; without LIMIT 3690 rows
+C10-jou 102 rows
+C10-pure 102 rows
+C10-svc 102 rows
+C10-uoj 102 rows
+C2-jou 4 rows
+C2-pure 4 rows
+C2-svc 4 rows
+C2-uoj 4 rows
+C3-jou 9 rows
+C3-pure 9 rows
+C3-svc 9 rows
+C3-uoj 9 rows
+C4-jou 50 rows; without LIMIT 74936 rows
+C4-pure 50 rows; without LIMIT 74936 rows
+C4-svc 50 rows; without LIMIT 74936 rows
+C4-uoj 50 rows; without LIMIT 74936 rows
+C5-jou 500 rows; without LIMIT invalid (kept as .invalid)
+C5-pure 500 rows; without LIMIT invalid (kept as .invalid)
+C5-svc 500 rows; without LIMIT invalid (kept as .invalid)
+C5-uoj 500 rows; without LIMIT invalid (kept as .invalid)
+C6-jou 148 rows
+C6-pure 148 rows
+C6-svc 148 rows
+C6-uoj 148 rows
+C7-jou 92 rows
+C7-pure 92 rows
+C7-svc 82 rows
+C7-uoj 92 rows
+C8-jou 3073 rows
+C8-pure 3073 rows
+C8-svc 3073 rows
+C8-uoj 3073 rows
+C9-jou 100 rows; without LIMIT 9054 rows
+C9-pure 100 rows; without LIMIT 9054 rows
+C9-svc 100 rows; without LIMIT 9054 rows
+C9-uoj 100 rows; without LIMIT 9054 rows
+S1-jou 90 rows
+S1-pure 90 rows
+S1-svc 90 rows
+S1-uoj 90 rows
+S10-jou 9054 rows
+S10-pure 9054 rows
+S10-svc 9054 rows
+S10-uoj 9054 rows
+S11-jou 3 rows
+S11-pure 3 rows
+S11-svc 3 rows
+S11-uoj 3 rows
+S12-jou 393 rows
+S12-pure 393 rows
+S12-svc 393 rows
+S12-uoj 393 rows
+S13-jou 28 rows
+S13-pure 28 rows
+S13-svc 28 rows
+S13-uoj 28 rows
+S14-jou 1620 rows
+S14-pure 1620 rows
+S14-svc 1620 rows
+S14-uoj 1620 rows
+S2-jou 1 rows
+S2-pure 1 rows
+S2-svc 1 rows
+S2-uoj 1 rows
+S3-jou 2 rows
+S3-pure 2 rows
+S3-svc 2 rows
+S3-uoj 2 rows
+S4-jou 1 rows
+S4-pure 1 rows
+S4-svc 1 rows
+S4-uoj 1 rows
+S5-jou 2 rows
+S5-pure 2 rows
+S5-svc 2 rows
+S5-uoj 2 rows
+S6-jou 11 rows
+S6-pure 11 rows
+S6-svc 44 rows
+S6-uoj 11 rows
+S7-jou 1 rows
+S7-pure 2 rows
+S7-svc 2 rows
+S7-uoj 1 rows
+S8-jou 1159 rows
+S8-pure 1159 rows
+S8-svc 1159 rows
+S8-uoj 1159 rows
+S9-jou 333 rows
+S9-pure 333 rows
+S9-svc 333 rows
+S9-uoj 333 rows

@@ -1,0 +1,854 @@
+// SPARQL pretty-printing for the explorer: only the white space between tokens changes (one block per brace, one triple
+// pattern per line, the clauses on their own lines, one row of a VALUES block per line), and tokens are highlighted.
+(function (root) {
+  "use strict";
+  var RULES = [
+    ["ws", /\s+/y],
+    ["str", /"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/y],
+    ["lang", /@[A-Za-z]+(?:-[A-Za-z0-9]+)*/y],
+    ["iri", /<[^<>"{}|^`\\\s]*>/y],
+    ["com", /#[^\n]*/y],
+    ["var", /[?$][A-Za-z0-9_·À-￿]+/y],
+    ["num", /(?:\d*\.\d+|\d+)(?:[eE][+-]?\d+)?/y],
+    ["pname", /(?:[A-Za-zÀ-￿][\w\-.·À-￿]*)?:(?:[\w\-.:%·À-￿]|\\.)*/y],
+    ["word", /[A-Za-z_][A-Za-z0-9_]*/y],
+    ["punct", /\^\^|&&|\|\||!=|<=|>=|[{}()\[\];,.=<>!+\-*\/|^]/y]
+  ];
+  var CLAUSES = /^(SELECT|CONSTRUCT|ASK|DESCRIBE|WHERE|FROM|PREFIX|BASE|OPTIONAL|UNION|MINUS|FILTER|BIND|VALUES|SERVICE|GRAPH|GROUP|ORDER|HAVING|LIMIT|OFFSET)$/i;
+  var SPACED = /^(SELECT|WHERE|FILTER|BIND|VALUES|BY|HAVING|AS|IN|NOT|EXISTS|DISTINCT|REDUCED|CONSTRUCT|DESCRIBE|ASK|AND|OR)$/i;
+  var KEYWORDS = /^(SELECT|CONSTRUCT|ASK|DESCRIBE|WHERE|FROM|NAMED|PREFIX|BASE|DISTINCT|REDUCED|OPTIONAL|UNION|MINUS|FILTER|BIND|VALUES|SERVICE|SILENT|GRAPH|GROUP|BY|ORDER|ASC|DESC|HAVING|LIMIT|OFFSET|AS|NOT|EXISTS|IN|UNDEF|a|true|false|COUNT|SUM|MIN|MAX|AVG|SAMPLE|GROUP_CONCAT|SEPARATOR|STR|LANG|LANGMATCHES|DATATYPE|BOUND|IRI|URI|BNODE|RAND|ABS|CEIL|FLOOR|ROUND|CONCAT|STRLEN|UCASE|LCASE|ENCODE_FOR_URI|CONTAINS|STRSTARTS|STRENDS|STRBEFORE|STRAFTER|YEAR|MONTH|DAY|HOURS|MINUTES|SECONDS|TIMEZONE|TZ|NOW|UUID|STRUUID|MD5|SHA1|SHA256|SHA384|SHA512|COALESCE|IF|STRLANG|STRDT|sameTerm|isIRI|isURI|isBLANK|isLITERAL|isNUMERIC|REGEX|SUBSTR|REPLACE)$/i;
+
+  function tokenize(text) {
+    var out = [], i = 0;
+    while (i < text.length) {
+      var hit = null;
+      for (var k = 0; k < RULES.length && !hit; k++) {
+        var re = RULES[k][1];
+        re.lastIndex = i;
+        var m = re.exec(text);
+        if (m && m[0].length) { hit = [RULES[k][0], m[0]]; }
+      }
+      if (!hit) { hit = ["other", text[i]]; }
+      if (hit[0] === "pname" && /\.$/.test(hit[1])) { hit[1] = hit[1].replace(/\.+$/, ""); }  // "foaf:name." ends a triple
+      if (hit[0] === "pname" && !hit[1]) { hit = ["punct", ":"]; }
+      out.push(hit);
+      i += hit[1].length;
+    }
+    return out;
+  }
+
+  function isTerm(t) { return t[0] === "iri" || t[0] === "str" || t[0] === "num" || t[0] === "pname" || t[0] === "var" || (t[0] === "word" && /^(UNDEF|true|false|a)$/i.test(t[1])); }
+
+  // Returns lines of tokens: [{indent, tokens: [[type, text, spaceBefore]]}]
+  function layout(text) {
+    var toks = tokenize(text).filter(function (t) { return t[0] !== "ws"; });
+    var lines = [], line = null, indent = 0, parens = 0, cont = false, valuesNext = false, blocks = [], after = false;
+    function nl() { if (line && line.tokens.length) { lines.push(line); } line = null; }
+    function put(t, space) {
+      if (!line) { line = {indent: indent + (cont ? 1 : 0), tokens: []}; space = false; }
+      line.tokens.push([t[0], t[1], space]);
+    }
+    var prev = null;
+    toks.forEach(function (t) {
+      var x = t[1], upper = x.toUpperCase(), inValues = blocks.length && blocks[blocks.length - 1] && parens === 0;
+      if (after && !(t[0] === "punct" && /^[.,;)]$/.test(x))) { nl(); }
+      after = false;
+      if (t[0] === "com") { nl(); put(t, false); nl(); prev = t; return; }
+      if (t[0] === "punct" && x === "{") {
+        put(t, true); blocks.push(valuesNext); valuesNext = false; indent++; cont = false; nl(); prev = t; return;
+      }
+      if (t[0] === "punct" && x === "}") {
+        nl(); indent = Math.max(0, indent - 1); blocks.pop(); cont = false; put(t, false); after = true; prev = t; return;
+      }
+      if (t[0] === "punct" && x === "." && parens === 0) { put(t, true); nl(); cont = false; prev = t; return; }
+      if (t[0] === "punct" && x === ";" && parens === 0) { put(t, true); nl(); cont = true; prev = t; return; }
+      if (t[0] === "word" && CLAUSES.test(x) && parens === 0) {
+        if (!(upper === "WHERE" && prev && prev[0] === "word" && /^(SELECT|CONSTRUCT|DESCRIBE)$/i.test(prev[1]))) { nl(); }
+        cont = false;
+        if (upper === "VALUES") { valuesNext = true; }
+      }
+      if (inValues && (x === "(" || isTerm(t))) { nl(); }
+      var space = true;
+      if (prev && prev[0] === "punct" && (prev[1] === "(" || prev[1] === "^^" || prev[1] === "!")) { space = false; }
+      if (t[0] === "punct" && /^[),]$/.test(x)) { space = false; }
+      if (t[0] === "punct" && x === "^^") { space = false; }
+      if (t[0] === "lang") { space = false; }
+      if (t[0] === "punct" && x === "(" && prev && (prev[0] === "word" || prev[0] === "pname" || prev[0] === "iri") && !SPACED.test(prev[1])) { space = false; }
+      if (t[0] === "punct" && x === "(") { parens++; }
+      if (t[0] === "punct" && x === ")") { parens = Math.max(0, parens - 1); }
+      put(t, space);
+      prev = t;
+    });
+    nl();
+    return lines;
+  }
+
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]; }); }
+  function cls(t) {
+    if (t[0] === "word" && KEYWORDS.test(t[1])) { return "kw"; }
+    return {"var": "var", "iri": "iri", "pname": "pn", "str": "str", "lang": "str", "num": "num", "com": "com"}[t[0]] || "";
+  }
+  function render(lines, html) {
+    return lines.map(function (l) {
+      var s = new Array(l.indent + 1).join("  ");
+      l.tokens.forEach(function (t) {
+        var c = html ? cls(t) : "";
+        s += (t[2] ? " " : "") + (c ? '<span class="sx-' + c + '">' + esc(t[1]) + "</span>" : html ? esc(t[1]) : t[1]);
+      });
+      return s;
+    }).join("\n");
+  }
+  root.SERVAL_SPARQL = {
+    tokenize: tokenize,
+    format: function (text) { return render(layout(text), false); },
+    highlight: function (text) { return render(layout(text), true); }
+  };
+}(typeof window !== "undefined" ? window : globalThis));
+
+// SERVAL explorer (scripts/explore.py): every case of the results, with its query and why failed runs failed; SVG
+// drawn without libraries, data inline in the page (serval-data), queries loaded on demand (queries/<federation>-<form>.js).
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("serval-data").textContent);
+  var root = document.getElementById("explore");
+  var ENG = D.engines, FEDS = D.federations;
+  var INK = "#0b0b0b", MUTED = "#52514e", GRID = "#dedcd6", SVGNS = "http://www.w3.org/2000/svg";
+  var OUTCOME = {c: "correct", w: "wrong answers", e: "error", t: "timeout"};
+  var LETTER = {w: "W", e: "E", t: "T"};
+  var TINT = {w: "#f4caca", e: "#fbe0d4", t: "#fbefc6"};  // the light tints of the outcomes (charts are on a light surface)
+  var TEXTS = D.texts || [];
+  function why(r) {  // what went wrong in a failed run: the message of the engine, and how its answers differ
+    var msg = r[10] >= 0 ? TEXTS[r[10]] : "", detail = r[11] >= 0 ? TEXTS[r[11]] : "";
+    if (r[4] === "w") { return detail + (msg ? ". The engine logged: " + msg : ""); }
+    if (r[4] === "t") { return "stopped by the timeout (120 s)" + (msg ? ". Last error logged: " + msg : ""); }
+    return msg || "no message (exit code " + r[12] + ")";
+  }
+  var FORM_ORDER = ["svc", "pure", "jou", "uoj"];
+
+  function fmtTime(v) { return (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("en")) + " s"; }
+  function fmtCount(v) { return Math.round(v).toLocaleString("en"); }
+  function fmtBytes(v) {
+    var units = [["GB", 1e9], ["MB", 1e6], ["kB", 1e3]];
+    for (var i = 0; i < units.length; i++) {
+      if (v >= units[i][1]) { var x = v / units[i][1]; return (x < 10 ? x.toFixed(1) : Math.round(x)) + " " + units[i][0]; }
+    }
+    return Math.round(v) + " B";
+  }
+  function tickTime(v) { return Number(v.toPrecision(1)) + " s"; }
+  function tickCount(v) { return v >= 1000 ? v / 1000 + "k" : String(v); }
+  function tickBytes(v) { return fmtBytes(v).replace(".0", ""); }
+  var METRICS = {
+    time: {label: "Execution time", lower: "execution time", col: 5, floor: 0.01, fmt: fmtTime, tick: tickTime, axis: "execution time per case"},
+    wall: {label: "Process time", lower: "process time", col: 6, floor: 0.01, fmt: fmtTime, tick: tickTime,
+           axis: "process time per case (start-up and exit included)"},
+    calls: {label: "HTTP calls", lower: "HTTP calls", col: 7, floor: 1, fmt: fmtCount, tick: tickCount, axis: "HTTP calls per case"},
+    data: {label: "Data received", lower: "data received", col: 8, floor: 100, fmt: fmtBytes, tick: tickBytes, axis: "data received per case"}
+  };
+
+  function index(id) { for (var i = 0; i < ENG.length; i++) { if (ENG[i].id === id) { return i; } } return 0; }
+  var formsOf = FEDS.map(function () { return []; });
+  D.rows.forEach(function (r) { if (formsOf[r[0]].indexOf(r[1]) < 0) { formsOf[r[0]].push(r[1]); } });
+  formsOf.forEach(function (f) { f.sort(function (a, b) { return FORM_ORDER.indexOf(a) - FORM_ORDER.indexOf(b); }); });
+
+  // State, kept in the address so that a view can be shared
+  var S = {fed: 0, form: "pure", metric: "time", on: ENG.map(function () { return true; }), a: index("fedx"),
+           b: index("jena"), sort: "query", filter: "", view: "table", group: "template"};
+  var FED_KEYS = ["lrb", "fs"];
+  function readHash() {
+    location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
+      var p = kv.split("="), k = p[0], v = decodeURIComponent(p[1] || "");
+      if (k === "fed" && FED_KEYS.indexOf(v) >= 0) { S.fed = FED_KEYS.indexOf(v); }
+      if (k === "form" && FORM_ORDER.indexOf(v) >= 0) { S.form = v; }
+      if (k === "metric" && METRICS[v]) { S.metric = v; }
+      if (k === "off") { v.split(",").forEach(function (id) { var i = index(id); if (ENG[i].id === id) { S.on[i] = false; } }); }
+      if (k === "a" && v) { S.a = index(v); }
+      if (k === "b" && v) { S.b = index(v); }
+      if (k === "view" && (v === "table" || v === "bars")) { S.view = v; }
+      if (k === "group" && (v === "template" || v === "instance")) { S.group = v; }
+    });
+    if (formsOf[S.fed].indexOf(S.form) < 0) { S.form = formsOf[S.fed][0]; }
+  }
+  function writeHash() {
+    var off = ENG.filter(function (e, i) { return !S.on[i]; }).map(function (e) { return e.id; });
+    var h = "fed=" + FED_KEYS[S.fed] + "&form=" + S.form + "&metric=" + S.metric + (off.length ? "&off=" + off.join(",") : "") +
+            "&a=" + ENG[S.a].id + "&b=" + ENG[S.b].id + (S.view !== "table" ? "&view=" + S.view : "") +
+            (S.group !== "template" ? "&group=" + S.group : "");
+    if (history.replaceState) { history.replaceState(null, "", "#" + h); }
+  }
+
+  function selection() {
+    var qs = [], by = {};
+    D.rows.forEach(function (r) {
+      if (r[0] === S.fed && r[1] === S.form) {
+        if (!by[r[2]]) { by[r[2]] = []; qs.push(r[2]); }
+        by[r[2]][r[3]] = r;
+      }
+    });
+    return {qs: qs, by: by};
+  }
+  function ok(r) { return r && r[4] === "c"; }
+  function val(r) { var m = METRICS[S.metric]; return Math.max(r[m.col], m.floor); }
+  // The repetitions of a case (federations run more than once): [outcome, time, process, calls, bytes] per run
+  var RUN_COL = {time: 1, wall: 2, calls: 3, data: 4};
+  var REPS = FEDS.map(function () { return 1; });
+  D.rows.forEach(function (r) { if (r[14]) { REPS[r[0]] = Math.max(REPS[r[0]], r[14].length); } });
+  function runsOf(r) { return r && r[14] ? r[14] : null; }
+  function runValue(x) { return Math.max(x[RUN_COL[S.metric]], METRICS[S.metric].floor); }
+  function runRange(r) {  // the smallest and largest measure of the correct runs of a case, or null
+    var xs = runsOf(r);
+    if (!xs) { return null; }
+    var vs = xs.filter(function (x) { return x[0] === "c"; }).map(runValue);
+    return vs.length > 1 ? [Math.min.apply(null, vs), Math.max.apply(null, vs)] : null;
+  }
+  function runsText(r) {
+    var xs = runsOf(r), m = METRICS[S.metric];
+    return xs ? xs.map(function (x) { return x[0] === "c" ? m.fmt(runValue(x)) : LETTER[x[0]]; }).join(" \u00b7 ") : "";
+  }
+  function median(xs) {
+    if (!xs.length) { return null; }
+    var s = xs.slice().sort(function (a, b) { return a - b; }), h = s.length >> 1;
+    return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+  }
+
+  // DOM helpers
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === "text") { n.textContent = attrs[k]; } else { n.setAttribute(k, attrs[k]); } });
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function sv(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+  function swatch(e, width) {
+    var s = sv("svg", {width: width || 22, height: 10, "aria-hidden": "true"});
+    s.appendChild(sv("line", {x1: 1, y1: 5, x2: (width || 22) - 1, y2: 5, stroke: e.color, "stroke-width": 2.5,
+                              "stroke-dasharray": e.dash || "none", "stroke-linecap": "round"}));
+    return s;
+  }
+  function logScale(lo, hi, a, b) {
+    var l0 = Math.log(lo), l1 = Math.log(hi);
+    return function (v) { return a + (Math.log(v) - l0) / (l1 - l0) * (b - a); };
+  }
+  function decades(lo, hi) {
+    var out = [];
+    for (var k = Math.ceil(Math.log10(lo) - 1e-9); Math.pow(10, k) <= hi * (1 + 1e-9); k++) { out.push(Number(Math.pow(10, k).toPrecision(1))); }
+    return out;
+  }
+  function niceStep(n) { var steps = [1, 2, 5, 10, 20, 25, 50, 100]; for (var i = 0; i < steps.length; i++) { if (n / steps[i] <= 8) { return steps[i]; } } return 100; }
+  function text(x, y, s, attrs) { var t = sv("text", Object.assign({x: x, y: y, fill: MUTED, "font-size": 12}, attrs || {})); t.textContent = s; return t; }
+
+  // Tooltip shared by the charts
+  function tooltip(box) {
+    var tip = el("div", {"class": "tip", role: "status"}); tip.hidden = true; box.appendChild(tip);
+    return {
+      show: function (html, px, py) {
+        tip.innerHTML = html; tip.hidden = false;
+        var w = box.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = px + 14 + tw > w ? px - tw - 14 : px + 14;
+        tip.style.left = Math.max(0, left) + "px"; tip.style.top = Math.max(0, py - th - 10) + "px";
+      },
+      hide: function () { tip.hidden = true; }
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+
+  // Controls: one row above the views
+  readHash();
+  var controls = el("div", {"class": "controls"});
+  function seg(name, options, get, set) {
+    var fs = el("fieldset", {}, [el("legend", {text: name})]);
+    var box = el("div", {"class": "seg"});
+    var buttons = options.map(function (o) {
+      var b = el("button", {type: "button", text: o[1]});
+      b.addEventListener("click", function () { set(o[0]); render(); });
+      box.appendChild(b);
+      return {value: o[0], button: b};
+    });
+    fs.appendChild(box);
+    return {node: fs, update: function () {
+      buttons.forEach(function (x) {
+        x.button.setAttribute("aria-pressed", String(x.value === get()));
+        x.button.disabled = name === "Formulation" && formsOf[S.fed].indexOf(x.value) < 0;
+      });
+    }};
+  }
+  var segs = [
+    seg("Federation", FEDS.map(function (f, i) { return [i, f]; }), function () { return S.fed; },
+        function (v) { S.fed = v; if (formsOf[v].indexOf(S.form) < 0) { S.form = "pure"; } }),
+    seg("Formulation", FORM_ORDER.map(function (f) { return [f, D.forms[f]]; }), function () { return S.form; },
+        function (v) { S.form = v; }),
+    seg("Measure", Object.keys(METRICS).map(function (k) { return [k, METRICS[k].label]; }), function () { return S.metric; },
+        function (v) { S.metric = v; })
+  ];
+  segs.forEach(function (s) { controls.appendChild(s.node); });
+  var chipsBox = el("div", {"class": "chips"});
+  var chips = ENG.map(function (e, i) {
+    var c = el("button", {type: "button", "class": "chip"}, [swatch(e), e.label]);
+    c.addEventListener("click", function () { S.on[i] = !S.on[i]; render(); });
+    chipsBox.appendChild(c);
+    return c;
+  });
+  var all = el("button", {type: "button", "class": "chip"}, ["all"]);
+  all.addEventListener("click", function () { var any = S.on.some(function (x) { return !x; }); S.on = S.on.map(function () { return any; }); render(); });
+  chipsBox.appendChild(all);
+  controls.appendChild(el("fieldset", {"class": "engines"}, [el("legend", {text: "Engines (click to show or hide)"}), chipsBox]));
+  root.appendChild(controls);
+
+  // View 1: cactus plot and summary
+  root.appendChild(el("h2", {id: "cactus", text: "Cases solved within a given measure"}));
+  var cactusNote = el("p", {"class": "legend"});
+  root.appendChild(cactusNote);
+  var cactusBox = el("div", {"class": "chart"});
+  root.appendChild(cactusBox);
+  var summaryBox = el("div", {"class": "table-wrap"});
+  root.appendChild(summaryBox);
+
+  // View 2: two engines, case by case
+  root.appendChild(el("h2", {id: "pair", text: "Two engines, case by case"}));
+  var pairControls = el("p", {"class": "filter"});
+  function engineSelect(label, get, set) {
+    var sel = el("select", {"aria-label": label});
+    ENG.forEach(function (e, i) { sel.appendChild(el("option", {value: i, text: e.label})); });
+    sel.addEventListener("change", function () { set(Number(sel.value)); render(); });
+    return {node: sel, update: function () { sel.value = String(get()); }};
+  }
+  var selA = engineSelect("Engine on the horizontal axis", function () { return S.a; }, function (v) { S.a = v; });
+  var selB = engineSelect("Engine on the vertical axis", function () { return S.b; }, function (v) { S.b = v; });
+  pairControls.appendChild(el("label", {}, ["Horizontal: ", selA.node])); pairControls.appendChild(document.createTextNode(" "));
+  pairControls.appendChild(el("label", {}, ["vertical: ", selB.node]));
+  root.appendChild(pairControls);
+  var pairBox = el("div", {"class": "chart pair"});
+  root.appendChild(pairBox);
+  var pairNote = el("p", {"class": "legend"});
+  root.appendChild(pairNote);
+
+  // View 3: every case, as a table or as bars; FedShop200 per template (median of its instances) or per instance
+  root.appendChild(el("h2", {id: "cases", text: "Every case"}));
+  var caseControls = el("div", {"class": "controls"});
+  var viewSeg = seg("View", [["table", "Table"], ["bars", "Bars"]], function () { return S.view; }, function (v) { S.view = v; });
+  var groupSeg = seg("Cases", [["template", "per template"], ["instance", "per instance"]], function () { return S.group; },
+                     function (v) { S.group = v; });
+  segs.push(viewSeg, groupSeg);
+  caseControls.appendChild(viewSeg.node); caseControls.appendChild(groupSeg.node);
+  var filter = el("input", {type: "search", placeholder: "e.g. q05 or C3", autocomplete: "off", "aria-label": "Filter the cases by query"});
+  filter.addEventListener("input", function () { S.filter = filter.value.trim().toLowerCase(); renderCases(selection()); });
+  var sort = el("select", {"aria-label": "Order of the cases"});
+  [["query", "query order"], ["best", "best value first"], ["spread", "largest spread first"]].forEach(function (o) { sort.appendChild(el("option", {value: o[0], text: o[1]})); });
+  sort.addEventListener("change", function () { S.sort = sort.value; renderCases(selection()); });
+  caseControls.appendChild(el("fieldset", {}, [el("legend", {text: "Filter by query"}), filter]));
+  caseControls.appendChild(el("fieldset", {}, [el("legend", {text: "Order"}), sort]));
+  root.appendChild(caseControls);
+  var casesLegend = el("p", {"class": "legend"});
+  root.appendChild(casesLegend);
+  var casesBox = el("div", {"class": "table-wrap"});
+  root.appendChild(casesBox);
+  var barsLegend = el("div", {"class": "bar-legend", "aria-label": "Legend of the bars"});
+  root.appendChild(barsLegend);
+  var barsBox = el("div", {"class": "chart bars"});
+  root.appendChild(barsBox);
+
+  // Details of a case: every engine, why the failed ones failed, and the query (loaded on demand)
+  var dialog = el("dialog", {"class": "case", "aria-labelledby": "case-title"});
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", function (ev) { if (ev.target === dialog) { dialog.close(); } });
+  function loadQueries(fed, form, done) {
+    var key = D.keys[fed] + "/" + form;
+    window.SERVAL_QUERIES = window.SERVAL_QUERIES || {};
+    if (window.SERVAL_QUERIES[key]) { done(window.SERVAL_QUERIES[key]); return; }
+    if (!D.queries) { done(null); return; }
+    var tag = document.createElement("script");
+    tag.src = "queries/" + D.keys[fed] + "-" + form + ".js";
+    tag.onload = function () { done(window.SERVAL_QUERIES[key] || {}); };
+    tag.onerror = function () { done(null); };
+    document.head.appendChild(tag);
+  }
+  function openCase(q, picked) {
+    var sel = selection(), rows = sel.by[q];
+    if (!rows) { return; }
+    dialog.innerHTML = "";
+    var close = el("button", {type: "button", "class": "close", "aria-label": "Close", text: "\u00d7"});
+    close.addEventListener("click", function () { dialog.close(); });
+    dialog.appendChild(el("div", {"class": "case-head"}, [el("h2", {id: "case-title", text: q + " \u2014 " + D.forms[S.form] + ", " + FEDS[S.fed]}), close]));
+    var ref = D.reference && D.reference[S.fed] ? D.reference[S.fed][q + "-" + S.form] : null;
+    if (ref) {
+      dialog.appendChild(el("p", {text: "Reference answers: " + fmtCount(ref[0]) + " rows" +
+        (ref[1] >= 0 ? " (" + fmtCount(ref[1]) + " without its LIMIT)" : "") + "."}));
+    }
+    var withRuns = rows.some(function (r) { return runsOf(r); });
+    var heads = ["Engine", "outcome", "answers"].concat(withRuns ? ["the " + REPS[S.fed] + " runs: " + METRICS[S.metric].lower] : [])
+      .concat(["execution", "process", "calls", "data", "why it failed"]);
+    var head = el("tr", {}, heads.map(function (h, j) {
+      return el("th", {scope: "col", "class": j === 0 || h === "why it failed" ? "l" : "r", text: h}); }));
+    var tb = el("tbody");
+    ENG.forEach(function (e, i) {
+      var r = rows[i];
+      if (!r) { return; }
+      var good = ok(r);
+      tb.appendChild(el("tr", {"class": i === picked ? "picked" : ""}, [
+        el("th", {scope: "row", "class": "l"}, [swatch(e, 16), " " + e.label]),
+        el("td", {"class": "r" + (good ? "" : " o-" + r[4]), text: OUTCOME[r[4]]}),
+        el("td", {"class": "r", text: r[13] >= 0 ? fmtCount(r[13]) : "\u2013"})].concat(withRuns ? [
+        el("td", {"class": "r", text: runsText(r)})] : []).concat([
+        el("td", {"class": "r", text: fmtTime(r[5])}), el("td", {"class": "r", text: fmtTime(r[6])}),
+        el("td", {"class": "r", text: fmtCount(r[7])}), el("td", {"class": "r", text: fmtBytes(r[8])}),
+        el("td", {"class": "l why", text: good ? "" : why(r)})])));
+    });
+    dialog.appendChild(el("div", {"class": "table-wrap"}, [el("table", {}, [el("thead", {}, [head]), tb])]));
+    var reps = 0;
+    rows.forEach(function (r) { if (r) { reps = Math.max(reps, r[9].split(" ").length); } });
+    dialog.appendChild(el("p", {"class": "legend", text: (reps > 1 ? "Median run of " + reps + " repetitions" : "One run") +
+      "; the times and calls of a failed run are those until it failed."}));
+    // the query: formatted for reading (white space only, scripts/sparql-format.js) or exactly as received
+    var copy = el("button", {type: "button", "class": "chip", text: "copy as received"});
+    var toggle = el("button", {type: "button", "class": "chip", text: "as received"});
+    var pre = el("pre", {"class": "query formatted"}, [el("code", {text: "loading the query\u2026"})]);
+    var original = null, formatted = true;
+    dialog.appendChild(el("div", {"class": "case-head"}, [el("h3", {text: "The query the engines received"}),
+      el("span", {"class": "buttons"}, [toggle, copy])]));
+    dialog.appendChild(el("p", {"class": "legend", text: "Formatted for reading: only the white space differs from the text the engines received (\u201cas received\u201d). Members are addressed through the endpoint proxy; Comunica received the same query with the members addressed by path (its HTTP client drops the query string of endpoint IRIs)."}));
+    dialog.appendChild(pre);
+    function showQuery() {
+      if (original === null) { return; }
+      var code = pre.firstChild;
+      if (formatted && window.SERVAL_SPARQL) {
+        code.innerHTML = window.SERVAL_SPARQL.highlight(original); pre.className = "query formatted"; toggle.textContent = "as received";
+      } else {
+        code.textContent = original; pre.className = "query"; toggle.textContent = "formatted";
+      }
+    }
+    toggle.addEventListener("click", function () { formatted = !formatted; showQuery(); });
+    copy.addEventListener("click", function () {
+      if (navigator.clipboard && original !== null) { navigator.clipboard.writeText(original).then(function () { copy.textContent = "copied"; }); }
+    });
+    loadQueries(S.fed, S.form, function (qs) {
+      if (qs === null || !qs[q]) {
+        pre.firstChild.textContent = qs === null ? "(the queries are not available on this copy of the site)" : "(query not found)";
+        return;
+      }
+      original = qs[q];
+      showQuery();
+    });
+    if (dialog.showModal) { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
+  }
+
+  function render() {
+    writeHash();
+    segs.forEach(function (s) { s.update(); });
+    chips.forEach(function (c, i) { c.setAttribute("aria-pressed", String(S.on[i])); });
+    selA.update(); selB.update();
+    var sel = selection();
+    renderCactus(sel); renderPair(sel); renderCases(sel);
+  }
+
+  function renderCactus(sel) {
+    // drawn at the width of its box, so that its text keeps its size on a phone
+    var m = METRICS[S.metric], n = sel.qs.length, W = Math.max(340, Math.min(900, cactusBox.clientWidth - 16 || 900));
+    var H = W < 600 ? 340 : 430, M = {l: 66, r: 18, t: 12, b: 46};
+    var curves = [], best = {};
+    ENG.forEach(function (e, i) {
+      if (!S.on[i]) { return; }
+      var pts = [];
+      sel.qs.forEach(function (q) {
+        var r = sel.by[q][i];
+        if (ok(r)) { pts.push([val(r), q]); if (!(q in best) || val(r) < best[q][0]) { best[q] = [val(r), q, i]; } }
+      });
+      pts.sort(function (a, b) { return a[0] - b[0]; });
+      curves.push({e: e, i: i, pts: pts});
+    });
+    var bestPts = Object.keys(best).map(function (q) { return best[q]; }).sort(function (a, b) { return a[0] - b[0]; });
+    var hi = m.floor * 10;
+    curves.forEach(function (c) { c.pts.forEach(function (p) { hi = Math.max(hi, p[0]); }); });
+    hi *= 1.3;
+    var x = function (k) { return M.l + k / Math.max(n, 1) * (W - M.l - M.r); };
+    var y = logScale(m.floor, hi, H - M.b, M.t);
+    var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
+                         "aria-label": "Cactus plot: " + m.label + " of the correct cases of each engine, " + FEDS[S.fed] + ", " + D.forms[S.form]});
+    decades(m.floor, hi).forEach(function (v) {
+      svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: GRID, "stroke-width": 1}));
+      svg.appendChild(text(M.l - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
+    });
+    var step = niceStep(n);
+    for (var k = 0; k <= n; k += step) { svg.appendChild(text(x(k), H - M.b + 18, String(k), {"text-anchor": "middle"})); }
+    svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, stroke: MUTED, "stroke-width": 1}));
+    svg.appendChild(text((M.l + W - M.r) / 2, H - 8, "cases solved correctly (of " + n + ")", {"text-anchor": "middle", fill: INK}));
+    svg.appendChild(text(14, (M.t + H - M.b) / 2, m.axis, {"text-anchor": "middle", fill: INK,
+                                                            transform: "rotate(-90 14 " + (M.t + H - M.b) / 2 + ")"}));
+    function path(pts) { return pts.map(function (p, j) { return (j ? "L" : "M") + x(j + 1).toFixed(1) + " " + y(p[0]).toFixed(1); }).join(""); }
+    curves.forEach(function (c) {
+      if (!c.pts.length) { return; }
+      svg.appendChild(sv("path", {d: path(c.pts), fill: "none", stroke: c.e.color, "stroke-width": 2, "stroke-linejoin": "round",
+                                  "stroke-dasharray": c.e.dash || "none"}));
+      var last = c.pts[c.pts.length - 1];
+      svg.appendChild(sv("circle", {cx: x(c.pts.length), cy: y(last[0]), r: 3.5, fill: c.e.color, stroke: "#ffffff", "stroke-width": 1.5}));
+    });
+    if (bestPts.length) {
+      svg.appendChild(sv("path", {d: path(bestPts), fill: "none", stroke: INK, "stroke-width": 2, "stroke-dasharray": "2 4",
+                                  "stroke-linecap": "round"}));
+    }
+    var cross = sv("line", {y1: M.t, y2: H - M.b, stroke: MUTED, "stroke-width": 1, visibility: "hidden"});
+    var dot = sv("circle", {r: 5, fill: INK, stroke: "#ffffff", "stroke-width": 2, visibility: "hidden"});
+    svg.appendChild(cross); svg.appendChild(dot);
+    var hit = sv("rect", {x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b, fill: "transparent"});
+    svg.appendChild(hit);
+    cactusBox.innerHTML = "";
+    cactusBox.appendChild(svg);
+    var tip = tooltip(cactusBox);
+    var bestCurve = {e: {label: "best of the engines shown", color: INK}, pts: bestPts, best: true};
+    var hover = null;
+    hit.style.cursor = "pointer";
+    hit.addEventListener("click", function () { if (hover) { openCase(hover.q, hover.i); } });
+    hit.addEventListener("pointermove", function (ev) {
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height;
+      var k = Math.max(1, Math.min(n, Math.round((sx - M.l) / (W - M.l - M.r) * n)));
+      var pick = null, dist = Infinity;
+      curves.concat([bestCurve]).forEach(function (c) {
+        if (c.pts.length >= k) { var d = Math.abs(y(c.pts[k - 1][0]) - sy); if (d < dist) { dist = d; pick = c; } }
+      });
+      if (!pick) { hover = null; tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); return; }
+      var p = pick.pts[k - 1];
+      hover = {q: p[1], i: pick.best ? p[2] : pick.i};
+      cross.setAttribute("x1", x(k)); cross.setAttribute("x2", x(k)); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x(k)); dot.setAttribute("cy", y(p[0])); dot.setAttribute("fill", pick.e.color); dot.setAttribute("visibility", "visible");
+      tip.show("<b>" + esc(pick.e.label) + "</b><br>" + k + (k === 1 ? "st" : k === 2 ? "nd" : k === 3 ? "rd" : "th") +
+               " fastest of its " + pick.pts.length + " correct cases<br>" + esc(p[1]) + (pick.best ? " (" + esc(ENG[p[2]].label) + ")" : "") +
+               ": " + m.fmt(p[0]) + "<br><i>click for the case</i>", (ev.clientX - cactusBox.getBoundingClientRect().left), (ev.clientY - cactusBox.getBoundingClientRect().top));
+    });
+    hit.addEventListener("pointerleave", function () { tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+    cactusNote.textContent = FEDS[S.fed] + ", " + D.forms[S.form] + ", " + n + " cases. Each curve sorts the " + m.lower +
+      " of the correct cases of an engine; dotted: the best of the engines shown for each case (with every engine and the execution time: the virtual best engine). Hover a curve for its cases.";
+
+    // summary table
+    var rows = curves.map(function (c) {
+      var count = {c: 0, w: 0, e: 0, t: 0}, ratios = [], total = 0, bestOn = 0;
+      sel.qs.forEach(function (q) {
+        var r = sel.by[q][c.i];
+        if (!r) { return; }
+        count[r[4]]++;
+        if (ok(r)) { total += val(r); ratios.push(val(r) / best[q][0]); if (val(r) === best[q][0]) { bestOn++; } }
+      });
+      return {e: c.e, count: count, total: total, ratio: median(ratios), bestOn: bestOn};
+    });
+    var t = el("table", {}, [el("thead", {}, [el("tr", {}, ["Engine", "correct", "W", "E", "T", m.label + " (correct cases)",
+      "median × best", "best on"].map(function (h, j) { return el("th", {scope: "col", "class": j ? "r" : "l", text: h}); }))])]);
+    var tb = el("tbody");
+    rows.forEach(function (r) {
+      tb.appendChild(el("tr", {}, [el("th", {scope: "row", "class": "l"}, [swatch(r.e, 16), " " + r.e.label]),
+        el("td", {"class": "r", text: r.count.c}), el("td", {"class": "r" + (r.count.w ? " o-w" : ""), text: r.count.w}),
+        el("td", {"class": "r" + (r.count.e ? " o-e" : ""), text: r.count.e}), el("td", {"class": "r" + (r.count.t ? " o-t" : ""), text: r.count.t}),
+        el("td", {"class": "r", text: r.count.c ? m.fmt(r.total) : "–"}),
+        el("td", {"class": "r", text: r.ratio === null ? "–" : r.ratio.toFixed(1)}), el("td", {"class": "r", text: r.bestOn})]));
+    });
+    var bestTotal = bestPts.reduce(function (s, p) { return s + p[0]; }, 0);
+    tb.appendChild(el("tr", {"class": "space"}, [el("th", {scope: "row", "class": "l", text: "best of the engines shown"}),
+      el("td", {"class": "r", text: bestPts.length}), el("td"), el("td"), el("td"), el("td", {"class": "r", text: bestPts.length ? m.fmt(bestTotal) : "–"}),
+      el("td", {"class": "r", text: "1.0"}), el("td")]));
+    t.appendChild(tb);
+    summaryBox.innerHTML = "";
+    summaryBox.appendChild(t);
+  }
+
+  function renderPair(sel) {
+    var m = METRICS[S.metric], A = ENG[S.a], B = ENG[S.b], W = Math.max(320, Math.min(520, pairBox.clientWidth - 16 || 520));
+    var H = W - 20, M = {l: 66, r: 16, t: 12, b: 54};
+    var pts = [], onlyA = 0, onlyB = 0, neither = 0, hi = m.floor * 10;
+    sel.qs.forEach(function (q) {
+      var ra = sel.by[q][S.a], rb = sel.by[q][S.b];
+      if (ok(ra) && ok(rb)) { pts.push([val(ra), val(rb), q]); hi = Math.max(hi, val(ra), val(rb)); }
+      else if (ok(ra)) { onlyA++; } else if (ok(rb)) { onlyB++; } else { neither++; }
+    });
+    hi *= 1.3;
+    var x = logScale(m.floor, hi, M.l, W - M.r), y = logScale(m.floor, hi, H - M.b, M.t);
+    var colorB = B.color === A.color ? INK : B.color;
+    var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Scatter plot: " + m.label + " of " + A.label + " against " + B.label});
+    decades(m.floor, hi).forEach(function (v) {
+      svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: GRID}));
+      svg.appendChild(sv("line", {y1: M.t, y2: H - M.b, x1: x(v), x2: x(v), stroke: GRID}));
+      svg.appendChild(text(M.l - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
+      svg.appendChild(text(x(v), H - M.b + 18, m.tick(v), {"text-anchor": "middle"}));
+    });
+    svg.appendChild(sv("line", {x1: x(m.floor), y1: y(m.floor), x2: x(hi), y2: y(hi), stroke: MUTED, "stroke-dasharray": "4 4"}));
+    svg.appendChild(text((M.l + W - M.r) / 2, H - 14, A.label + ": " + m.lower, {"text-anchor": "middle", fill: INK}));
+    svg.appendChild(text(14, (M.t + H - M.b) / 2, B.label + ": " + m.lower, {"text-anchor": "middle", fill: INK,
+                                                                                         transform: "rotate(-90 14 " + (M.t + H - M.b) / 2 + ")"}));
+    var aFaster = 0, bFaster = 0, equal = 0;
+    pts.forEach(function (p) {
+      var fill = p[0] < p[1] ? A.color : p[1] < p[0] ? colorB : MUTED;
+      if (p[0] < p[1]) { aFaster++; } else if (p[1] < p[0]) { bFaster++; } else { equal++; }
+      svg.appendChild(sv("circle", {cx: x(p[0]).toFixed(1), cy: y(p[1]).toFixed(1), r: 4, fill: fill, stroke: "#ffffff", "stroke-width": 1.5}));
+    });
+    pairBox.innerHTML = "";
+    pairBox.appendChild(svg);
+    var tip = tooltip(pairBox);
+    svg.addEventListener("pointermove", function (ev) {
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height;
+      var pick = null, dist = 14;
+      pts.forEach(function (p) { var d = Math.hypot(x(p[0]) - sx, y(p[1]) - sy); if (d < dist) { dist = d; pick = p; } });
+      if (!pick) { tip.hide(); return; }
+      var box = pairBox.getBoundingClientRect();
+      tip.show("<b>" + esc(pick[2]) + "</b><br>" + esc(A.label) + ": " + m.fmt(pick[0]) + "<br>" + esc(B.label) + ": " + m.fmt(pick[1]) +
+               "<br>ratio " + (pick[1] / pick[0]).toFixed(2) + "<br><i>click for the case</i>", ev.clientX - box.left, ev.clientY - box.top);
+    });
+    svg.addEventListener("pointerleave", function () { tip.hide(); });
+    svg.style.cursor = "pointer";
+    svg.addEventListener("click", function (ev) {
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height;
+      var pick = null, dist = 14;
+      pts.forEach(function (p) { var d = Math.hypot(x(p[0]) - sx, y(p[1]) - sy); if (d < dist) { dist = d; pick = p; } });
+      if (pick) { openCase(pick[2], S.a); }
+    });
+    pairNote.innerHTML = "";
+    pairNote.appendChild(el("span", {}, [swatch({color: A.color}, 14), " " + A.label + " better: " + aFaster + "; ",
+      swatch({color: colorB}, 14), " " + B.label + " better: " + bFaster + "; equal: " + equal +
+      ". Cases that only " + A.label + " answers correctly: " + onlyA + "; only " + B.label + ": " + onlyB + "; neither: " + neither +
+      ". Dashed: equal measures; below it, " + B.label + " needs less."]));
+  }
+
+  function template(q) { return q.replace(/[a-j]$/, ""); }
+  function hasInstances(sel) { return sel.qs.some(function (q) { return /\d[a-j]$/.test(q); }); }
+  function failNote(f) { return ["w", "e", "t"].filter(function (o) { return f[o]; }).map(function (o) { return f[o] + LETTER[o]; }).join(" "); }
+  function dominant(f) {
+    var best = null;
+    ["w", "e", "t"].forEach(function (o) { if (f[o] && (best === null || f[o] > f[best])) { best = o; } });
+    return best;
+  }
+  // The rows of view 3: one per case, or per template (the median of the measure over its correct instances)
+  function caseItems(sel, shown) {
+    var grouped = S.group === "template" && hasInstances(sel), byKey = {}, list = [];
+    sel.qs.forEach(function (q) {
+      var k = grouped ? template(q) : q;
+      if (!byKey[k]) { byKey[k] = {label: k, cases: []}; list.push(byKey[k]); }
+      byKey[k].cases.push(q);
+    });
+    list = list.filter(function (it) {
+      return !S.filter || it.label.toLowerCase().indexOf(S.filter) >= 0 ||
+        it.cases.some(function (q) { return q.toLowerCase().indexOf(S.filter) >= 0; });
+    });
+    list.forEach(function (it) {
+      var vs = [];
+      it.cells = {};
+      shown.forEach(function (i) {
+        var vals = [], fails = {}, n = 0, single = null;
+        it.cases.forEach(function (q) {
+          var r = sel.by[q][i];
+          if (!r) { return; }
+          n++; single = r;
+          if (ok(r)) { vals.push(val(r)); } else { fails[r[4]] = (fails[r[4]] || 0) + 1; }
+        });
+        var c = {value: median(vals), n: n, correct: vals.length, fails: fails, row: it.cases.length === 1 ? single : null};
+        it.cells[i] = c;
+        if (c.value !== null) { vs.push(c.value); }
+      });
+      it.best = vs.length ? Math.min.apply(null, vs) : null;
+      it.spread = vs.length > 1 ? Math.max.apply(null, vs) / Math.min.apply(null, vs) : 0;
+    });
+    if (S.sort === "best") { list.sort(function (a, b) { return (a.best === null) - (b.best === null) || a.best - b.best; }); }
+    if (S.sort === "spread") { list.sort(function (a, b) { return b.spread - a.spread; }); }
+    return {list: list, grouped: grouped};
+  }
+  function cellTitle(it, i, c, grouped) {
+    var m = METRICS[S.metric];
+    if (!grouped && c.row) {
+      var r = c.row;
+      return ENG[i].label + ", " + it.label + " (" + D.forms[S.form] + "): " + OUTCOME[r[4]] +
+        (r[13] >= 0 ? ", " + fmtCount(r[13]) + " answers" : "") + "; execution " + fmtTime(r[5]) + ", process " + fmtTime(r[6]) +
+        ", " + fmtCount(r[7]) + " calls, " + fmtBytes(r[8]) + " received" +
+        (runsOf(r) ? "; the " + runsOf(r).length + " runs (" + METRICS[S.metric].lower + "): " + runsText(r) : "") +
+        (ok(r) ? "" : "\n" + why(r));
+    }
+    return ENG[i].label + ", " + it.label + " (" + D.forms[S.form] + "): " + c.correct + " of " + c.n + " instances correct" +
+      (c.value !== null ? "; median " + m.lower + " " + m.fmt(c.value) : "") + (failNote(c.fails) ? "; failed: " + failNote(c.fails) : "") +
+      ". Click for its instances.";
+  }
+  function drill(label) {
+    S.group = "instance"; S.filter = label.toLowerCase(); filter.value = label;
+    render();
+    document.getElementById("cases").scrollIntoView();
+  }
+  function openItem(it, i, grouped) { if (grouped) { drill(it.label); } else { openCase(it.cases[0], i); } }
+
+  function renderCases(sel) {
+    var shown = ENG.map(function (e, i) { return i; }).filter(function (i) { return S.on[i]; });
+    var res = caseItems(sel, shown), m = METRICS[S.metric];
+    groupSeg.node.hidden = !hasInstances(sel);
+    var per = res.grouped ? " (per template: the median over its correct instances; failed instances counted, e.g. 2T)" : "";
+    if (S.view === "bars") {
+      casesBox.hidden = true; barsBox.hidden = false; barsLegend.hidden = false;
+      renderBarsLegend(shown, res.grouped);
+      var hatched = shown.filter(function (i) { return ENG[i].dash; }).map(function (i) { return ENG[i].label; });
+      casesLegend.textContent = "One bar per engine shown, in the order of the chips, on a logarithmic scale: the " + m.lower +
+        " of each correct case" + per + ". Black tick: the best bar of the case; W wrong answers, E error, T timeout (120 s)" +
+        (hatched.length ? "; hatched: " + hatched.join(", ") : "") + ". Hover a bar for its measures; click a bar or a " + (res.grouped ? "template" : "query") + " name (blue, underlined) for " +
+        (res.grouped ? "its instances." : "the details and the query.");
+      renderBars(res, shown);
+    } else {
+      barsBox.hidden = true; barsLegend.hidden = true; casesBox.hidden = false;
+      casesLegend.textContent = "The " + m.lower + " of each correct case" + per + "; bold: the best of the row among the engines shown; " +
+        "W wrong answers, E error, T timeout (120 s). Hover a cell for its measures and why it failed; click a query or a cell for the details and the query" +
+        (res.grouped ? " (for a template, its instances)." : ".");
+      renderTable(res, shown);
+    }
+  }
+
+  function renderTable(res, shown) {
+    var m = METRICS[S.metric];
+    var head = el("tr", {}, [el("th", {scope: "col", "class": "l sticky", text: res.grouped ? "Template" : "Query"})]);
+    shown.forEach(function (i) { head.appendChild(el("th", {scope: "col", "class": "r"}, [swatch(ENG[i], 16), el("br"), ENG[i].label])); });
+    var t = el("table", {}, [el("thead", {}, [head])]), tb = el("tbody");
+    res.list.forEach(function (it) {
+      var open = el("button", {type: "button", "class": "linkish", text: it.label + (res.grouped ? " (" + it.cases.length + ")" : ""),
+                               title: res.grouped ? "The instances of " + it.label : "Details and query of " + it.label});
+      open.addEventListener("click", function () { openItem(it, -1, res.grouped); });
+      var tr = el("tr", {}, [el("th", {scope: "row", "class": "l sticky"}, [open])]);
+      shown.forEach(function (i) {
+        var c = it.cells[i];
+        if (!c.n) { tr.appendChild(el("td", {"class": "r muted", text: "–"})); return; }
+        var note = failNote(c.fails), cls, txt;
+        if (c.value !== null) { txt = m.fmt(c.value) + (note ? " (" + note + ")" : ""); cls = c.value === it.best ? " best" : ""; }
+        else { txt = res.grouped ? note : LETTER[dominant(c.fails)]; cls = " o-" + dominant(c.fails); }
+        var td = el("td", {"class": "r" + cls, text: txt});
+        td.title = cellTitle(it, i, c, res.grouped);
+        td.addEventListener("click", function () { openItem(it, i, res.grouped); });
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    casesBox.innerHTML = "";
+    casesBox.appendChild(t);
+  }
+
+  // The legend of the bars: the fill of each engine shown, the best bar, and the failures
+  function barSwatch(i) {
+    var s = sv("svg", {width: 14, height: 12, "aria-hidden": "true"});
+    if (ENG[i].dash) {
+      var pat = sv("pattern", {id: "legend-hatch-" + i, width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"});
+      pat.appendChild(sv("rect", {width: 4, height: 4, fill: "#ffffff"}));
+      pat.appendChild(sv("rect", {width: 4, height: 4, fill: ENG[i].color, "fill-opacity": 0.3}));
+      pat.appendChild(sv("line", {x1: 1, y1: 0, x2: 1, y2: 4, stroke: ENG[i].color, "stroke-width": 2}));
+      var defs = sv("defs"); defs.appendChild(pat); s.appendChild(defs);
+    }
+    s.appendChild(sv("rect", {x: 1, y: 1, width: 12, height: 10, rx: 1.5, fill: ENG[i].dash ? "url(#legend-hatch-" + i + ")" : ENG[i].color}));
+    return s;
+  }
+  function renderBarsLegend(shown, grouped) {
+    barsLegend.innerHTML = "";
+    shown.forEach(function (i) { barsLegend.appendChild(el("span", {}, [barSwatch(i), ENG[i].label])); });
+    var tick = sv("svg", {width: 14, height: 12, "aria-hidden": "true"});
+    tick.appendChild(sv("rect", {x: 3, y: 4, width: 8, height: 8, fill: "#8b8b86"}));
+    tick.appendChild(sv("line", {x1: 2, x2: 12, y1: 2.5, y2: 2.5, stroke: "currentColor", "stroke-width": 1.5}));
+    barsLegend.appendChild(el("span", {"class": "sep"}, [tick, "best bar of the case"]));
+    if (REPS[S.fed] > 1 && !grouped) {
+      var wh = sv("svg", {width: 14, height: 12, "aria-hidden": "true"});
+      [["7", "1", "7", "11"], ["4", "1", "10", "1"], ["4", "11", "10", "11"]].forEach(function (l) {
+        wh.appendChild(sv("line", {x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: "currentColor", "stroke-width": 1.2}));
+      });
+      barsLegend.appendChild(el("span", {}, [wh, "smallest to largest of the " + REPS[S.fed] + " runs (bar: median run)"]));
+    }
+    [["w", "wrong answers"], ["e", "error"], ["t", "timeout"]].forEach(function (o) {
+      barsLegend.appendChild(el("span", {}, [el("span", {"class": "fail", style: "background:" + TINT[o[0]], text: LETTER[o[0]]}), o[1]]));
+    });
+  }
+
+  function renderBars(res, shown) {
+    // vertical bars: one group per case (or template), one bar per engine shown; wider than its box, it scrolls
+    var m = METRICS[S.metric], avail = Math.max(340, Math.min(900, barsBox.clientWidth - 16 || 900));
+    var M = {l: 62, r: 12, t: 14, b: 0}, n = Math.max(1, res.list.length), k0 = shown.length;
+    var bw = Math.max(7, Math.min(14, Math.floor(((avail - M.l - M.r) / n - 8) / Math.max(1, k0))));
+    var groupW = k0 * bw + 8, W = Math.max(avail, M.l + n * groupW + M.r);
+    var rotate = groupW < 44 || res.list.some(function (it) { return it.label.length > 5; });
+    M.b = rotate ? 64 : 40;
+    var H = 380, hi = m.floor * 10;
+    res.list.forEach(function (it) { shown.forEach(function (i) { if (it.cells[i].value !== null) { hi = Math.max(hi, it.cells[i].value); } }); });
+    hi *= 1.3;
+    // the axis starts half a decade below the resolution, so that a value at the resolution (1 call) still has a bar
+    var y = logScale(m.floor / 3, hi, H - M.b, M.t), base = H - M.b;
+    var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
+                         "aria-label": "Bar chart: " + m.label + " of every case and engine, " + FEDS[S.fed] + ", " + D.forms[S.form]});
+    if (W > avail) { svg.style.width = W + "px"; svg.style.maxWidth = "none"; }
+    var defs = sv("defs");
+    shown.forEach(function (i) {
+      if (!ENG[i].dash) { return; }
+      var pat = sv("pattern", {id: "hatch-" + i, width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"});
+      pat.appendChild(sv("rect", {width: 4, height: 4, fill: ENG[i].color, "fill-opacity": 0.3}));
+      pat.appendChild(sv("line", {x1: 1, y1: 0, x2: 1, y2: 4, stroke: ENG[i].color, "stroke-width": 2}));
+      defs.appendChild(pat);
+    });
+    svg.appendChild(defs);
+    res.list.forEach(function (it, k) {
+      if (k % 2) { svg.appendChild(sv("rect", {x: M.l + k * groupW, y: M.t, width: groupW, height: base - M.t, fill: "#f6f6f3"})); }
+    });
+    decades(m.floor, hi).forEach(function (v) {
+      svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: GRID}));
+      svg.appendChild(text(M.l - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
+    });
+    svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: base, y2: base, stroke: MUTED}));
+    svg.appendChild(text(14, (M.t + base) / 2, m.axis, {"text-anchor": "middle", fill: INK, transform: "rotate(-90 14 " + (M.t + base) / 2 + ")"}));
+    res.list.forEach(function (it, k) {
+      var x0 = M.l + k * groupW + 4, cx = M.l + k * groupW + groupW / 2;
+      // the name of the case is a link: its details and query (a template: its instances)
+      var what = res.grouped ? "The instances of " + it.label : "Details and query of " + it.label;
+      var label = text(cx, base + 14, it.label + (res.grouped ? " (" + it.cases.length + ")" : ""),
+                       rotate ? {"text-anchor": "end", transform: "rotate(-55 " + cx + " " + (base + 10) + ")"} : {"text-anchor": "middle"});
+      label.setAttribute("class", "case-link");
+      label.setAttribute("tabindex", "0");
+      label.setAttribute("role", "link");
+      label.setAttribute("aria-label", what);
+      var hint = sv("title"); hint.textContent = what; label.appendChild(hint);
+      label.addEventListener("click", function () { openItem(it, -1, res.grouped); });
+      label.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openItem(it, -1, res.grouped); } });
+      svg.appendChild(label);
+      shown.forEach(function (i, j) {
+        var c = it.cells[i], x = x0 + j * bw;
+        if (!c.n) { return; }
+        if (c.value !== null) {
+          var top = y(c.value);
+          svg.appendChild(sv("rect", {x: x + 0.5, y: top, width: bw - 1, height: Math.max(1, base - top), rx: 1.5,
+                                      fill: ENG[i].dash ? "url(#hatch-" + i + ")" : ENG[i].color}));
+          if (c.value === it.best) { svg.appendChild(sv("line", {x1: x - 0.5, x2: x + bw + 0.5, y1: top - 1.5, y2: top - 1.5, stroke: INK, "stroke-width": 1.5})); }
+          var rg = !res.grouped && c.row ? runRange(c.row) : null;
+          if (rg && y(rg[0]) - y(rg[1]) >= 2) {  // the spread of the repetitions
+            var mid = x + bw / 2, cap = Math.max(2, bw / 3);
+            svg.appendChild(sv("line", {x1: mid, x2: mid, y1: y(rg[0]), y2: y(rg[1]), stroke: INK, "stroke-width": 1}));
+            svg.appendChild(sv("line", {x1: mid - cap, x2: mid + cap, y1: y(rg[1]), y2: y(rg[1]), stroke: INK, "stroke-width": 1}));
+            svg.appendChild(sv("line", {x1: mid - cap, x2: mid + cap, y1: y(rg[0]), y2: y(rg[0]), stroke: INK, "stroke-width": 1}));
+          }
+        } else {  // no correct case: a tinted box with the failure at the base
+          var o = dominant(c.fails);
+          svg.appendChild(sv("rect", {x: x + 0.5, y: base - 10, width: bw - 1, height: 10, rx: 1, fill: TINT[o]}));
+          svg.appendChild(text(x + bw / 2, base - 2.5, LETTER[o], {"font-size": 7, "font-weight": 600, fill: INK, "text-anchor": "middle"}));
+        }
+      });
+    });
+    barsBox.innerHTML = "";
+    barsBox.appendChild(svg);
+    var tip = tooltip(barsBox);
+    function at(ev) {
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+      var k = Math.floor((sx - M.l) / groupW), j = Math.floor((sx - M.l - k * groupW - 4) / bw);
+      if (k < 0 || k >= res.list.length || j < 0 || j >= shown.length) { return null; }
+      return {it: res.list[k], i: shown[j]};
+    }
+    svg.addEventListener("pointermove", function (ev) {
+      var a = at(ev);
+      if (!a || !a.it.cells[a.i].n) { tip.hide(); return; }
+      var box = barsBox.getBoundingClientRect();
+      tip.show(esc(cellTitle(a.it, a.i, a.it.cells[a.i], res.grouped)).replace(/\n/g, "<br>"),
+               ev.clientX - box.left + barsBox.scrollLeft, ev.clientY - box.top);
+    });
+    svg.addEventListener("pointerleave", function () { tip.hide(); });
+    svg.addEventListener("click", function (ev) { var a = at(ev); if (a && a.it.cells[a.i].n) { openItem(a.it, a.i, res.grouped); } });
+    svg.style.cursor = "pointer";
+  }
+
+  render();
+  var resized = null, lastWidth = root.clientWidth;
+  window.addEventListener("resize", function () {
+    clearTimeout(resized);
+    resized = setTimeout(function () {
+      if (root.clientWidth !== lastWidth) { lastWidth = root.clientWidth; var sel = selection(); renderCactus(sel); renderPair(sel); renderCases(sel); }
+    }, 150);
+  });
+}());

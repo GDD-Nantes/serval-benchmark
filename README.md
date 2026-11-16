@@ -21,6 +21,11 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
 - **Measures:** outcome of every run (correct, wrong answers, error, timeout), execution time (from the engine's first
   request to its last answer, without start-up and exit), and every request the engine sends, with its full text, from
   the proxy's trace.
+- **Results** (`results/README.md`): the results of the paper, and an [interactive explorer](docs/index.html) of them
+  (`docs/`; built by `scripts/explore.py`, which the summary step also runs on your own results): cactus plots for any
+  federation, formulation, measure, and set of engines, two engines compared case by case, and every case as a table or as bars; a click on a
+  case shows every engine on it with its answers, the reference answers, why the failed runs failed, and the query. Open `docs/index.html` in a browser (no
+  server needed).
 
 ## Requirements
 
@@ -62,8 +67,8 @@ triples), FedShop200's files with their own graphs `http://www.vendorN.fr/`, `ht
 
 **4. LargeRDFBench.** Start its endpoint (QLever and the SERVAL proxy; the start reads the index once and checks that
 the endpoint adds no delay and refuses no call), then compute the reference answers and run every engine on every case
-in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `exec-times.csv`) and its trace analysed
-(`trace-runs.csv`). Stop the endpoint at the end.
+in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `exec-times.csv`, and in `failures.csv`
+why each failed run failed) and its trace analysed (`trace-runs.csv`). Stop the endpoint at the end.
 
     python3 scripts/endpoint.py start largerdfbench
     snakemake -c1 largerdfbench
@@ -75,7 +80,8 @@ in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `e
     snakemake -c1 fedshop200
     python3 scripts/endpoint.py stop fedshop200
 
-**6. Summary.** Outcome tables, the cactus plot and the trace metrics of both federations, in `output/summary/`:
+**6. Summary.** Outcome tables, the cactus plot, the trace metrics, and the interactive explorer
+(`output/summary/explore/index.html`) of both federations, in `output/summary/`:
 
     snakemake -c1 summary
 
@@ -164,10 +170,12 @@ QLever, as public endpoints bound their concurrency, and records every request i
 |---|---|
 | `config/config.yaml` | federations, workloads, engines, repetitions, timeout, cores, ports (`config/README.md`) |
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
+| `results/` | the results of the paper: outcomes, times, calls, data, and failures of every run, per federation and repetition (`results/README.md`) |
+| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs`) |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists |
 | `engines/` | the engine image (`Dockerfile`, `build.py`), the HeFQUIN patch, `Rdf4jRun`, the Virtuoso client's configuration |
-| `scripts/` | every step in Python: indexes, endpoint, clients, working directories, reference answers, runs, evaluation, execution times, traces, summary, and the generation of the queries (`scripts/README.md`) |
+| `scripts/` | every step in Python: indexes, endpoint, clients, working directories, reference answers, runs, evaluation, failures, execution times, traces, summary, the explorer, and the generation of the queries (`scripts/README.md`) |
 
 ## Citing
 

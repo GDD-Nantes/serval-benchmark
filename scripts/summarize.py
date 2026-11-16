@@ -3,7 +3,10 @@
 
   cases.csv     one row per federation, workload, query and engine: the median run of the repetitions (a failed run
                 counting as infinitely slow; when most runs fail, the most frequent failure), with the outcomes of all
-                runs; time is the execution time (exec-times.csv: from the engine's first request to its last answer)
+                runs and the repetition of the median run (rep); answers is the number of answers it returned; time is the
+                execution time (exec-times.csv: from the
+                engine's first request to its last answer), process the time of the engine's process (results.csv)
+  explore/      the interactive explorer of these cases (scripts/explore.py)
   outcomes.md   per federation and workload: correct cases, wrong answers (W), errors (E) and timeouts (T) of each
                 engine, the median and total execution time of its correct cases, and the virtual best engine (the
                 fastest correct engine of each case)
@@ -55,7 +58,9 @@ def combine(repetitions):
             same = sorted((r for r in rs if r["outcome"] == failure), key=lambda r: int(r["requests"] or 0))
             chosen = same[(len(same) - 1) // 2]
         out.append({"query": q, "form": f, "engine": e, "outcome": chosen["outcome"], "time": chosen["time"],
-                    "requests": chosen["requests"], "mb": chosen["mb"], "outcomes": " ".join(r["outcome"] for r in rs)})
+                    "process": float(chosen["seconds"]), "answers": chosen["answers"], "requests": chosen["requests"],
+                    "mb": chosen["mb"],
+                    "outcomes": " ".join(r["outcome"] for r in rs), "rep": rs.index(chosen) + 1})
     return out
 
 
@@ -92,7 +97,7 @@ def main():
                       f"| {sum(vbe):.0f} |", ""]
     with open(out / "cases.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["federation", "workload", "query", "form", "engine", "outcome", "time",
-                                           "requests", "mb", "outcomes"])
+                                           "process", "answers", "requests", "mb", "outcomes", "rep"])
         w.writeheader()
         w.writerows(cases)
     (out / "outcomes.md").write_text("\n".join(lines) + "\n")

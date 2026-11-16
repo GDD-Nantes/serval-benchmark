@@ -19,8 +19,10 @@ with `-h` or without arguments.
 | 4, 5 | `run_engines.py WORKDIR FED ENGINE…` | `run` | the runs: one engine at a time, each case once, each client engine in a fresh container, after the endpoint is idle (restarted once if it stays busy), with a timeout | `output/FED/rN/runs/` (`runs.csv`, answers, standard error) |
 | 4, 5 | `evaluate.py` | `evaluate` | the outcome of every run (correct, wrong, error, timeout) against the reference answers, and its requests and bytes from the proxy log | `output/FED/rN/REPORT.md`, `results.csv` |
 | 4, 5 | `exec_times.py LOGDIR WORKDIR…` | `evaluate` | the execution time of every run, from the engine's first request to its last answer (without start-up and exit) | `output/FED/rN/exec-times.csv` |
+| 4, 5 | `failures.py WORKDIR…` | `evaluate` | why each failed run failed: the engine's message (from its standard error, without runtime noise and local paths) and, for wrong answers, how they differ from the reference answers (with the functions of `evaluate.py`) | `output/FED/rN/failures.csv` |
 | 4, 5 | `trace_metrics.py runs\|summary` | `traces` | per run, from the proxy's trace: data requests, probes, repeated requests, the endpoint's work, waits for the proxy's cap, bytes per answer | `output/FED/rN/trace-runs.csv` |
 | 6 | `summarize.py` | `summary` | the median run of the repetitions of each case, outcome tables, the cactus plot, the trace metrics of both federations | `output/summary/` |
+| 6 | `explore.py [--output DIR] [--to DIR] [--exclude ENGINE]` | `summary` | the interactive explorer of the results (with `explore.js`, `explore.css`): every case of every engine, its failures and its query; `--output results --to docs` builds that of the paper | `output/summary/explore/` |
 
 ## Queries
 
