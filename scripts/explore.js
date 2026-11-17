@@ -214,10 +214,13 @@
   pairControls.appendChild(el("label", {}, ["Horizontal: ", selA.node])); pairControls.appendChild(document.createTextNode(" "));
   pairControls.appendChild(el("label", {}, ["vertical: ", selB.node]));
   root.appendChild(pairControls);
-  var pairBox = el("div", {"class": "chart pair"});
-  root.appendChild(pairBox);
+  // how to read it, and its legend, above the chart
   var pairNote = el("p", {"class": "legend"});
   root.appendChild(pairNote);
+  var pairLegend = el("div", {"class": "bar-legend"});
+  root.appendChild(pairLegend);
+  var pairBox = el("div", {"class": "chart pair"});
+  root.appendChild(pairBox);
 
   // View 3: every case, as a table or as bars; FedShop200 per template (median of its instances) or per instance
   root.appendChild(el("h2", {id: "cases", text: "Every case"}));
@@ -469,59 +472,122 @@
   }
 
   function renderPair(sel) {
+    // one point per case answered correctly by both engines: the measure of A (horizontal) against that of B
+    // (vertical); a case that only one of them answers correctly is drawn on the strip "fails" of the other
     var m = METRICS[S.metric], A = ENG[S.a], B = ENG[S.b], W = Math.max(320, Math.min(520, pairBox.clientWidth - 16 || 520));
-    var H = W - 20, M = {l: 66, r: 16, t: 12, b: 54};
-    var pts = [], onlyA = 0, onlyB = 0, neither = 0, hi = m.floor * 10;
+    var H = W - 10, M = {l: 66, r: 10, t: 10, b: 54}, BAND = 18, GAP = 10;
+    var better = {time: "faster", wall: "faster", calls: "fewer calls", data: "less data"}[S.metric] || "better";
+    var verb = {time: "is faster", wall: "is faster", calls: "needs fewer calls", data: "receives less data"}[S.metric] || "is better";
+    var pts = [], onlyA = [], onlyB = [], neither = 0, hi = m.floor * 10;
     sel.qs.forEach(function (q) {
       var ra = sel.by[q][S.a], rb = sel.by[q][S.b];
-      if (ok(ra) && ok(rb)) { pts.push([val(ra), val(rb), q]); hi = Math.max(hi, val(ra), val(rb)); }
-      else if (ok(ra)) { onlyA++; } else if (ok(rb)) { onlyB++; } else { neither++; }
+      if (ok(ra) && ok(rb)) { pts.push({a: val(ra), b: val(rb), q: q}); hi = Math.max(hi, val(ra), val(rb)); }
+      else if (ok(ra)) { onlyA.push({a: val(ra), q: q, other: rb}); hi = Math.max(hi, val(ra)); }
+      else if (ok(rb)) { onlyB.push({b: val(rb), q: q, other: ra}); hi = Math.max(hi, val(rb)); }
+      else { neither++; }
     });
     hi *= 1.3;
-    var x = logScale(m.floor, hi, M.l, W - M.r), y = logScale(m.floor, hi, H - M.b, M.t);
+    var x0 = M.l, x1 = W - M.r - BAND - GAP, y0 = H - M.b, y1 = M.t + BAND + GAP;  // the plot; the strips beyond it
+    var x = logScale(m.floor, hi, x0, x1), y = logScale(m.floor, hi, y0, y1);
+    var xFail = W - M.r - BAND / 2, yFail = M.t + BAND / 2, STRIP = "#efeee9";
     var colorB = B.color === A.color ? INK : B.color;
     var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Scatter plot: " + m.label + " of " + A.label + " against " + B.label});
+    svg.appendChild(sv("rect", {x: x0, y: M.t, width: x1 - x0, height: BAND, fill: STRIP}));
+    svg.appendChild(sv("rect", {x: W - M.r - BAND, y: y1, width: BAND, height: y0 - y1, fill: STRIP}));
+    svg.appendChild(text(x0 - 8, yFail + 4, "fails", {"text-anchor": "end"}));
+    svg.appendChild(text(xFail, y0 + 18, "fails", {"text-anchor": "middle"}));
     decades(m.floor, hi).forEach(function (v) {
-      svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: GRID}));
-      svg.appendChild(sv("line", {y1: M.t, y2: H - M.b, x1: x(v), x2: x(v), stroke: GRID}));
-      svg.appendChild(text(M.l - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
-      svg.appendChild(text(x(v), H - M.b + 18, m.tick(v), {"text-anchor": "middle"}));
+      svg.appendChild(sv("line", {x1: x0, x2: x1, y1: y(v), y2: y(v), stroke: GRID}));
+      svg.appendChild(sv("line", {y1: y1, y2: y0, x1: x(v), x2: x(v), stroke: GRID}));
+      svg.appendChild(text(x0 - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
+      svg.appendChild(text(x(v), y0 + 18, m.tick(v), {"text-anchor": "middle"}));
     });
-    svg.appendChild(sv("line", {x1: x(m.floor), y1: y(m.floor), x2: x(hi), y2: y(hi), stroke: MUTED, "stroke-dasharray": "4 4"}));
-    svg.appendChild(text((M.l + W - M.r) / 2, H - 14, A.label + ": " + m.lower, {"text-anchor": "middle", fill: INK}));
-    svg.appendChild(text(14, (M.t + H - M.b) / 2, B.label + ": " + m.lower, {"text-anchor": "middle", fill: INK,
-                                                                                         transform: "rotate(-90 14 " + (M.t + H - M.b) / 2 + ")"}));
-    var aFaster = 0, bFaster = 0, equal = 0;
+    // the diagonal (equal measures) and the lines of a factor of 10
+    svg.appendChild(sv("line", {x1: x(m.floor), y1: y(m.floor), x2: x(hi), y2: y(hi), stroke: MUTED, "stroke-dasharray": "5 4"}));
+    if (hi / m.floor > 100) {
+      svg.appendChild(sv("line", {x1: x(m.floor), y1: y(m.floor * 10), x2: x(hi / 10), y2: y(hi), stroke: "#a8a6a0", "stroke-dasharray": "1 4"}));
+      svg.appendChild(sv("line", {x1: x(m.floor * 10), y1: y(m.floor), x2: x(hi), y2: y(hi / 10), stroke: "#a8a6a0", "stroke-dasharray": "1 4"}));
+      svg.appendChild(text(x(hi / 10) - 4, y(hi) + 12, "10×", {"text-anchor": "end", "font-size": 11}));
+      svg.appendChild(text(x(hi) - 2, y(hi / 10) + 14, "10×", {"text-anchor": "end", "font-size": 11}));
+    }
+    svg.appendChild(text((x0 + x1) / 2, H - 14, A.label + ": " + m.lower, {"text-anchor": "middle", fill: INK}));
+    svg.appendChild(text(14, (y1 + y0) / 2, B.label + ": " + m.lower, {"text-anchor": "middle", fill: INK,
+                                                                          transform: "rotate(-90 14 " + (y1 + y0) / 2 + ")"}));
+    var aBetter = 0, bBetter = 0, equal = 0, marks = [];
+    function dot(cx, cy, fill, item) {
+      svg.appendChild(sv("circle", {cx: cx.toFixed(1), cy: cy.toFixed(1), r: 3.5, fill: fill, "fill-opacity": 0.85,
+                                    stroke: "#ffffff", "stroke-width": 1}));
+      marks.push({x: cx, y: cy, item: item});
+    }
     pts.forEach(function (p) {
-      var fill = p[0] < p[1] ? A.color : p[1] < p[0] ? colorB : MUTED;
-      if (p[0] < p[1]) { aFaster++; } else if (p[1] < p[0]) { bFaster++; } else { equal++; }
-      svg.appendChild(sv("circle", {cx: x(p[0]).toFixed(1), cy: y(p[1]).toFixed(1), r: 4, fill: fill, stroke: "#ffffff", "stroke-width": 1.5}));
+      if (p.a < p.b) { aBetter++; } else if (p.b < p.a) { bBetter++; } else { equal++; }
+      dot(x(p.a), y(p.b), p.a < p.b ? A.color : p.b < p.a ? colorB : MUTED, p);
     });
+    onlyA.forEach(function (p) { dot(x(p.a), yFail, A.color, p); });
+    onlyB.forEach(function (p) { dot(xFail, y(p.b), colorB, p); });
+    // the two halves, named in their corners, at the height that covers the fewest points (drawn last, with a halo)
+    function place(xa, xb, ys) {
+      var best = ys[0], least = Infinity;
+      ys.forEach(function (yy) {
+        var n = marks.filter(function (k) { return k.x > xa - 6 && k.x < xb + 6 && Math.abs(k.y - (yy - 4)) < 11; }).length;
+        if (n < least) { least = n; best = yy; }
+      });
+      return best;
+    }
+    var la = A.label + " " + better, lb = B.label + " " + better, cw = 6.6;
+    var ya = place(x0 + 6, x0 + 20 + la.length * cw, [16, 36, 56, 76].map(function (d) { return y1 + d; }));
+    var yb = place(x1 - 20 - lb.length * cw, x1 - 6, [8, 28, 48, 68].map(function (d) { return y0 - d; }));
+    var halo = {stroke: "#ffffff", "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"};
+    svg.appendChild(sv("circle", {cx: x0 + 12, cy: ya - 4, r: 4, fill: A.color}));
+    svg.appendChild(text(x0 + 20, ya, la, Object.assign({fill: INK}, halo)));
+    svg.appendChild(sv("circle", {cx: x1 - 12, cy: yb - 4, r: 4, fill: colorB}));
+    svg.appendChild(text(x1 - 20, yb, lb, Object.assign({fill: INK, "text-anchor": "end"}, halo)));
     pairBox.innerHTML = "";
     pairBox.appendChild(svg);
     var tip = tooltip(pairBox);
-    svg.addEventListener("pointermove", function (ev) {
+    function factor(p) {
+      if (p.a === p.b) { return "equal"; }
+      var f = Math.max(p.a, p.b) / Math.min(p.a, p.b);
+      return (p.a < p.b ? A.label : B.label) + ": " + (f < 10 ? f.toFixed(1) : Math.round(f)) + " times " + better;
+    }
+    function describe(p) {
+      var head = "<b>" + esc(p.q) + "</b><br>";
+      if ("a" in p && "b" in p) {
+        return head + esc(A.label) + ": " + m.fmt(p.a) + "<br>" + esc(B.label) + ": " + m.fmt(p.b) + "<br>" + esc(factor(p));
+      }
+      var good = "a" in p ? A : B, bad = "a" in p ? B : A, v = "a" in p ? p.a : p.b;
+      return head + esc(good.label) + ": " + m.fmt(v) + "<br>" + esc(bad.label) + ": " + esc(OUTCOME[p.other[4]]) +
+        (why(p.other) ? " (" + esc(why(p.other).slice(0, 120)) + ")" : "");
+    }
+    function pick(ev) {
       var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height;
-      var pick = null, dist = 14;
-      pts.forEach(function (p) { var d = Math.hypot(x(p[0]) - sx, y(p[1]) - sy); if (d < dist) { dist = d; pick = p; } });
-      if (!pick) { tip.hide(); return; }
+      var best = null, dist = 12;
+      marks.forEach(function (k) { var d = Math.hypot(k.x - sx, k.y - sy); if (d < dist) { dist = d; best = k.item; } });
+      return best;
+    }
+    svg.addEventListener("pointermove", function (ev) {
+      var p = pick(ev);
+      if (!p) { tip.hide(); return; }
       var box = pairBox.getBoundingClientRect();
-      tip.show("<b>" + esc(pick[2]) + "</b><br>" + esc(A.label) + ": " + m.fmt(pick[0]) + "<br>" + esc(B.label) + ": " + m.fmt(pick[1]) +
-               "<br>ratio " + (pick[1] / pick[0]).toFixed(2) + "<br><i>click for the case</i>", ev.clientX - box.left, ev.clientY - box.top);
+      tip.show(describe(p) + "<br><i>click for the case</i>", ev.clientX - box.left, ev.clientY - box.top);
     });
     svg.addEventListener("pointerleave", function () { tip.hide(); });
     svg.style.cursor = "pointer";
-    svg.addEventListener("click", function (ev) {
-      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height;
-      var pick = null, dist = 14;
-      pts.forEach(function (p) { var d = Math.hypot(x(p[0]) - sx, y(p[1]) - sy); if (d < dist) { dist = d; pick = p; } });
-      if (pick) { openCase(pick[2], S.a); }
-    });
-    pairNote.innerHTML = "";
-    pairNote.appendChild(el("span", {}, [swatch({color: A.color}, 14), " " + A.label + " better: " + aFaster + "; ",
-      swatch({color: colorB}, 14), " " + B.label + " better: " + bFaster + "; equal: " + equal +
-      ". Cases that only " + A.label + " answers correctly: " + onlyA + "; only " + B.label + ": " + onlyB + "; neither: " + neither +
-      ". Dashed: equal measures; below it, " + B.label + " needs less."]));
+    svg.addEventListener("click", function (ev) { var p = pick(ev); if (p) { openCase(p.q, S.a); } });
+    pairNote.textContent = "Each point is a case: its position gives the " + m.lower + " of " + A.label + " (horizontal) and of " +
+      B.label + " (vertical), on logarithmic scales. Above the dashed diagonal, " + A.label + " " + verb + "; below it, " +
+      B.label + " " + verb + ". The dotted lines mark a factor of 10. A case that only one engine answers correctly is on " +
+      "the gray strip “fails” of the other engine. Hover a point for its values; click it for the case.";
+    pairLegend.innerHTML = "";
+    function key(color, label) {
+      var k = sv("svg", {width: 12, height: 12, "aria-hidden": "true"});
+      k.appendChild(sv("circle", {cx: 6, cy: 6, r: 4.5, fill: color}));
+      return el("span", {}, [k, label]);
+    }
+    pairLegend.appendChild(key(A.color, A.label + " " + better + ": " + aBetter + (onlyA.length ? " + " + onlyA.length + " where " + B.label + " fails" : "")));
+    pairLegend.appendChild(key(colorB, B.label + " " + better + ": " + bBetter + (onlyB.length ? " + " + onlyB.length + " where " + A.label + " fails" : "")));
+    if (equal) { pairLegend.appendChild(key(MUTED, "equal: " + equal)); }
+    pairLegend.appendChild(el("span", {"class": "sep", text: "both fail: " + neither}));
   }
 
   function template(q) { return q.replace(/[a-j]$/, ""); }
