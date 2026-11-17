@@ -51,8 +51,8 @@
   function readHash() {
     location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
       var p = kv.split("="), k = p[0], v = decodeURIComponent(p[1] || "");
-      if (k === "fed" && FED_KEYS.indexOf(v) >= 0) { S.fed = FED_KEYS.indexOf(v); }
-      if (k === "form" && FORM_ORDER.indexOf(v) >= 0) { S.form = v; }
+      if (k === "fed" && (FED_KEYS.indexOf(v) >= 0 || v === "all")) { S.fed = FED_KEYS.indexOf(v); }
+      if (k === "form" && (FORM_ORDER.indexOf(v) >= 0 || v === "all")) { S.form = v; }
       if (k === "metric" && METRICS[v]) { S.metric = v; }
       if (k === "off") { v.split(",").forEach(function (id) { var i = index(id); if (ENG[i].id === id) { S.on[i] = false; } }); }
       if (k === "a" && v) { S.a = index(v); }
@@ -60,25 +60,36 @@
       if (k === "view" && (v === "table" || v === "bars")) { S.view = v; }
       if (k === "group" && (v === "template" || v === "instance")) { S.group = v; }
     });
-    if (formsOf[S.fed].indexOf(S.form) < 0) { S.form = formsOf[S.fed][0]; }
+    if (S.form !== "all" && formsAt(S.fed).indexOf(S.form) < 0) { S.form = formsAt(S.fed)[0]; }
   }
   function writeHash() {
     var off = ENG.filter(function (e, i) { return !S.on[i]; }).map(function (e) { return e.id; });
-    var h = "fed=" + FED_KEYS[S.fed] + "&form=" + S.form + "&metric=" + S.metric + (off.length ? "&off=" + off.join(",") : "") +
+    var h = "fed=" + (S.fed < 0 ? "all" : FED_KEYS[S.fed]) + "&form=" + S.form + "&metric=" + S.metric + (off.length ? "&off=" + off.join(",") : "") +
             "&a=" + ENG[S.a].id + "&b=" + ENG[S.b].id + (S.view !== "table" ? "&view=" + S.view : "") +
             (S.group !== "template" ? "&group=" + S.group : "");
     if (history.replaceState) { history.replaceState(null, "", "#" + h); }
   }
 
+  // The cases shown: those of a federation (or all, S.fed -1) and a formulation (or all, S.form "all"). A case is
+  // named by its query, followed, under "All", by its federation (LRB, FS) and its formulation: e.g. q05a · FS · GP-aware
+  var FED_SHORT = FED_KEYS.map(function (k) { return k.toUpperCase(); });
+  function formsAt(fed) { return fed < 0 ? FORM_ORDER.filter(function (f) { return formsOf.some(function (x) { return x.indexOf(f) >= 0; }); }) : formsOf[fed]; }
+  function scope() {
+    return (S.form === "all" ? "all formulations" : D.forms[S.form]) + ", " + (S.fed < 0 ? "all federations" : FEDS[S.fed]);
+  }
   function selection() {
-    var qs = [], by = {};
+    var groups = {}, by = {}, meta = {};
     D.rows.forEach(function (r) {
-      if (r[0] === S.fed && r[1] === S.form) {
-        if (!by[r[2]]) { by[r[2]] = []; qs.push(r[2]); }
-        by[r[2]][r[3]] = r;
+      if ((S.fed < 0 || r[0] === S.fed) && (S.form === "all" || r[1] === S.form)) {
+        var suffix = (S.fed < 0 ? " \u00b7 " + FED_SHORT[r[0]] : "") + (S.form === "all" ? " \u00b7 " + D.forms[r[1]] : "");
+        var id = r[2] + suffix, g = r[0] + " " + r[1];
+        if (!by[id]) { by[id] = []; meta[id] = {fed: r[0], form: r[1], q: r[2], suffix: suffix}; (groups[g] = groups[g] || []).push(id); }
+        by[id][r[3]] = r;
       }
     });
-    return {qs: qs, by: by};
+    var qs = [];
+    FEDS.forEach(function (f, fed) { FORM_ORDER.forEach(function (form) { qs = qs.concat(groups[fed + " " + form] || []); }); });
+    return {qs: qs, by: by, meta: meta};
   }
   function ok(r) { return r && r[4] === "c"; }
   function val(r) { var m = METRICS[S.metric]; return Math.max(r[m.col], m.floor); }
@@ -86,6 +97,7 @@
   var RUN_COL = {time: 1, wall: 2, calls: 3, data: 4};
   var REPS = FEDS.map(function () { return 1; });
   D.rows.forEach(function (r) { if (r[14]) { REPS[r[0]] = Math.max(REPS[r[0]], r[14].length); } });
+  function repsShown() { return S.fed < 0 ? Math.max.apply(null, REPS) : REPS[S.fed]; }
   function runsOf(r) { return r && r[14] ? r[14] : null; }
   function runValue(x) { return Math.max(x[RUN_COL[S.metric]], METRICS[S.metric].floor); }
   function runRange(r) {  // the smallest and largest measure of the correct runs of a case, or null
@@ -165,14 +177,14 @@
     return {node: fs, update: function () {
       buttons.forEach(function (x) {
         x.button.setAttribute("aria-pressed", String(x.value === get()));
-        x.button.disabled = name === "Formulation" && formsOf[S.fed].indexOf(x.value) < 0;
+        x.button.disabled = name === "Formulation" && x.value !== "all" && formsAt(S.fed).indexOf(x.value) < 0;
       });
     }};
   }
   var segs = [
-    seg("Federation", FEDS.map(function (f, i) { return [i, f]; }), function () { return S.fed; },
-        function (v) { S.fed = v; if (formsOf[v].indexOf(S.form) < 0) { S.form = "pure"; } }),
-    seg("Formulation", FORM_ORDER.map(function (f) { return [f, D.forms[f]]; }), function () { return S.form; },
+    seg("Federation", FEDS.map(function (f, i) { return [i, f]; }).concat([[-1, "All"]]), function () { return S.fed; },
+        function (v) { S.fed = v; if (S.form !== "all" && formsAt(v).indexOf(S.form) < 0) { S.form = "pure"; } }),
+    seg("Formulation", FORM_ORDER.map(function (f) { return [f, D.forms[f]]; }).concat([["all", "All"]]), function () { return S.form; },
         function (v) { S.form = v; }),
     seg("Measure", Object.keys(METRICS).map(function (k) { return [k, METRICS[k].label]; }), function () { return S.metric; },
         function (v) { S.metric = v; })
@@ -276,7 +288,7 @@
   // The cases of an engine with a given outcome (a W, E or T count of the summary table): each opens its case
   function openList(i, o) {
     var sel = selection(), qs = sel.qs.filter(function (q) { var r = sel.by[q][i]; return r && r[4] === o; });
-    dialogHead([swatch(ENG[i], 16), " " + ENG[i].label + ": " + OUTCOME[o] + " \u2014 " + D.forms[S.form] + ", " + FEDS[S.fed]]);
+    dialogHead([swatch(ENG[i], 16), " " + ENG[i].label + ": " + OUTCOME[o] + " \u2014 " + scope()]);
     dialog.appendChild(el("p", {"class": "legend", text: qs.length + " of the " + sel.qs.length + " cases. Click a query for " +
       "the case: every engine, the query, and the command that replays it."}));
     var tb = el("tbody");
@@ -299,22 +311,23 @@
       "is that until it failed."}));
     showDialog();
   }
-  function openCase(q, picked, back) {
-    var sel = selection(), rows = sel.by[q];
+  function openCase(id, picked, back) {
+    var sel = selection(), rows = sel.by[id], c = sel.meta[id];
     if (!rows) { return; }
-    dialogHead([q + " \u2014 " + D.forms[S.form] + ", " + FEDS[S.fed]]);
+    var q = c.q, fed = c.fed, form = c.form;
+    dialogHead([q + " \u2014 " + D.forms[form] + ", " + FEDS[fed]]);
     if (back) {
       var ret = el("button", {type: "button", "class": "linkish", text: back.text});
       ret.addEventListener("click", back.fn);
       dialog.insertBefore(el("p", {"class": "back"}, [ret]), dialog.firstChild);
     }
-    var ref = D.reference && D.reference[S.fed] ? D.reference[S.fed][q + "-" + S.form] : null;
+    var ref = D.reference && D.reference[fed] ? D.reference[fed][q + "-" + form] : null;
     if (ref) {
       dialog.appendChild(el("p", {text: "Reference answers: " + fmtCount(ref[0]) + " rows" +
         (ref[1] >= 0 ? " (" + fmtCount(ref[1]) + " without its LIMIT)" : "") + "."}));
     }
     var withRuns = rows.some(function (r) { return runsOf(r); });
-    var heads = ["Engine", "outcome", "answers"].concat(withRuns ? ["the " + REPS[S.fed] + " runs: " + METRICS[S.metric].lower] : [])
+    var heads = ["Engine", "outcome", "answers"].concat(withRuns ? ["the " + REPS[fed] + " runs: " + METRICS[S.metric].lower] : [])
       .concat(["execution", "process", "calls", "data", "why it failed"]);
     var head = el("tr", {}, heads.map(function (h, j) {
       return el("th", {scope: "col", "class": j === 0 || h === "why it failed" ? "l" : "r", text: h}); }));
@@ -359,7 +372,7 @@
     copy.addEventListener("click", function () {
       if (navigator.clipboard && original !== null) { navigator.clipboard.writeText(original).then(function () { copy.textContent = "copied"; }); }
     });
-    loadQueries(S.fed, S.form, function (qs) {
+    loadQueries(fed, form, function (qs) {
       if (qs === null || !qs[q]) {
         pre.firstChild.textContent = qs === null ? "(the queries are not available on this copy of the site)" : "(query not found)";
         return;
@@ -376,7 +389,7 @@
     if (typeof picked === "number" && rows[picked]) { pickE.value = ENG[picked].id; }
     var cmd = el("code"), copyCmd = el("button", {type: "button", "class": "chip", text: "copy"});
     function setCmd() {
-      cmd.textContent = "python3 scripts/rerun.py " + D.keys[S.fed] + " " + S.form + " " + q + " " + (pickE.value || ids.join(" "));
+      cmd.textContent = "python3 scripts/rerun.py " + D.keys[fed] + " " + form + " " + q + " " + (pickE.value || ids.join(" "));
       copyCmd.textContent = "copy";
     }
     setCmd();
@@ -388,7 +401,7 @@
       el("span", {"class": "buttons"}, [pickE, copyCmd])]));
     dialog.appendChild(el("pre", {"class": "cmd"}, [cmd]));
     dialog.appendChild(el("p", {"class": "legend", text: "In a copy of the benchmark, with the endpoint of the federation " +
-      "started (python3 scripts/endpoint.py start " + D.keys[S.fed] + "), this command runs the case again as the " +
+      "started (python3 scripts/endpoint.py start " + D.keys[fed] + "), this command runs the case again as the " +
       "campaign ran it and prints the runs next to the recorded ones. It writes nothing to the results: the runs go to " +
       "a temporary directory, through a second endpoint proxy whose log stays there."}));
     showDialog();
@@ -425,7 +438,7 @@
     var x = function (k) { return M.l + k / Math.max(n, 1) * (W - M.l - M.r); };
     var y = logScale(m.floor, hi, H - M.b, M.t);
     var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
-                         "aria-label": "Cactus plot: " + m.label + " of the correct cases of each engine, " + FEDS[S.fed] + ", " + D.forms[S.form]});
+                         "aria-label": "Cactus plot: " + m.label + " of the correct cases of each engine, " + scope()});
     decades(m.floor, hi).forEach(function (v) {
       svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: GRID, "stroke-width": 1}));
       svg.appendChild(text(M.l - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
@@ -477,7 +490,9 @@
                ": " + m.fmt(p[0]) + "<br><i>click for the case</i>", (ev.clientX - cactusBox.getBoundingClientRect().left), (ev.clientY - cactusBox.getBoundingClientRect().top));
     });
     hit.addEventListener("pointerleave", function () { tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
-    cactusNote.textContent = FEDS[S.fed] + ", " + D.forms[S.form] + ", " + n + " cases. Each curve sorts the " + m.lower +
+    cactusNote.textContent = scope().charAt(0).toUpperCase() + scope().slice(1) + ", " + n + " cases" +
+      (S.fed < 0 || S.form === "all" ? " (named query \u00b7 " + (S.fed < 0 ? "federation, LRB or FS" : "") +
+       (S.fed < 0 && S.form === "all" ? " \u00b7 " : "") + (S.form === "all" ? "formulation" : "") + ")" : "") + ". Each curve sorts the " + m.lower +
       " of the correct cases of an engine; dotted: the best of the engines shown for each case (with every engine and the execution time: the virtual best engine). Hover a curve for its cases. In the table below, click a W (wrong answers), E (error) or T (timeout) count for its cases.";
 
     // summary table
@@ -641,8 +656,8 @@
     pairLegend.appendChild(el("span", {"class": "sep", text: "both fail: " + neither}));
   }
 
-  function template(q) { return q.replace(/[a-j]$/, ""); }
-  function hasInstances(sel) { return sel.qs.some(function (q) { return /\d[a-j]$/.test(q); }); }
+  function template(id, sel) { var c = sel.meta[id]; return c.q.replace(/[a-j]$/, "") + c.suffix; }
+  function hasInstances(sel) { return sel.qs.some(function (id) { return /\d[a-j]$/.test(sel.meta[id].q); }); }
   function failNote(f) { return ["w", "e", "t"].filter(function (o) { return f[o]; }).map(function (o) { return f[o] + LETTER[o]; }).join(" "); }
   function dominant(f) {
     var best = null;
@@ -653,17 +668,18 @@
   function caseItems(sel, shown) {
     var grouped = S.group === "template" && hasInstances(sel), byKey = {}, list = [];
     sel.qs.forEach(function (q) {
-      var k = grouped ? template(q) : q;
+      var k = grouped ? template(q, sel) : q;
       if (!byKey[k]) { byKey[k] = {label: k, cases: []}; list.push(byKey[k]); }
       byKey[k].cases.push(q);
     });
     list = list.filter(function (it) {
       return !S.filter || it.label.toLowerCase().indexOf(S.filter) >= 0 ||
-        it.cases.some(function (q) { return q.toLowerCase().indexOf(S.filter) >= 0; });
+        it.cases.some(function (q) { return q.toLowerCase().indexOf(S.filter) >= 0 || template(q, sel).toLowerCase() === S.filter; });
     });
     list.forEach(function (it) {
       var vs = [];
       it.cells = {};
+      it.group = grouped && !(it.cases.length === 1 && it.cases[0] === it.label);  // a query without instances (LRB) stays a case
       shown.forEach(function (i) {
         var vals = [], fails = {}, n = 0, single = null;
         it.cases.forEach(function (q) {
@@ -683,17 +699,18 @@
     if (S.sort === "spread") { list.sort(function (a, b) { return b.spread - a.spread; }); }
     return {list: list, grouped: grouped};
   }
+  function formNote() { return S.form === "all" ? "" : " (" + D.forms[S.form] + ")"; }  // under "All", the name has it
   function cellTitle(it, i, c, grouped) {
     var m = METRICS[S.metric];
     if (!grouped && c.row) {
       var r = c.row;
-      return ENG[i].label + ", " + it.label + " (" + D.forms[S.form] + "): " + OUTCOME[r[4]] +
+      return ENG[i].label + ", " + it.label + formNote() + ": " + OUTCOME[r[4]] +
         (r[13] >= 0 ? ", " + fmtCount(r[13]) + " answers" : "") + "; execution " + fmtTime(r[5]) + ", process " + fmtTime(r[6]) +
         ", " + fmtCount(r[7]) + " calls, " + fmtBytes(r[8]) + " received" +
         (runsOf(r) ? "; the " + runsOf(r).length + " runs (" + METRICS[S.metric].lower + "): " + runsText(r) : "") +
         (ok(r) ? "" : "\n" + why(r));
     }
-    return ENG[i].label + ", " + it.label + " (" + D.forms[S.form] + "): " + c.correct + " of " + c.n + " instances correct" +
+    return ENG[i].label + ", " + it.label + formNote() + ": " + c.correct + " of " + c.n + " instances correct" +
       (c.value !== null ? "; median " + m.lower + " " + m.fmt(c.value) : "") + (failNote(c.fails) ? "; failed: " + failNote(c.fails) : "") +
       ". Click for its instances.";
   }
@@ -711,12 +728,12 @@
     var per = res.grouped ? " (per template: the median over its correct instances; failed instances counted, e.g. 2T)" : "";
     if (S.view === "bars") {
       casesBox.hidden = true; barsBox.hidden = false; barsLegend.hidden = false;
-      renderBarsLegend(shown, res.grouped);
+      renderBarsLegend(shown, res.list.every(function (it) { return it.group; }));
       var hatched = shown.filter(function (i) { return ENG[i].dash; }).map(function (i) { return ENG[i].label; });
       casesLegend.textContent = "One bar per engine shown, in the order of the chips, on a logarithmic scale: the " + m.lower +
         " of each correct case" + per + ". Black tick: the best bar of the case; W wrong answers, E error, T timeout (120 s)" +
-        (hatched.length ? "; hatched: " + hatched.join(", ") : "") + ". Hover a bar for its measures; click a bar or a " + (res.grouped ? "template" : "query") + " name (blue, underlined) for " +
-        (res.grouped ? "its instances." : "the details and the query.");
+        (hatched.length ? "; hatched: " + hatched.join(", ") : "") + ". Hover a bar for its measures; click a bar or a name (blue, underlined) for the details and the query" +
+        (res.grouped ? " (for a template, its instances)." : ".");
       renderBars(res, shown);
     } else {
       barsBox.hidden = true; barsLegend.hidden = true; casesBox.hidden = false;
@@ -729,23 +746,23 @@
 
   function renderTable(res, shown) {
     var m = METRICS[S.metric];
-    var head = el("tr", {}, [el("th", {scope: "col", "class": "l sticky", text: res.grouped ? "Template" : "Query"})]);
+    var head = el("tr", {}, [el("th", {scope: "col", "class": "l sticky", text: !res.grouped ? "Query" : res.list.some(function (it) { return !it.group; }) ? "Query or template" : "Template"})]);
     shown.forEach(function (i) { head.appendChild(el("th", {scope: "col", "class": "r"}, [swatch(ENG[i], 16), el("br"), ENG[i].label])); });
     var t = el("table", {}, [el("thead", {}, [head])]), tb = el("tbody");
     res.list.forEach(function (it) {
-      var open = el("button", {type: "button", "class": "linkish", text: it.label + (res.grouped ? " (" + it.cases.length + ")" : ""),
-                               title: res.grouped ? "The instances of " + it.label : "Details and query of " + it.label});
-      open.addEventListener("click", function () { openItem(it, -1, res.grouped); });
+      var open = el("button", {type: "button", "class": "linkish", text: it.label + (it.group ? " (" + it.cases.length + ")" : ""),
+                               title: it.group ? "The instances of " + it.label : "Details and query of " + it.label});
+      open.addEventListener("click", function () { openItem(it, -1, it.group); });
       var tr = el("tr", {}, [el("th", {scope: "row", "class": "l sticky"}, [open])]);
       shown.forEach(function (i) {
         var c = it.cells[i];
         if (!c.n) { tr.appendChild(el("td", {"class": "r muted", text: "–"})); return; }
         var note = failNote(c.fails), cls, txt;
         if (c.value !== null) { txt = m.fmt(c.value) + (note ? " (" + note + ")" : ""); cls = c.value === it.best ? " best" : ""; }
-        else { txt = res.grouped ? note : LETTER[dominant(c.fails)]; cls = " o-" + dominant(c.fails); }
+        else { txt = it.group ? note : LETTER[dominant(c.fails)]; cls = " o-" + dominant(c.fails); }
         var td = el("td", {"class": "r" + cls, text: txt});
-        td.title = cellTitle(it, i, c, res.grouped);
-        td.addEventListener("click", function () { openItem(it, i, res.grouped); });
+        td.title = cellTitle(it, i, c, it.group);
+        td.addEventListener("click", function () { openItem(it, i, it.group); });
         tr.appendChild(td);
       });
       tb.appendChild(tr);
@@ -775,12 +792,12 @@
     tick.appendChild(sv("rect", {x: 3, y: 4, width: 8, height: 8, fill: "#8b8b86"}));
     tick.appendChild(sv("line", {x1: 2, x2: 12, y1: 2.5, y2: 2.5, stroke: "currentColor", "stroke-width": 1.5}));
     barsLegend.appendChild(el("span", {"class": "sep"}, [tick, "best bar of the case"]));
-    if (REPS[S.fed] > 1 && !grouped) {
+    if (repsShown() > 1 && !grouped) {
       var wh = sv("svg", {width: 14, height: 12, "aria-hidden": "true"});
       [["7", "1", "7", "11"], ["4", "1", "10", "1"], ["4", "11", "10", "11"]].forEach(function (l) {
         wh.appendChild(sv("line", {x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: "currentColor", "stroke-width": 1.2}));
       });
-      barsLegend.appendChild(el("span", {}, [wh, "smallest to largest of the " + REPS[S.fed] + " runs (bar: median run)"]));
+      barsLegend.appendChild(el("span", {}, [wh, "smallest to largest of the " + repsShown() + " runs" + (S.fed < 0 ? " of " + FEDS.filter(function (f, k) { return REPS[k] > 1; }).join(", ") : "") + " (bar: median run)"]));
     }
     [["w", "wrong answers"], ["e", "error"], ["t", "timeout"]].forEach(function (o) {
       barsLegend.appendChild(el("span", {}, [el("span", {"class": "fail", style: "background:" + TINT[o[0]], text: LETTER[o[0]]}), o[1]]));
@@ -801,7 +818,7 @@
     // the axis starts half a decade below the resolution, so that a value at the resolution (1 call) still has a bar
     var y = logScale(m.floor / 3, hi, H - M.b, M.t), base = H - M.b;
     var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
-                         "aria-label": "Bar chart: " + m.label + " of every case and engine, " + FEDS[S.fed] + ", " + D.forms[S.form]});
+                         "aria-label": "Bar chart: " + m.label + " of every case and engine, " + scope()});
     if (W > avail) { svg.style.width = W + "px"; svg.style.maxWidth = "none"; }
     var defs = sv("defs");
     shown.forEach(function (i) {
@@ -824,16 +841,16 @@
     res.list.forEach(function (it, k) {
       var x0 = M.l + k * groupW + 4, cx = M.l + k * groupW + groupW / 2;
       // the name of the case is a link: its details and query (a template: its instances)
-      var what = res.grouped ? "The instances of " + it.label : "Details and query of " + it.label;
-      var label = text(cx, base + 14, it.label + (res.grouped ? " (" + it.cases.length + ")" : ""),
+      var what = it.group ? "The instances of " + it.label : "Details and query of " + it.label;
+      var label = text(cx, base + 14, it.label + (it.group ? " (" + it.cases.length + ")" : ""),
                        rotate ? {"text-anchor": "end", transform: "rotate(-55 " + cx + " " + (base + 10) + ")"} : {"text-anchor": "middle"});
       label.setAttribute("class", "case-link");
       label.setAttribute("tabindex", "0");
       label.setAttribute("role", "link");
       label.setAttribute("aria-label", what);
       var hint = sv("title"); hint.textContent = what; label.appendChild(hint);
-      label.addEventListener("click", function () { openItem(it, -1, res.grouped); });
-      label.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openItem(it, -1, res.grouped); } });
+      label.addEventListener("click", function () { openItem(it, -1, it.group); });
+      label.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openItem(it, -1, it.group); } });
       svg.appendChild(label);
       shown.forEach(function (i, j) {
         var c = it.cells[i], x = x0 + j * bw;
@@ -843,7 +860,7 @@
           svg.appendChild(sv("rect", {x: x + 0.5, y: top, width: bw - 1, height: Math.max(1, base - top), rx: 1.5,
                                       fill: ENG[i].dash ? "url(#hatch-" + i + ")" : ENG[i].color}));
           if (c.value === it.best) { svg.appendChild(sv("line", {x1: x - 0.5, x2: x + bw + 0.5, y1: top - 1.5, y2: top - 1.5, stroke: INK, "stroke-width": 1.5})); }
-          var rg = !res.grouped && c.row ? runRange(c.row) : null;
+          var rg = !it.group && c.row ? runRange(c.row) : null;
           if (rg && y(rg[0]) - y(rg[1]) >= 2) {  // the spread of the repetitions
             var mid = x + bw / 2, cap = Math.max(2, bw / 3);
             svg.appendChild(sv("line", {x1: mid, x2: mid, y1: y(rg[0]), y2: y(rg[1]), stroke: INK, "stroke-width": 1}));
@@ -870,11 +887,11 @@
       var a = at(ev);
       if (!a || !a.it.cells[a.i].n) { tip.hide(); return; }
       var box = barsBox.getBoundingClientRect();
-      tip.show(esc(cellTitle(a.it, a.i, a.it.cells[a.i], res.grouped)).replace(/\n/g, "<br>"),
+      tip.show(esc(cellTitle(a.it, a.i, a.it.cells[a.i], a.it.group)).replace(/\n/g, "<br>"),
                ev.clientX - box.left + barsBox.scrollLeft, ev.clientY - box.top);
     });
     svg.addEventListener("pointerleave", function () { tip.hide(); });
-    svg.addEventListener("click", function (ev) { var a = at(ev); if (a && a.it.cells[a.i].n) { openItem(a.it, a.i, res.grouped); } });
+    svg.addEventListener("click", function (ev) { var a = at(ev); if (a && a.it.cells[a.i].n) { openItem(a.it, a.i, a.it.group); } });
     svg.style.cursor = "pointer";
   }
 

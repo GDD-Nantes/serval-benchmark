@@ -182,8 +182,8 @@ def data_script(data):
     return '<script src="explore-data.js"></script>'
 
 
-INTRO = """<p class="lead">Every case of the benchmark, with every engine: choose the federation, the formulation,
-the measure, and the engines. Each case is the median run of its repetitions. Click a case (a point or a row) for the
+INTRO = """<p class="lead">Every case of the benchmark, with every engine: choose the federation and the formulation
+(or All, for every case at once), the measure, and the engines. Each case is the median run of its repetitions. Click a case (a point or a row) for the
 outcome of every engine, why the failed runs failed (the message of the engine, or how wrong answers differ from the
 reference answers), and the query.</p>"""
 
