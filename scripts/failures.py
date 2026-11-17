@@ -89,6 +89,20 @@ def wrong_detail(work, q, f, e):
     return "; ".join(parts)
 
 
+def why(work, q, f, e, outcome):
+    """(message, detail) of a run that is not correct (scripts/rerun.py also uses it)."""
+    err = work / "runs" / f"{q}-{f}-{e}.err"
+    msg = message(err.read_text(errors="replace")) if err.exists() else ""
+    detail = ""
+    if outcome == "wrong":
+        detail = wrong_detail(work, q, f, e)
+    elif outcome == "timeout":
+        detail = "stopped by the timeout"
+    if outcome != "error" and not FIRST.search(msg):  # only log lines, no error
+        msg = ""
+    return msg, detail
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -103,15 +117,7 @@ def main():
             if r["outcome"] == "correct":
                 continue
             q, f, e = r["query"], r["form"], r["engine"]
-            err = work / "runs" / f"{q}-{f}-{e}.err"
-            msg = message(err.read_text(errors="replace")) if err.exists() else ""
-            detail = ""
-            if r["outcome"] == "wrong":
-                detail = wrong_detail(work, q, f, e)
-            elif r["outcome"] == "timeout":
-                detail = "stopped by the timeout"
-            if r["outcome"] != "error" and not FIRST.search(msg):  # only log lines, no error
-                msg = ""
+            msg, detail = why(work, q, f, e, r["outcome"])
             out.append({"query": q, "form": f, "engine": e, "outcome": r["outcome"], "exit": codes.get((q, f, e), ""),
                         "message": msg, "detail": detail})
         with open(work / "failures.csv", "w", newline="") as fh:

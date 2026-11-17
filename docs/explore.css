@@ -91,4 +91,9 @@ pre.query.formatted { white-space: pre; overflow-wrap: normal; overflow: auto; }
 pre.query .sx-kw { color: var(--sx-kw); font-weight: 600; } pre.query .sx-var { color: var(--sx-var); }
 pre.query .sx-iri, pre.query .sx-pn { color: var(--sx-iri); } pre.query .sx-str, pre.query .sx-num { color: var(--sx-str); }
 pre.query .sx-com { color: var(--sx-com); font-style: italic; }
-dialog.case .buttons { display: inline-flex; gap: .4rem; }
+dialog.case .buttons { display: inline-flex; gap: .4rem; align-items: center; }
+dialog.case select { font: inherit; font-size: .85rem; padding: .18rem .35rem; border: 1px solid var(--strong); border-radius: 3px;
+  background: var(--bg); color: var(--fg); max-width: 14rem; }
+dialog.case pre.cmd { background: var(--code); border: 1px solid var(--line); padding: .5rem .7rem; margin: .3rem 0 .4rem;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }

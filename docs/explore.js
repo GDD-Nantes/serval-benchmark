@@ -431,6 +431,30 @@
       original = qs[q];
       showQuery();
     });
+    // the command that replays the case in a copy of the benchmark (scripts/rerun.py): the engine picked, or every
+    // engine of the table
+    var ids = ENG.filter(function (e, i) { return rows[i]; }).map(function (e) { return e.id; });
+    var pickE = el("select", {"aria-label": "Engines to replay"}, [el("option", {value: "", text: "every engine"})].concat(
+      ENG.map(function (e, i) { return rows[i] ? el("option", {value: e.id, text: e.label}) : null; })
+        .filter(function (x) { return x; })));
+    if (typeof picked === "number" && rows[picked]) { pickE.value = ENG[picked].id; }
+    var cmd = el("code"), copyCmd = el("button", {type: "button", "class": "chip", text: "copy"});
+    function setCmd() {
+      cmd.textContent = "python3 scripts/rerun.py " + D.keys[S.fed] + " " + S.form + " " + q + " " + (pickE.value || ids.join(" "));
+      copyCmd.textContent = "copy";
+    }
+    setCmd();
+    pickE.addEventListener("change", setCmd);
+    copyCmd.addEventListener("click", function () {
+      if (navigator.clipboard) { navigator.clipboard.writeText(cmd.textContent).then(function () { copyCmd.textContent = "copied"; }); }
+    });
+    dialog.appendChild(el("div", {"class": "case-head"}, [el("h3", {text: "Replay this case"}),
+      el("span", {"class": "buttons"}, [pickE, copyCmd])]));
+    dialog.appendChild(el("pre", {"class": "cmd"}, [cmd]));
+    dialog.appendChild(el("p", {"class": "legend", text: "In a copy of the benchmark, with the endpoint of the federation " +
+      "started (python3 scripts/endpoint.py start " + D.keys[S.fed] + "), this command runs the case again as the " +
+      "campaign ran it and prints the runs next to the recorded ones. It writes nothing to the results: the runs go to " +
+      "a temporary directory, through a second endpoint proxy whose log stays there."}));
     if (dialog.showModal) { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
   }
 

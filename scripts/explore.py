@@ -6,7 +6,8 @@ execution time, process time, HTTP calls, and data received, why a failed run fa
 and the query the engines received (queries/). The page draws cactus plots for any federation, formulation, measure,
 and set of engines, compares two engines case by case, and shows every case as a table or as bars (FedShop200 per
 template, the median over its instances, or per instance); a click on a case shows every engine on it with its number
-of answers, the number of reference answers, the failure messages, and the query. A view can be shared by its address (#fed=fs&form=jou&metric=calls).
+of answers, the number of reference answers, the failure messages, the query, and the command that replays the case
+(scripts/rerun.py). A view can be shared by its address (#fed=fs&form=jou&metric=calls).
 
 Writes TO/index.html (the data inline), explore.js (sparql-format.js, which pretty-prints the queries, and the
 explorer), explore.css, and queries/<federation>-<form>.js (loaded when a case is opened). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the

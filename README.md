@@ -24,8 +24,8 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
 - **Results** (`results/README.md`): the results of the paper, and an [interactive explorer](docs/index.html) of them
   (`docs/`; built by `scripts/explore.py`, which the summary step also runs on your own results): cactus plots for any
   federation, formulation, measure, and set of engines, two engines compared case by case, and every case as a table or as bars; a click on a
-  case shows every engine on it with its answers, the reference answers, why the failed runs failed, and the query. Open `docs/index.html` in a browser (no
-  server needed).
+  case shows every engine on it with its answers, the reference answers, why the failed runs failed, the query, and the
+  command that replays the case (`scripts/rerun.py`). Open `docs/index.html` in a browser (no server needed).
 
 ## Requirements
 
@@ -84,6 +84,14 @@ why each failed run failed) and its trace analysed (`trace-runs.csv`). Stop the 
 (`output/summary/explore/index.html`) of both federations, in `output/summary/`:
 
     snakemake -c1 summary
+
+**Optional: replay a case.** One query in one formulation, run again by some engines as the campaign runs it, and
+printed next to the recorded runs, without writing to the results: the runs go to a temporary directory, through a
+second proxy on another port whose log stays there. The endpoint of the federation must be running, and no campaign
+(the explorer gives the command of each case):
+
+    python3 scripts/endpoint.py start largerdfbench
+    python3 scripts/rerun.py largerdfbench jou S6 fedx hefquin
 
 **Optional: the motivating example.** LargeRDFBench S6 with the source assignment of its authors (Jamendo and SWDFood
 for the artists, GeoNames and NYT for the places) as a GP-aware and a result-aware Value/Service query (Fig. 1 of the

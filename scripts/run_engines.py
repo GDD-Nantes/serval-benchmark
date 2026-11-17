@@ -58,8 +58,9 @@ def command(engine, query, result, timeout, members, fdesc):
 
 
 class Harness:
-    def __init__(self, work, fed):
-        self.work, self.fed, self.base = work, fed, base_url(fed)
+    def __init__(self, work, fed, base=None):
+        # base: the proxy of the members, that of the federation by default (scripts/rerun.py gives its own)
+        self.work, self.fed, self.base = work, fed, base or base_url(fed)
         self.timeout = int(CONFIG["timeout"])
         self.idle_max = float(CONFIG["endpoint"]["idle_max"])
         e = CONFIG["engines"]
@@ -116,13 +117,18 @@ class Harness:
         if waited > 1:
             self.note(f"{tag}: waited {waited:.1f} s for the endpoint")
 
-    def boxed(self, cmd, err):
-        """Run a client engine's command in a container of the engine image, the timeout inside; its exit code."""
-        docker_rm("serval-engine")
-        args = ["docker", "run", "--rm", "--name", "serval-engine", "--network", "host", "--cpuset-cpus", self.cpus,
+    def boxed_args(self, cmd):
+        """The docker command that runs a client engine's command in a container of the engine image, the timeout
+        inside (scripts/rerun.py prints it)."""
+        return ["docker", "run", "--rm", "--name", "serval-engine", "--network", "host", "--cpuset-cpus", self.cpus,
                 "--memory", self.memory, "--memory-swap", self.memory, "-u", f"{os.getuid()}:{os.getgid()}",
                 "-v", f"{self.work}:{self.work}", "-w", str(self.work), "-e", f"JAVA_TOOL_OPTIONS={self.java}",
                 self.image, "timeout", "-k", "10", str(self.timeout), "bash", "-c", cmd]
+
+    def boxed(self, cmd, err):
+        """Run a client engine's command in a container of the engine image, the timeout inside; its exit code."""
+        docker_rm("serval-engine")
+        args = self.boxed_args(cmd)
         try:
             rc = subprocess.run(args, stdout=subprocess.DEVNULL, stderr=err, timeout=self.timeout + 60).returncode
         except subprocess.TimeoutExpired:
@@ -130,13 +136,17 @@ class Harness:
         docker_rm("serval-engine")
         return rc
 
-    def server(self, engine, query, result, err):
-        """Send the query to a SPARQL server used as an engine; an HTTP status other than 200 is an error (exit 1),
-        with the response on standard error. 'Expect:': curl sends Expect: 100-continue with a body over 1 KB, which
-        QLever does not answer, and curl would wait 1 s."""
-        args = ["curl", "-s", "--noproxy", "*", "-m", str(self.timeout + 5), "-o", str(result), "-w", "%{http_code}",
+    def server_args(self, engine, query, result):
+        """The curl command that sends the query to a SPARQL server used as an engine. 'Expect:': curl sends Expect:
+        100-continue with a body over 1 KB, which QLever does not answer, and curl would wait 1 s."""
+        return ["curl", "-s", "--noproxy", "*", "-m", str(self.timeout + 5), "-o", str(result), "-w", "%{http_code}",
                 "-H", "Expect:", "-H", "Accept: application/sparql-results+json", "--data-urlencode", f"query@{query}",
                 SERVERS[engine]]
+
+    def server(self, engine, query, result, err):
+        """Send the query to a SPARQL server used as an engine (server_args); an HTTP status other than 200 is an
+        error (exit 1), with the response on standard error."""
+        args = self.server_args(engine, query, result)
         try:
             code = subprocess.run(args, capture_output=True, text=True, timeout=self.timeout).stdout.strip()
         except subprocess.TimeoutExpired:
