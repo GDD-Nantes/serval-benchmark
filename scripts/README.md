@@ -22,7 +22,7 @@ with `-h` or without arguments.
 | 4, 5 | `failures.py WORKDIR…` | `evaluate` | why each failed run failed: the engine's message (from its standard error, without runtime noise and local paths) and, for wrong answers, how they differ from the reference answers (with the functions of `evaluate.py`) | `output/FED/rN/failures.csv` |
 | 4, 5 | `trace_metrics.py runs\|summary` | `traces` | per run, from the proxy's trace: data requests, probes, repeated requests, the endpoint's work, waits for the proxy's cap, bytes per answer | `output/FED/rN/trace-runs.csv` |
 | 6 | `summarize.py` | `summary` | the median run of the repetitions of each case, outcome tables, the cactus plot, the trace metrics of both federations | `output/summary/` |
-| 6 | `explore.py [--output DIR] [--to DIR] [--exclude ENGINE]` | `summary` | the interactive explorer of the results (with `explore.js`, `explore.css`): every case of every engine, its failures and its query; `--output results --to docs` builds that of the paper | `output/summary/explore/` |
+| 6 | `explore.py [--output DIR] [--to DIR] [--exclude ENGINE] [--all]` | `summary` | the interactive explorer of the results (with `explore.js`, `explore.css`): every case of every engine (the patched HeFQUIN, a local test build, only with `--all`), its failures and its query; `--output results --to docs` builds that of the paper | `output/summary/explore/` |
 
 ## Queries
 

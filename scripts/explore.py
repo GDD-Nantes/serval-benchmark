@@ -13,11 +13,14 @@ Writes TO/index.html, explore-data.js (the data), explore.js (sparql-format.js, 
 explorer), explore.css, and queries/<federation>-<form>.js (loaded when a case is opened). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the
 paper builds its explorer with them).
 
-Usage: python3 scripts/explore.py [--output DIR] [--to DIR] [--exclude ENGINE]... [--title TEXT]
+The patched HeFQUIN (hefquin-patched), a local test build and not a released engine, is left out unless --all.
+
+Usage: python3 scripts/explore.py [--output DIR] [--to DIR] [--exclude ENGINE]... [--all] [--title TEXT]
   --output   the results: DIR/<federation>/r<k>/{results,exec-times,failures}.csv (default: the output directory of
              config/config.yaml; results/ holds those of the paper)
   --to       where to write the page (default: OUTPUT/summary/explore)
-  --exclude  an engine to leave out (repeatable)
+  --exclude  an engine to leave out (repeatable), besides the unofficial ones
+  --all      also show the unofficial engines (UNOFFICIAL: hefquin-patched)
 """
 import argparse
 import csv
@@ -44,6 +47,9 @@ ENGINES = [("jena", "Jena 6.2.0", "#eda100", ""), ("rdf4j", "RDF4J 5.3.2", "#e87
            ("comunica-dev", "Comunica (dev.)", "#008300", ""), ("fedx-modified", "FedX, modified", "#eb6834", ""),
            ("hefquin-patched", "HeFQUIN, patched", "#1baf7a", "5 3"), ("qlever", "QLever (client)", "#52514e", ""),
            ("virtuoso", "Virtuoso 7.2.7 (client)", "#52514e", "7 3 2 3")]
+# Engines run by the benchmark that are not released engines: a local test build (HeFQUIN with a few defects fixed),
+# kept in the results but left out of the explorer by default (main(): --all shows them)
+UNOFFICIAL = {"hefquin-patched"}
 
 
 def order(q):
@@ -211,11 +217,12 @@ def main():
     p.add_argument("--output", default=None)
     p.add_argument("--to", default=None)
     p.add_argument("--exclude", action="append", default=[])
+    p.add_argument("--all", action="store_true", help="also show the unofficial engines (%s)" % ", ".join(sorted(UNOFFICIAL)))
     p.add_argument("--title", default="SERVAL: explore the results")
     a = p.parse_args()
     output = Path(a.output) if a.output else path("output")
     to = Path(a.to) if a.to else output / "summary" / "explore"
-    data = build(output, set(a.exclude))
+    data = build(output, set(a.exclude) | (set() if a.all else UNOFFICIAL))
     if not data["rows"]:
         sys.exit(f"no results in {output}/<federation>/r<k>/")
     found = write_assets(data, to)

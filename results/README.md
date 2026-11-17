@@ -18,5 +18,6 @@ The answers of the engines, the proxy logs, and the traces stay on the server; t
 | `summary` | the summary of the replay (`scripts/summarize.py` at the time of the replay): outcome tables, cases, traces, cactus plot |
 
 Explore them in `docs/index.html` (built by `python3 scripts/explore.py --output results --to docs`). In these runs,
-Comunica (`comunica-dev`) addresses the members by path; the paper leaves out the patched HeFQUIN, which the explorer
-shows.
+Comunica (`comunica-dev`) addresses the members by path. The patched HeFQUIN (`hefquin-patched`), a local test build
+and not a released engine, is in these results but neither in the paper nor in the explorer (`explore.py --all` shows
+it).
