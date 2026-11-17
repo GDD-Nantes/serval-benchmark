@@ -81,6 +81,8 @@ dialog.case { width: min(72rem, 96vw); max-height: 92vh; overflow: auto; border:
 dialog.case::backdrop { background: rgba(0, 0, 0, .45); }
 dialog.case .case-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 dialog.case h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
+dialog.case p.back { margin: 0 0 .5rem; font-size: .9rem; }
+td.o-w .linkish, td.o-e .linkish, td.o-t .linkish { font-weight: 600; }
 dialog.case h3 { margin: 1.2rem 0 .3rem; }
 dialog.case .close { font: inherit; font-size: 1.5rem; line-height: 1; background: none; border: 0; color: var(--fg); cursor: pointer; padding: .2rem .5rem; }
 dialog.case td.why { white-space: normal; min-width: 18rem; max-width: 40rem; }

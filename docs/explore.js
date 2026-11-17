@@ -369,13 +369,52 @@
     tag.onerror = function () { done(null); };
     document.head.appendChild(tag);
   }
-  function openCase(q, picked) {
-    var sel = selection(), rows = sel.by[q];
-    if (!rows) { return; }
+  function showDialog() {
+    dialog.scrollTop = 0;
+    if (dialog.open) { return; }
+    if (dialog.showModal) { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
+  }
+  function dialogHead(title) {
     dialog.innerHTML = "";
     var close = el("button", {type: "button", "class": "close", "aria-label": "Close", text: "\u00d7"});
     close.addEventListener("click", function () { dialog.close(); });
-    dialog.appendChild(el("div", {"class": "case-head"}, [el("h2", {id: "case-title", text: q + " \u2014 " + D.forms[S.form] + ", " + FEDS[S.fed]}), close]));
+    dialog.appendChild(el("div", {"class": "case-head"}, [el("h2", {id: "case-title"}, title), close]));
+  }
+  // The cases of an engine with a given outcome (a W, E or T count of the summary table): each opens its case
+  function openList(i, o) {
+    var sel = selection(), qs = sel.qs.filter(function (q) { var r = sel.by[q][i]; return r && r[4] === o; });
+    dialogHead([swatch(ENG[i], 16), " " + ENG[i].label + ": " + OUTCOME[o] + " \u2014 " + D.forms[S.form] + ", " + FEDS[S.fed]]);
+    dialog.appendChild(el("p", {"class": "legend", text: qs.length + " of the " + sel.qs.length + " cases. Click a query for " +
+      "the case: every engine, the query, and the command that replays it."}));
+    var tb = el("tbody");
+    qs.forEach(function (q) {
+      var r = sel.by[q][i];
+      var open = el("button", {type: "button", "class": "linkish", text: q, title: "Details and query of " + q});
+      open.addEventListener("click", function () {
+        openCase(q, i, {text: "\u2190 " + (qs.length > 1 ? "the " + qs.length + " cases" : "the case") + " of " + ENG[i].label + " with " +
+                        {w: "wrong answers", e: "an error", t: "a timeout"}[o], fn: function () { openList(i, o); }});
+      });
+      tb.appendChild(el("tr", {}, [el("th", {scope: "row", "class": "l"}, [open]),
+        el("td", {"class": "r", text: r[13] >= 0 ? fmtCount(r[13]) : "\u2013"}),
+        el("td", {"class": "r", text: fmtTime(r[5])}),
+        el("td", {"class": "l why", text: why(r)})]));
+    });
+    var head = el("tr", {}, ["Query", "answers", "execution", "why it failed"].map(function (h, j) {
+      return el("th", {scope: "col", "class": j === 0 || j === 3 ? "l" : "r", text: h}); }));
+    dialog.appendChild(el("div", {"class": "table-wrap"}, [el("table", {}, [el("thead", {}, [head]), tb])]));
+    dialog.appendChild(el("p", {"class": "legend", text: "Median run of the repetitions, if any; the time of a failed run " +
+      "is that until it failed."}));
+    showDialog();
+  }
+  function openCase(q, picked, back) {
+    var sel = selection(), rows = sel.by[q];
+    if (!rows) { return; }
+    dialogHead([q + " \u2014 " + D.forms[S.form] + ", " + FEDS[S.fed]]);
+    if (back) {
+      var ret = el("button", {type: "button", "class": "linkish", text: back.text});
+      ret.addEventListener("click", back.fn);
+      dialog.insertBefore(el("p", {"class": "back"}, [ret]), dialog.firstChild);
+    }
     var ref = D.reference && D.reference[S.fed] ? D.reference[S.fed][q + "-" + S.form] : null;
     if (ref) {
       dialog.appendChild(el("p", {text: "Reference answers: " + fmtCount(ref[0]) + " rows" +
@@ -459,7 +498,7 @@
       "started (python3 scripts/endpoint.py start " + D.keys[S.fed] + "), this command runs the case again as the " +
       "campaign ran it and prints the runs next to the recorded ones. It writes nothing to the results: the runs go to " +
       "a temporary directory, through a second endpoint proxy whose log stays there."}));
-    if (dialog.showModal) { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
+    showDialog();
   }
 
   function render() {
@@ -546,7 +585,7 @@
     });
     hit.addEventListener("pointerleave", function () { tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
     cactusNote.textContent = FEDS[S.fed] + ", " + D.forms[S.form] + ", " + n + " cases. Each curve sorts the " + m.lower +
-      " of the correct cases of an engine; dotted: the best of the engines shown for each case (with every engine and the execution time: the virtual best engine). Hover a curve for its cases.";
+      " of the correct cases of an engine; dotted: the best of the engines shown for each case (with every engine and the execution time: the virtual best engine). Hover a curve for its cases. In the table below, click a W (wrong answers), E (error) or T (timeout) count for its cases.";
 
     // summary table
     var rows = curves.map(function (c) {
@@ -557,15 +596,27 @@
         count[r[4]]++;
         if (ok(r)) { total += val(r); ratios.push(val(r) / best[q][0]); if (val(r) === best[q][0]) { bestOn++; } }
       });
-      return {e: c.e, count: count, total: total, ratio: median(ratios), bestOn: bestOn};
+      return {e: c.e, i: c.i, count: count, total: total, ratio: median(ratios), bestOn: bestOn};
     });
+    var HEADS = {W: "wrong answers", E: "error", T: "timeout"};
     var t = el("table", {}, [el("thead", {}, [el("tr", {}, ["Engine", "correct", "W", "E", "T", m.label + " (correct cases)",
-      "median × best", "best on"].map(function (h, j) { return el("th", {scope: "col", "class": j ? "r" : "l", text: h}); }))])]);
+      "median × best", "best on"].map(function (h, j) {
+        var th = el("th", {scope: "col", "class": j ? "r" : "l", text: h});
+        if (HEADS[h]) { th.title = HEADS[h] + ": click a count for its cases"; }
+        return th;
+      }))])]);
     var tb = el("tbody");
+    function failCount(r, o) {  // a count of failed cases: a link to their list
+      var n = r.count[o];
+      if (!n) { return el("td", {"class": "r", text: "0"}); }
+      var b = el("button", {type: "button", "class": "linkish", text: n,
+                            "aria-label": "The " + n + " cases of " + r.e.label + ": " + OUTCOME[o]});
+      b.addEventListener("click", function () { openList(r.i, o); });
+      return el("td", {"class": "r o-" + o}, [b]);
+    }
     rows.forEach(function (r) {
       tb.appendChild(el("tr", {}, [el("th", {scope: "row", "class": "l"}, [swatch(r.e, 16), " " + r.e.label]),
-        el("td", {"class": "r", text: r.count.c}), el("td", {"class": "r" + (r.count.w ? " o-w" : ""), text: r.count.w}),
-        el("td", {"class": "r" + (r.count.e ? " o-e" : ""), text: r.count.e}), el("td", {"class": "r" + (r.count.t ? " o-t" : ""), text: r.count.t}),
+        el("td", {"class": "r", text: r.count.c}), failCount(r, "w"), failCount(r, "e"), failCount(r, "t"),
         el("td", {"class": "r", text: r.count.c ? m.fmt(r.total) : "–"}),
         el("td", {"class": "r", text: r.ratio === null ? "–" : r.ratio.toFixed(1)}), el("td", {"class": "r", text: r.bestOn})]));
     });
