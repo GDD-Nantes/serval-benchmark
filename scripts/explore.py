@@ -9,7 +9,7 @@ template, the median over its instances, or per instance); a click on a case sho
 of answers, the number of reference answers, the failure messages, the query, and the command that replays the case
 (scripts/rerun.py). A view can be shared by its address (#fed=fs&form=jou&metric=calls).
 
-Writes TO/index.html (the data inline), explore.js (sparql-format.js, which pretty-prints the queries, and the
+Writes TO/index.html, explore-data.js (the data), explore.js (sparql-format.js, which pretty-prints the queries, and the
 explorer), explore.css, and queries/<federation>-<form>.js (loaded when a case is opened). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the
 paper builds its explorer with them).
 
@@ -135,8 +135,9 @@ def reference(output, fed):
 
 
 def write_assets(data, to, queries=ROOT / "queries"):
-    """explore.js, explore.css, and queries/<federation>-<form>.js in TO; sets data["queries"] (False when the queries
-    are not found). Returns {(federation, form): (cases, queries found)}."""
+    """explore.js, explore.css, explore-data.js (the data, data_script()), and queries/<federation>-<form>.js in TO;
+    sets data["queries"] (False when the queries are not found). Returns {(federation, form): (cases, queries
+    found)}."""
     to = Path(to)
     to.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(str(HERE / "explore.css"), str(to / "explore.css"))
@@ -145,6 +146,8 @@ def write_assets(data, to, queries=ROOT / "queries"):
                                    (HERE / "explore.js").read_text(encoding="utf-8"), encoding="utf-8")
     found = {}
     data["queries"] = Path(queries).exists()
+    (to / "explore-data.js").write_text("window.SERVAL_DATA = %s;\n" % json.dumps(data, separators=(",", ":")),
+                                        encoding="utf-8")
     if not data["queries"]:
         return found
     if (to / "queries").exists():
@@ -166,9 +169,11 @@ def write_assets(data, to, queries=ROOT / "queries"):
 
 
 def data_script(data):
-    """The data of the page, inline (no request: the page also works from file://)."""
-    return ('<script id="serval-data" type="application/json">%s</script>'
-            % json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+    """The script element that loads the data of the page, explore-data.js (written by write_assets(); a script
+    works from file:// too). Not inline JSON: some web application firewalls block an HTML page that contains the
+    name of a Java exception, as the engines' messages do (the reverse proxy of GLiCID, 2026-11-17: 403 on the page,
+    the same text passes as a script). `data` is kept for the callers."""
+    return '<script src="explore-data.js"></script>'
 
 
 INTRO = """<p class="lead">Every case of the benchmark, with every engine: choose the federation, the formulation,

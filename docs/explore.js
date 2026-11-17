@@ -106,10 +106,11 @@
 }(typeof window !== "undefined" ? window : globalThis));
 
 // SERVAL explorer (scripts/explore.py): every case of the results, with its query and why failed runs failed; SVG
-// drawn without libraries, data inline in the page (serval-data), queries loaded on demand (queries/<federation>-<form>.js).
+// drawn without libraries, data in explore-data.js (window.SERVAL_DATA), queries loaded on demand (queries/<federation>-<form>.js).
 (function () {
   "use strict";
-  var D = JSON.parse(document.getElementById("serval-data").textContent);
+  // the data: explore-data.js (window.SERVAL_DATA), or inline JSON (#serval-data) in pages written before 2026-11-17
+  var D = window.SERVAL_DATA || JSON.parse(document.getElementById("serval-data").textContent);
   var root = document.getElementById("explore");
   var ENG = D.engines, FEDS = D.federations;
   var INK = "#0b0b0b", MUTED = "#52514e", GRID = "#dedcd6", SVGNS = "http://www.w3.org/2000/svg";
