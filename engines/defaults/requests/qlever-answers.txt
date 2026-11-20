@@ -1,0 +1,10 @@
+# check_qlever.py requests.jsonl, 2026-11-17: one SELECT of 2,000 rows sent directly to the QLever endpoint of
+# LargeRDFBench (git a96c6ce, port 7011, not through the proxy) with the Accept and Accept-Encoding of each engine
+jena           200 application/sparql-results+json          encoding=None   bytes=301250
+rdf4j          200 application/sparql-results+xml           encoding=deflate bytes=7963
+fedx           200 application/sparql-results+xml           encoding=deflate bytes=7963
+fedx-modified  200 application/sparql-results+xml           encoding=deflate bytes=7963
+hefquin        200 application/sparql-results+json          encoding=None   bytes=301250
+comunica-dev   200 application/sparql-results+json          encoding=deflate bytes=7887
+qlever         200 application/sparql-results+json          encoding=None   bytes=301250
+virtuoso       200 application/sparql-results+xml           encoding=None   bytes=399314

@@ -1,0 +1,58 @@
+# How each engine is configured
+
+Every engine runs in its default configuration ([`../README.md`](../README.md)). This directory makes that
+configuration available: for each engine, what the benchmark sets, the default configuration that applies otherwise
+(copied here), how to read it from the engine image `serval/engines:2026-11-12`, and where it comes from upstream. It
+also records the HTTP requests that each engine sends to a SPARQL endpoint: the result format and the compression it
+asks for, which the measure "data received" depends on. Collected on 2026-11-17 with [`extract.py`](extract.py) and
+[`check_qlever.py`](check_qlever.py).
+
+The commands below read the image without network and change nothing:
+
+    IMG=serval/engines:2026-11-12
+    docker run --rm --network none $IMG <command>
+
+## Configuration of each engine
+
+| Engine | Set by the benchmark | Default configuration (copy here) | Read it from the image | Upstream |
+|---|---|---|---|---|
+| Jena 6.2.0 | nothing (`arq.query`); JVM heap `-Xmx16088m` | none: ARQ's built-in defaults | – | Apache Jena 6.2.0 |
+| RDF4J 5.3.2 | an empty in-memory repository ([`Rdf4jRun.java`](../runners/Rdf4jRun.java)); JVM heap | none: RDF4J's built-in defaults; `SERVICE` through its SPARQL client (Apache HttpClient 4.5.14) | – | Eclipse RDF4J 5.3.2 |
+| FedX 5.3.2 | the members (`runs/members.txt`), `enforceMaxQueryTime` 120 instead of 30 ([`Rdf4jRun.java`](../runners/Rdf4jRun.java)); JVM heap | [`fedx/FedXConfig-defaults.txt`](fedx/FedXConfig-defaults.txt): every getter of a new `FedXConfig`, e.g. bound-join blocks of 25 bindings, 20 join and 20 union worker threads, 10 left-join threads, `SERVICE` as bound join | `docker run --rm --network none -v $PWD/engines/defaults/fedx:/d -w /d $IMG java -cp '/opt/serval/rdf4j/lib/*' FedXDefaults.java` ([`FedXDefaults.java`](fedx/FedXDefaults.java)) | class `org.eclipse.rdf4j.federated.FedXConfig`, RDF4J 5.3.2 |
+| FedX, modified | every option but `--stats`, `-m`, `-l`: `--timeout 120000 --block-size 30 --union-workers 1000 --join-workers 1000 --lj-workers 1000`, one `--fm` per member ([`scripts/run_engines.py`](../../scripts/run_engines.py)); JVM heap | [`fedx-modified/help.txt`](fedx-modified/help.txt): its options | `java -jar /opt/serval/fedx-custom/custom-fedx.jar --help` | `jars/custom-fedx.jar` of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) |
+| HeFQUIN 0.0.14 | the federation description `runs/federation.ttl` ([`scripts/make_federation.py`](../../scripts/make_federation.py)); JVM heap | [`hefquin/config/DefaultConfDescr.ttl`](hefquin/config/DefaultConfDescr.ttl): the engine configuration that HeFQUIN loads when `--confDescr` is not given (its class `HeFQUINEngineBuilder` refers to it). The jar also holds `DefaultConfDescrExtended.ttl`, which no HeFQUIN class names, and `DefaultFedConf.ttl`, used only by HeFQUIN's server; both are copied here | `unzip -p /opt/serval/hefquin/HeFQUIN-0.0.14/libs/hefquin-cli-0.0.14.jar config/DefaultConfDescr.ttl` | `hefquin-cli-0.0.14.jar` of the [HeFQUIN 0.0.14](https://github.com/LiUSemWeb/HeFQUIN) release |
+| Comunica (dev.) | `--serviceAllowVariableTargets`; members addressed by path | [`comunica/config-default.json`](comunica/config-default.json), which imports `config/config-default-v5-4-1.json` of `@comunica/config-query-sparql`; [`comunica/config-query-sparql/config/`](comunica/config-query-sparql/config/): that file and the 214 files it imports, transitively (of the package's 275) | `cat /opt/serval/comunica-dev/engines/query-sparql/config/config-default.json`; the imported files are under `/opt/serval/comunica-dev/engines/config-query-sparql/config/` | [comunica/comunica](https://github.com/comunica/comunica) at commit `9b43a2c`, `engines/query-sparql/config/` and `engines/config-query-sparql/config/` |
+| QLever (client) | the options of [`scripts/clients.py`](../../scripts/clients.py): `-m "6 GB" -c "0 B" -s 600s -j 8`, `disable-caching=true`; an index of one triple | [`qlever/client-settings.json`](qlever/client-settings.json): every runtime parameter, as the running server reports it | `curl 'http://127.0.0.1:7051/?cmd=get-settings'` (the client running) | QLever git `a96c6ce` |
+| Virtuoso (client) | the whole configuration file, [`../virtuoso-client.ini`](../virtuoso-client.ini), and three grants for `SERVICE` ([`scripts/clients.py`](../../scripts/clients.py)) | the same file | `docker exec serval-virtuoso-client cat /database/virtuoso.ini` (the client running) | Virtuoso 7.2.7 |
+
+The endpoint itself (QLever, port 7011 or 7001) has the same runtime parameters as the QLever client:
+[`qlever/endpoint-settings.json`](qlever/endpoint-settings.json) (`curl 'http://127.0.0.1:7011/?cmd=get-settings'`).
+Every engine runs on cores 8–15 with 24 GB ([`config/config.yaml`](../../config/config.yaml)); the JVM heap
+`-Xmx16088m` is passed as `JAVA_TOOL_OPTIONS` to the Java engines (Jena, RDF4J, FedX, the modified FedX, HeFQUIN).
+
+## Requests to the endpoint: result format and compression
+
+Each engine sent the query `SELECT ?s ?o WHERE { SERVICE <http://localhost:7190/sparql> { ?s <http://example.org/p> ?o } }`
+([`requests/q.rq`](requests/q.rq)) to a dummy endpoint on `localhost:7190`, which recorded the requests
+([`requests/requests.jsonl`](requests/requests.jsonl): method, target, all headers, query) and answered empty results in
+the format negotiated. Then one `SELECT` of 2,000 rows was sent directly to the QLever endpoint of LargeRDFBench (port
+7011, not through the proxy) with the `Accept` and `Accept-Encoding` headers of each engine
+([`requests/qlever-answers.txt`](requests/qlever-answers.txt)):
+
+| Engine | Requests for one `SERVICE` clause | `Accept` (preferred type) | `Accept-Encoding` | QLever answers | Bytes for the 2,000 rows |
+|---|---|---|---|---|---|
+| Jena 6.2.0 | 1 `GET` | SPARQL JSON (then XML 0.9, TSV 0.7, CSV 0.5) | – | JSON | 301,250 |
+| RDF4J 5.3.2 | 1 `GET` | SPARQL XML (all others 0.8) | `gzip,deflate` | XML, deflate | 7,963 |
+| FedX 5.3.2 | 1 `GET` | SPARQL XML (all others 0.8) | `gzip,deflate` | XML, deflate | 7,963 |
+| FedX, modified | 1 `GET` | SPARQL XML (all others 0.8) | `gzip,deflate` | XML, deflate | 7,963 |
+| HeFQUIN 0.0.14 | 2 `GET`: a `COUNT`, then the pattern | SPARQL JSON (Jena's header) | – | JSON | 301,250 |
+| Comunica (dev.) | 4 `GET`: the service description (no query; RDF formats), two `COUNT`s, then the pattern | SPARQL JSON (then XML 0.7) | `br,gzip,deflate` | JSON, deflate | 7,887 |
+| QLever (client) | 1 `POST` (`application/sparql-query`) | SPARQL JSON | – | JSON | 301,250 |
+| Virtuoso (client) | 1 `GET` | SPARQL XML (then RDF formats) | – | XML | 399,314 |
+
+The proxy forwards these headers and the response unchanged, and counts the bytes of the response body as it sends
+them. "Data received" (`results.csv`, `mb`) is therefore measured in the format and the content encoding that each
+engine negotiates: compressed for RDF4J, FedX, the modified FedX, and Comunica; XML for Virtuoso. The proxy logs neither
+the media type nor the encoding. On the runs, the same requests give the same ratio: on LargeRDFBench S1 (SERVICE-IRI),
+Jena and QLever (client) receive 17.1 kB for their 2 requests, RDF4J and FedX 3.0 kB for the same 2 requests, Virtuoso
+21.7 kB; on C8, 613 identical requests bring 1.66 MB to Jena and 0.24 MB to RDF4J.

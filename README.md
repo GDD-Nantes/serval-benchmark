@@ -20,7 +20,8 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   [13] used as clients.
 - **Measures:** outcome of every run (correct, wrong answers, error, timeout), execution time (from the engine's first
   request to its last answer, without start-up and exit), and every request the engine sends, with its full text, from
-  the proxy's trace.
+  the proxy's trace. `benchmark/README.md` defines every measure, and lists the queries and the containers with their
+  exact commands.
 - **Results** (`results/README.md`): the results of the paper, and an [interactive explorer](docs/index.html) of them
   (`docs/`; built by `scripts/explore.py`, which the summary step also runs on your own results): cactus plots for any
   federation, formulation, measure, and set of engines, two engines compared case by case, and every case as a table or as bars; a click on a
@@ -33,7 +34,7 @@ Linux with [Docker](https://www.docker.com/), Python 3.8 or later with PyYAML an
 [Snakemake](https://snakemake.github.io/) [14] 6.8 or later, unzip. The settings of
 `config/config.yaml` assume 16 cores (the endpoint on cores 0–7, the engines on 8–15) and 62 GB of memory. Disk: about
 30 GB for the data and indexes, a few GB for the results and traces. Duration: about 40 minutes to download and index the data, 16 hours
-for LargeRDFBench (three repetitions), 10 hours for FedShop200.
+for LargeRDFBench, 30 hours for FedShop200 (three repetitions each).
 
 ## Reproducing the experiments, step by step
 
@@ -176,9 +177,11 @@ QLever, as public endpoints bound their concurrency, and records every request i
 
 | Path | Content |
 |---|---|
+| `benchmark/README.md` | the specification of the benchmark: federations, queries, containers and their commands, measures |
 | `config/config.yaml` | federations, workloads, engines, repetitions, timeout, cores, ports (`config/README.md`) |
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
 | `results/` | the results of the paper: outcomes, times, calls, data, and failures of every run, per federation and repetition (`results/README.md`) |
+| `calibration/` | the calibration of the measures against a fake engine whose instants and transfers are known (`calibration/README.md`) |
 | `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs`) |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists |

@@ -1,0 +1,17 @@
+getBoundJoinBlockSize = 25
+getConsumingIterationMax = 1000
+getEnableServiceAsBoundJoin = true
+getEnforceMaxQueryTime = 30
+getIncludeInferredDefault = true
+getJoinWorkerThreads = 20
+getLeftJoinWorkerThreads = 10
+getPrefixDeclarations = null
+getSourceSelectionCacheFactory = null
+getSourceSelectionCacheSpec = null
+getTaskWrapper = Optional.empty
+getUnionWorkerThreads = 20
+isDebugQueryPlan = false
+isEnableMonitoring = false
+isEnableOptionalAsBindJoin = true
+isLogQueries = false
+isLogQueryPlan = false

@@ -40,7 +40,7 @@ federations:
     qlever_port: 7001
     proxy_port: 7003
     check_graph: http://www.vendor3.fr/
-    repetitions: 1
+    repetitions: 3
     workloads: [service-iri, gp-aware, result-aware]
 
 # Description of the setting, copied into every REPORT.md

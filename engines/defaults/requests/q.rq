@@ -1,0 +1,1 @@
+SELECT ?s ?o WHERE { SERVICE <http://localhost:7190/sparql> { ?s <http://example.org/p> ?o } }

@@ -1,0 +1,32 @@
+Usage: fedx [-mlh] [-t=timeout=60000] [--json] [-o=<output>]
+            [--block-size=<blockSize>] [--union-workers=<unionWorkers>]
+            [--join-workers=<joinWorkers>] [--lj-workers=<leftJoinWorkers>]
+            [--stats=<stats>] [--fm=<federationMembers>]... [--gq] (-q=SPARQL |
+            -f=path/to/query)
+Federation engine for SPARQL query processing.
+  -q, --query=SPARQL      The SPARQL query to execute.
+  -f, --file, --query-file=path/to/query
+                          The file containing the SPARQL query to execute.
+  -t, --timeout=timeout=60000
+                          The timeout used for query execution, in ms
+  -m, --monitor           Enable query monitoring
+  -l, --logQueryPlan      Enable query plan logging
+      --json              Get query results in JSON format
+  -o, --output=<output>   Query results output file
+      --block-size=<blockSize>
+                          The size of the mapping set sent in every bound join
+                            request.
+      --union-workers=<unionWorkers>
+                          Number of workers for union operators.
+      --join-workers=<joinWorkers>
+                          Number of workers for join operators.
+      --lj-workers, --left-join-workers=<leftJoinWorkers>
+                          Number of workers for left join operators.
+      --stats=<stats>     Print stats to specified file.
+      --fm=<federationMembers>
+                          Federation member URL.
+      --gq, --generate-query
+                          Dry run, no execution.
+  -h, --help              Display this help message.
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+Picked up JAVA_TOOL_OPTIONS: -Xmx16088m

@@ -31,4 +31,7 @@ and memory (`config/config.yaml`: `engines.cpus`, `engines.memory`, no swap), wi
 would get on the server without a container (`engines.java`); the QLever and Virtuoso clients run in their own
 containers with the same limits.
 
+The configuration of each engine (what the benchmark sets, the defaults that apply otherwise, and how to read them from
+the image), and the result format and compression that each engine asks of the endpoint: `engines/defaults/README.md`.
+
 Bibliographic references of the engines: `README.md`, section References.
