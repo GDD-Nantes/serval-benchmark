@@ -22,7 +22,8 @@ with `-h` or without arguments.
 | 4, 5 | `failures.py WORKDIR…` | `evaluate` | why each failed run failed: the engine's message (from its standard error, without runtime noise and local paths) and, for wrong answers, how they differ from the reference answers (with the functions of `evaluate.py`) | `output/FED/rN/failures.csv` |
 | 4, 5 | `trace_metrics.py runs\|summary` | `traces` | per run, from the proxy's trace: data requests, probes, repeated requests, the endpoint's work, waits for the proxy's cap, bytes per answer | `output/FED/rN/trace-runs.csv` |
 | 6 | `summarize.py` | `summary` | the median run of the repetitions of each case, outcome tables, the cactus plot, the trace metrics of both federations | `output/summary/` |
-| 6 | `explore.py [--output DIR] [--to DIR] [--exclude ENGINE] [--all]` | `summary` | the interactive explorer of the results (with `explore.js`, `explore.css`): every case of every engine (the patched HeFQUIN, a local test build, only with `--all`), its failures and its query; `--output results --to docs` builds that of the paper | `output/summary/explore/` |
+| 6 | `explore.py [--output DIR] [--to DIR] [--exclude ENGINE] [--all] [--site HREF]` | `summary` | the interactive explorer of the results (with `explore.js`, `explore.css`): every case of every engine (the patched HeFQUIN, a local test build, only with `--all`), its failures and its query; `--output results --to docs` builds that of the paper | `output/summary/explore/` |
+| 6 | `site.py [--results DIR] [--to DIR]` | – | the companion site of the results, from `results/`: outcome tables, per-query and per-instance tables with their CSV files, cactus plots of time, calls and data, the strategies of the engines, query S6, and the protocol; the eight released engines; checks its pages against `results/summary/` and every link | `docs/site/` |
 
 ## Queries
 
@@ -42,3 +43,7 @@ with `-h` or without arguments.
 | `make_federation.py` | the federation description that HeFQUIN reads (`run_engines.py` writes it into `runs/federation.ttl`) |
 | `infer_strategy.py features\|summary` | per run, the strategy of the engine inferred from its requests: binding mechanism (none, one binding per request, `VALUES` blocks), probes, repeated requests, parallelism, pushed-down operators (used by `trace_metrics.py`, and on its own for the strategy table) |
 | `void_estimator.py` | statistics of every member, their VoID descriptions, and the estimated cardinality of each `SERVICE` clause at each member (VoID, with the formulas of SPLENDID), compared with the exact counts |
+| `characterize.py [--queries DIR] [--latex OUT.tex]` | what an engine receives, per federation: triple patterns, shape and SPARQL features of the base queries; `SERVICE` clauses, endpoints per clause, combinations of the result-aware queries, and the size of each formulation (from `queries/`) |
+| `data_stats.py OUT.csv FILE…` | per member of a federation, from its N-Quads or N-Triples dump: distinct triples, subjects, predicates, objects, classes, `owl:sameAs` triples (`results/data-stats/`) |
+| `verify_lessons.py TRACE WORKDIR… [-- TRACE WORKDIR…]` | from the request texts of a trace: the `COUNT` probes of each engine (service time, triple patterns, bindings) and its repeated data requests by binding mechanism |
+| `audit_wrong.py WORKDIR… [-o audit.csv]` | every run judged wrong, against the reference it was judged on: duplicates, `LIMIT`, numeric forms, blank nodes, missing or extra answers, so that a verdict that is an artefact of the check shows (files only) |

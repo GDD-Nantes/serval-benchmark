@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LargeRDFBench query S6 · SERVAL</title>
+<meta name="description" content="SERVAL: LargeRDFBench S6 as written and as Value/Service queries">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">SERVAL</a>
+<nav aria-label="Site"><a href="index.html">Overview</a><a href="outcomes.html">Outcomes</a><a href="per-query.html">Per query</a><a href="figures.html">Figures</a><a href="strategies.html">Strategies</a><a href="s6.html" aria-current="page">Query S6</a><a href="protocol.html">Protocol</a><a href="../index.html">Explorer</a></nav></div></header>
+<main id="main" class="wrap">
+<h1>LargeRDFBench query S6</h1>
+<p>Query S6 of LargeRDFBench finds the artists based in Germany across four endpoints: Jamendo and SWDFood
+for artists and their locations, GeoNames and NYT for places in Germany. On the data, only Jamendo and GeoNames contribute
+to the answers (11 reference answers). The table shows how the engines execute it as written by the authors of LargeRDFBench, and as
+GP-aware and result-aware Value/Service queries that keep the same four endpoints.</p><p class="caption">LargeRDFBench S6 with the source assignment of its authors, in three formulations (median run of three; timeout 120 s): execution time (s; <a href="index.html#setting">see the setting</a>), HTTP calls to the endpoints, and data received (MB). E: error, T: timeout, W: wrong answers; the calls and data of failed runs are in gray; a superscript counts the runs with another outcome. The fastest engine of each formulation is in bold. Comunica: member endpoints addressed by path, since its HTTP client drops the query string of endpoint IRIs. <sup>‡</sup>: SPARQL server without data, used as the client of the endpoint.</p><p class="legend"><span class="key o-e">E</span> error <span class="key o-t">T</span> timeout (120 s) <span class="key o-w">W</span> wrong answers <span class="key"><strong>1.0</strong></span> fastest engine of the row <span class="key muted">12</span> calls or data of a failed run. Hover a cell for the outcomes of its runs or instances, and why a failed run failed.</p><div class="table-wrap"><table class="results"><thead><tr><th rowspan="2" scope="col" class="l">Engine</th><th colspan="3" scope="colgroup" class="c g">as written</th><th colspan="3" scope="colgroup" class="c g">GP-aware Value/Service</th><th colspan="3" scope="colgroup" class="c g">result-aware Value/Service</th></tr><tr><th scope="col" class="r g">s</th><th scope="col" class="r">calls</th><th scope="col" class="r">MB</th><th scope="col" class="r g">s</th><th scope="col" class="r">calls</th><th scope="col" class="r">MB</th><th scope="col" class="r g">s</th><th scope="col" class="r">calls</th><th scope="col" class="r">MB</th></tr></thead><tbody><tr><th scope="row" class="l">Jena 6.2.0</th><td class="r g o-w" title="3 runs: wrong, wrong, wrong; median run shown — 621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers">W</td><td class="r muted">12,864</td><td class="r muted">46</td><td class="r g o-w" title="3 runs: wrong, wrong, wrong; median run shown">W</td><td class="r muted">12,864</td><td class="r muted">46</td><td class="r g o-w" title="3 runs: wrong, wrong, wrong; median run shown">W</td><td class="r muted">12,866</td><td class="r muted">47</td></tr><tr><th scope="row" class="l">RDF4J 5.3.2</th><td class="r g" title="3 runs: correct, correct, correct; median run shown">1.4</td><td class="r">168</td><td class="r">0.03</td><td class="r g o-t" title="3 runs: timeout, timeout, timeout; median run shown">T</td><td class="r muted">1,026</td><td class="r muted">0.19</td><td class="r g o-t" title="3 runs: timeout, timeout, timeout; median run shown">T</td><td class="r muted">1,026</td><td class="r muted">0.19</td></tr><tr><th scope="row" class="l">FedX 5.3.2</th><td class="r g" title="3 runs: correct, correct, correct; median run shown">3.2</td><td class="r">2,434</td><td class="r">0.32</td><td class="r g" title="3 runs: correct, correct, correct; median run shown">3.6</td><td class="r">2,436</td><td class="r">0.32</td><td class="r g" title="3 runs: correct, correct, correct; median run shown">3.6</td><td class="r">2,436</td><td class="r">0.32</td></tr><tr><th scope="row" class="l">HeFQUIN 0.0.14</th><td class="r g" title="3 runs: correct, correct, correct; median run shown">1.4</td><td class="r">90</td><td class="r">0.10</td><td class="r g o-e" title="3 runs: error, error, error; median run shown">E</td><td class="r muted">0</td><td class="r muted">0</td><td class="r g" title="3 runs: correct, correct, correct; median run shown">1.4</td><td class="r">90</td><td class="r">0.10</td></tr><tr><th scope="row" class="l">Comunica (dev.)</th><td class="r g" title="3 runs: correct, correct, correct; median run shown">0.5</td><td class="r">12</td><td class="r">0.12</td><td class="r g" title="3 runs: correct, correct, correct; median run shown">0.7</td><td class="r">24</td><td class="r">0.13</td><td class="r g" title="3 runs: correct, correct, correct; median run shown">0.6</td><td class="r">20</td><td class="r">0.13</td></tr><tr><th scope="row" class="l">FedX, modified</th><td class="r g" title="3 runs: correct, correct, correct; median run shown">3.2</td><td class="r">2,434</td><td class="r">0.32</td><td class="r g" title="3 runs: correct, correct, correct; median run shown"><strong>0.5</strong></td><td class="r">84</td><td class="r">0.02</td><td class="r g" title="3 runs: correct, correct, correct; median run shown"><strong>0.6</strong></td><td class="r">166</td><td class="r">0.03</td></tr><tr><th scope="row" class="l">QLever (client)<sup>‡</sup></th><td class="r g" title="3 runs: correct, correct, correct; median run shown"><strong>0.3</strong></td><td class="r">4</td><td class="r">1.5</td><td class="r g o-e" title="3 runs: error, error, error; median run shown">E</td><td class="r muted">0</td><td class="r muted">0</td><td class="r g o-e" title="3 runs: error, error, error; median run shown">E</td><td class="r muted">0</td><td class="r muted">0</td></tr><tr><th scope="row" class="l">Virtuoso 7.2.7 (client)<sup>‡</sup></th><td class="r g o-w" title="3 runs: wrong, wrong, wrong; median run shown — 621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers">W</td><td class="r muted">12,866</td><td class="r muted">71</td><td class="r g o-e" title="3 runs: error, error, error; median run shown">E</td><td class="r muted">0</td><td class="r muted">0</td><td class="r g o-e" title="3 runs: error, error, error; median run shown">E</td><td class="r muted">0</td><td class="r muted">0</td></tr></tbody></table></div><h2>The queries</h2><p>The query files as run (<code>results/largerdfbench/motivation-queries/</code>; the Value/Service versions are also in <code>queries/largerdfbench/motivation/</code>).</p><h3>As written, with <span class="kw">SERVICE</span> and <span class="kw">UNION</span></h3><pre><code>SELECT ?name ?location 
+WHERE {
+{
+SERVICE &lt;http://localhost:7013/?default-graph-uri=http://example.org/Jamendo&gt; {?artist &lt;http://xmlns.com/foaf/0.1/name&gt; ?name . ?artist &lt;http://xmlns.com/foaf/0.1/based_near&gt; ?location .}
+}
+UNION
+{
+SERVICE &lt;http://localhost:7013/?default-graph-uri=http://example.org/SWDFood&gt; {?artist &lt;http://xmlns.com/foaf/0.1/name&gt; ?name .?artist &lt;http://xmlns.com/foaf/0.1/based_near&gt; ?location .}
+ }
+ {
+SERVICE &lt;http://localhost:7013/?default-graph-uri=http://example.org/GeoNames&gt; {?location &lt;http://www.geonames.org/ontology#parentFeature&gt; ?germany . ?germany &lt;http://www.geonames.org/ontology#name&gt; &#x27;Federal Republic of Germany&#x27;}
+}
+UNION
+{
+SERVICE &lt;http://localhost:7013/?default-graph-uri=http://example.org/NYT&gt; {?location &lt;http://www.geonames.org/ontology#parentFeature&gt; ?germany . ?germany &lt;http://www.geonames.org/ontology#name&gt; &#x27;Federal Republic of Germany&#x27;}
+}
+}</code></pre><h3>As a GP-aware Value/Service query</h3><pre><code>SELECT ?name ?location
+WHERE {
+  { VALUES ?__g1 { &lt;http://localhost:7013/?default-graph-uri=http://example.org/Jamendo&gt; &lt;http://localhost:7013/?default-graph-uri=http://example.org/SWDFood&gt; }
+    SERVICE ?__g1 { ?artist &lt;http://xmlns.com/foaf/0.1/name&gt; ?name . ?artist &lt;http://xmlns.com/foaf/0.1/based_near&gt; ?location . } }
+  { VALUES ?__g2 { &lt;http://localhost:7013/?default-graph-uri=http://example.org/GeoNames&gt; &lt;http://localhost:7013/?default-graph-uri=http://example.org/NYT&gt; }
+    SERVICE ?__g2 { ?location &lt;http://www.geonames.org/ontology#parentFeature&gt; ?germany . ?germany &lt;http://www.geonames.org/ontology#name&gt; &#x27;Federal Republic of Germany&#x27; } }
+}</code></pre><h3>As a result-aware Value/Service query</h3><pre><code>SELECT ?name ?location
+WHERE {
+  VALUES ( ?__g1 ?__g2 ) {
+    ( &lt;http://localhost:7013/?default-graph-uri=http://example.org/Jamendo&gt; &lt;http://localhost:7013/?default-graph-uri=http://example.org/GeoNames&gt; ) ( &lt;http://localhost:7013/?default-graph-uri=http://example.org/Jamendo&gt; &lt;http://localhost:7013/?default-graph-uri=http://example.org/NYT&gt; )
+    ( &lt;http://localhost:7013/?default-graph-uri=http://example.org/SWDFood&gt; &lt;http://localhost:7013/?default-graph-uri=http://example.org/GeoNames&gt; ) ( &lt;http://localhost:7013/?default-graph-uri=http://example.org/SWDFood&gt; &lt;http://localhost:7013/?default-graph-uri=http://example.org/NYT&gt; )
+  }
+  SERVICE ?__g1 { ?artist &lt;http://xmlns.com/foaf/0.1/name&gt; ?name . ?artist &lt;http://xmlns.com/foaf/0.1/based_near&gt; ?location . }
+  SERVICE ?__g2 { ?location &lt;http://www.geonames.org/ontology#parentFeature&gt; ?germany . ?germany &lt;http://www.geonames.org/ontology#name&gt; &#x27;Federal Republic of Germany&#x27; }
+}</code></pre>
+</main>
+<footer class="site"><div class="wrap">
+<p>SERVAL, generated by <code>scripts/site.py</code> from <code>results/</code> of the benchmark repository.</p>
+</div></footer>
+</body>
+</html>

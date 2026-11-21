@@ -133,8 +133,8 @@ def runs_table(trace, workdirs, out):
     print(f"{len(runs)} runs -> {out}", file=sys.stderr)
 
 
-def summary(paths, markdown):
-    rows = [r for p in paths for r in csv.DictReader(open(p))]
+def summary(paths, markdown, exclude=()):
+    rows = [r for p in paths for r in csv.DictReader(open(p)) if r["engine"] not in exclude]
     by = defaultdict(list)
     for r in rows:
         engine = "comunica-paths" if r["work"].endswith("comunica-paths") else r["engine"]
@@ -161,11 +161,11 @@ def summary(paths, markdown):
     print(text)
 
 
-def latex(paths, path):
+def latex(paths, path, exclude=()):
     """Per engine, over all its runs: data requests, the share of repeated requests and of the endpoint work they
     cost, the share of the work spent on probes, the waits for the proxy's cap per second of work, the median share
     of the execution time with a request at the endpoint (correct runs), the endpoint work, bytes per answer."""
-    rows = [r for p in paths for r in csv.DictReader(open(p))]
+    rows = [r for p in paths for r in csv.DictReader(open(p)) if r["engine"] not in exclude]
     by = defaultdict(list)
     for r in rows:
         by["comunica-paths" if r["work"].endswith("comunica-paths") else r["engine"]].append(r)
@@ -208,13 +208,14 @@ def main():
     s.add_argument("paths", nargs="+")
     s.add_argument("--markdown")
     s.add_argument("--latex")
+    s.add_argument("--exclude", action="append", default=[], help="leave out this engine (repeatable)")
     a = p.parse_args()
     if a.cmd == "runs":
         runs_table(a.trace, a.workdirs, a.o)
     else:
-        summary(a.paths, a.markdown)
+        summary(a.paths, a.markdown, set(a.exclude))
         if a.latex:
-            latex(a.paths, a.latex)
+            latex(a.paths, a.latex, set(a.exclude))
 
 
 if __name__ == "__main__":

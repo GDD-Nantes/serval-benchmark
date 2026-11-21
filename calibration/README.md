@@ -72,8 +72,18 @@ Run on 2026-11-20 on a Mac (macOS 27, Apple silicon, Python 3.12):
 - Execution time minus true time: −0.5 to +1.0 ms for the client engine (median +0.2 ms), and −1.0 to +2.5 ms for the server engine (median +0.8 ms).
 - `mutants.py`: each of the four bugs was detected, with 10 to 12 failed checks.
 
-The calibration has not yet been run on wan. There, file modification times lag the writes by 4.5 to 6.4 ms (ext4,
-kernel 5.4, 250 Hz; measured on 2026-11-18), so the expected error of the execution time is about −5 ms.
+Run on 2026-11-21 on wan (Linux 5.4, ext4, Python 3.8.10), at `d5b37ca`, with Docker unreachable (`DOCKER_HOST` on a
+missing socket), so that a failure could not restart the endpoint or the clients; no check needed it:
+- 48 runs and 342 checks, all passed.
+- Median run: correct for all 12 cases. Request counts: equal in all 6 working directories.
+- Execution time minus true time: −7.2 to −0.3 ms for the client engine (median −3.5 ms), and −5.6 to −0.6 ms for the
+  server engine (median −3.5 ms). The first request is within 1 ms of the instant it was sent; the answers' modification
+  times are 0.1 to 7.0 ms before the writes (kernel 5.4, 250 Hz), hence the negative error.
+- `mutants.py`: each of the four bugs was detected, with 10 to 12 failed checks.
+
+The execution times of the 17,172 runs of the replay (FedShop200 and LargeRDFBench, three repetitions each) were also
+recomputed, by code independent of `exec_times.py`, from the raw proxy log, the trace and the modification times of the
+answer files: they agree with `exec-times.csv` within 0.5 ms for every run, with equal request counts (2026-11-21).
 
 ## Properties of the measures that the calibration shows
 

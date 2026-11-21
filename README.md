@@ -27,6 +27,10 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   federation, formulation, measure, and set of engines, two engines compared case by case, and every case as a table or as bars; a click on a
   case shows every engine on it with its answers, the reference answers, why the failed runs failed, the query, and the
   command that replays the case (`scripts/rerun.py`). Open `docs/index.html` in a browser (no server needed).
+- **Companion site** (`docs/site/`, built by `scripts/site.py` from `results/`; linked from the explorer): the outcome
+  tables, the per-query and per-instance results with their CSV files, cactus plots of execution time, calls, and data
+  received with the virtual best engine, the strategies of the engines inferred from their requests and what they cost
+  the endpoint, LargeRDFBench S6 in three formulations, and the protocol. Open `docs/site/index.html` in a browser.
 
 ## Requirements
 
@@ -182,9 +186,9 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
 | `results/` | the results of the paper: outcomes, times, calls, data, and failures of every run, per federation and repetition (`results/README.md`) |
 | `calibration/` | the calibration of the measures against a fake engine whose instants and transfers are known (`calibration/README.md`) |
-| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs`) |
+| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
 | `queries/` | the workloads (`queries/README.md`) |
-| `endpoint/` | the SERVAL proxy, the endpoint check, the member lists |
+| `endpoint/` | the SERVAL proxy, the endpoint check, the member lists; how the endpoint emulates a federation (`endpoint/README.md`) |
 | `engines/` | the engine image (`Dockerfile`, `build.py`), the HeFQUIN patch, `Rdf4jRun`, the Virtuoso client's configuration |
 | `scripts/` | every step in Python: indexes, endpoint, clients, working directories, reference answers, runs, evaluation, failures, execution times, traces, summary, the explorer, and the generation of the queries (`scripts/README.md`) |
 

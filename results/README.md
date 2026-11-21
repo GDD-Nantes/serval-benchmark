@@ -17,6 +17,8 @@ The answers of the engines, the proxy logs, and the traces stay on the server; t
 | `largerdfbench/truth`, `fedshop200/truth` | `ground-truth.log` (the reference answers), `assignment.md` (the source assignments against the reference answers) |
 | `largerdfbench/motivation-r1`, `-r2`, `-r3`, `motivation-truth`, `motivation-queries` | the motivating example: S6 with the source assignment of its authors, as written, GP-aware, and result-aware |
 | `summary` | the summary of the replay over all repetitions (`scripts/summarize.py`, 2026-11-21): outcome tables, cases, traces, cactus plot |
+| `traces` | the strategies of the engines in the trace sample (the r1 runs of LargeRDFBench, instance a of FedShop200), inferred from their requests (`scripts/infer_strategy.py features`, 2026-11-15; `traces/README.md`) |
+| `data-stats` | per member of each federation: triples, subjects, predicates, objects, classes (`scripts/data_stats.py`; LargeRDFBench from its published table; `data-stats/README.md`) |
 
 Explore them in `docs/index.html` (built by `python3 scripts/explore.py --output results --to docs`). In these runs,
 Comunica (`comunica-dev`) addresses the members by path. The patched HeFQUIN (`hefquin-patched`), a local test build

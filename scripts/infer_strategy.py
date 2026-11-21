@@ -378,8 +378,8 @@ def label(row):
     return "; ".join(parts)
 
 
-def summary(paths, latex, markdown):
-    rows = [r for p in paths for r in csv.DictReader(open(p))]
+def summary(paths, latex, markdown, exclude=()):
+    rows = [r for p in paths for r in csv.DictReader(open(p)) if r["engine"] not in exclude]
     by = defaultdict(list)
     for r in rows:
         by[(r["engine"], GROUPS.get(r["form"], r["form"]))].append(r)
@@ -500,11 +500,12 @@ def main():
     s.add_argument("features", nargs="+")
     s.add_argument("--latex")
     s.add_argument("--markdown")
+    s.add_argument("--exclude", action="append", default=[], help="leave out this engine (repeatable)")
     args = parser.parse_args()
     if args.cmd == "features":
         features(args.trace, args.workdirs, args.out)
     else:
-        summary(args.features, args.latex, args.markdown)
+        summary(args.features, args.latex, args.markdown, set(args.exclude))
 
 
 if __name__ == "__main__":
