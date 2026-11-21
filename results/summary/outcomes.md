@@ -62,48 +62,48 @@ Per engine: correct cases (W wrong answers, E errors, T timeouts), median and to
 | Virtuoso (client) | 0 | 0 | 24 | 0 | nan | 0 |
 | Virtual best engine | 23 | | | | 0.33 | 16 |
 
-## fedshop200, service-iri (180 cases, 1 repetition)
+## fedshop200, service-iri (180 cases, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.2.0 | 170 | 0 | 0 | 10 | 0.24 | 229 |
+| Jena 6.2.0 | 170 | 0 | 0 | 10 | 0.24 | 228 |
 | RDF4J 5.3.2 | 162 | 0 | 0 | 18 | 0.24 | 334 |
-| FedX 5.3.2 | 180 | 0 | 0 | 0 | 0.18 | 159 |
-| FedX (modified) | 180 | 0 | 0 | 0 | 0.17 | 174 |
-| HeFQUIN 0.0.14 | 140 | 30 | 10 | 0 | 0.39 | 155 |
-| HeFQUIN (patched) | 170 | 0 | 10 | 0 | 0.41 | 187 |
-| Comunica (dev.) | 155 | 0 | 0 | 25 | 0.49 | 593 |
-| QLever (client) | 179 | 0 | 0 | 1 | 0.34 | 653 |
-| Virtuoso (client) | 141 | 10 | 19 | 10 | 0.31 | 190 |
+| FedX 5.3.2 | 180 | 0 | 0 | 0 | 0.18 | 165 |
+| FedX (modified) | 180 | 0 | 0 | 0 | 0.18 | 170 |
+| HeFQUIN 0.0.14 | 140 | 30 | 10 | 0 | 0.39 | 165 |
+| HeFQUIN (patched) | 170 | 0 | 10 | 0 | 0.41 | 188 |
+| Comunica (dev.) | 155 | 0 | 0 | 25 | 0.49 | 589 |
+| QLever (client) | 180 | 0 | 0 | 0 | 0.35 | 771 |
+| Virtuoso (client) | 141 | 10 | 19 | 10 | 0.31 | 194 |
 | Virtual best engine | 180 | | | | 0.16 | 65 |
 
-## fedshop200, gp-aware (180 cases, 1 repetition)
+## fedshop200, gp-aware (180 cases, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.2.0 | 170 | 0 | 0 | 10 | 0.33 | 224 |
-| RDF4J 5.3.2 | 130 | 0 | 40 | 10 | 0.32 | 202 |
-| FedX 5.3.2 | 165 | 0 | 0 | 15 | 0.27 | 493 |
-| FedX (modified) | 180 | 0 | 0 | 0 | 0.17 | 75 |
-| HeFQUIN 0.0.14 | 50 | 0 | 130 | 0 | 0.23 | 22 |
-| HeFQUIN (patched) | 170 | 0 | 10 | 0 | 0.41 | 187 |
-| Comunica (dev.) | 120 | 0 | 60 | 0 | 0.67 | 622 |
+| Jena 6.2.0 | 170 | 0 | 0 | 10 | 0.32 | 224 |
+| RDF4J 5.3.2 | 130 | 0 | 40 | 10 | 0.33 | 205 |
+| FedX 5.3.2 | 165 | 0 | 0 | 15 | 0.27 | 495 |
+| FedX (modified) | 180 | 0 | 0 | 0 | 0.16 | 75 |
+| HeFQUIN 0.0.14 | 50 | 0 | 130 | 0 | 0.22 | 24 |
+| HeFQUIN (patched) | 170 | 0 | 10 | 0 | 0.41 | 190 |
+| Comunica (dev.) | 120 | 0 | 60 | 0 | 0.67 | 636 |
 | QLever (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtuoso (client) | 0 | 0 | 180 | 0 | nan | 0 |
-| Virtual best engine | 180 | | | | 0.17 | 53 |
+| Virtual best engine | 180 | | | | 0.16 | 53 |
 
-## fedshop200, result-aware (180 cases, 1 repetition)
+## fedshop200, result-aware (180 cases, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
 | Jena 6.2.0 | 170 | 0 | 0 | 10 | 0.34 | 240 |
-| RDF4J 5.3.2 | 80 | 0 | 100 | 0 | 0.30 | 80 |
-| FedX 5.3.2 | 165 | 0 | 0 | 15 | 0.24 | 469 |
-| FedX (modified) | 179 | 0 | 0 | 1 | 0.17 | 469 |
-| HeFQUIN 0.0.14 | 109 | 10 | 61 | 0 | 0.39 | 87 |
-| HeFQUIN (patched) | 173 | 0 | 7 | 0 | 0.42 | 195 |
-| Comunica (dev.) | 50 | 0 | 130 | 0 | 0.13 | 39 |
+| RDF4J 5.3.2 | 80 | 0 | 100 | 0 | 0.29 | 81 |
+| FedX 5.3.2 | 165 | 0 | 0 | 15 | 0.24 | 472 |
+| FedX (modified) | 179 | 0 | 0 | 1 | 0.18 | 460 |
+| HeFQUIN 0.0.14 | 109 | 10 | 61 | 0 | 0.39 | 88 |
+| HeFQUIN (patched) | 173 | 0 | 7 | 0 | 0.41 | 196 |
+| Comunica (dev.) | 50 | 0 | 130 | 0 | 0.13 | 37 |
 | QLever (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtuoso (client) | 0 | 0 | 180 | 0 | nan | 0 |
-| Virtual best engine | 180 | | | | 0.17 | 75 |
+| Virtual best engine | 180 | | | | 0.18 | 75 |
 
