@@ -185,7 +185,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `config/config.yaml` | federations, workloads, engines, repetitions, timeout, cores, ports (`config/README.md`) |
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
 | `results/` | the results of the paper: outcomes, times, calls, data, and failures of every run, per federation and repetition (`results/README.md`) |
-| `calibration/` | the calibration of the measures against a fake engine whose instants and transfers are known (`calibration/README.md`) |
+| `tests/` | the end-to-end tests of the measures, against a fake engine whose instants and transfers are known, and their mutation tests (`tests/README.md`) |
 | `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists; how the endpoint emulates a federation (`endpoint/README.md`) |

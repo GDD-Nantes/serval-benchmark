@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Mutation test of the calibration (calibration/README.md): inject one known bug at a time into a copy of the
-repository and check that calibration/calibrate.py fails on it, so that a passing calibration means something.
+"""Mutation tests of the tests of the measures (tests/README.md): inject one known bug at a time into a copy of the
+repository and check that tests/test_measures.py fails on it, so that passing tests mean something.
 
-Usage: python3 calibration/mutants.py   (copies in output/calibration/mutants/; exit code 1 if a bug goes unnoticed)
+Usage: python3 tests/mutants.py   (copies in output/tests/mutants/; exit code 1 if a bug goes unnoticed)
 """
 import shutil
 import subprocess
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "output" / "calibration" / "mutants"
+WORK = ROOT / "output" / "tests" / "mutants"
 MUTANTS = {
     "the first request counted from its completion, not its arrival": (
         "scripts/exec_times.py", 'r["first"] = arrival if r["first"] is None else min(r["first"], arrival)',
@@ -37,7 +37,7 @@ def main():
         if text.count(old) != 1:
             sys.exit(f"{rel}: the line to mutate is not found once ({label})")
         f.write_text(text.replace(old, new))
-        p = subprocess.run([sys.executable, str(copy / "calibration" / "calibrate.py"), "--reps", "1"],
+        p = subprocess.run([sys.executable, str(copy / "tests" / "test_measures.py"), "--reps", "1"],
                            capture_output=True, text=True)
         fails = [x for x in p.stdout.splitlines() if x.startswith("FAIL ")]
         detected = p.returncode == 1 and bool(fails)

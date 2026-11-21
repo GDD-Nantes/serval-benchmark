@@ -1,4 +1,4 @@
-# Calibration of the measures
+# Tests of the measures
 
 The measures of SERVAL are computed by code written for the benchmark: the harness
 ([`scripts/run_engines.py`](../scripts/run_engines.py)), the proxy ([`endpoint/serval_proxy.py`](../endpoint/serval_proxy.py)),
@@ -10,7 +10,7 @@ sent each request, how many bytes it received, and when it wrote its answers. Ev
 
 ## What runs as it is, and what is replaced
 
-| Component | In the calibration |
+| Component | In the tests |
 |---|---|
 | Harness: idle wait, clear-cache, start and end of each run, `timeout -k 10 T bash -c`, answers redirected to their file, curl for server engines | as it is |
 | Proxy, with `--max-concurrent 4` and `--backend-token`, as on wan | as it is |
@@ -23,15 +23,15 @@ sent each request, how many bytes it received, and when it wrote its answers. Ev
 
 | Scenario | What it tests | Expected outcome |
 |---|---|---|
-| `cal_seq` | 1.5 s before the first request and 1.0 s after the answers, both to be excluded; 6 sequential GETs to 6 members; backend times of 50 to 800 ms; bodies of 200 B to 1 MB | correct |
-| `cal_burst` | 40 POSTs at once; the proxy admits 4 at a time, so most of them wait in its queue | correct |
-| `cal_stream` | answers written in pieces: the head before any request, a row after each request, the end after 0.5 s of local work | correct |
-| `cal_mixed` | a service description (a GET without query, answered by the proxy); a form POST; a member path (`/Affymetrix/sparql`); a status 500; a deflate-encoded body | correct |
-| `cal_large` | one chunked response of 30,000,000 B, streamed over 0.6 s | correct |
-| `cal_abandon` | a request still in flight (backend 3 s) when the engine ends | correct |
-| `cal_none` | answers without any request | correct |
-| `cal_hang` | 2 requests, then no end (client only) | timeout |
-| `cal_fail` | 1 request, an incomplete answer document, exit code 3 (client only) | error |
+| `test_seq` | 1.5 s before the first request and 1.0 s after the answers, both to be excluded; 6 sequential GETs to 6 members; backend times of 50 to 800 ms; bodies of 200 B to 1 MB | correct |
+| `test_burst` | 40 POSTs at once; the proxy admits 4 at a time, so most of them wait in its queue | correct |
+| `test_stream` | answers written in pieces: the head before any request, a row after each request, the end after 0.5 s of local work | correct |
+| `test_mixed` | a service description (a GET without query, answered by the proxy); a form POST; a member path (`/Affymetrix/sparql`); a status 500; a deflate-encoded body | correct |
+| `test_large` | one chunked response of 30,000,000 B, streamed over 0.6 s | correct |
+| `test_abandon` | a request still in flight (backend 3 s) when the engine ends | correct |
+| `test_none` | answers without any request | correct |
+| `test_hang` | 2 requests, then no end (client only) | timeout |
+| `test_fail` | 1 request, an incomplete answer document, exit code 3 (client only) | error |
 
 ## Checks
 
@@ -51,18 +51,18 @@ chosen by `summarize.combine` must have the median execution time of the repetit
 
 ## Usage
 
-    python3 calibration/calibrate.py [--reps 3] [--tolerance-ms 10]
-    python3 calibration/mutants.py
+    python3 tests/test_measures.py [--reps 3] [--tolerance-ms 10]
+    python3 tests/mutants.py
 
-`calibrate.py` uses ports 7291, 7293 and 7295, and takes about 4 minutes. It writes
-`output/calibration/<UTC time>/REPORT.md` and exits with code 1 if a check fails. `mutants.py` takes about 10 minutes. It copies the
+`test_measures.py` uses ports 7291, 7293 and 7295, and takes about 4 minutes. It writes
+`output/tests/<UTC time>/REPORT.md` and exits with code 1 if a check fails. `mutants.py` takes about 10 minutes. It copies the
 repository four times and injects one known bug into each copy:
 - the first request counted from its completion instead of its arrival;
 - the proxy counting only the last piece of each response;
 - no idle wait;
 - the answers taken as written at the end of the process.
 
-The calibration must fail on every copy.
+The tests must fail on every copy.
 
 ## Results
 
@@ -85,19 +85,19 @@ The execution times of the 17,172 runs of the replay (FedShop200 and LargeRDFBen
 recomputed, by code independent of `exec_times.py`, from the raw proxy log, the trace and the modification times of the
 answer files: they agree with `exec-times.csv` within 0.5 ms for every run, with equal request counts (2026-11-21).
 
-## Properties of the measures that the calibration shows
+## Properties of the measures that the tests show
 
 - A request still in flight when the engine ends, and completed more than 1 s after the end of the run, is counted
-  in no run (`cal_abandon`): a run's window is [start, end + 1 s], on completion times. The idle wait keeps the request
+  in no run (`test_abandon`): a run's window is [start, end + 1 s], on completion times. The idle wait keeps the request
   out of the next run.
-- `summarize.py` stops on a correct run without any request (`cal_none`), since such a run has no execution time. It
+- `summarize.py` stops on a correct run without any request (`test_none`), since such a run has no execution time. It
   stops rather than report a wrong time.
 
-## What the calibration does not cover
+## What the tests do not cover
 
 - **The engine container:** it adds time only before the first request and after the exit, and both are excluded.
 - **QLever itself:** the stub answers as instructed. [`engines/defaults/README.md`](../engines/defaults/README.md)
   records the result format and the compression that QLever negotiates with each engine.
 - **The comparison of answers:** one reference of three answers. The rules of `evaluate.py` for `LIMIT`, `DISTINCT`
   and numeric literals are not exercised.
-- **The engines:** what an engine does is its own. The calibration checks only that it is measured correctly.
+- **The engines:** what an engine does is its own. The tests check only that it is measured correctly.

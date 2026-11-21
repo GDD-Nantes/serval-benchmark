@@ -186,7 +186,7 @@ The files are those of a repetition, `output/<federation>/r<k>/`, written by
 [`scripts/exec_times.py`](../scripts/exec_times.py) (`exec-times.csv`), both from the proxy log; the paper's are in
 [`results/<federation>/r<k>/`](../results/). Times are in seconds. Because each run starts on an idle endpoint, the
 requests in its window are its own. These measures are checked end to end against a fake engine whose instants and
-transfers are known ([`calibration/README.md`](../calibration/README.md)).
+transfers are known ([`tests/README.md`](../tests/README.md)).
 
 **Correct answers.** The reference answers of a case are those of its flat version, its `SERVICE` clauses and the
 `VALUES` clauses binding service variables removed, evaluated by the endpoint over the union of the members
@@ -268,4 +268,4 @@ request is **repeated** when the same text was sent to the same member earlier i
 | `output/<federation>/truth/` | the reference answers (`reference/`) |
 | `output/<federation>/endpoint/` | `proxy.log` (one line per request) and `trace.jsonl` (with the query text) |
 | [`results/`](../results/) | the results of the paper, in the same layout ([`results/README.md`](../results/README.md)) |
-| [`calibration/`](../calibration/) | the calibration of the measures: stub endpoint, fake engine, checks, mutation test |
+| [`tests/`](../tests/) | the end-to-end tests of the measures: stub endpoint, fake engine, checks, mutation tests |

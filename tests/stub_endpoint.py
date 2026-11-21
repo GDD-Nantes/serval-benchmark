@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stub SPARQL endpoint of the calibration (calibration/README.md), in place of QLever behind the SERVAL proxy.
+"""Stub SPARQL endpoint of the tests of the measures (tests/README.md), in place of QLever behind the SERVAL proxy.
 
 Every query carries its own instructions as its first line, `#calib {json}`: the stub waits delay_ms, then answers
 with the given status and a body of exactly `size` bytes, sent with Content-Length or, with "chunked", in chunks of
@@ -63,7 +63,7 @@ class Stub(BaseHTTPRequestHandler):
         if p.get("cmd") == "clear-cache":
             return self.reply(200, b'{"cleared":true}', "application/json")
         if p.get("cmd") == "dump-active-queries":
-            return self.reply(200, json.dumps(["calibration"] * ACTIVE[0]).encode(), "application/json")
+            return self.reply(200, json.dumps(["tests"] * ACTIVE[0]).encode(), "application/json")
         query = p.get("query") or (data.decode("utf-8") if ctype == "application/sparql-query" else "")
         m = re.match(r"#calib (\{.*\})", query)
         if not m:

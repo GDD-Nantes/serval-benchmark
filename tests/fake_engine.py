@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fake engine of the calibration (calibration/README.md). It executes a scripted plan of requests to the member
+"""Fake engine of the tests of the measures (tests/README.md). It executes a scripted plan of requests to the member
 endpoints of the SERVAL proxy, writes known answers, and records the true instants of what it does with its own clock
 (time.time(): the clock of the proxy log and of the file system), so that the measures of the harness can be compared
 with what really happened.
@@ -25,7 +25,7 @@ import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-ANSWERS = ["http://example.org/calibration/a%d" % i for i in range(1, 4)]
+ANSWERS = ["http://example.org/test/a%d" % i for i in range(1, 4)]
 HEAD = b'{"head":{"vars":["x"]},"results":{"bindings":['
 TAIL = b"]}}\n"
 
@@ -50,27 +50,27 @@ def req(method="GET", member=0, describe=False, path=None, **stub):
 
 SEQ = ((50, 1000), (100, 10000), (200, 100000), (400, 1000000), (800, 200), (50, 5000))
 SCENARIOS = {
-    "cal_seq": dict(
+    "test_seq": dict(
         outcome="correct", startup=1.5, exit=1.0,
         what="1.5 s before the first request and 1.0 s after the answers (both excluded); 6 sequential GETs to 6 "
              "members, backend 50-800 ms, bodies of 200 B to 1 MB, 0.3 s of local work after each",
         plan=[("sleep", 1.5)]
         + [s for i, (d, n) in enumerate(SEQ) for s in (("request", req(member=i, delay_ms=d, size=n)), ("sleep", 0.3))]
         + [("write", "all"), ("sleep", 1.0), ("exit", 0)]),
-    "cal_burst": dict(
+    "test_burst": dict(
         outcome="correct", startup=0.5, exit=0.3,
         what="40 POSTs at once (application/sparql-query), backend 100 ms, 2,000 B chunked; the proxy admits 4 at a "
              "time, so that most of them wait in its queue",
         plan=[("sleep", 0.5), ("parallel", 40, req("POST", member=3, delay_ms=100, size=2000, chunked=True)),
               ("write", "all"), ("sleep", 0.3), ("exit", 0)]),
-    "cal_stream": dict(
+    "test_stream": dict(
         outcome="correct", startup=0.2, exit=0.3,
         what="answers written in pieces: the head at once, before any request; a row after each of 3 requests; the "
              "end after 0.5 s of local work",
         plan=[("write", "head"), ("sleep", 0.2)]
         + [s for i in range(3) for s in (("request", req(member=i, delay_ms=200, size=500)), ("write", "row"))]
         + [("sleep", 0.5), ("write", "tail"), ("sleep", 0.3), ("exit", 0)]),
-    "cal_mixed": dict(
+    "test_mixed": dict(
         outcome="correct", startup=0.2, exit=0.3,
         what="a GET without query (service description, answered by the proxy), a form POST with the member in the "
              "URL, a GET to the member path /Affymetrix/sparql, a status 500 from the backend, a deflate-encoded body",
@@ -80,26 +80,26 @@ SCENARIOS = {
               ("request", req(member=4, delay_ms=30, size=120, status=500)),
               ("request", req(member=5, delay_ms=30, size=300000, deflate=True)),
               ("write", "all"), ("sleep", 0.3), ("exit", 0)]),
-    "cal_large": dict(
+    "test_large": dict(
         outcome="correct", startup=0.2, exit=0.3,
         what="one response of 30,000,000 B, chunked by the backend, streamed over about 0.6 s",
         plan=[("sleep", 0.2), ("request", req(member=6, delay_ms=50, size=30000000, chunked=True, chunk_sleep_ms=20)),
               ("write", "all"), ("sleep", 0.3), ("exit", 0)]),
-    "cal_abandon": dict(
+    "test_abandon": dict(
         outcome="correct", startup=0.2, exit=0.0,
         what="one request answered in 100 ms, then one left in flight (backend 3 s) when the engine ends",
         plan=[("sleep", 0.2), ("request", req(member=7, delay_ms=100, size=1000)),
               ("abandon", req(member=8, delay_ms=3000, size=1000)), ("sleep", 0.2), ("write", "all"), ("exit", 0)]),
-    "cal_none": dict(
+    "test_none": dict(
         outcome="correct", startup=0.0, exit=0.3,
         what="answers without any request (no execution time)",
         plan=[("sleep", 0.5), ("write", "all"), ("sleep", 0.3), ("exit", 0)]),
-    "cal_hang": dict(
+    "test_hang": dict(
         outcome="timeout", server=False,
         what="2 requests, then no end: stopped by the timeout",
         plan=[("sleep", 0.2), ("request", req(member=9, delay_ms=100, size=1000)),
               ("request", req(member=10, delay_ms=100, size=1000)), ("hang",)]),
-    "cal_fail": dict(
+    "test_fail": dict(
         outcome="error", server=False,
         what="1 request, an incomplete answer document, exit code 3",
         plan=[("sleep", 0.2), ("request", req(member=11, delay_ms=100, size=1000)), ("write", "head"), ("exit", 3)]),
