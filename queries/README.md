@@ -30,8 +30,8 @@ them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
   surface as errors instead of empty solutions (`scripts/normalize_queries.py`), and the member IRIs of FeDivers
   (`<http://localhost:99x0/sparql?default-graph-uri=G>`, or the bare graph IRI `<G>`) become those of the SERVAL proxy.
   FeDivers provides no Value/Service query for FedShop200 template q07 (base queries only).
-- **FedShop200 q07, GP-aware queries:** a separate generation of 2026-05-19 for the 10 instances of q07, by ASK-based
-  source selection: each `SERVICE` clause lists the members where an `ASK` query on its basic graph pattern succeeds,
+- **FedShop200 q07, GP-aware queries:** a separate, unpublished run of the FeDivers generator by the authors of
+  FeDivers (2026-05-19) for the 10 instances of q07, with ASK-based source selection (`sources/fedshop200-q07/README.md`): each `SERVICE` clause lists the members where an `ASK` query on its basic graph pattern succeeds,
   without the `FILTER` of its group. Kept as received in `sources/fedshop200-q07/` (with the metadata of the
   generation), and processed by `scripts/generate_queries.py`: an `OPTIONAL` group whose `VALUES` clause is empty
   (`VALUES ( ) { }`, written when no member matches, followed by `SERVICE` with an unbound variable) is removed

@@ -712,9 +712,8 @@ def federations_table(results):
             tds.append(f'<td class="r">{human(v[0])} / {human(statistics.median(v))} / {human(v[-1])}</td>')
         trs.append(f'<tr><th scope="row" class="l">{label}</th>{"".join(tds)}</tr>')
     head = '<th scope="col" class="l"></th>' + "".join(f'<th scope="col" class="r">{name}</th>' for name, _ in cols)
-    return (caption("The federations: per member, minimum / median / maximum (<code>results/data-stats/</code>; FedShop200: "
-                    "computed on the data of the endpoint; LargeRDFBench: the statistics of its authors, whose triples the "
-                    "Interoperable Edition keeps).")
+    return (caption("The federations: per member, minimum / median / maximum (<code>results/data-stats/</code>, computed on the data of "
+                    "the endpoint).")
             + f'<div class="table-wrap"><table class="results"><thead><tr>{head}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
 
 
