@@ -64,7 +64,8 @@ request of a run was stopped by the endpoint. In the proxy logs of both federati
 a run reached 600 s; 103 LargeRDFBench requests lasted more than 120 s (at most 129.8 s), all still in progress when
 their engine was stopped at its timeout; no FedShop200 request lasted more than 120 s. During the runs, the endpoint
 rejected 747 requests with status 400 (Virtuoso and HeFQUIN) and 12 with status 500 (both FedX on S9, its memory
-limit). Only the reference answers met the limit: the flat versions of LargeRDFBench C5 (4 requests stopped at 600 s),
+limit). No request was refused for overload: the proxy queues requests beyond 8 instead of refusing them, and the
+statuses in the logs are 200, 400 and 500 only (no 429, 499, 502 or 503). Only the reference answers met the limit: the flat versions of LargeRDFBench C5 (4 requests stopped at 600 s),
 whose reference answers cannot be computed.
 
 ## A run (`scripts/run_engines.py`)
