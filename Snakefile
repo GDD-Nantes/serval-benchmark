@@ -18,7 +18,7 @@ OUT = config["output"]
 DATA = config["data"]
 FEDS = list(config["federations"])
 ENGINES = config["engines"]["list"]
-SERVERS = ["qlever", "virtuoso"]  # SPARQL servers used as engines (scripts/clients.py)
+SERVERS = ["qlever", "virtuoso"]  # SPARQL servers used as engines (engines/clients.py)
 
 
 def reps(fed):
@@ -113,7 +113,7 @@ rule run:
                         "/reference/truth.done",
     output: touch(OUT + "/{fed}/{rep}/runs/{engine}.done")
     log: OUT + "/{fed}/{rep}/runs-{engine}.log"
-    params: clients=lambda w: "python3 scripts/clients.py start && " if w.engine in SERVERS else ""
+    params: clients=lambda w: "python3 engines/clients.py start && " if w.engine in SERVERS else ""
     shell:
         "python3 scripts/endpoint.py check {wildcards.fed} && {params.clients}"
         "python3 scripts/run_engines.py {OUT}/{wildcards.fed}/{wildcards.rep} {wildcards.fed} {wildcards.engine} > {log} 2>&1"

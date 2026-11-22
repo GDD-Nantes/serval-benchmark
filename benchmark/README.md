@@ -57,8 +57,8 @@ All containers run on one server: the endpoint on cores 0–7, the engines on co
 | `serval-qlever-largerdfbench`, `serval-qlever-fedshop200` | QLever | the endpoint of a federation | published on `127.0.0.1:7011`, `127.0.0.1:7001` | 0–7; QLever limits itself to 6 GB | `python3 scripts/endpoint.py start <federation>` |
 | (none: a process on the host) | – | the SERVAL proxy in front of the endpoint | 7013, 7003 | 0–7 (`taskset`) | the same command |
 | `serval-engine` | `serval/engines:2026-11-12` | one run of a client engine; removed after the run | host network | 8–15; 24 GB, no swap | [`scripts/run_engines.py`](../scripts/run_engines.py), for every run |
-| `serval-qlever-client` | QLever | QLever as an engine: a SPARQL server without data | host network, 7051 | 8–15; 24 GB, no swap | `python3 scripts/clients.py start` |
-| `serval-virtuoso-client` | Virtuoso 7.2.7 | Virtuoso as an engine: a SPARQL server without data | host network, 7031 (isql 7032) | 8–15; 24 GB, no swap | `python3 scripts/clients.py start` |
+| `serval-qlever-client` | QLever | QLever as an engine: a SPARQL server without data | host network, 7051 | 8–15; 24 GB, no swap | `python3 engines/clients.py start` |
+| `serval-virtuoso-client` | Virtuoso 7.2.7 | Virtuoso as an engine: a SPARQL server without data | host network, 7031 (isql 7032) | 8–15; 24 GB, no swap | `python3 engines/clients.py start` |
 
 ### Images
 
@@ -122,7 +122,7 @@ where `$COMMAND` is, for the case `Q=queries/<query>-<code>.rq` and the answer f
 to that of the runs; every other engine keeps its default configuration. That configuration, for each engine, and how
 to read it from the image: [`engines/defaults/README.md`](../engines/defaults/README.md).
 
-**The clients** ([`scripts/clients.py`](../scripts/clients.py)), started once, not per run; `NOPROXY` stands for
+**The clients** ([`engines/clients.py`](../engines/clients.py)), started once, not per run; `NOPROXY` stands for
 `-e HTTP_PROXY= -e http_proxy= -e HTTPS_PROXY= -e https_proxy= -e NO_PROXY=localhost,127.0.0.1
 -e no_proxy=localhost,127.0.0.1`. The QLever client has an index of one triple
 ([`serval-data/clients/qlever/`](../serval-data/clients/qlever/), built by `clients.py setup`) and the settings of the

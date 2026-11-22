@@ -26,7 +26,7 @@ engines:
   # JVM heap of the Java engines: a quarter of the server's memory, as without container
   java: "-Xmx16088m"
   # the engines, in the order of the runs of each case; comunica-dev addresses the members by path
-  list: [jena, rdf4j, fedx, fedx-modified, hefquin, hefquin-patched, comunica-dev, qlever, virtuoso]
+  list: [jena, rdf4j, fedx, fedx-modified, hefquin, comunica-dev, qlever, virtuoso]
 
 federations:
   largerdfbench:

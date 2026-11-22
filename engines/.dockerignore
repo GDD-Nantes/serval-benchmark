@@ -2,4 +2,3 @@
 *
 !maven/*/pom.xml
 !runners/Rdf4jRun.java
-!hefquin-patch

@@ -11,14 +11,17 @@ Both run on the cores and with the memory of the client engines (config/config.y
 Some Docker clients inject an HTTP proxy into containers (HTTP_PROXY, ...); the engines would send their SERVICE calls
 to it, so these variables are emptied.
 
-Usage: python3 scripts/clients.py setup|start|stop   (setup once: data in DATA/clients/)
+Usage: python3 engines/clients.py setup|start|stop   (setup once: data in DATA/clients/)
 """
 import argparse
 import shutil
 import subprocess
+import sys
 import time
+from pathlib import Path
 
-from common import CONFIG, QLEVER_IMAGE, ROOT, VIRTUOSO_IMAGE, docker_rm, http_get, path, run, step, user, wait_http
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from common import CONFIG, QLEVER_IMAGE, ROOT, VIRTUOSO_IMAGE, docker_rm, http_get, path, run, step, user, wait_http  # noqa: E402
 
 NOPROXY = ["-e", "HTTP_PROXY=", "-e", "http_proxy=", "-e", "HTTPS_PROXY=", "-e", "https_proxy=",
            "-e", "NO_PROXY=localhost,127.0.0.1", "-e", "no_proxy=localhost,127.0.0.1"]

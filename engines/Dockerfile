@@ -1,7 +1,7 @@
 # The client engines of SERVAL in one image, so that every engine runs in the same kind of container, with the same CPU
 # and memory limits. Everything is fetched from its publisher, at a fixed version, and checked against the checksum
-# that the publisher gives (Maven: the checksums of Maven Central, --strict-checksums); the HeFQUIN patch and Rdf4jRun
-# are compiled from this repository. Build: python3 engines/build.py (or docker build engines/). The image of the
+# that the publisher gives (Maven: the checksums of Maven Central, --strict-checksums); Rdf4jRun is compiled from this
+# repository. Build: python3 engines/build.py (or docker build engines/). The image of the
 # experiments, serval/engines:2026-11-12, was built from local copies of the same files; engines/compare_images.py
 # compares an image built from this file with it, file by file (engines/README.md).
 #   /opt/serval/jdk            Temurin JDK 21.0.13+9 (Jena, RDF4J, FedX, the modified FedX, HeFQUIN)
@@ -10,11 +10,10 @@
 #   /opt/serval/rdf4j/lib      RDF4J and FedX 5.3.2, from Maven Central (engines/maven/rdf4j/pom.xml)
 #   /opt/serval/runners/build  Rdf4jRun (engines/runners): runs RDF4J or FedX on one query
 #   /opt/serval/hefquin        HeFQUIN 0.0.14 (release)
-#   /opt/serval/hefquin-patch  the SERVAL patch of HeFQUIN (engines/hefquin-patch: launcher and patch jar)
 #   /opt/serval/comunica-dev   Comunica, development version (git commit 9b43a2c), built, with its node_modules
 #   /opt/serval/fedx-custom    the modified FedX of the FeDivers experiments (custom-fedx.jar, git commit 2821adb)
 # The base image is the one of the SERVAL endpoint (QLever a96c6ce on Ubuntu 24.04), which provides bash, coreutils
-# and Python. The SPARQL servers used as clients (QLever, Virtuoso) run from their own images (scripts/clients.py).
+# and Python. The SPARQL servers used as clients (QLever, Virtuoso) run from their own images (engines/clients.py).
 # The downloads go through the proxy of the build environment, if any (HTTP_PROXY, HTTPS_PROXY).
 ARG BASE=adfreiburg/qlever@sha256:cdb1516dae4d09ec40d07a22a6e16a8f56e582149d3ab9d2f6ebe9ca7b6bc796
 
@@ -64,18 +63,11 @@ RUN set -eu; \
         org.apache.maven.plugins:maven-dependency-plugin:3.7.0:copy-dependencies -DoutputDirectory="/m/$x/lib"; \
     done
 
-# 3. Rdf4jRun and the HeFQUIN patch, compiled from this repository
+# 3. Rdf4jRun, compiled from this repository
 FROM download AS compile
 COPY --from=maven /m/rdf4j/lib /m/rdf4j/lib
 COPY runners/Rdf4jRun.java /src/runners/Rdf4jRun.java
-COPY hefquin-patch /src/hefquin-patch
-RUN set -eu; \
-    javac --release 21 -nowarn -cp "/m/rdf4j/lib/*" -d /out/runners/build /src/runners/Rdf4jRun.java; \
-    mkdir -p /tmp/classes /out/hefquin-patch; \
-    javac --release 21 -nowarn -cp /dl/hefquin/HeFQUIN-0.0.14/libs/hefquin-cli-0.0.14.jar -d /tmp/classes \
-      $(find /src/hefquin-patch/src -name '*.java' | sort); \
-    jar --create --date=2026-11-12T00:00:00Z --file /out/hefquin-patch/hefquin-serval-patch.jar -C /tmp/classes .; \
-    cp /src/hefquin-patch/hefquin-patched /out/hefquin-patch/hefquin-patched
+RUN javac --release 21 -nowarn -cp "/m/rdf4j/lib/*" -d /out/runners/build /src/runners/Rdf4jRun.java
 
 # 4. Comunica at its git commit, installed and built with the lock file of that commit (yarn 1.22.22, its packageManager);
 # g++ and make build the optional native modules of its development tools (cpu-features and ssh2, under dockerode), as
@@ -101,7 +93,6 @@ COPY --from=maven /m/jena/lib /opt/serval/jena/lib
 COPY --from=maven /m/rdf4j/lib /opt/serval/rdf4j/lib
 COPY --from=compile /out/runners /opt/serval/runners
 COPY --from=download /dl/hefquin /opt/serval/hefquin
-COPY --from=compile /out/hefquin-patch /opt/serval/hefquin-patch
 COPY --from=comunica /opt/serval/comunica-dev /opt/serval/comunica-dev
 COPY --from=download /dl/custom-fedx.jar /opt/serval/fedx-custom/custom-fedx.jar
 # Some Docker clients inject an HTTP proxy into containers: the engines talk to the endpoint on localhost only.

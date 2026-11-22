@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-# HeFQUIN 0.0.14 with the SERVAL patch (engines/hefquin-patch/src) before the release jar on the classpath; otherwise as
-# the release's bin/hefquin (RunQueryWithoutSrcSel). JVM_ARGS defaults to a larger thread stack (-Xss64m), which the
-# planner needs for UNIONs of thousands of branches (P4).
-HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-H=${HEFQUIN_HOME:-/opt/serval/hefquin/HeFQUIN-0.0.14}
-JAR=$(ls "$H"/libs/hefquin-cli-*.jar | grep -vE '(-sources|-javadoc)\.jar' | head -1)
-exec java ${JVM_ARGS:--Xss64m} -cp "$H/bin:$HERE/hefquin-serval-patch.jar:$JAR" se.liu.ida.hefquin.cli.RunQueryWithoutSrcSel "$@"

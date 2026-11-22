@@ -11,10 +11,9 @@ experiments, including a development build when it fixes a bug that affects `SER
 | `fedx` | [FedX](https://rdf4j.org/documentation/programming/federation/) 5.3.2 (RDF4J), the members declared | `Rdf4jRun fedx` |
 | `fedx-modified` | the modified FedX of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) (`jars/custom-fedx.jar`): bound joins as `VALUES` blocks of 30, parallel union and join workers | its command line |
 | `hefquin` | [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) 0.0.14 (release) | `bin/hefquin`, a federation description of the members |
-| `hefquin-patched` | HeFQUIN 0.0.14 with the SERVAL patch (`engines/hefquin-patch`): `VALUES`/`SERVICE` pairs rewritten in every group and sub-query, service variables bound at the beginning of each branch, Jena's renamed variables (`?/x`) restored, duplicates under `DISTINCT` removed | `hefquin-patched` |
 | `comunica-dev` | [Comunica](https://comunica.dev/), development version (`master`, commit [`9b43a2c`](https://github.com/comunica/comunica/commit/9b43a2c) of 2026-10-26, which fixes `SERVICE` with a variable endpoint), with `--serviceAllowVariableTargets`; members addressed by path, since its HTTP client drops the query string of endpoint IRIs | `query-sparql` |
-| `qlever` | [QLever](https://github.com/ad-freiburg/qlever) git [`a96c6ce`](https://github.com/ad-freiburg/qlever/commit/a96c6ce), a server without data used as a client | HTTP, port 7051 (`scripts/clients.py`) |
-| `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.7) 7.2.7, a server without data used as a client | HTTP, port 7031 (`scripts/clients.py`) |
+| `qlever` | [QLever](https://github.com/ad-freiburg/qlever) git [`a96c6ce`](https://github.com/ad-freiburg/qlever/commit/a96c6ce), a server without data used as a client | HTTP, port 7051 (`engines/clients.py`) |
+| `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.7) 7.2.7, a server without data used as a client | HTTP, port 7031 (`engines/clients.py`) |
 
 ## Images
 
@@ -29,8 +28,8 @@ experiments, including a development build when it fixes a bug that affects `SER
   - the HeFQUIN release asset;
   - the modified FedX, the Git LFS object of the FeDivers repository.
 
-  Comunica is fetched at its git commit and built with the lock file of that commit. The HeFQUIN patch and `Rdf4jRun`
-  are compiled from this repository. The downloads use the proxy of the Docker client, if any.
+  Comunica is fetched at its git commit and built with the lock file of that commit. `Rdf4jRun` is compiled from this
+  repository. The downloads use the proxy of the Docker client, if any.
 
   The image of the experiments was built from local copies of the same files. Rebuilt from the Dockerfile on
   2026-11-22, the image has the same files, byte for byte, except for products of Comunica's build that SERVAL does not
@@ -39,6 +38,11 @@ experiments, including a development build when it fixes a bug that affects `SER
 - QLever git `a96c6ce` (`adfreiburg/qlever@sha256:cdb1516d…`): the endpoint and the QLever client.
 - `openlink/virtuoso-opensource-7:7.2.7`: the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP
   port 7031, the limits of the Virtuoso endpoint of FeDivers).
+
+The QLever and Virtuoso clients are not in the engine image: they run from these official images, unchanged (pulled
+by digest by `scripts/images.py`), so that the QLever client is the very binary of the endpoint. `python3
+engines/clients.py setup` prepares them once (an index of one triple for QLever, an empty database and the grants that
+Virtuoso needs to execute `SERVICE`), and `start` and `stop` run them.
 
 Each run of a client engine starts a container of the engine image on the host network, limited to the engines' cores
 and memory (`config/config.yaml`: `engines.cpus`, `engines.memory`, no swap), with the JVM heap that the Java engines
@@ -66,7 +70,7 @@ the same measures), and the evaluation, the summary, the explorer and the compan
      new image `FROM serval/engines:2026-11-12`, which keeps the other engines identical by construction. Set
      `engines.image` and `engines.archive` in `config/config.yaml` to the new image.
    - A *SPARQL server used as an engine*, which receives the query and executes its `SERVICE` clauses (as QLever and
-     Virtuoso): start and stop it in `scripts/clients.py` (host network, the engines' cores and memory), and add its
+     Virtuoso): start and stop it in `engines/clients.py` (host network, the engines' cores and memory), and add its
      query URL to `SERVERS` in `scripts/run_engines.py` and its name to `SERVERS` in the `Snakefile`. The harness sends
      each query with curl (`Accept: application/sparql-results+json`), keeps the response as the answers, counts a
      status other than 200 as an error, and restarts the servers after a timeout, since they keep executing.

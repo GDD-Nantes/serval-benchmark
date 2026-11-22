@@ -9,7 +9,7 @@ Called by the Snakefile (rule run). Before every run, in this order:
   2. clear the cache of the endpoint (?cmd=clear-cache), and that of the QLever client, whose cache is disabled anyway;
   3. delete HeFQUIN's persistent cache (cache/ in the working directory).
 After a timeout of a SPARQL server used as an engine (QLever, Virtuoso), which keeps executing the query, restart both
-(scripts/clients.py). The proxy does not send a request whose engine has gone while the request waited for a slot.
+(engines/clients.py). The proxy does not send a request whose engine has gone while the request waited for a slot.
 
 Writes runs/<query>-<form>-<engine>.{json,err} and appends to runs/runs.csv (query, form, engine, exit code, start and
 end in UTC epoch seconds, matched with the proxy log); runs already in runs.csv are skipped (resume). Exit codes: those of
@@ -30,7 +30,7 @@ from common import CONFIG, ROOT, base_url, docker_rm, http_get, step
 
 # the engines inside the image (engines/Dockerfile)
 J6, R, RUNNERS = "/opt/serval/jena/lib", "/opt/serval/rdf4j/lib", "/opt/serval/runners/build"
-H, HP = "/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin", "/opt/serval/hefquin-patch/hefquin-patched"
+H = "/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin"
 CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"
 FEDX_MOD = "/opt/serval/fedx-custom/custom-fedx.jar"
 SERVERS = {"qlever": "http://127.0.0.1:7051/", "virtuoso": "http://127.0.0.1:7031/sparql"}
@@ -46,8 +46,6 @@ def command(engine, query, result, timeout, members, fdesc):
         return f"java -Dtimeout={timeout} -cp '{R}/*:{RUNNERS}' Rdf4jRun fedx {query} {result} {members}"
     if engine == "hefquin":
         return f"{H} --query {query} --federationDescription {fdesc} --results=JSON > {result}"
-    if engine == "hefquin-patched":
-        return f"{HP} --query {query} --federationDescription {fdesc} --results=JSON > {result}"
     if engine == "comunica-dev":
         return f"node {CDEV} -f {query} --serviceAllowVariableTargets -t application/sparql-results+json > {result}"
     if engine == "fedx-modified":
@@ -188,7 +186,7 @@ class Harness:
                 if e in SERVERS and rc in (124, 137):
                     # a SPARQL server keeps executing a query after its client gave up, and would overlap the next run
                     for c in ("stop", "start"):
-                        subprocess.run([sys.executable, str(ROOT / "scripts" / "clients.py"), c],
+                        subprocess.run([sys.executable, str(ROOT / "engines" / "clients.py"), c],
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     print(f"{tag}: clients restarted after the timeout")
                 print(f"{q} {f} {e} exit={rc} {t - s:.1f}s", flush=True)

@@ -18,7 +18,7 @@ scripts/failures.py); and the recorded run, the median of the campaign's repetit
 of the paper). The times of a replay are indicative: the recorded ones are those of an idle server.
 
 Needs the endpoint of the federation (python3 scripts/endpoint.py start FEDERATION), the engine image
-(engines/load.sh), and for the engines qlever and virtuoso their servers (python3 scripts/clients.py start). Refuses
+(engines/load.sh), and for the engines qlever and virtuoso their servers (python3 engines/clients.py start). Refuses
 to run during a campaign (run_engines.py, ground_truth.py, or evaluate.py running), whose runs it would disturb.
 
 It prints the commands it runs: the second proxy, and for each engine the docker command of its container (or, for
@@ -116,7 +116,7 @@ def checks(fed, engines, port):
         name = f"serval-{e}-client"
         results.append((up, True, f"{e} client at {UP[e].split('?')[0]}"
                         + (f" (container {name}: {container(name) or 'not found'})" if up
-                           else ": not running (python3 scripts/clients.py start)")))
+                           else ": not running (python3 engines/clients.py start)")))
     if any(e not in rx.SERVERS for e in engines):
         image = CONFIG["engines"]["image"]
         found = subprocess.run(["docker", "image", "inspect", image], stdout=subprocess.DEVNULL,
@@ -352,7 +352,7 @@ def main():
             result = Path("runs") / f"{tag}.json"
             cmd = None if e in rx.SERVERS else rx.command(e, query, result, h.timeout, "runs/members.txt", "runs/federation.ttl")
             if cmd is None:  # QLever and Virtuoso: a server in its own container, which receives the query over HTTP
-                print(f"  {e} runs as a server in the container serval-{e}-client (python3 scripts/clients.py start; "
+                print(f"  {e} runs as a server in the container serval-{e}-client (python3 engines/clients.py start; "
                       f"docker inspect serval-{e}-client), started once, not per query; the query is sent to it "
                       f"(response body to runs/{tag}.err when the status is not 200):", flush=True)
                 print("$ " + shlex.join(h.server_args(e, query, result)), flush=True)
@@ -369,7 +369,7 @@ def main():
                 f_.write(f"{q},{form},{e},{rc},{s},{t}\n")
             if e in rx.SERVERS and rc in (124, 137):  # as the harness: the server keeps executing the query
                 for c in ("stop", "start"):
-                    subprocess.run([sys.executable, str(ROOT / "scripts" / "clients.py"), c],
+                    subprocess.run([sys.executable, str(ROOT / "engines" / "clients.py"), c],
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             print(f"  exit {rc}, {t - s:.1f} s", flush=True)
             rows.append((e, rc, s, t))

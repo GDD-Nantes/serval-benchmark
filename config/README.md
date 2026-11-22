@@ -18,7 +18,7 @@ The values are those of the experiments of the paper, on a server with 16 cores 
 | `engines.cpus` | `"8-15"` | cores of the containers of the client engines and of the QLever and Virtuoso clients |
 | `engines.memory` | `24g` | memory of these containers (no swap) |
 | `engines.java` | `-Xmx16088m` | JVM heap of the Java engines (`JAVA_TOOL_OPTIONS`): a quarter of the server's memory, what they would take without a container (in a container, the JVM would take a quarter of the container's limit) |
-| `engines.list` | 9 engines | the engines run on every case, in this order; names in `engines/README.md` |
+| `engines.list` | 8 engines | the engines run on every case, in this order; names in `engines/README.md` |
 | `federations.<fed>.qlever_port` | 7011, 7001 | port of QLever (localhost only) |
 | `federations.<fed>.proxy_port` | 7013, 7003 | port of the SERVAL proxy, the base of the member endpoints |
 | `federations.<fed>.check_graph` | a member's graph | the member endpoint that `scripts/endpoint.py start` checks |
@@ -36,6 +36,6 @@ query file (main `README.md`).
   container's limit).
 - **Ports:** the queries of `queries/` name their member endpoints with the proxy ports 7013 (LargeRDFBench) and 7003
   (FedShop200). With other `proxy_port` values, regenerate them first: `python3 scripts/generate_queries.py --write`.
-  The QLever and Virtuoso clients use the ports 7051 and 7031 (`scripts/clients.py`).
+  The QLever and Virtuoso clients use the ports 7051 and 7031 (`engines/clients.py`).
 - **Timeout and repetitions:** `timeout` and `repetitions` change the measurement; the results are comparable with the
   paper's only with the values above.

@@ -9,7 +9,7 @@ with `-h` or without arguments.
 | Step (README) | Script | Snakemake rule | What it does | Writes |
 |---|---|---|---|---|
 | 1 | `images.py` | – | loads the engine image from its archive, and the QLever and Virtuoso images | Docker images |
-| 1 | `clients.py setup\|start\|stop` | `run` (start, for `qlever` and `virtuoso`) | QLever and Virtuoso as SPARQL engines without data: a one-triple index, an empty database, the grants that Virtuoso needs to execute `SERVICE` | `serval-data/clients/` |
+| 1 | `../engines/clients.py setup\|start\|stop` | `run` (start, for `qlever` and `virtuoso`) | QLever and Virtuoso as SPARQL engines without data: a one-triple index, an empty database, the grants that Virtuoso needs to execute `SERVICE` | `serval-data/clients/` |
 | 2 | `index.py download FED` | `download` | downloads the archive of a federation from Zenodo, checked by MD5 | `serval-data/download/` |
 | 3 | `index.py build FED` | `index` | builds the QLever index from the archive, every member a named graph | `serval-data/qlever/FED/` |
 | 4, 5 | `endpoint.py start\|stop\|restart\|status\|check FED` | – (`check` before each step that needs the endpoint) | QLever and the SERVAL proxy (`endpoint/serval_proxy.py`) on the endpoint's cores; `start` also reads the index once and runs `endpoint/check_endpoint.py` (no added delay, no refused call) | `output/FED/endpoint/proxy.log`, `trace.jsonl` |

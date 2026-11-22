@@ -2,8 +2,8 @@
 """Build the image of the client engines from engines/Dockerfile and save it as the archive that scripts/images.py
 loads (config/config.yaml: engines.image, engines.archive). The Dockerfile downloads every release from its publisher
 and checks it against the publisher's checksum (Maven Central for Jena and RDF4J, with --strict-checksums), fetches
-Comunica at its git commit and builds it with the lock file of that commit, and compiles the HeFQUIN patch and
-Rdf4jRun from this repository; nothing is taken from the local machine but this repository.
+Comunica at its git commit and builds it with the lock file of that commit, and compiles Rdf4jRun from this
+repository; nothing is taken from the local machine but this repository.
 
 The downloads go through the proxy of the Docker client (~/.docker/config.json, "proxies"), or the one given with
 --build-arg HTTPS_PROXY=... --build-arg HTTP_PROXY=....
