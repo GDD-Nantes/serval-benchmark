@@ -23,7 +23,7 @@ with `-h` or without arguments.
 | 4, 5 | `trace_metrics.py runs\|summary` | `traces` | per run, from the proxy's trace: data requests, probes, repeated requests, the endpoint's work, waits for the proxy's cap, bytes per answer | `output/FED/rN/trace-runs.csv` |
 | 6 | `summarize.py` | `summary` | the median run of the repetitions of each case, outcome tables, the cactus plot, the trace metrics of both federations | `output/summary/` |
 | 6 | `explore.py [--output DIR] [--to DIR] [--exclude ENGINE] [--all] [--site HREF]` | `summary` | the interactive explorer of the results (with `explore.js`, `explore.css`): every case of every engine (the patched HeFQUIN, a local test build, only with `--all`), its failures and its query; `--output results --to docs` builds that of the paper | `output/summary/explore/` |
-| 6 | `site.py [--results DIR] [--to DIR]` | – | the companion site of the results, from `results/`: outcome tables, per-query and per-instance tables with their CSV files, cactus plots of time, calls and data, the strategies of the engines, query S6, and the protocol; the eight released engines; checks its pages against `results/summary/` and every link | `docs/site/` |
+| 6 | `site.py [--results DIR] [--to DIR]` | – | the companion site of the results, from `results/`: outcome tables, per-query and per-instance tables with their CSV files, cactus plots of time, calls and data, the strategies of the engines, query S6, the exact setup of the experiment (`results/SETUP.md`), and the protocol; the eight released engines; checks its pages against `results/summary/` and every link | `docs/site/` |
 
 ## Queries
 

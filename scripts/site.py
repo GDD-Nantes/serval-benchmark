@@ -269,7 +269,7 @@ LEGEND = (f'<p class="legend"><span class="key o-e">E</span> error <span class="
 
 NAV = [("index.html", "Overview"), ("outcomes.html", "Outcomes"), ("per-query.html", "Per query"),
        ("figures.html", "Figures"), ("strategies.html", "Strategies"), ("s6.html", "Query S6"),
-       ("protocol.html", "Protocol"), ("../index.html", "Explorer")]
+       ("setup.html", "Setup"), ("protocol.html", "Protocol"), ("../index.html", "Explorer")]
 CSS = """:root {
   color-scheme: light dark;
   --bg: #ffffff; --fg: #1b1b1b; --muted: #5c5c5c; --line: #d9d9d6; --strong: #8b8b86; --head: #f3f3f0;
@@ -789,6 +789,7 @@ engines, as they are, on all of them against frozen federations, and checks ever
 <li><a href="figures.html">Figures</a>: cases solved within a given execution time, number of calls, or amount of data.</li>
 <li><a href="strategies.html">Strategies</a>: the strategies of the engines, inferred from the requests they send, and what they cost the endpoint.</li>
 <li><a href="s6.html">Query S6</a>: LargeRDFBench S6 as written and as Value/Service queries.</li>
+<li><a href="setup.html">Setup</a>: the exact setup of the experiment behind these results: the machine, the data, the images and the version of every engine, the command of every component, and the commit of each step.</li>
 <li><a href="protocol.html">Protocol</a>: the endpoint, a run, and the measures.</li>
 <li><a href="../index.html">Explorer</a>: every case of every engine, interactively, with the failure messages and the queries.</li>
 </ul>
@@ -1104,6 +1105,43 @@ def protocol_page(site):
               description="SERVAL: the endpoint, a run, and the measures")
 
 
+def setup_page(site):
+    """results/SETUP.md as a page: the exact setup of the experiment behind the results."""
+    path = site.results / "SETUP.md"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    first = next(k for k, line in enumerate(lines) if line.startswith("## "))
+    body = ['<p class="note">From <code>results/SETUP.md</code> of the repository. Paths are those of the '
+            "repository.</p>", md_blocks([line for line in lines[:first] if not line.startswith("# ")])]
+    for line in lines[first:]:
+        if line.startswith("## "):
+            title = line[3:].strip()
+            anchor = re.sub(r"[^a-z0-9]+", "-", re.sub(r"\(.*?\)", "", title.lower())).strip("-")
+            body.append(f'<h2 id="{anchor}">{md_inline(title)}</h2>')
+            body.append(md_blocks(md_section(path, title)))
+    site.page("setup.html", "The experiment behind the results: exact setup", "\n".join(body),
+              description="SERVAL: the exact setup of the experiment behind the results")
+
+
+def check_setup(results, out_dir):
+    """Every table row, command line and code span of results/SETUP.md is on the setup page."""
+    md = (results / "SETUP.md").read_text(encoding="utf-8")
+    page = html.unescape(re.sub(r"<[^>]+>", "", (out_dir / "setup.html").read_text(encoding="utf-8")))
+    page = re.sub(r"\s+", " ", page)
+    rows = [line for line in md.splitlines() if line.startswith("|") and not re.match(r"^\|[-| ]+\|$", line)]
+    missing = [r for r in rows if not all(re.sub(r"`|\*\*", "", c).strip() in page for c in r.strip("|").split("|"))]
+    code, fenced = [], False
+    for line in md.splitlines():
+        if line.startswith("```"):
+            fenced = not fenced
+        elif fenced:
+            code.append(line.strip())
+    missing += [c for c in code if c not in page]
+    spans = re.findall(r"`([^`]+)`", re.sub(r"```.*?```", "", md, flags=re.S))
+    missing += [s for s in spans if re.sub(r"\s+", " ", s) not in page]
+    check("the setup page shows every table row, command and code span of results/SETUP.md", not missing,
+          f"missing: {missing[:3]}")
+
+
 # ----------------------------------------------------------------------------------------------------------------------
 # Checks
 
@@ -1217,7 +1255,9 @@ def main():
     present = s6_page(site, data)
     check("S6: every engine in the three formulations", len(present) == 3 * len(IDS), f"{len(present)}")
     protocol_page(site)
+    setup_page(site)
     check_outcomes(site.results, out)
+    check_setup(site.results, site.to)
     check_links(site.to)
     check_files(site.to)
     print(f"written {len(WRITTEN)} pages to {site.to}")

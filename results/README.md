@@ -1,13 +1,11 @@
 # Results of the paper
 
 The results that the SERVAL paper reports come from a replay of the whole benchmark from this repository, on the lab
-server, from the download of the data to the summary, with `snakemake` (README, steps 1 to 6): LargeRDFBench from
-2026-11-13 00:05 to 16:13 UTC (three repetitions), FedShop200 r1 from 2026-11-13 17:59 to 2026-11-14 02:48 UTC,
-at commit `f5b39fb`; then FedShop200 q07 at `9cf701f` (2026-11-14 10:13-10:54 UTC: its 270 runs added to
-`fedshop200/r1`, the other runs unchanged), the motivating example at `7e0809b` (`snakemake -c1 motivation`,
-10:55-11:21 UTC), and FedShop200 r2 and r3 at `9c6adba` (2026-11-20 15:14 to 2026-11-21 09:42 UTC, `repetitions: 3`;
-r1 and the reference answers unchanged). Engine image `serval/engines:2026-11-12`; endpoint QLever `a96c6ce` with the SERVAL proxy (cap 8).
-`failures.csv` was written afterwards by `scripts/failures.py` from the standard error of the runs (2026-11-16).
+server, from the download of the data to the summary, with `snakemake` (README, steps 1 to 6), between 2026-11-12 and
+2026-11-21. **[`SETUP.md`](SETUP.md) records the exact setup of this experiment**: the machine, the data and image
+digests, the version of every engine, the command of every component, and which commit ran each step, and when
+(LargeRDFBench at `f7fe682`, FedShop200 r1 at `9dd0ecf` with its reference answers at `f5b39fb`, q07 at `9cf701f`, the
+motivating example at `7e0809b`, FedShop200 r2 and r3 at `9c6adba`).
 
 The answers of the engines, the proxy logs, and the traces stay on the server; this directory holds, per federation:
 

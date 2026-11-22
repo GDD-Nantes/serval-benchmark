@@ -22,7 +22,7 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   request to its last answer, without start-up and exit), and every request the engine sends, with its full text, from
   the proxy's trace. `benchmark/README.md` defines every measure, and lists the queries and the containers with their
   exact commands.
-- **Results** (`results/README.md`): the results of the paper, and an [interactive explorer](docs/index.html) of them
+- **Results** (`results/README.md`; the exact setup of the experiment: `results/SETUP.md`): the results of the paper, and an [interactive explorer](docs/index.html) of them
   (`docs/`; built by `scripts/explore.py`, which the summary step also runs on your own results): cactus plots for any
   federation, formulation, measure, and set of engines, two engines compared case by case, and every case as a table or as bars; a click on a
   case shows every engine on it with its answers, the reference answers, why the failed runs failed, the query, and the
@@ -30,7 +30,8 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
 - **Companion site** (`docs/site/`, built by `scripts/site.py` from `results/`; linked from the explorer): the outcome
   tables, the per-query and per-instance results with their CSV files, cactus plots of execution time, calls, and data
   received with the virtual best engine, the strategies of the engines inferred from their requests and what they cost
-  the endpoint, LargeRDFBench S6 in three formulations, and the protocol. Open `docs/site/index.html` in a browser.
+  the endpoint, LargeRDFBench S6 in three formulations, the exact setup of the experiment (`results/SETUP.md`), and
+  the protocol. Open `docs/site/index.html` in a browser.
 
 ## Requirements
 
@@ -45,8 +46,11 @@ for LargeRDFBench, 30 hours for FedShop200 (three repetitions each).
 Every step writes to `serval-data/` (data, indexes, image archives) or `output/` (runs, results, logs and traces); both
 paths are set in `config/config.yaml`.
 
-**1. Images.** Load the image of the engines (from its archive, see `engines/README.md`), QLever and Virtuoso, and set up
-the QLever and Virtuoso clients:
+**1. Images.** Three images, whose exact versions and digests are in `results/SETUP.md`: the client engines,
+`serval/engines:2026-11-12`, built from `engines/Dockerfile` and loaded from its archive (`engines/README.md`); the
+endpoint, the official QLever image `adfreiburg/qlever@sha256:cdb1516d…` (git `a96c6ce`), unchanged, also the QLever
+client; and `openlink/virtuoso-opensource-7:7.2.7`, the Virtuoso client. The last two come from Docker Hub. Load them,
+and set up the QLever and Virtuoso clients:
 
     python3 scripts/images.py
     python3 scripts/clients.py setup
