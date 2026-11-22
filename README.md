@@ -193,7 +193,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists; how the endpoint emulates a federation (`endpoint/README.md`) |
-| `engines/` | the engine image (`Dockerfile`, `build.py`), the HeFQUIN patch, `Rdf4jRun`, the Virtuoso client's configuration |
+| `engines/` | the engine image (`Dockerfile`, `build.py`), the HeFQUIN patch, `Rdf4jRun`, the Virtuoso client's configuration; how to add an engine (`engines/README.md`) |
 | `scripts/` | every step in Python: indexes, endpoint, clients, working directories, reference answers, runs, evaluation, failures, execution times, traces, summary, the explorer, and the generation of the queries (`scripts/README.md`) |
 
 ## Citing

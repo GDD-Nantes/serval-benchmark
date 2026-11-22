@@ -63,8 +63,11 @@ rule check_queries:
 
 
 rule workdir:
-    """The queries of a working directory (repetition r1, r2, ..., or truth)."""
-    input: "config/config.yaml", "queries/README.md"
+    """The queries of a working directory (repetition r1, r2, ..., or truth). config/config.yaml is not an input:
+    adding an engine or a repetition must not rebuild the working directories, which would compute the reference answers
+    and evaluate every repetition again. After a change of the workloads of a federation in config/config.yaml, delete
+    the working directories of that federation (or their queries.done) to rebuild them."""
+    input: "queries/README.md"
     output: touch(OUT + "/{fed}/{name}/queries.done")
     shell: "python3 scripts/workdir.py {wildcards.fed} {wildcards.name}"
 

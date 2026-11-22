@@ -35,3 +35,50 @@ The configuration of each engine (what the benchmark sets, the defaults that app
 the image), and the result format and compression that each engine asks of the endpoint: `engines/defaults/README.md`.
 
 Bibliographic references of the engines: `README.md`, section References.
+
+## Adding an engine
+
+An engine is added in four steps. The harness then runs it under the protocol of the others (`benchmark/README.md`:
+an idle endpoint and cleared caches before each run, its own container on the engines' cores and memory, the timeout,
+the same measures), and the evaluation, the summary, the explorer and the companion site include it.
+
+1. **Install it.**
+   - A *client engine*, a program that reads a query and executes its `SERVICE` clauses itself (as Jena, FedX or
+     Comunica): put it in the engine image. Either add it to `engines/Dockerfile` (under `/opt/serval/`) and to
+     `engines/build.py` (its release in `SOURCES`) and rebuild the image, or derive a new image from
+     `serval/engines:2026-11-12`, which keeps the other engines identical. Set `engines.image` (and `engines.archive`)
+     in `config/config.yaml` to the new image.
+   - A *SPARQL server used as an engine*, which receives the query and executes its `SERVICE` clauses (as QLever and
+     Virtuoso): start and stop it in `scripts/clients.py` (host network, the engines' cores and memory), and add its
+     query URL to `SERVERS` in `scripts/run_engines.py` and its name to `SERVERS` in the `Snakefile`. The harness sends
+     each query with curl (`Accept: application/sparql-results+json`), keeps the response as the answers, counts a
+     status other than 200 as an error, and restarts the servers after a timeout, since they keep executing.
+2. **Give its command** (client engine). In `command()` of `scripts/run_engines.py`, the shell command that runs it in
+   its container, from the working directory. It receives:
+   - the query file, `queries/<query>-<form>.rq`, whose members are addressed as
+     `http://localhost:PORT/?default-graph-uri=<graph>`; the same queries with the members addressed by path
+     (`http://localhost:PORT/<member>/sparql`) are in `queries-paths/`, for an engine whose HTTP client drops the
+     query string of an IRI (the harness gives them to `comunica-dev`; extend that test in `Harness.run`);
+   - the answer file, where it must write SPARQL 1.1 JSON results (`evaluate.py` judges them);
+   - the member list, `runs/members.txt` (one endpoint per line), and the same federation in HeFQUIN's format,
+     `runs/federation.ttl`, for an engine that needs its federation declared;
+   - the timeout, for an engine with a query timeout of its own (FedX: `-Dtimeout`).
+
+   Its standard error is kept (`runs/<query>-<form>-<engine>.err`; `failures.py` writes the reason of each failure),
+   an exit code other than 0 is an error, and 124 means that the timeout stopped it.
+3. **Name it.** Add its name to `engines.list` in `config/config.yaml` (the order of the runs), its label, colour and
+   line style to `ENGINES` in `scripts/explore.py` (the explorer and the companion site show the engines of that
+   list), and its label to `NAMES` in `scripts/summarize.py` and `scripts/infer_strategy.py`.
+4. **Check it, then run it.** `python3 scripts/rerun.py FEDERATION FORM QUERY ENGINE -v` runs one case as the
+   campaign would, without touching the results (`--keep` keeps its answers and the requests it sent). Then, with the
+   endpoint of each federation started (README, steps 4 and 5):
+
+       snakemake -c1 --forcerun evaluate largerdfbench
+       snakemake -c1 --forcerun evaluate fedshop200
+
+   run the new engine on every case of every repetition, and only it (the runs of the other engines are kept:
+   `runs/<engine>.done`), then evaluate every repetition again, with every engine; without `--forcerun evaluate`,
+   Snakemake would take the existing results as up to date. The reference answers and the working directories are not
+   rebuilt (`config/config.yaml` is not an input of the working directories). With Snakemake 7.8 or later, add
+   `--rerun-triggers mtime`, so that changes of the code alone do not rerun anything. `snakemake -c1 summary` and
+   `python3 scripts/site.py` then refresh the summary, the explorer and the companion site.
