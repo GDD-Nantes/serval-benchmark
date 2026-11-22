@@ -25,6 +25,7 @@ header.site .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 
 nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .95rem; }
 nav a { color: var(--fg); text-decoration: none; }
 nav a:hover, nav a:focus { text-decoration: underline; }
+header.site .repo { margin-left: auto; font-size: .95rem; }
 nav a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
 main { padding-top: 1.25rem; padding-bottom: 3rem; }
 main p, main ul, main ol, main dl, main h2, main h3, main pre, .note { max-width: 50rem; }
