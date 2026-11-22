@@ -267,9 +267,7 @@ LEGEND = (f'<p class="legend"><span class="key o-e">E</span> error <span class="
 # ----------------------------------------------------------------------------------------------------------------------
 # Pages
 
-NAV = [("index.html", "Overview"), ("outcomes.html", "Outcomes"), ("per-query.html", "Per query"),
-       ("figures.html", "Figures"), ("strategies.html", "Strategies"), ("s6.html", "Query S6"),
-       ("setup.html", "Setup"), ("protocol.html", "Protocol"), ("../index.html", "Explorer")]
+NAV = explore.SITE_NAV  # the menu, shared with the banner of the explorer
 CSS = """:root {
   color-scheme: light dark;
   --bg: #ffffff; --fg: #1b1b1b; --muted: #5c5c5c; --line: #d9d9d6; --strong: #8b8b86; --head: #f3f3f0;
@@ -1201,6 +1199,12 @@ def check_links(to):
     explorer = to.parent / "index.html"
     check("the explorer (docs/index.html) links to the site",
           explorer.exists() and 'href="site/index.html"' in explorer.read_text(encoding="utf-8"))
+    text = explorer.read_text(encoding="utf-8") if explorer.exists() else ""
+    menu = re.search(r'<header class="site">.*?</header>', text, re.S)
+    want = ["index.html" if h == "../index.html" else "site/" + h for h, _ in NAV]
+    check("the explorer shows the banner of the site, with every entry of its menu",
+          bool(menu) and re.findall(r'<nav[^>]*>.*?</nav>', menu.group(0), re.S) != [] and
+          re.findall(r'href="([^"]+)"', menu.group(0).split("<nav", 1)[1]) == want)
 
 
 def check_files(to):

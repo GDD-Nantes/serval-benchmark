@@ -1,0 +1,5 @@
+# The build context of engines/Dockerfile: only what the image compiles or resolves.
+*
+!maven/*/pom.xml
+!runners/Rdf4jRun.java
+!hefquin-patch

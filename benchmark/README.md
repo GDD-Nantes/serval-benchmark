@@ -64,7 +64,7 @@ All containers run on one server: the endpoint on cores 0–7, the engines on co
 
 | Image | Identifier | Source |
 |---|---|---|
-| `serval/engines:2026-11-12` | image ID `sha256:35abdb111a38eb39dcafad035f2921ec175729fcf3336471521407857b4a142f` | built from [`engines/Dockerfile`](../engines/Dockerfile) by [`engines/build.py`](../engines/build.py); archive [`serval-data/images/serval-engines-2026-11-12.tar.gz`](../serval-data/images/) (sha256 `486dc39639c0d0c2554b0398b948b1f1634e8e168206bf8331dc5b6ac30444aa`), loaded by `python3 scripts/images.py` |
+| `serval/engines:2026-11-12` | image ID `sha256:35abdb111a38eb39dcafad035f2921ec175729fcf3336471521407857b4a142f` | built from [`engines/Dockerfile`](../engines/Dockerfile) by [`engines/build.py`](../engines/build.py); archive [`serval-data/images/serval-engines-2026-11-12.tar.gz`](../serval-data/images/) (sha256 `486dc39639c0d0c2554b0398b948b1f1634e8e168206bf8331dc5b6ac30444aa`), loaded by `python3 scripts/images.py`; rebuilt from the publishers' releases, it has the same files ([`results/engine-image-check.md`](../results/engine-image-check.md)) |
 | QLever, git `a96c6ce` | `adfreiburg/qlever@sha256:cdb1516dae4d09ec40d07a22a6e16a8f56e582149d3ab9d2f6ebe9ca7b6bc796` (image ID `sha256:2277d080f2c0…`, tagged `serval/qlever:a96c6ce` as the base of the engine image) | Docker Hub, pulled by `scripts/images.py` |
 | Virtuoso 7.2.7 | `openlink/virtuoso-opensource-7:7.2.7` (`sha256:8023ef4253a2ce9230dbe528acabf9db0ac3afd351f88d75cf8b4bee3cf631b4`) | Docker Hub, pulled by `scripts/images.py` |
 
@@ -259,7 +259,7 @@ request is **repeated** when the same text was sent to the same member earlier i
 | [`config/config.yaml`](../config/config.yaml) | timeout, cores, memory, ports, repetitions, workloads, engines |
 | [`queries/`](../queries/) | the queries (Sect. 2) |
 | [`endpoint/`](../endpoint/) | the proxy, the endpoint check, the member lists |
-| [`engines/`](../engines/) | the engine image (`Dockerfile`, `build.py`), `Rdf4jRun`, the Virtuoso client's configuration, the default configuration of every engine ([`engines/defaults/`](../engines/defaults/)) |
+| [`engines/`](../engines/) | the engine image (`Dockerfile`, which fetches every engine from its publisher; `build.py`; `compare_images.py`), `Rdf4jRun`, the Virtuoso client's configuration, the default configuration of every engine ([`engines/defaults/`](../engines/defaults/)) |
 | [`serval-data/download/`](../serval-data/download/) | the Zenodo archives of the federations |
 | [`serval-data/qlever/`](../serval-data/qlever/) | the QLever indexes |
 | [`serval-data/images/`](../serval-data/images/) | the archive of the engine image |

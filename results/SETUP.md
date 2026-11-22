@@ -143,6 +143,12 @@ refactored for `scripts/rerun.py` (the docker and curl commands of the runs are 
   So that Snakemake would not run r1 and the reference answers again, the modification times of `config/config.yaml`
   and `queries/README.md` (inputs of the working directories, whose content for r1 did not change) were set back to
   2026-11-12 23:00 +01:00. The queries and reference answers of r2 and r3 are identical to those of r1.
+- **Engine image: built from local copies, checked against the publishers' releases (2026-11-22).** The image of
+  the experiments was built by the `engines/build.py` of `24a4e73`, which copied the releases from a directory of
+  the server (`SOURCES`). The current `engines/Dockerfile` downloads each of them from its publisher and checks its
+  checksum; rebuilt from it on the server, the image has the same JDK, Node.js, Jena, RDF4J, FedX, HeFQUIN, modified
+  FedX and Rdf4jRun files, byte for byte, and Comunica differs only in build products that SERVAL does not run
+  (`engine-image-check.md`). The replay uses the image of the experiments, from its archive.
 - **Order of the engines.** The fixed order of `engines.list` was tested for an effect on the times: none on
   LargeRDFBench (27 blocks of the three repetitions) or on FedShop200 (41 cases run again in reverse order).
 - **Logs.** On 2026-11-21, after the runs, the proxy logs and traces were compressed (`pigz`, each file tested); to

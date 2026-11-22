@@ -20,8 +20,22 @@ experiments, including a development build when it fixes a bug that affects `SER
 
 - `serval/engines:2026-11-12`: the client engines (`engines/Dockerfile`), with [Temurin](https://adoptium.net/) JDK 21.0.13+9 and [Node.js](https://nodejs.org/) 22.23.2.
   `python3 scripts/images.py` loads it from its archive (`config/config.yaml`, `engines.archive`; to be published with
-  the release). `python3 engines/build.py SOURCES` builds it and writes the archive: it compiles the HeFQUIN patch and
-  `Rdf4jRun` from this repository and takes the releases above from `SOURCES`.
+  the release): the very image of the experiments.
+
+  `python3 engines/build.py` builds the image from `engines/Dockerfile` alone (`docker build engines/`). Each release
+  is downloaded from its publisher at a fixed version and checked against the publisher's checksum:
+  - the JDK and Node.js archives;
+  - Jena and RDF4J, from Maven Central (`engines/maven/*/pom.xml`, `--strict-checksums`);
+  - the HeFQUIN release asset;
+  - the modified FedX, the Git LFS object of the FeDivers repository.
+
+  Comunica is fetched at its git commit and built with the lock file of that commit. The HeFQUIN patch and `Rdf4jRun`
+  are compiled from this repository. The downloads use the proxy of the Docker client, if any.
+
+  The image of the experiments was built from local copies of the same files. Rebuilt from the Dockerfile on
+  2026-11-22, the image has the same files, byte for byte, except for products of Comunica's build that SERVAL does not
+  run (`results/engine-image-check.md`). `python3 engines/compare_images.py IMAGE_A IMAGE_B` repeats this comparison.
+  `build.py` refuses to replace an existing image or archive: build under another tag (`--tag`) to compare.
 - QLever git `a96c6ce` (`adfreiburg/qlever@sha256:cdb1516d…`): the endpoint and the QLever client.
 - `openlink/virtuoso-opensource-7:7.2.7`: the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP
   port 7031, the limits of the Virtuoso endpoint of FeDivers).
@@ -44,10 +58,13 @@ the same measures), and the evaluation, the summary, the explorer and the compan
 
 1. **Install it.**
    - A *client engine*, a program that reads a query and executes its `SERVICE` clauses itself (as Jena, FedX or
-     Comunica): put it in the engine image. Either add it to `engines/Dockerfile` (under `/opt/serval/`) and to
-     `engines/build.py` (its release in `SOURCES`) and rebuild the image, or derive a new image from
-     `serval/engines:2026-11-12`, which keeps the other engines identical. Set `engines.image` (and `engines.archive`)
-     in `config/config.yaml` to the new image.
+     Comunica): put it in the engine image. In `engines/Dockerfile`, download it in the stage `download` (its URL and
+     the checksum of its publisher, as for the others), or build it in a stage of its own, and copy it under
+     `/opt/serval/` in the last stage. Then build the image under a new tag: `python3 engines/build.py --tag
+     serval/engines:NEW --archive serval-data/images/serval-engines-NEW.tar.gz`. `python3 engines/compare_images.py
+     serval/engines:2026-11-12 serval/engines:NEW` shows that the other engines are unchanged. Alternatively, derive a
+     new image `FROM serval/engines:2026-11-12`, which keeps the other engines identical by construction. Set
+     `engines.image` and `engines.archive` in `config/config.yaml` to the new image.
    - A *SPARQL server used as an engine*, which receives the query and executes its `SERVICE` clauses (as QLever and
      Virtuoso): start and stop it in `scripts/clients.py` (host network, the engines' cores and memory), and add its
      query URL to `SERVERS` in `scripts/run_engines.py` and its name to `SERVERS` in the `Snakefile`. The harness sends

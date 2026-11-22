@@ -21,7 +21,8 @@ Usage: python3 scripts/explore.py [--output DIR] [--to DIR] [--exclude ENGINE]..
   --to       where to write the page (default: OUTPUT/summary/explore)
   --exclude  an engine to leave out (repeatable), besides the unofficial ones
   --all      also show the unofficial engines (UNOFFICIAL: hefquin-patched)
-  --site     a link to the companion site of the results (docs/: site/index.html, written by scripts/site.py)
+  --site     the address of the companion site of the results (docs/: site/index.html, written by scripts/site.py):
+             the page then shows the banner of the site, with its menu, and links to it
 """
 import argparse
 import csv
@@ -189,6 +190,25 @@ outcome of every engine, why the failed runs failed (the message of the engine, 
 reference answers), and the query.</p>"""
 
 
+# The menu of the companion site (scripts/site.py takes it from here): its pages, relative to the directory of the site.
+# The last one is the explorer, ../index.html from the site; in the explorer, the page itself.
+SITE_NAV = [("index.html", "Overview"), ("outcomes.html", "Outcomes"), ("per-query.html", "Per query"),
+            ("figures.html", "Figures"), ("strategies.html", "Strategies"), ("s6.html", "Query S6"),
+            ("setup.html", "Setup"), ("protocol.html", "Protocol"), ("../index.html", "Explorer")]
+
+
+def site_header(site):
+    """The banner of the companion site at the top of the explorer; SITE is the address of the site's index page."""
+    if not site:
+        return ""
+    base = site.rsplit("/", 1)[0] + "/" if "/" in site else ""
+    links = "".join('<a href="index.html" aria-current="page">%s</a>' % t if h == "../index.html" else
+                    '<a href="%s">%s</a>' % (html.escape(base + h), t) for h, t in SITE_NAV)
+    return ('<a class="skip" href="#main">Skip to the content</a>\n'
+            f'<header class="site"><div class="wrap"><a class="brand" href="{html.escape(site)}">SERVAL</a>\n'
+            f'<nav aria-label="Site">{links}</nav></div></header>\n')
+
+
 def site_link(site):
     return f' The <a href="{html.escape(site)}">companion site</a> gives the outcome tables, the per-query results, the ' \
            'figures, and the strategies of the engines.' if site else ""
@@ -205,7 +225,7 @@ def page(data, title, site=None):
 <link rel="stylesheet" href="explore.css">
 </head>
 <body class="serval-explore">
-<main>
+{site_header(site)}<main id="main">
 <h1>{html.escape(title)}</h1>
 {INTRO}
 <div id="explore" class="explore"><noscript><p>This page needs JavaScript.</p></noscript></div>

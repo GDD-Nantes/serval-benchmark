@@ -1,0 +1,9 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<!-- Eclipse RDF4J and FedX 5.3.2 for the image of the client engines (engines/Dockerfile): the storage modules, FedX
+     (rdf4j-tools-federation), and slf4j-nop, with their dependencies, from Maven Central. -->
+<groupId>serval</groupId><artifactId>rdf4j-runner-deps</artifactId><version>1</version>
+<dependencies>
+<dependency><groupId>org.eclipse.rdf4j</groupId><artifactId>rdf4j-storage</artifactId><version>5.3.2</version><type>pom</type></dependency>
+<dependency><groupId>org.eclipse.rdf4j</groupId><artifactId>rdf4j-tools-federation</artifactId><version>5.3.2</version></dependency>
+<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId><version>2.0.17</version></dependency>
+</dependencies></project>
