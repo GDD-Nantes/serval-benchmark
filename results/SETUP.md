@@ -59,6 +59,14 @@ QPORT and PPORT: 7011 and 7013 for LargeRDFBench, 7001 and 7003 for FedShop200. 
 index once and passes `endpoint/check_endpoint.py` (no added delay, no refused call). It was started for each step of
 the table below, and never restarted during a step (no restart in the `runs/idle-waits.txt` of any repetition).
 
+QLever's query timeout (`-s 600s`) is longer than a run (120 s), and the proxy gives QLever up to 3,600 s, so no
+request of a run was stopped by the endpoint. In the proxy logs of both federations (13,580,183 requests), no request of
+a run reached 600 s; 103 LargeRDFBench requests lasted more than 120 s (at most 129.8 s), all still in progress when
+their engine was stopped at its timeout; no FedShop200 request lasted more than 120 s. During the runs, the endpoint
+rejected 747 requests with status 400 (Virtuoso and HeFQUIN) and 12 with status 500 (both FedX on S9, its memory
+limit). Only the reference answers met the limit: the flat versions of LargeRDFBench C5 (4 requests stopped at 600 s),
+whose reference answers cannot be computed.
+
 ## A run (`scripts/run_engines.py`)
 
 - One engine at a time, in the order of `engines.list` of `config/config.yaml`; every case once per repetition; three
