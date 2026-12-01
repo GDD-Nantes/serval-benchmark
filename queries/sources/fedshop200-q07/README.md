@@ -1,5 +1,8 @@
 # FedShop200 q07: the source of its Value/Service queries
 
+**Not used since 2026-12-01:** FeDivers published its q07 queries on 2026-11-22 (commit `c3084ef`), which SERVAL now
+uses (`queries/README.md`). These files are the source of q07 in the runs in `results/`.
+
 **Why this directory exists.** Every other Value/Service query of SERVAL is regenerated from the published queries of
 the FeDivers experiments (github.com/GDD-Nantes/fedivers-experiments, commit `d3bca618`; `queries/README.md`). Those
 have no Value/Service query for FedShop200 template q07, only its base queries. The ten files `q07a.sparql` to

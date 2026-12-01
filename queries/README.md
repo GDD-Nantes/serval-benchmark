@@ -14,7 +14,7 @@ with the members addressed by path (`<http://localhost:7013/<name>/sparql>`) tha
 | `gp-aware/` | `jou` | 32² | 180 | exact¹, one set of members per graph pattern (join over union) |
 | `result-aware/` | `uoj` | 32² | 180 | exact¹, the combinations of members (union over join) |
 
-¹ Except the offer part of FedShop200 q07 (below).
+¹ FedShop200 q07: FeDivers' published queries since 2026-12-01; the runs in `results/` used a separate generation whose offer part was not exact (below).
 ² LargeRDFBench since 2026-12-01: generated from the queries as written, with the authors' source assignment, which is
 not exact (C4 loses answers); the runs in `results/` used the 24 FeDivers queries with the exact assignment (below).
 
@@ -26,13 +26,21 @@ them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
 ## Provenance
 
 - **Base, GP-aware and result-aware queries:** the FeDivers experiments, <https://github.com/GDD-Nantes/fedivers-experiments>,
-  commit `d3bca618b0da0984059cbfe5b9de12fcdc0fcd51` (2026-09-03), directories `queries/<federation>/{base,jou_id,uoj_id}`:
+  commit `c3084ef9d6fc11dcd17630ee6af7d62d6e7b24e8` (2026-11-22; `d3bca618…` of 2026-09-03 for the runs in `results/`,
+  identical but for q07), directories `queries/<federation>/{base,jou_id,uoj_id}`:
   Value/Service queries with the exact source assignment of FeDivers' "id" strategy (the summary of each member is its
   data, so the assignment has no false positive). Two changes: `SERVICE SILENT` becomes `SERVICE`, so that failed calls
   surface as errors instead of empty solutions (`scripts/normalize_queries.py`), and the member IRIs of FeDivers
   (`<http://localhost:99x0/sparql?default-graph-uri=G>`, or the bare graph IRI `<G>`) become those of the SERVAL proxy.
-  FeDivers provides no Value/Service query for FedShop200 template q07 (base queries only).
-- **FedShop200 q07, GP-aware queries:** a separate, unpublished run of the FeDivers generator by the authors of
+- **FedShop200 q07, since 2026-12-01:** the GP-aware queries that FeDivers published on 2026-11-22 (commit `c3084ef`,
+  "added missing q07s", `jou_id` only), with the same two changes. Their decomposition puts the offer part, an `OPTIONAL`
+  with its date `FILTER`, inside the `SERVICE` clause of the product part, whose members are the 8 rating sites and the
+  vendor. The result-aware queries are written by `scripts/generate_queries.py` (`result_aware_optional`), as FeDivers
+  writes `OPTIONAL` parts; the SERVICE-IRI queries are unfolded as for the others. *To check on the endpoint* (Pascal
+  Molli's decision of 2026-12-01, before the FedShop200 runs of the campaign of 2026-12): the offer `OPTIONAL` evaluated
+  at each member gives the rows of the product without offer at the rating sites, which the flat version does not give
+  when an offer passes the `FILTER` (q07i).
+- **FedShop200 q07 of the runs in `results/`, GP-aware queries:** a separate, unpublished run of the FeDivers generator by the authors of
   FeDivers (2026-05-19) for the 10 instances of q07, with ASK-based source selection (`sources/fedshop200-q07/README.md`): each `SERVICE` clause lists the members where an `ASK` query on its basic graph pattern succeeds,
   without the `FILTER` of its group. Kept as received in `sources/fedshop200-q07/` (with the metadata of the
   generation), and processed by `scripts/generate_queries.py`: an `OPTIONAL` group whose `VALUES` clause is empty

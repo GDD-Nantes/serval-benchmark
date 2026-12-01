@@ -3,9 +3,21 @@ WHERE
   { VALUES ?__g1562431130 { <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite43.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite76.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite88.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite89.fr/> }
     SERVICE ?__g1562431130
       { ?localProduct
-                  a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product> ;
                   <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product145965> ;
-                  <http://www.w3.org/2000/01/rdf-schema#label>  ?productLabel}
+                  a                     <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product> ;
+                  <http://www.w3.org/2000/01/rdf-schema#label>  ?productLabel
+        OPTIONAL
+          { ?offerProduct
+                      <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product145965> .
+            ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/product>  ?offerProduct ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/price>  ?price ;
+                      <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/vendor>  ?vendor .
+            ?vendor   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/country>  <http://downlode.org/rdf/iso-3166/countries#FR> ;
+                      <http://www.w3.org/2000/01/rdf-schema#label>  ?vendorTitle .
+            ?offer    <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/validTo>  ?date
+            FILTER ( ?date > "2008-05-20T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> )
+          }
+      }
     OPTIONAL
       { VALUES ( ?__g1562431130 ?__g1467211248 ) {
             ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite2.fr/> )
@@ -35,10 +47,10 @@ WHERE
             ( <http://localhost:7003/?default-graph-uri=http://www.ratingsite89.fr/> <http://localhost:7003/?default-graph-uri=http://www.ratingsite89.fr/> )
           }
         SERVICE ?__g1467211248
-          { ?review   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?reviewProduct .
-            ?reviewProduct
+          { ?reviewProduct
                       <http://www.w3.org/2002/07/owl#sameAs>  <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product145965> .
-            ?review   <http://purl.org/stuff/rev#reviewer>  ?reviewer .
+            ?review   <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/reviewFor>  ?reviewProduct ;
+                      <http://purl.org/stuff/rev#reviewer>  ?reviewer .
             ?reviewer  <http://xmlns.com/foaf/0.1/name>  ?revName .
             ?review   <http://purl.org/dc/elements/1.1/title>  ?revTitle
             OPTIONAL
@@ -48,4 +60,3 @@ WHERE
           }
       }
   }
-

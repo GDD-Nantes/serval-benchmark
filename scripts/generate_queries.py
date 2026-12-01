@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the workloads of queries/ from their sources, and check them (queries/README.md):
 
-  base/, gp-aware/, result-aware/  (FedShop200) the FeDivers experiments at commit d3bca618 (queries/<federation>/{base,jou_id,
+  base/, gp-aware/, result-aware/  (FedShop200) the FeDivers experiments at commit c3084ef9 (queries/<federation>/{base,jou_id,
                                    uoj_id}): SERVICE SILENT -> SERVICE (scripts/normalize_queries.py), and the member
                                    IRIs of FeDivers (<http://localhost:99x0/sparql?default-graph-uri=G> or <G>) ->
                                    the SERVAL proxy's (<http://localhost:<proxy port>/?default-graph-uri=G>);
@@ -11,12 +11,9 @@
                                    gp-aware/ and result-aware/ are generated from it (scripts/lrb_formulations.py): the
                                    authors' source assignment, 32 queries; base/ is queries.zip of the Interoperable
                                    Edition (B1-B8 named L1-L8). The FeDivers queries of LargeRDFBench are no longer used.
-  FedShop200 q07                   FeDivers has no Value/Service query for this template. Its GP-aware queries come from
-                                   a separate generation with ASK-based source selection (2026-05-19), kept in
-                                   queries/sources/fedshop200-q07/: an OPTIONAL group with an empty VALUES clause is
-                                   removed (drop_empty_optional), then normalized and rewritten as above, unfolded into
-                                   SERVICE-IRI queries, and written in result-aware form by result_aware_optional; its
-                                   base queries come from FeDivers.
+  FedShop200 q07                   published by FeDivers on 2026-11-22 (commit c3084ef9) as GP-aware queries only
+                                   (jou_id): its result-aware queries are written by result_aware_optional. The runs in
+                                   results/ used a separate, unpublished generation (queries/sources/fedshop200-q07/).
 The base queries are kept for the queries that have the other workloads.
 
 Without --fedivers, the queries/ directory of the FeDivers experiments at that commit is fetched with git (sparse,
@@ -40,33 +37,9 @@ from normalize_queries import normalize
 from unfold_values import unfold
 
 FEDIVERS = "https://github.com/GDD-Nantes/fedivers-experiments.git"
-COMMIT = "d3bca618b0da0984059cbfe5b9de12fcdc0fcd51"
+COMMIT = "c3084ef9d6fc11dcd17630ee6af7d62d6e7b24e8"  # 2026-11-22, "added missing q07s"; d3bca618 before
 OLD_PREFIX = r"http://localhost:\d+/sparql\?default-graph-uri="
-Q07 = ROOT / "queries" / "sources" / "fedshop200-q07"
 VALUES1 = re.compile(r"VALUES (\?__g\d+) \{([^{}]*)\}")
-
-
-EMPTY_VALUES = re.compile(r"VALUES\s*\(\s*\)\s*\{\s*\}")
-
-
-def drop_empty_optional(jou):
-    """Remove each OPTIONAL group whose VALUES clause is empty, VALUES ( ) { }: the ASK-based selection of the q07 sources
-    writes it, followed by SERVICE with an unbound variable, when no member matches the pattern; the OPTIONAL then adds
-    no answer, and SERVICE with an unbound variable is one of the cases where readings of SERVICE diverge."""
-    while True:
-        m = EMPTY_VALUES.search(jou)
-        if not m:
-            return jou
-        start = jou.rfind("OPTIONAL", 0, m.start())
-        depth, end = 0, None
-        for j in range(jou.index("{", start), len(jou)):
-            depth += (jou[j] == "{") - (jou[j] == "}")
-            if depth == 0:
-                end = j + 1
-                break
-        assert start >= 0 and end > m.end(), "an empty VALUES clause outside an OPTIONAL group"
-        line = jou.rfind("\n", 0, start)
-        jou = jou[:line] + jou[end:]
 
 
 def result_aware_optional(jou):
@@ -93,12 +66,15 @@ def result_aware_optional(jou):
 def fetch():
     """The queries/ directory of the FeDivers experiments at COMMIT (sparse, blobs of queries/ only)."""
     d = path("data") / "sources" / "fedivers-experiments"
-    if not (d / "queries").exists():
+    head = subprocess.run(["git", "-C", str(d), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() \
+        if (d / ".git").exists() else None
+    if head != COMMIT:
         step(f"fetch {FEDIVERS} at {COMMIT[:8]} (queries/ only)")
         d.mkdir(parents=True, exist_ok=True)
-        for args in (["init", "-q"], ["remote", "add", "origin", FEDIVERS], ["sparse-checkout", "init"],
-                     ["sparse-checkout", "set", "queries"], ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin",
-                                                             COMMIT], ["checkout", "-q", "FETCH_HEAD"]):
+        steps = ([] if head is not None else [["init", "-q"], ["remote", "add", "origin", FEDIVERS],
+                                              ["sparse-checkout", "init"], ["sparse-checkout", "set", "queries"]])
+        for args in steps + [["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", COMMIT],
+                             ["checkout", "-q", "FETCH_HEAD"]]:
             subprocess.run(["git", "-C", str(d), *args], check=True)
     return d / "queries"
 
@@ -145,16 +121,11 @@ def generate(src, lrb_file, lrb_queries):
         for q in names:
             jou = normalize((src / fed / "jou_id" / f"{q}.sparql").read_text())
             out[f"{fed}/gp-aware/{q}.rq"] = rewrite(jou)
-            out[f"{fed}/result-aware/{q}.rq"] = rewrite(normalize((src / fed / "uoj_id" / f"{q}.sparql").read_text()))
+            uoj = src / fed / "uoj_id" / f"{q}.sparql"
+            # FeDivers publishes no result-aware query for FedShop200 q07: written as FeDivers writes OPTIONAL parts
+            out[f"{fed}/result-aware/{q}.rq"] = rewrite(normalize(uoj.read_text()) if uoj.exists() else result_aware_optional(jou))
             out[f"{fed}/service-iri/{q}.rq"] = rewrite(unfold(jou)[0])
             out[f"{fed}/base/{q}.sparql"] = normalize((src / fed / "base" / f"{q}.sparql").read_text())
-        if fed == "fedshop200":
-            for f in sorted(Q07.glob("q07?.sparql")):
-                q, jou = f.stem, drop_empty_optional(normalize(f.read_text()))
-                out[f"{fed}/gp-aware/{q}.rq"] = rewrite(jou)
-                out[f"{fed}/result-aware/{q}.rq"] = rewrite(result_aware_optional(jou))
-                out[f"{fed}/service-iri/{q}.rq"] = rewrite(unfold(jou)[0])
-                out[f"{fed}/base/{q}.sparql"] = normalize((src / fed / "base" / f"{q}.sparql").read_text())
     return out
 
 
