@@ -5,8 +5,9 @@ limits and timeout; before each run, an idle endpoint and cleared caches), and p
 
 Nothing is written to the output directory:
   - the runs go to a temporary directory, in memory under /dev/shm when it exists, deleted at the end (--keep keeps it);
-  - they go through a second SERVAL proxy, in front of the same QLever, on another port (the federation's proxy port
-    + 100 by default), whose log and trace stay in that directory; the proxy of the campaign and its logs are not
+  - they go through a second SERVAL proxy, in front of the same backend (QLever or Virtuoso, whichever runs:
+    scripts/endpoint.py), on another port (the federation's proxy port + 100 by default), whose log and trace stay in
+    that directory; the proxy of the campaign and its logs are not
     touched. The member endpoints of the query, of FedX's member list, and of HeFQUIN's federation description are
     those of the second proxy: only the port in their IRIs differs from the campaign.
 
@@ -50,7 +51,8 @@ import exec_times as xt  # noqa: E402
 import explore as xp  # noqa: E402
 import failures as fl  # noqa: E402
 import run_engines as rx  # noqa: E402
-from endpoint import TOKEN  # noqa: E402
+import virtuoso  # noqa: E402
+from endpoint import TOKEN, backend_url, running_backend  # noqa: E402
 from summarize import combine, load  # noqa: E402
 from workdir import MEMBER, member_routes  # noqa: E402
 
@@ -93,16 +95,27 @@ def checks(fed, engines, port):
     running = campaign_running()
     results.append((not running, True, "no campaign running (run_engines.py, ground_truth.py, evaluate.py)" if not running
                     else "a campaign is running; replay after it: " + "; ".join(r[:100] for r in running)))
-    url = f"http://localhost:{f['qlever_port']}/"
-    stats = http_get(url + "?cmd=stats")
-    try:
-        version = json.loads(stats or "")["git-hash-server"]
-    except (ValueError, KeyError, TypeError):
-        version = None
-    name = f"serval-qlever-{fed}"
-    results.append((stats is not None, True, f"federation {fed}: QLever endpoint at {url}"
-                    + (f" (QLever {version}; container {name}: {container(name) or 'not found'})" if stats is not None
-                       else f": not running (python3 scripts/endpoint.py start {fed})")))
+    backend = running_backend(fed)
+    if backend == "virtuoso":
+        url, name = backend_url(fed), virtuoso.name(fed)
+        up = http_get(url + "?query=ASK%7B%7D") is not None
+        results.append((up, True, f"federation {fed}: Virtuoso backend at {url} (container {name}: "
+                        f"{container(name) or 'not found'})" + ("; the recorded runs shown are those of the QLever backend" if up
+                                                       else ": not answering")))
+    elif backend == "qlever":
+        url = f"http://localhost:{f['qlever_port']}/"
+        stats = http_get(url + "?cmd=stats")
+        try:
+            version = json.loads(stats or "")["git-hash-server"]
+        except (ValueError, KeyError, TypeError):
+            version = None
+        name = f"serval-qlever-{fed}"
+        results.append((stats is not None, True, f"federation {fed}: QLever backend at {url}"
+                        + (f" (QLever {version}; container {name}: {container(name) or 'not found'})" if stats is not None
+                           else ": not answering")))
+    else:
+        results.append((False, True, f"federation {fed}: no backend running (python3 scripts/endpoint.py start {fed} "
+                        "[--backend qlever|virtuoso])"))
     camp = base_url(fed)
     st = state(camp)
     results.append((st != "unknown", False, f"proxy of the campaign at {camp}: "
@@ -139,11 +152,13 @@ def state(base):
     return "idle" if d["in_progress"] == 0 and d.get("queued") == 0 and not d.get("backend_active") else "busy"
 
 
-def wait_idle(bases, seconds):
-    """Wait until every proxy that answers is idle; False after `seconds` (the endpoint is not restarted)."""
+def wait_idle(bases, seconds, fed=None):
+    """Wait until every proxy that answers is idle, and a Virtuoso backend executes no query; False after `seconds`
+    (the endpoint is not restarted)."""
     started = time.time()
+    check_virtuoso = fed is not None and virtuoso.running(virtuoso.name(fed))
     while time.time() - started < seconds:
-        if all(state(b) != "busy" for b in bases):
+        if all(state(b) != "busy" for b in bases) and not (check_virtuoso and virtuoso.active(fed)):
             return True
         time.sleep(0.5)
     return False
@@ -152,14 +167,23 @@ def wait_idle(bases, seconds):
 def start_proxy(fed, port, work):
     """The second proxy, as scripts/endpoint.py starts that of the campaign, with its log and trace in WORK."""
     f, cap = federation(fed), str(CONFIG["endpoint"]["cap"])
-    up = subprocess.run(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
-                         f"serval-qlever-{fed}"], capture_output=True, text=True).stdout.strip()
-    if not up or http_get(f"http://{up}:{f['qlever_port']}/?cmd=stats") is None:
-        up = "localhost"
+    if running_backend(fed) == "virtuoso":  # the backend of the campaign's proxy, at the container's address
+        http = virtuoso.ports(fed)[0]
+        up = subprocess.run(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
+                             virtuoso.name(fed)], capture_output=True, text=True).stdout.strip()
+        if not up or http_get(f"http://{up}:{http}/sparql?query=ASK%7B%7D") is None:
+            up = "localhost"
+        upstream, extra = f"http://{up}:{http}/sparql", ["--ignore-clear-cache"]
+    else:
+        up = subprocess.run(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
+                             f"serval-qlever-{fed}"], capture_output=True, text=True).stdout.strip()
+        if not up or http_get(f"http://{up}:{f['qlever_port']}/?cmd=stats") is None:
+            up = "localhost"
+        upstream, extra = f"http://{up}:{f['qlever_port']}/", ["--backend-token", TOKEN]
     cmd = [sys.executable, str(ROOT / "endpoint" / "serval_proxy.py"), "--port", str(port),
-           "--upstream", f"http://{up}:{f['qlever_port']}", "--log", str(work / "proxy.log"),
+           "--upstream", upstream.rstrip("/"), "--log", str(work / "proxy.log"),
            "--trace", str(work / "trace.jsonl"), "--max-concurrent", cap,
-           "--graphs", str(ROOT / "endpoint" / f"graphs-{fed}.txt"), "--backend-token", TOKEN]
+           "--graphs", str(ROOT / "endpoint" / f"graphs-{fed}.txt"), *extra]
     if shutil.which("taskset"):
         cmd = ["taskset", "-c", str(CONFIG["endpoint"]["cpus"])] + cmd
     print("second proxy:\n$ " + shlex.join(cmd), flush=True)
@@ -168,7 +192,7 @@ def start_proxy(fed, port, work):
     if not wait_http(f"http://localhost:{port}/?cmd=serval-status", 30):
         proxy.terminate()
         sys.exit(f"the second proxy does not answer on port {port}: {(work / 'proxy.stderr').read_text()[-500:]}")
-    print(f"  ok    second proxy running at http://localhost:{port}/ -> http://{up}:{f['qlever_port']}/ "
+    print(f"  ok    second proxy running at http://localhost:{port}/ -> {upstream} "
           f"(state: {state(f'http://localhost:{port}/')})", flush=True)
     return proxy
 
@@ -336,7 +360,7 @@ def main():
             tag = f"{q}-{form}-{e}"
             print(f"\n{tag}", flush=True)
             waited = time.time()
-            if not wait_idle([live, base_url(fed)], h.idle_max):
+            if not wait_idle([live, base_url(fed)], h.idle_max, fed):
                 sys.exit(f"the endpoint is still busy after {h.idle_max:.0f} s; replay later")
             http_get(f"{live}?cmd=clear-cache", timeout=30)
             if e == "qlever":
@@ -347,7 +371,7 @@ def main():
                       + (", and http://127.0.0.1:7051/?cmd=clear-cache" if e == "qlever" else "")
                       + "); HeFQUIN's cache/ deleted", flush=True)
             query = Path("queries") / name
-            if e == "comunica-dev" and (work / "queries-paths" / name).exists():
+            if e in ("comunica", "comunica-dev") and (work / "queries-paths" / name).exists():
                 query = Path("queries-paths") / name
             result = Path("runs") / f"{tag}.json"
             cmd = None if e in rx.SERVERS else rx.command(e, query, result, h.timeout, "runs/members.txt", "runs/federation.ttl")

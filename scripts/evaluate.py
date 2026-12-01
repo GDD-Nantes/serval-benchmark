@@ -65,9 +65,9 @@ DATA = os.environ.get("DATA_DESCRIPTION") or {"fedshop200": "local QLever index 
                          "doi:10.5281/zenodo.22140177; 1,003,737,267 triples in 13 graphs as stored by "
                          "QLever, which merges numeric literals of equal value)"}[FED]
 # the engines evaluated
-ENGINES = os.environ.get("ENGINES", "fedx fedx-modified hefquin jena rdf4j comunica-dev").split()
+ENGINES = os.environ.get("ENGINES", "fedx fedx-modified hefquin jena rdf4j comunica").split()
 NAMES = {"jena": "Jena 6.2.0", "rdf4j": "RDF4J 5.3.2", "fedx": "FedX 5.3.2", "fedx-modified": "FedX (modified)",
-         "hefquin": "HeFQUIN 0.0.14", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)",
+         "hefquin": "HeFQUIN 0.0.14", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
          "qlever": "QLever (a96c6ce)", "virtuoso": "Virtuoso 7.2.7"}
 
 

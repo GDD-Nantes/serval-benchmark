@@ -10,7 +10,8 @@ SELECT DISTINCT sub-query: QLever a96c6ce plans COUNT(DISTINCT ?x) inside GRAPH 
 which exceeds the memory of the endpoint (6 GB).
 
 Usage: python3 scripts/data_stats_endpoint.py FEDERATION OUT.csv [URL]
-  URL  the QLever server (default: http://localhost:PORT/, qlever_port of the federation in config/config.yaml)
+  URL  the backend's server (default: that of the backend that runs, QLever or Virtuoso: scripts/endpoint.py);
+       Virtuoso also stores each quad once
 The members are those of endpoint/graphs-FEDERATION.txt.
 """
 import csv
@@ -23,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, federation  # noqa: E402
+from endpoint import backend_url  # noqa: E402
 
 RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
 SAME_AS = "<http://www.w3.org/2002/07/owl#sameAs>"
@@ -51,7 +53,7 @@ def main():
     if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     fed, out = sys.argv[1], Path(sys.argv[2])
-    url = sys.argv[3] if len(sys.argv) == 4 else f"http://localhost:{federation(fed)['qlever_port']}/"
+    url = sys.argv[3] if len(sys.argv) == 4 else backend_url(fed)
     graphs = [g.strip() for g in (ROOT / "endpoint" / f"graphs-{fed}.txt").read_text().split() if g.strip()]
     rows = []
     for g in graphs:

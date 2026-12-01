@@ -9,7 +9,20 @@ output: output
 timeout: 120
 
 endpoint:
-  # QLever (git a96c6ce) and the SERVAL proxy on these cores; the engines run on the others
+  # the data backend behind the SERVAL proxy: qlever (v0.6.0; git a96c6ce for the runs in results/) or virtuoso
+  # (7.2.17, the same data: scripts/index.py build FED --backend virtuoso); one at a time, on the same proxy port,
+  # so that every query runs unchanged on either (scripts/endpoint.py start FED [--backend B])
+  backend: qlever
+  # Virtuoso's NumberOfBuffers and MaxDirtyBuffers (pages of 8 KB): the preset of the Virtuoso distribution for 32 GB
+  # of memory (the server has 62 GB; the engines' container 16 GB); QLever's index stays in the OS page cache
+  virtuoso_buffers: [2720000, 2000000]
+  # Virtuoso's ThreadsPerQuery: threads of one query (8 since 2026-11-30: a query alone can use the endpoint's 8 cores;
+  # AsyncQueueMaxThreads 8 bounds all queries together); the Virtuoso client keeps 1 (engines/virtuoso-client.ini)
+  virtuoso_threads_per_query: 8
+  # memory for query processing of the backend, shared by its simultaneous queries: QLever's -m, Virtuoso's MaxQueryMem;
+  # 16 GB since 2026-11-30 (the runs in results/ used 6 GB: results/SETUP.md)
+  memory: 16 GB
+  # the backend and the SERVAL proxy on these cores; the engines run on the others
   cpus: "0-7"
   # requests that the proxy sends to QLever at once; QLever runs as many queries in parallel (-j)
   cap: 8
@@ -19,18 +32,27 @@ endpoint:
 
 engines:
   # image of the client engines (engines/README.md); engines/load.sh loads it from the archive
-  image: serval/engines:2026-11-12
-  archive: serval-data/images/serval-engines-2026-11-12.tar.gz
+  # the latest releases on 2026-12-01 (engines/Dockerfile); the runs in results/ used serval/engines:2026-11-12
+  image: serval/engines:2026-12-01
+  archive: serval-data/images/serval-engines-2026-12-01.tar.gz
   cpus: "8-15"
-  memory: 24g
-  # JVM heap of the Java engines: a quarter of the server's memory, as without container
-  java: "-Xmx16088m"
-  # the engines, in the order of the runs of each case; comunica-dev addresses the members by path
-  list: [jena, rdf4j, fedx, fedx-modified, hefquin, comunica-dev, qlever, virtuoso]
+  # memory of the container of every client engine, the QLever and Virtuoso clients included (no swap): the endpoint's
+  # memory (endpoint.memory); 16g since 2026-12-01 (the runs in results/ used 24g: results/SETUP.md)
+  memory: 16g
+  # each engine's own memory limit, within its container and with room for its runtime (75 %): the JVM heap of the Java
+  # engines (JAVA_TOOL_OPTIONS -Xmx), Node.js's heap for Comunica (NODE_OPTIONS --max-old-space-size), the QLever
+  # client's -m, and the Virtuoso client's MaxQueryMem plus its buffers (engines/clients.py); 12 GB since 2026-12-01
+  # (results/: JVM 15.7 GB, Node.js its default 4.1 GB, QLever 6 GB, Virtuoso 6 GB plus 2.6 GB of buffers)
+  work_memory_gb: 12
+  # the engines, in the order of the runs of each case; comunica addresses the members by path (comunica-dev: the
+  # development version of the runs in results/)
+  list: [jena, rdf4j, fedx, fedx-modified, hefquin, comunica, qlever, virtuoso]
 
 federations:
   largerdfbench:
     qlever_port: 7011
+    # Virtuoso backend: HTTP port, isql on the next one (inside its container)
+    virtuoso_port: 7041
     proxy_port: 7013
     # a member endpoint that must answer before the runs (endpoint/check_endpoint.py)
     check_graph: http://example.org/GeoNames
@@ -38,6 +60,7 @@ federations:
     workloads: [as-written, service-iri, gp-aware, result-aware]
   fedshop200:
     qlever_port: 7001
+    virtuoso_port: 7021
     proxy_port: 7003
     check_graph: http://www.vendor3.fr/
     repetitions: 3
@@ -45,7 +68,7 @@ federations:
 
 # Description of the setting, copied into every REPORT.md
 setting: >-
-  QLever `a96c6ce` with `-j 8` and `disable-caching=true` (no result cache), proxy cap 8 (`--max-concurrent 8`)
+  QLever v0.6.0 with `-j 8` and `disable-caching=true` (no result cache), proxy cap 8 (`--max-concurrent 8`)
   writing a trace of every request; engines and endpoint on the same server: endpoint on cores 0-7, each client
-  engine in a container (serval/engines:2026-11-12) on cores 8-15 with 24 GB; one engine at a time, each run starting
+  engine in a container (serval/engines:2026-12-01) on cores 8-15 with 16 GB (12 GB for the engine itself); one engine at a time, each run starting
   once the endpoint is idle (restarted when still busy after 660 s)

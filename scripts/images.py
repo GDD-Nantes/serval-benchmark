@@ -2,8 +2,9 @@
 """Load the Docker images of the experiments:
   - the client engines (engines/README.md), the very image of the experiments, saved with docker save, from the archive
     of config/config.yaml (engines.archive);
-  - QLever git a96c6ce (the endpoint and the QLever client), by digest;
-  - Virtuoso 7.2.7 (the Virtuoso client).
+  - QLever v0.6.0 (the endpoint and the QLever client), by digest;
+  - Virtuoso 7.2.17 (the Virtuoso client and the Virtuoso backend), by digest.
+The latest releases on 2026-12-01; the runs in results/ used QLever git a96c6ce and Virtuoso 7.2.7 (results/SETUP.md).
 
 Usage: python3 scripts/images.py
 """

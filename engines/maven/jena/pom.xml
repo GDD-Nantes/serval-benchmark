@@ -3,5 +3,5 @@
      dependencies, from Maven Central. -->
 <groupId>serval</groupId><artifactId>jena-runner-deps</artifactId><version>1</version>
 <dependencies>
-<dependency><groupId>org.apache.jena</groupId><artifactId>jena-cmds</artifactId><version>6.2.0</version></dependency>
+<dependency><groupId>org.apache.jena</groupId><artifactId>jena-cmds</artifactId><version>6.3.0</version></dependency>
 </dependencies></project>

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The data of a SERVAL federation: download its archive from Zenodo, then build its QLever index with the QLever image
-of the experiments (git a96c6ce).
+of the benchmark (v0.6.0; git a96c6ce for the runs in results/), or, with --backend virtuoso, a Virtuoso 7.2.17
+database of the same data
+(scripts/virtuoso.py), for running the benchmark with Virtuoso as the data backend.
 
   fedshop200     Zenodo record 12204740, fedshop_dataset.zip: 200 N-Quads files, one named graph per member
                  (http://www.vendorN.fr/, http://www.ratingsiteN.fr/); 43,159,410 quads.
@@ -12,9 +14,11 @@ of the experiments (git a96c6ce).
             right MD5 is kept. Through an HTTP proxy, set https_proxy. FedShop200: 2.1 GB; LargeRDFBench: 5.1 GB.
   build     builds the index from the archive in DATA/qlever/<federation>/ (FedShop200: 1.1 GB, 2 min on 16 cores;
             LargeRDFBench: 20 GB, 25 min). Requires Docker on Linux (named pipes) and unzip.
+            With --backend virtuoso: the database in DATA/virtuoso/<federation>/, its members checked against the
+            triples of the QLever endpoint (scripts/virtuoso.py); requires unzip and gzip (pigz if present).
 
-Usage: python3 scripts/index.py download|build fedshop200|largerdfbench [--memory "20 GB"]
-       (--memory: LargeRDFBench, memory of the index builder for sorting)
+Usage: python3 scripts/index.py download|build fedshop200|largerdfbench [--backend qlever|virtuoso] [--memory "20 GB"]
+       (--memory: LargeRDFBench, memory of the QLever index builder for sorting)
 """
 import argparse
 import hashlib
@@ -120,6 +124,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["download", "build"])
     p.add_argument("federation", choices=sorted(DATASETS))
+    p.add_argument("--backend", choices=["qlever", "virtuoso"], default="qlever")
     p.add_argument("--memory", default="20 GB")
     a = p.parse_args()
     if a.command == "download":
@@ -128,7 +133,11 @@ def main():
         archive = archive_of(a.federation)
         if not archive.exists() or md5(archive) != DATASETS[a.federation][2]:
             sys.exit(f"no checked archive {archive}: run 'python3 scripts/index.py download {a.federation}' first")
-        build(a.federation, archive, a.memory)
+        if a.backend == "virtuoso":
+            import virtuoso
+            virtuoso.build(a.federation, archive)
+        else:
+            build(a.federation, archive, a.memory)
 
 
 if __name__ == "__main__":

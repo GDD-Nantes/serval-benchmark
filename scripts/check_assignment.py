@@ -10,7 +10,7 @@ constant endpoints and are checked:
   svc   LargeRDFBench as written: the assignment of its authors;
   pure  the SERVICE-IRI queries: the exact assignment of FeDivers, the same as the GP-aware queries they are unfolded
         from (the result-aware queries describe the same assignment as the GP-aware ones on these workloads).
-The queries are sent to QLever directly (not through the proxy). Run it with the federation's endpoint started, and not
+The queries are sent to the backend directly (QLever or Virtuoso, not through the proxy). Run it with the federation's endpoint started, and not
 while engines run.
 
 Writes output/<fed>/truth/reference/<q>-<form>.graph.json and output/<fed>/truth/assignment.md.
@@ -22,6 +22,7 @@ import re
 import urllib.request
 
 from common import federation, path, step
+from endpoint import backend_url
 
 SERVICE = re.compile(r"SERVICE\s+<http://localhost:\d+/\?default-graph-uri=([^>]+)>", re.I)
 LIMIT = re.compile(r"\bLIMIT\s+\d+(?=(?:\s*\})*\s*$)", re.IGNORECASE)
@@ -44,7 +45,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("federation")
     a = p.parse_args()
-    url = f"http://127.0.0.1:{federation(a.federation)['qlever_port']}/"
+    url = backend_url(a.federation)
     work = path("output") / a.federation / "truth"
     lines = [f"# Source assignment of {a.federation}: SERVICE as GRAPH against the reference answers", ""]
     for form, label in (("svc", "as written"), ("pure", "SERVICE-IRI")):

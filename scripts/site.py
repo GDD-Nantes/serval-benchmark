@@ -712,9 +712,17 @@ def federations_table(results):
             tds.append(f'<td class="r">{human(v[0])} / {human(statistics.median(v))} / {human(v[-1])}</td>')
         trs.append(f'<tr><th scope="row" class="l">{label}</th>{"".join(tds)}</tr>')
     head = '<th scope="col" class="l"></th>' + "".join(f'<th scope="col" class="r">{name}</th>' for name, _ in cols)
+    note = ('<p class="note">The LargeRDFBench counts are those of the QLever endpoint, which stores numeric literals by value: '
+            'two distinct literals of the same numeric value (e.g., <code>xsd:float</code> and <code>xsd:double</code>) are one term. '
+            'It merges 222,908 triples of DBPedia-Subset (0.02&nbsp;% of the federation): 42,626,701 triples in the index, against '
+            '42,849,609 in the data, as Virtuoso loads it and as the LargeRDFBench authors count it. The other members and FedShop200 '
+            'are not affected. The engines and the reference answers read the same endpoint, so the judgement of a run is not '
+            'affected, but an answer of the endpoint can differ from the RDF data: query C7 has 92 reference answers, against 112 '
+            'in the expected results of the Interoperable Edition (<a href="setup.html">setup</a>).</p>')
     return (caption("The federations: per member, minimum / median / maximum (<code>results/data-stats/</code>, computed on the data of "
                     "the endpoint).")
-            + f'<div class="table-wrap"><table class="results"><thead><tr>{head}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+            + f'<div class="table-wrap"><table class="results"><thead><tr>{head}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
+            + note)
 
 
 def characteristics_table():
@@ -769,7 +777,9 @@ def index_page(site, data):
     templates = {template(q) for q, _, _ in data["fedshop200"]}
     engines_html, shown = engines_section()
     e_cpus, x_cpus = CONFIG["endpoint"]["cpus"], CONFIG["engines"]["cpus"]
-    memory = re.sub(r"(\d+)g$", "\\1\u202fGB", CONFIG["engines"]["memory"])
+    # the container of the runs in results/ (results/SETUP.md), not config/config.yaml, which holds the settings of the
+    # next campaign (16g since 2026-12-01)
+    memory = "24\u202fGB"
     reps = sorted({CONFIG["federations"][f]["repetitions"] for f in FEDS})
     rep_text = {1: "once", 2: "twice", 3: "three times"}.get(reps[0], f"{reps[0]} times") if len(reps) == 1 else \
         " or ".join(map(str, reps)) + " times"

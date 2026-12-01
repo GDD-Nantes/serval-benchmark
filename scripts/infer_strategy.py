@@ -245,7 +245,7 @@ def query_file(run):
     (queries-paths/) when its working directory has one, as run_engines.py of the benchmark does."""
     name = f"{run['query']}-{run['form']}.rq"
     paths = Path(run["work"]) / "queries-paths" / name
-    return paths if run["engine"] == "comunica-dev" and paths.exists() else Path(run["work"]) / "queries" / name
+    return paths if run["engine"] in ("comunica", "comunica-dev") and paths.exists() else Path(run["work"]) / "queries" / name
 
 
 def open_trace(path):
@@ -335,7 +335,7 @@ GROUPS = {"svc": "SERVICE-IRI", "pure": "SERVICE-IRI", "jou": "Value/Service", "
 
 NAMES = {"jena": "Jena", "rdf4j": "RDF4J", "fedx": "FedX", "fedx-nomembers": "FedX, no members",
          "fedx-modified": "FedX, modified", "hefquin": "HeFQUIN",
-         "hefquin-patched": "HeFQUIN, patched", "comunica-dev": "Comunica (dev.)", "comunica-paths": "Comunica (dev.)",
+         "hefquin-patched": "HeFQUIN, patched", "comunica-dev": "Comunica (dev.)", "comunica-paths": "Comunica (dev.)", "comunica": "Comunica",
          "qlever": "QLever (client)", "virtuoso": "Virtuoso (client)"}
 ORDER = list(NAMES)
 

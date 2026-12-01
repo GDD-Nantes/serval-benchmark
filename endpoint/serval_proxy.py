@@ -59,8 +59,9 @@ Every request is logged as one tab-separated line, written when the response is 
 where response bytes is the size of the response body, request bytes the size of the request
 line target plus its body, VALUES is 1 if the query sent contains a VALUES clause, wait
 milliseconds the time spent waiting for a slot (included in milliseconds), and SQL state the
-backend's X-SQL-State header, if any: Virtuoso returns the partial answers of a query stopped by
-its time limit with status 200 and the state S1TAT.
+backend's X-SQL-State header, if any: the Virtuoso documentation announces the state S1TAT for the
+partial answers of a query stopped by its time limit, but Virtuoso 7.2.7 also returned such answers
+with status 200 and no header (2026-12-01): a request that lasts the time limit may be partial.
 The first six columns are those read by the SERVAL harness (evaluate.py, summarize_run.py).
 
 With --trace FILE, every request is also written to FILE as one JSON object per line (JSON Lines), when

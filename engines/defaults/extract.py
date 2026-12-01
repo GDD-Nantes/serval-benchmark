@@ -19,9 +19,16 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from common import CONFIG, engine_memory  # noqa: E402
+
 OUT = Path(sys.argv[1]).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
-IMAGE, PORT, UID = "serval/engines:2026-11-12", 7190, f"{os.getuid()}:{os.getgid()}"
+IMAGE, PORT, UID = CONFIG["engines"]["image"], 7190, f"{os.getuid()}:{os.getgid()}"
+# the limits of the runs (config/config.yaml); the files of engines/defaults/ were extracted with 24g and -Xmx16088m
+LIMITS = ["--cpuset-cpus", CONFIG["engines"]["cpus"], "--memory", CONFIG["engines"]["memory"],
+          "--memory-swap", CONFIG["engines"]["memory"], "-e", f"JAVA_TOOL_OPTIONS={engine_memory()['java']}",
+          "-e", f"NODE_OPTIONS={engine_memory()['node']}"]
 H = "/opt/serval/hefquin/HeFQUIN-0.0.14"
 HJAR = f"{H}/libs/hefquin-cli-0.0.14.jar"
 CQS = "/opt/serval/comunica-dev/engines/config-query-sparql"
@@ -29,9 +36,8 @@ CQS = "/opt/serval/comunica-dev/engines/config-query-sparql"
 
 def box(cmd, network="none", timeout=90):
     """A command in a container of the engine image, as the harness runs the engines (no name: never serval-engine)."""
-    args = ["docker", "run", "--rm", "--network", network, "--cpuset-cpus", "8-15", "--memory", "24g",
-            "--memory-swap", "24g", "-u", UID, "-v", f"{OUT}:{OUT}", "-w", str(OUT),
-            "-e", "JAVA_TOOL_OPTIONS=-Xmx16088m", IMAGE, "timeout", "-k", "10", str(timeout), "bash", "-c", cmd]
+    args = ["docker", "run", "--rm", "--network", network, *LIMITS, "-u", UID, "-v", f"{OUT}:{OUT}", "-w", str(OUT),
+            IMAGE, "timeout", "-k", "10", str(timeout), "bash", "-c", cmd]
     r = subprocess.run(args, capture_output=True, text=True)
     return r.returncode, r.stdout, r.stderr
 
@@ -216,9 +222,8 @@ for engine in list(COMMANDS) + list(SERVERS):
     CURRENT["engine"] = engine
     n = len(LOG)
     if engine in COMMANDS:
-        args = ["docker", "run", "--rm", "--network", "host", "--cpuset-cpus", "8-15", "--memory", "24g",
-                "--memory-swap", "24g", "-u", UID, "-v", f"{work}:{work}", "-w", str(work),
-                "-e", "JAVA_TOOL_OPTIONS=-Xmx16088m", IMAGE, "timeout", "-k", "10", "60", "bash", "-c", COMMANDS[engine]]
+        args = ["docker", "run", "--rm", "--network", "host", *LIMITS, "-u", UID, "-v", f"{work}:{work}", "-w", str(work),
+                IMAGE, "timeout", "-k", "10", "60", "bash", "-c", COMMANDS[engine]]
     else:
         args = ["curl", "-s", "--noproxy", "*", "-m", "65", "-o", str(work / f"r-{engine}.json"), "-w", "%{http_code}",
                 "-H", "Expect:", "-H", "Accept: application/sparql-results+json", "--data-urlencode",

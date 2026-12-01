@@ -133,6 +133,11 @@ refactored for `scripts/rerun.py` (the docker and curl commands of the runs are 
 
 ## Deviations and notes
 
+- **QLever merges numeric literals (LargeRDFBench, DBPedia-Subset).** QLever stores numeric literals by value, so
+  the index has 1,003,737,267 triples, 222,908 fewer than the data (all in DBPedia-Subset: 42,626,701 against
+  42,849,609 in Virtuoso and in the authors' table). The engines and the reference answers read the same endpoint, so
+  the judgement is not affected; C7 has 92 reference answers, against 112 in the edition's expected results
+  (`data-stats/README.md`). FedShop200 is not affected.
 - **FedShop200 reference answers (`f5b39fb`).** At `9dd0ecf`, 21 reference files of SERVICE-IRI queries were memory
   errors of QLever (the flat SERVICE-IRI query repeats the flat GP-aware query once per member). From `f5b39fb` on,
   the reference answers of a SERVICE-IRI query are those of the GP-aware query it is unfolded from. The reference

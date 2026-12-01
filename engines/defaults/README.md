@@ -7,6 +7,11 @@ also records the HTTP requests that each engine sends to a SPARQL endpoint: the 
 asks for, which the measure "data received" depends on. Collected on 2026-11-17 with [`extract.py`](extract.py) and
 [`check_qlever.py`](check_qlever.py).
 
+**To redo for the image of 2026-12-01** (`serval/engines:2026-12-01`, the latest releases): the files of this directory
+describe the image of the runs in `results/`, `serval/engines:2026-11-12` (Jena 6.2.0, RDF4J and FedX 5.3.2, Comunica
+at git `9b43a2c`, QLever `a96c6ce`, Virtuoso 7.2.7). `extract.py` now takes the image and the limits from
+`config/config.yaml`.
+
 The commands below read the image without network and change nothing:
 
     IMG=serval/engines:2026-11-12
@@ -16,19 +21,22 @@ The commands below read the image without network and change nothing:
 
 | Engine | Set by the benchmark | Default configuration (copy here) | Read it from the image | Upstream |
 |---|---|---|---|---|
-| Jena 6.2.0 | nothing (`arq.query`); JVM heap `-Xmx16088m` | none: ARQ's built-in defaults | – | Apache Jena 6.2.0 |
+| Jena 6.2.0 | nothing (`arq.query`); JVM heap (below) | none: ARQ's built-in defaults | – | Apache Jena 6.2.0 |
 | RDF4J 5.3.2 | an empty in-memory repository ([`Rdf4jRun.java`](../runners/Rdf4jRun.java)); JVM heap | none: RDF4J's built-in defaults; `SERVICE` through its SPARQL client (Apache HttpClient 4.5.14) | – | Eclipse RDF4J 5.3.2 |
 | FedX 5.3.2 | the members (`runs/members.txt`), `enforceMaxQueryTime` 120 instead of 30 ([`Rdf4jRun.java`](../runners/Rdf4jRun.java)); JVM heap | [`fedx/FedXConfig-defaults.txt`](fedx/FedXConfig-defaults.txt): every getter of a new `FedXConfig`, e.g. bound-join blocks of 25 bindings, 20 join and 20 union worker threads, 10 left-join threads, `SERVICE` as bound join | `docker run --rm --network none -v $PWD/engines/defaults/fedx:/d -w /d $IMG java -cp '/opt/serval/rdf4j/lib/*' FedXDefaults.java` ([`FedXDefaults.java`](fedx/FedXDefaults.java)) | class `org.eclipse.rdf4j.federated.FedXConfig`, RDF4J 5.3.2 |
 | FedX, modified | every option but `--stats`, `-m`, `-l`: `--timeout 120000 --block-size 30 --union-workers 1000 --join-workers 1000 --lj-workers 1000`, one `--fm` per member ([`scripts/run_engines.py`](../../scripts/run_engines.py)); JVM heap | [`fedx-modified/help.txt`](fedx-modified/help.txt): its options | `java -jar /opt/serval/fedx-custom/custom-fedx.jar --help` | `jars/custom-fedx.jar` of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) |
 | HeFQUIN 0.0.14 | the federation description `runs/federation.ttl` ([`scripts/make_federation.py`](../../scripts/make_federation.py)); JVM heap | [`hefquin/config/DefaultConfDescr.ttl`](hefquin/config/DefaultConfDescr.ttl): the engine configuration that HeFQUIN loads when `--confDescr` is not given (its class `HeFQUINEngineBuilder` refers to it). The jar also holds `DefaultConfDescrExtended.ttl`, which no HeFQUIN class names, and `DefaultFedConf.ttl`, used only by HeFQUIN's server; both are copied here | `unzip -p /opt/serval/hefquin/HeFQUIN-0.0.14/libs/hefquin-cli-0.0.14.jar config/DefaultConfDescr.ttl` | `hefquin-cli-0.0.14.jar` of the [HeFQUIN 0.0.14](https://github.com/LiUSemWeb/HeFQUIN) release |
 | Comunica (dev.) | `--serviceAllowVariableTargets`; members addressed by path | [`comunica/config-default.json`](comunica/config-default.json), which imports `config/config-default-v5-4-1.json` of `@comunica/config-query-sparql`; [`comunica/config-query-sparql/config/`](comunica/config-query-sparql/config/): that file and the 214 files it imports, transitively (of the package's 275) | `cat /opt/serval/comunica-dev/engines/query-sparql/config/config-default.json`; the imported files are under `/opt/serval/comunica-dev/engines/config-query-sparql/config/` | [comunica/comunica](https://github.com/comunica/comunica) at commit `9b43a2c`, `engines/query-sparql/config/` and `engines/config-query-sparql/config/` |
-| QLever (client) | the options of [`engines/clients.py`](../clients.py): `-m "6 GB" -c "0 B" -s 600s -j 8`, `disable-caching=true`; an index of one triple | [`qlever/client-settings.json`](qlever/client-settings.json): every runtime parameter, as the running server reports it | `curl 'http://127.0.0.1:7051/?cmd=get-settings'` (the client running) | QLever git `a96c6ce` |
-| Virtuoso (client) | the whole configuration file, [`../virtuoso-client.ini`](../virtuoso-client.ini), and three grants for `SERVICE` ([`engines/clients.py`](../clients.py)) | the same file | `docker exec serval-virtuoso-client cat /database/virtuoso.ini` (the client running) | Virtuoso 7.2.7 |
+| QLever (client) | the options of [`engines/clients.py`](../clients.py): `-m "12 GB" -c "0 B" -s 600s -j 8` (6 GB for the runs in `results/`), `disable-caching=true`; an index of one triple | [`qlever/client-settings.json`](qlever/client-settings.json): every runtime parameter, as the running server reports it | `curl 'http://127.0.0.1:7051/?cmd=get-settings'` (the client running) | QLever git `a96c6ce` |
+| Virtuoso (client) | the whole configuration file, [`../virtuoso-client.ini`](../virtuoso-client.ini), with `MaxQueryMem` written at each start (9G; 6G for the runs in `results/`), and three grants for `SERVICE` ([`engines/clients.py`](../clients.py)) | the same file | `docker exec serval-virtuoso-client cat /serval-db/virtuoso.ini` (the client running) | Virtuoso 7.2.7 |
 
 The endpoint itself (QLever, port 7011 or 7001) has the same runtime parameters as the QLever client:
 [`qlever/endpoint-settings.json`](qlever/endpoint-settings.json) (`curl 'http://127.0.0.1:7011/?cmd=get-settings'`).
-Every engine runs on cores 8–15 with 24 GB ([`config/config.yaml`](../../config/config.yaml)); the JVM heap
-`-Xmx16088m` is passed as `JAVA_TOOL_OPTIONS` to the Java engines (Jena, RDF4J, FedX, the modified FedX, HeFQUIN).
+Every engine runs on cores 8–15 in a container of 16 GB, with an own memory limit of 12 GB
+([`config/config.yaml`](../../config/config.yaml): `engines.memory`, `engines.work_memory_gb`): the JVM heap `-Xmx12g` is
+passed as `JAVA_TOOL_OPTIONS` to the Java engines (Jena, RDF4J, FedX, the modified FedX, HeFQUIN), and
+`--max-old-space-size=12288` as `NODE_OPTIONS` to Comunica. The runs in `results/` had 24 GB, `-Xmx16088m` (15.7 GB), and
+Node.js's default heap (4.1 GB); the files of this directory were extracted with those settings.
 
 ## Requests to the endpoint: result format and compression
 

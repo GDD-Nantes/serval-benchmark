@@ -47,9 +47,11 @@ Every step writes to `serval-data/` (data, indexes, image archives) or `output/`
 paths are set in `config/config.yaml`.
 
 **1. Images.** Three images, whose exact versions and digests are in `results/SETUP.md`: the client engines,
-`serval/engines:2026-11-12`, built from `engines/Dockerfile` and loaded from its archive (`engines/README.md`); the
-endpoint, the official QLever image `adfreiburg/qlever@sha256:cdb1516d…` (git `a96c6ce`), unchanged, also the QLever
-client; and `openlink/virtuoso-opensource-7:7.2.7`, the Virtuoso client. The last two come from Docker Hub. Load them,
+`serval/engines:2026-12-01`, built from `engines/Dockerfile` and loaded from its archive (`engines/README.md`); the
+endpoint, the official QLever image of release v0.6.0, `adfreiburg/qlever@sha256:3a777f06…`, unchanged, also the
+QLever client; and Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`), the Virtuoso client. Every
+version is the latest release on 2026-12-01; the runs in `results/` used `serval/engines:2026-11-12`, QLever git
+`a96c6ce` and Virtuoso 7.2.7. The last two come from Docker Hub. Load them,
 and set up the QLever and Virtuoso clients:
 
     python3 scripts/images.py
@@ -101,6 +103,22 @@ second proxy on another port whose log stays there. The endpoint of the federati
 
     python3 scripts/endpoint.py start largerdfbench
     python3 scripts/rerun.py largerdfbench jou S6 fedx hefquin
+
+**Optional: Virtuoso as the data backend.** The same data in Virtuoso 7.2.17 instead of QLever: the same Zenodo
+archive, the same named graphs, and the number of triples of every member checked against the QLever endpoint
+(`results/data-stats/`). The two backends run one at a time, behind the same proxy port, so that every query of the
+benchmark runs unchanged on either; `start` stops the other backend of the federation. Settings:
+`endpoint/virtuoso.ini` (the limits of the QLever endpoint), `endpoint.backend` and `virtuoso_port` in
+`config/config.yaml`:
+
+    python3 scripts/index.py build largerdfbench --backend virtuoso      # FedShop200: 2 min, 2.1 GB
+    python3 scripts/endpoint.py start largerdfbench --backend virtuoso
+    python3 scripts/rerun.py largerdfbench svc S6 jena
+    python3 scripts/endpoint.py start largerdfbench --backend qlever     # back to the backend of the experiments
+
+The recorded runs that `rerun.py` prints are those of the QLever backend. A whole campaign on the Virtuoso backend
+needs its own output directory (`output` in `config/config.yaml`), since the proxy log of a federation and its results
+are those of one backend.
 
 **Optional: the motivating example.** LargeRDFBench S6 with the source assignment of its authors (Jamendo and SWDFood
 for the artists, GeoNames and NYT for the places) as a GP-aware and a result-aware Value/Service query (Fig. 1 of the
@@ -192,7 +210,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `tests/` | the end-to-end tests of the measures, against a fake engine whose instants and transfers are known, and their mutation tests (`tests/README.md`) |
 | `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
 | `queries/` | the workloads (`queries/README.md`) |
-| `endpoint/` | the SERVAL proxy, the endpoint check, the member lists; how the endpoint emulates a federation (`endpoint/README.md`) |
+| `endpoint/` | the SERVAL proxy, the endpoint check, the member lists, the settings of the Virtuoso backend (`virtuoso.ini`); how the endpoint emulates a federation (`endpoint/README.md`) |
 | `engines/` | the engine image (`Dockerfile`, which fetches every engine from its publisher; `build.py`; `compare_images.py`), `Rdf4jRun`, the QLever and Virtuoso clients (`clients.py`, `virtuoso-client.ini`); how to add an engine (`engines/README.md`) |
 | `scripts/` | every step in Python: indexes, endpoint, working directories, reference answers, runs, evaluation, failures, execution times, traces, summary, the explorer, and the generation of the queries (`scripts/README.md`) |
 

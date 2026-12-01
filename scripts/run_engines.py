@@ -2,8 +2,8 @@
 """Run engines, as they are, on every query of a working directory (scripts/workdir.py): one run per engine and query,
 one engine at a time, each client engine in a container of the engine image, with a timeout (config/config.yaml).
 Called by the Snakefile (rule run). Before every run, in this order:
-  1. wait until the endpoint is idle: no request in progress or queued at the proxy, and no query executed by QLever
-     (?cmd=serval-status), so that no request of an earlier run is executed or counted during this one; if it is still
+  1. wait until the endpoint is idle: no request in progress or queued at the proxy, and no query executed by the
+     backend (?cmd=serval-status; for Virtuoso, its running threads, scripts/virtuoso.py), so that no request of an earlier run is executed or counted during this one; if it is still
      busy after endpoint.idle_max seconds (requests left behind by an engine that gave up), restart it once
      (scripts/endpoint.py restart) and wait again;
   2. clear the cache of the endpoint (?cmd=clear-cache), and that of the QLever client, whose cache is disabled anyway;
@@ -26,12 +26,14 @@ import sys
 import time
 from pathlib import Path
 
-from common import CONFIG, ROOT, base_url, docker_rm, http_get, step
+from common import CONFIG, ROOT, base_url, docker_rm, engine_memory, http_get, step
+import virtuoso  # noqa: E402
 
 # the engines inside the image (engines/Dockerfile)
 J6, R, RUNNERS = "/opt/serval/jena/lib", "/opt/serval/rdf4j/lib", "/opt/serval/runners/build"
 H = "/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin"
-CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"
+CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"  # the development version of the runs in results/
+CREL = "/opt/serval/comunica/engines/query-sparql/bin/query.js"  # the release (engines/Dockerfile)
 FEDX_MOD = "/opt/serval/fedx-custom/custom-fedx.jar"
 SERVERS = {"qlever": "http://127.0.0.1:7051/", "virtuoso": "http://127.0.0.1:7031/sparql"}
 
@@ -46,8 +48,9 @@ def command(engine, query, result, timeout, members, fdesc):
         return f"java -Dtimeout={timeout} -cp '{R}/*:{RUNNERS}' Rdf4jRun fedx {query} {result} {members}"
     if engine == "hefquin":
         return f"{H} --query {query} --federationDescription {fdesc} --results=JSON > {result}"
-    if engine == "comunica-dev":
-        return f"node {CDEV} -f {query} --serviceAllowVariableTargets -t application/sparql-results+json > {result}"
+    if engine in ("comunica", "comunica-dev"):
+        js = CREL if engine == "comunica" else CDEV
+        return f"node {js} -f {query} --serviceAllowVariableTargets -t application/sparql-results+json > {result}"
     if engine == "fedx-modified":
         fm = " ".join(f"--fm={m}" for m in Path(members).read_text().split())
         return (f"java -jar {FEDX_MOD} --json --timeout {timeout * 1000} --block-size 30 --union-workers 1000 "
@@ -59,10 +62,13 @@ class Harness:
     def __init__(self, work, fed, base=None):
         # base: the proxy of the members, that of the federation by default (scripts/rerun.py gives its own)
         self.work, self.fed, self.base = work, fed, base or base_url(fed)
+        # a Virtuoso backend: the proxy cannot see the queries it still executes (QLever reports them to the proxy)
+        self.virtuoso = virtuoso.running(virtuoso.name(fed))
         self.timeout = int(CONFIG["timeout"])
         self.idle_max = float(CONFIG["endpoint"]["idle_max"])
         e = CONFIG["engines"]
-        self.image, self.cpus, self.memory, self.java = e["image"], e["cpus"], e["memory"], e["java"]
+        self.image, self.cpus, self.memory = e["image"], e["cpus"], e["memory"]
+        self.java, self.node = engine_memory()["java"], engine_memory()["node"]
         self.runs = work / "runs"
         self.runs.mkdir(exist_ok=True)
         # member list (FedX) and federation description (HeFQUIN)
@@ -88,6 +94,9 @@ class Harness:
             return "unknown", text
         if "in_progress" not in d:
             return "unknown", text
+        if self.virtuoso and d.get("backend_active") is None:
+            d["backend_active"] = virtuoso.active(self.fed)
+            text = json.dumps(d)
         idle = d.get("in_progress") == 0 and d.get("queued") == 0 and not d.get("backend_active")
         return ("idle" if idle else "busy"), text
 
@@ -120,7 +129,7 @@ class Harness:
         inside (scripts/rerun.py prints it)."""
         return ["docker", "run", "--rm", "--name", "serval-engine", "--network", "host", "--cpuset-cpus", self.cpus,
                 "--memory", self.memory, "--memory-swap", self.memory, "-u", f"{os.getuid()}:{os.getgid()}",
-                "-v", f"{self.work}:{self.work}", "-w", str(self.work), "-e", f"JAVA_TOOL_OPTIONS={self.java}",
+                "-v", f"{self.work}:{self.work}", "-w", str(self.work), "-e", f"JAVA_TOOL_OPTIONS={self.java}", "-e", f"NODE_OPTIONS={self.node}",
                 self.image, "timeout", "-k", "10", str(self.timeout), "bash", "-c", cmd]
 
     def boxed(self, cmd, err):
@@ -165,7 +174,7 @@ class Harness:
                     continue  # resume
                 tag = f"{q}-{f}-{e}"
                 query = Path("queries") / qf.name
-                if e == "comunica-dev" and (self.work / "queries-paths" / qf.name).exists():
+                if e in ("comunica", "comunica-dev") and (self.work / "queries-paths" / qf.name).exists():
                     query = Path("queries-paths") / qf.name
                 self.wait_idle(tag)  # nothing of an earlier run may run or complete during this one
                 http_get(f"{self.base}?cmd=clear-cache", timeout=30)

@@ -11,12 +11,23 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = yaml.safe_load(open(ROOT / "config" / "config.yaml"))
 
-# QLever git a96c6ce: the endpoint and the QLever client
-QLEVER_IMAGE = "adfreiburg/qlever@sha256:cdb1516dae4d09ec40d07a22a6e16a8f56e582149d3ab9d2f6ebe9ca7b6bc796"
-VIRTUOSO_IMAGE = "openlink/virtuoso-opensource-7:7.2.7"
+# QLever: the endpoint and the QLever client
+# the latest releases on the freeze date 2026-12-01 (the runs in results/: QLever git a96c6ce, sha256:cdb1516d…,
+# and Virtuoso 7.2.7): QLever v0.6.0 (git 6c5861a, Docker tag commit-6c5861a652), Virtuoso 7.2.17 (below)
+QLEVER_IMAGE = "adfreiburg/qlever@sha256:3a777f06c3c3755b5b5a73614d9527a2d20f76ecf3df78db7b9f307a6f3cbcf8"
+# Virtuoso 7.2.17: the image 7.2.17-r25-g6eb68b6-ubuntu (2026-05-19), whose binary is the release 7.2.17.3243 of
+# 2026-05-07; the floating tag 7.2.17, rebuilt on 2026-08-05, holds a 7.2.18-dev build. Its /database is a link into
+# /opt/virtuoso-opensource, so the databases are mounted at /serval-db
+VIRTUOSO_IMAGE = "openlink/virtuoso-opensource-7@sha256:2a9914b95f8a52927a73947c87ec2727f78f87d38e41c38c379efb121f9cbed1"
 
 # workload (directory of queries/<federation>/) -> form, the suffix of the query files in a working directory
 FORMS = {"as-written": "svc", "service-iri": "pure", "gp-aware": "jou", "result-aware": "uoj"}
+
+
+def engine_memory():
+    """Each client engine's own memory limit, engines.work_memory_gb of config/config.yaml, as each engine takes it."""
+    gb = int(CONFIG["engines"]["work_memory_gb"])
+    return {"java": f"-Xmx{gb}g", "node": f"--max-old-space-size={gb * 1024}", "qlever": f"{gb} GB", "gb": gb}
 
 
 def path(key):
