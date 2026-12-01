@@ -71,11 +71,11 @@ def wrong_detail(work, q, f, e):
         got = ev.rows(work / "runs" / f"{q}-{f}-{e}.json", concat)
     except Exception:
         return "its answers could not be read"
-    ref_file = work / "reference" / f"{q}-{f}.flat.json"
+    ref_file = ev.reference_file(work, q, f)
     if not ref_file.exists():
         return f"{len(got)} rows returned"
     ref = set(ev.rows(ref_file, concat))
-    nolimit = work / "reference" / f"{q}-{f}.flat-nolimit.json"
+    nolimit = ev.reference_file(work, q, f, nolimit=True)
     full = set(ev.rows(nolimit, concat)) if nolimit.exists() else ref
     distinct = re.match(ev.PROLOGUE + r"SELECT\s+DISTINCT\b", received, re.I) is not None
     parts = [f"{len(got)} rows returned ({len(set(got))} distinct); the reference has {len(ref)} distinct rows"]

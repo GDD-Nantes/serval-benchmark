@@ -1,15 +1,9 @@
-SELECT  ?location ?news
-WHERE
-  { SELECT  ?location ?news
-    WHERE
-      { { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?parent  <http://www.geonames.org/ontology#name>  "California"} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?parent  <http://www.geonames.org/ontology#name>  "California"} }
-          }
-          { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?location  <http://www.geonames.org/ontology#parentFeature>  ?parent}
-          }
-        }
-        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?y  <http://www.w3.org/2002/07/owl#sameAs>  ?location ;
-                  <http://data.nytimes.com/elements/topicPage>  ?news}
-        }
-      }
-  }
-
+SELECT ?location ?news 
+ WHERE 
+{
+  { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?location <http://www.geonames.org/ontology#parentFeature> ?parent .  ?parent <http://www.geonames.org/ontology#name> 'California' . } } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?location <http://www.geonames.org/ontology#parentFeature> ?parent .  ?parent <http://www.geonames.org/ontology#name> 'California' . } } }
+ { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> {
+   ?y <http://www.w3.org/2002/07/owl#sameAs> ?location .
+   ?y <http://data.nytimes.com/elements/topicPage> ?news 
+  } }
+}

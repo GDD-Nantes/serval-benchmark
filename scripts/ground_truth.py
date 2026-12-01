@@ -30,7 +30,17 @@ experiments of the paper. Evaluated as such, the repeated branches can exhaust Q
 with duplicates. Where both were computed (2026-11-13), the answers without LIMIT are the same:
 LargeRDFBench 27 of 27 files, FedShop200 every file without LIMIT.
 
-Usage: [WORK=dir] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
+LargeRDFBench (federations.largerdfbench.reference: graph, since 2026-12-01): its four forms are generated from the
+queries as written by the authors (queries/README.md), whose source assignment can lose answers (C4), so the reference
+answers are those of that assignment: the query as written with every SERVICE evaluated as GRAPH on its member
+(as_graph), as bags, written to reference/<q>-svc.graph.json (and .graph-nolimit.json) and copied for the other three
+forms, which have the same answers (scripts/check_lrb_formulations.py). These queries go to the backend directly (not
+through the proxy, whose log is the campaign's), with the time limit federations.largerdfbench.reference_timeout:
+QLever's timeout parameter, with its access token (L5 takes 46 min). A query without a form as written (the motivation
+queries) keeps its flat reference.
+
+Usage: [WORK=dir] [FED=federation] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
+  FED  default: the name of WORK's parent directory (OUTPUT/<federation>/truth)
 """
 import json
 import os
@@ -44,6 +54,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("WORK", HERE)).resolve()
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:7003/"
+FED = os.environ.get("FED") or WORK.parent.name
+# the member endpoints of the SERVAL proxy, <http://localhost:PORT/?default-graph-uri=G>
+MEMBER = re.compile(r"<http://localhost:\d+/\?default-graph-uri=([^<>\s]+)>")
 # a final LIMIT, possibly inside the sub-query that Fedivers wraps around the query (… LIMIT 50 })
 LIMIT = re.compile(r"\bLIMIT\s+\d+(?=(?:\s*\})*\s*$)", re.IGNORECASE)
 # tokens: string literals with their language tag or datatype, IRIs, braces and parentheses,
@@ -220,18 +233,40 @@ def flat_query(text):
     return flatten(" ".join(out))
 
 
-def sparql(query):
-    req = urllib.request.Request(BASE, data=query.encode("utf-8"), method="POST", headers={
+def as_graph(text):
+    """The query with every SERVICE evaluated as GRAPH on its member: SERVICE <member endpoint of G> becomes GRAPH <G>,
+    and SERVICE ?v becomes GRAPH ?v, the VALUES rows that name member endpoints naming their graphs."""
+    return re.sub(r"\bSERVICE(\s+SILENT)?\s+", "GRAPH ", MEMBER.sub(r"<\1>", text), flags=re.I)
+
+
+def graph_settings():
+    """(URL, seconds) for the GRAPH references: the backend of the federation, queried directly, with the time limit of
+    federations.<fed>.reference_timeout (QLever's timeout parameter and access token), or None in flat mode."""
+    sys.path.insert(0, str(HERE))
+    from common import CONFIG
+    fed = CONFIG["federations"].get(FED, {})
+    if fed.get("reference") != "graph":
+        return None
+    from endpoint import TOKEN, backend_url, running_backend
+    seconds = int(fed.get("reference_timeout", 600))
+    url = backend_url(FED)
+    if running_backend(FED) == "qlever":
+        url += f"?timeout={seconds}s&access-token={TOKEN}"
+    return url, seconds
+
+
+def sparql(query, url=None, seconds=None):
+    req = urllib.request.Request(url or BASE, data=query.encode("utf-8"), method="POST", headers={
         "Content-Type": "application/sparql-query", "Accept": "application/sparql-results+json"})
-    with urllib.request.urlopen(req, timeout=7200) as resp:
+    with urllib.request.urlopen(req, timeout=max(7200, (seconds or 0) + 600)) as resp:
         return resp.read()
 
 
-def save(path, query):
+def save(path, query, url=None, seconds=None):
     for stale in (path, path.with_suffix(".invalid"), path.with_suffix(".error")):
         stale.unlink(missing_ok=True)
     try:
-        data = sparql(query)
+        data = sparql(query, url, seconds)
     except urllib.error.HTTPError as error:
         path.with_suffix(".error").write_bytes(error.read())
         return f"HTTP {error.code} (kept as .error)"
@@ -247,10 +282,10 @@ def save(path, query):
     return f"{len(json.loads(data)['results']['bindings'])} rows"
 
 
-def copy_reference(source, target):
+def copy_reference(source, target, kinds=("flat", "flat-nolimit")):
     """The reference files of query `source` copied as those of query `target` (stems)."""
     ref = WORK / "reference"
-    for kind in ("flat", "flat-nolimit"):
+    for kind in kinds:
         for suffix in (".json", ".invalid", ".error"):
             (ref / f"{target}.{kind}{suffix}").unlink(missing_ok=True)
         for suffix in (".json", ".invalid", ".error"):
@@ -258,9 +293,34 @@ def copy_reference(source, target):
                 shutil.copyfile(ref / f"{source}.{kind}{suffix}", ref / f"{target}.{kind}{suffix}")
 
 
+def graph_references(files, url, seconds):
+    """The GRAPH references of the queries that have a form as written; returns the files they cover."""
+    done = []
+    for svc in [qf for qf in files if qf.stem.endswith("-svc")]:
+        q = svc.stem[:-4]
+        query = as_graph(svc.read_text())
+        out = [save(WORK / "reference" / f"{q}-svc.graph.json", query, url, seconds)]
+        if LIMIT.search(query.strip()):
+            out.append("without LIMIT " + save(WORK / "reference" / f"{q}-svc.graph-nolimit.json",
+                                                LIMIT.sub("", query.strip()), url, seconds))
+        print(svc.stem, "(SERVICE as GRAPH)", "; ".join(out), flush=True)
+        done.append(svc)
+        for f in ("pure", "jou", "uoj"):
+            other = svc.with_name(f"{q}-{f}.rq")
+            if other.exists():
+                copy_reference(svc.stem, other.stem, ("graph", "graph-nolimit"))
+                print(other.stem, "answers of", svc.stem, flush=True)
+                done.append(other)
+    return done
+
+
 def main():
     (WORK / "reference").mkdir(parents=True, exist_ok=True)
     files = sorted((WORK / "queries").glob("*.rq"))
+    graph = graph_settings()
+    if graph:
+        covered = graph_references(files, *graph)
+        files = [qf for qf in files if qf not in covered]
     unfolded = [qf for qf in files if qf.stem.endswith("-pure") and qf.with_name(qf.stem[:-5] + "-jou.rq").exists()]
     for qf in files:
         if qf in unfolded:

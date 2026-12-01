@@ -198,6 +198,19 @@ def union_branches(text, its):
     return out
 
 
+def formulations(text):
+    """The four forms of a query as written (member IRIs already those of the SERVAL proxy), and its row of
+    formulations.csv (without the query name)."""
+    its = items(text)
+    forms = {"as-written": text, "gp-aware": gp_aware(text, its), "result-aware": result_aware(text, its)}
+    forms["service-iri"] = unfold(forms["gp-aware"])[0]
+    alternatives = sum(1 for it in its if len(it[2]) > 1)
+    combos = 1
+    for it in its:
+        combos *= len(it[2])
+    return forms, f"{len(services(text))},{alternatives},{sum(len(it[2]) for it in its)},{combos}"
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -210,18 +223,11 @@ def main():
         files = sorted(Path(tmp).glob("*.sparql"), key=lambda f: (f.stem[0], int(f.stem[1:])))
         for f in files:
             q = f.stem
-            text = rewrite(f.read_text())
-            its = items(text)
-            forms = {"as-written": text, "gp-aware": gp_aware(text, its), "result-aware": result_aware(text, its)}
-            forms["service-iri"] = unfold(forms["gp-aware"])[0]
+            forms, row = formulations(rewrite(f.read_text()))
             for form, t in forms.items():
                 (out / form).mkdir(parents=True, exist_ok=True)
                 (out / form / f"{q}.rq").write_text(t)
-            alternatives = sum(1 for it in its if len(it[2]) > 1)
-            combos = 1
-            for it in its:
-                combos *= len(it[2])
-            rows.append(f"{q},{len(services(text))},{alternatives},{sum(len(it[2]) for it in its)},{combos}")
+            rows.append(f"{q},{row}")
     (out / "formulations.csv").write_text("\n".join(rows) + "\n")
     print(f"{len(files)} queries x 4 forms written to {out}")
 

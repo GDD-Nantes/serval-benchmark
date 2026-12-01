@@ -1,28 +1,14 @@
-SELECT  ?predicate ?object
-WHERE
-  {   { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> }
-        SERVICE ?__g1562431130
-          { SELECT  ?predicate ?object ?__g1562431130
-            WHERE
-              { <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/DB00201>
-                          ?predicate  ?object
-              }
-          }
-      }
-    UNION
-      { { SELECT  ?__g117392763 ?__g1467211248 ?predicate ?object
-          WHERE
-            { { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> }
-                SERVICE ?__g117392763
-                  { <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/DB00201>
-                              <http://www.w3.org/2002/07/owl#sameAs>  ?caff}
-              }
-              { VALUES ?__g1467211248 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> }
-                SERVICE ?__g1467211248
-                  { ?caff  ?predicate  ?object}
-              }
-            }
-        }
-      }
-  }
-
+SELECT ?predicate ?object
+ WHERE 
+ {
+ { 
+   { VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> } SERVICE ?__g1 { <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/DB00201> ?predicate ?object . } }
+ }
+   UNION
+   {
+   { VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> } SERVICE ?__g2 {
+       <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/DB00201> <http://www.w3.org/2002/07/owl#sameAs> ?caff .
+	} } 
+	{ VALUES ?__g3 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> } SERVICE ?__g3 { ?caff ?predicate ?object . } }
+	}
+}

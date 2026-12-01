@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Generate the workloads of queries/ from their sources, and check them (queries/README.md):
 
-  base/, gp-aware/, result-aware/  the FeDivers experiments at commit d3bca618 (queries/<federation>/{base,jou_id,
+  base/, gp-aware/, result-aware/  (FedShop200) the FeDivers experiments at commit d3bca618 (queries/<federation>/{base,jou_id,
                                    uoj_id}): SERVICE SILENT -> SERVICE (scripts/normalize_queries.py), and the member
                                    IRIs of FeDivers (<http://localhost:99x0/sparql?default-graph-uri=G> or <G>) ->
                                    the SERVAL proxy's (<http://localhost:<proxy port>/?default-graph-uri=G>);
   service-iri/                     each GP-aware query unfolded (scripts/unfold_values.py), then the same IRIs;
-  as-written/                      (LargeRDFBench, with --lrb-file) the authors' SPARQL 1.1 query file, extracted by
-                                   scripts/extract_lrb_service.py, then the same IRIs.
+  LargeRDFBench (since 2026-12-01, with --lrb-file and --lrb-queries): as-written/ is the authors' SPARQL 1.1 query
+                                   file, extracted by scripts/extract_lrb_service.py, then the same IRIs; service-iri/,
+                                   gp-aware/ and result-aware/ are generated from it (scripts/lrb_formulations.py): the
+                                   authors' source assignment, 32 queries; base/ is queries.zip of the Interoperable
+                                   Edition (B1-B8 named L1-L8). The FeDivers queries of LargeRDFBench are no longer used.
   FedShop200 q07                   FeDivers has no Value/Service query for this template. Its GP-aware queries come from
                                    a separate generation with ASK-based source selection (2026-05-19), kept in
                                    queries/sources/fedshop200-q07/: an OPTIONAL group with an empty VALUES clause is
@@ -19,7 +22,7 @@ The base queries are kept for the queries that have the other workloads.
 Without --fedivers, the queries/ directory of the FeDivers experiments at that commit is fetched with git (sparse,
 queries only) into DATA/sources/fedivers-experiments.
 
-Usage: python3 scripts/generate_queries.py [--fedivers DIR] [--lrb-file FILE] [--write]
+Usage: python3 scripts/generate_queries.py [--fedivers DIR] [--lrb-file FILE --lrb-queries ZIP] [--write]
   DIR       a directory with <federation>/{base,jou_id,uoj_id}/*.sparql
   --write   write queries/ instead of comparing with it
 Exit code 0 iff every generated query equals its file in queries/ (always 0 with --write).
@@ -29,6 +32,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from common import CONFIG, ROOT, path, step
@@ -106,10 +110,36 @@ def rewriter(fed):
     return lambda text: members.sub(lambda m: f"<{new}{m.group(1)}>", text)
 
 
-def generate(src, lrb_file):
+def largerdfbench(lrb_file, lrb_queries):
+    """The LargeRDFBench workloads (since 2026-12-01): the four forms of the 32 queries as written by the authors
+    (scripts/lrb_formulations.py), and as base queries the 32 queries of the Interoperable Edition (queries.zip of Zenodo
+    record 22140177, B1-B8 named L1-L8, as the authors' file names them)."""
+    import lrb_formulations
+    rewrite, out = rewriter("largerdfbench"), {}
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "extract_lrb_service.py"), str(lrb_file), tmp],
+                       check=True, stdout=subprocess.DEVNULL)
+        for f in sorted(Path(tmp).glob("*.sparql")):
+            forms, _ = lrb_formulations.formulations(rewrite(f.read_text()))
+            for form, text in forms.items():
+                out[f"largerdfbench/{form}/{f.stem}.rq"] = text
+    with zipfile.ZipFile(lrb_queries) as z:
+        for name in z.namelist():
+            q = Path(name).stem
+            if name.endswith(".sparql"):
+                out[f"largerdfbench/base/{q.replace('B', 'L', 1) if q.startswith('B') else q}.sparql"] = \
+                    normalize(z.read(name).decode("utf-8"))
+    return out
+
+
+def generate(src, lrb_file, lrb_queries):
     """{path relative to queries/: text}"""
     out = {}
     for fed in CONFIG["federations"]:
+        if fed == "largerdfbench":
+            if lrb_file and lrb_queries:
+                out.update(largerdfbench(lrb_file, lrb_queries))
+            continue
         rewrite = rewriter(fed)
         names = sorted(p.stem for p in (src / fed / "jou_id").glob("*.sparql"))
         for q in names:
@@ -125,13 +155,6 @@ def generate(src, lrb_file):
                 out[f"{fed}/result-aware/{q}.rq"] = rewrite(result_aware_optional(jou))
                 out[f"{fed}/service-iri/{q}.rq"] = rewrite(unfold(jou)[0])
                 out[f"{fed}/base/{q}.sparql"] = normalize((src / fed / "base" / f"{q}.sparql").read_text())
-        if fed == "largerdfbench" and lrb_file:
-            with tempfile.TemporaryDirectory() as tmp:
-                subprocess.run([sys.executable, str(ROOT / "scripts" / "extract_lrb_service.py"), str(lrb_file), tmp],
-                               check=True, stdout=subprocess.DEVNULL)
-                for f in sorted(Path(tmp).glob("*.sparql")):
-                    if f.stem in names:
-                        out[f"{fed}/as-written/{f.stem}.rq"] = rewrite(f.read_text())
     return out
 
 
@@ -139,9 +162,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fedivers", type=Path)
     p.add_argument("--lrb-file", type=Path)
+    p.add_argument("--lrb-queries", type=Path)
     p.add_argument("--write", action="store_true")
     a = p.parse_args()
-    queries = generate(a.fedivers or fetch(), a.lrb_file)
+    if bool(a.lrb_file) != bool(a.lrb_queries):
+        sys.exit("--lrb-file and --lrb-queries go together")
+    queries = generate(a.fedivers or fetch(), a.lrb_file, a.lrb_queries)
     if a.write:
         for rel, text in queries.items():
             (ROOT / "queries" / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -156,7 +182,7 @@ def main():
                if f.parent.name in kinds & generated and str(f.relative_to(ROOT / "queries")) not in queries]
     step(f"{len(queries)} queries generated: {len(queries) - len(differ)} identical to queries/, {len(differ)} different "
          f"or new, {len(missing)} in queries/ but not generated"
-         + ("" if a.lrb_file else " (as-written not checked: no --lrb-file)"))
+         + ("" if a.lrb_file else " (LargeRDFBench not checked: no --lrb-file and --lrb-queries)"))
     for rel in (differ + missing)[:20]:
         print("  ", rel)
     sys.exit(1 if differ or missing else 0)

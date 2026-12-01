@@ -1,17 +1,10 @@
-SELECT  ?party ?page
-WHERE
-  { SELECT  ?__g1562431130 ?__g117392763 ?party ?page
-    WHERE
-      { VALUES ( ?__g1562431130 ?__g117392763 ) {
-          ( <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> )
-        }
-        { SERVICE ?__g1562431130
-            { ?x  <http://www.w3.org/2002/07/owl#sameAs>  <http://dbpedia.org/resource/Barack_Obama> ;
-                  <http://data.nytimes.com/elements/topicPage>  ?page}
-          SERVICE ?__g117392763
-            { <http://dbpedia.org/resource/Barack_Obama>
-                        <http://dbpedia.org/ontology/party>  ?party}
-        }
-      }
-  }
-
+SELECT ?party ?page  WHERE 
+{
+  VALUES ( ?__g1 ?__g2 ) {
+      ( <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
+    } SERVICE ?__g1 { <http://dbpedia.org/resource/Barack_Obama> <http://dbpedia.org/ontology/party> ?party .} 
+  SERVICE ?__g2 { 
+    ?x <http://data.nytimes.com/elements/topicPage> ?page . 
+	?x <http://www.w3.org/2002/07/owl#sameAs> <http://dbpedia.org/resource/Barack_Obama> .
+	}
+}

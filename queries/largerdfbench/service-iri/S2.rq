@@ -1,13 +1,7 @@
-SELECT  ?party ?page
-WHERE
-  { SELECT  ?party ?page
-    WHERE
-      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?x  <http://www.w3.org/2002/07/owl#sameAs>  <http://dbpedia.org/resource/Barack_Obama> ;
-                  <http://data.nytimes.com/elements/topicPage>  ?page}
-        }
-        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { <http://dbpedia.org/resource/Barack_Obama>
-                        <http://dbpedia.org/ontology/party>  ?party}
-        }
-      }
-  }
-
+SELECT ?party ?page  WHERE 
+{ { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { <http://dbpedia.org/resource/Barack_Obama> <http://dbpedia.org/ontology/party> ?party .} } 
+  { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { 
+    ?x <http://data.nytimes.com/elements/topicPage> ?page . 
+	?x <http://www.w3.org/2002/07/owl#sameAs> <http://dbpedia.org/resource/Barack_Obama> .
+	} }
+}

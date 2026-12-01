@@ -66,9 +66,9 @@ DATA = os.environ.get("DATA_DESCRIPTION") or {"fedshop200": "local QLever index 
                          "QLever, which merges numeric literals of equal value)"}[FED]
 # the engines evaluated
 ENGINES = os.environ.get("ENGINES", "fedx fedx-modified hefquin jena rdf4j comunica").split()
-NAMES = {"jena": "Jena 6.2.0", "rdf4j": "RDF4J 5.3.2", "fedx": "FedX 5.3.2", "fedx-modified": "FedX (modified)",
+NAMES = {"jena": "Jena 6.3.0", "rdf4j": "RDF4J 6.1.0", "fedx": "FedX 6.1.0", "fedx-modified": "FedX (modified)",
          "hefquin": "HeFQUIN 0.0.14", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
-         "qlever": "QLever (a96c6ce)", "virtuoso": "Virtuoso 7.2.7"}
+         "qlever": "QLever v0.6.0", "virtuoso": "Virtuoso 7.2.17"}
 
 
 GROUP_CONCAT = re.compile(r"GROUP_CONCAT\s*\([^;()]*;\s*SEPARATOR\s*=\s*(['\"])(.*?)\1\s*\)\s*AS\s*\?(\w+)", re.I)
@@ -129,12 +129,12 @@ def outcome(q, f, e, rc, seconds):
     base = base_file.read_text() if base_file.exists() else received
     run = WORK / "runs" / f"{q}-{f}-{e}.json"
     limited = re.search(r"\bLIMIT\s+\d+\s*$", base.strip(), re.I) is not None
-    truth = WORK / "reference" / f"{q}-{f}.flat.json"
+    truth = reference_file(WORK, q, f)
     inner_limit = len(re.findall(r"\bLIMIT\s+\d+", received, re.I)) > int(limited)
     if truth.exists() and inner_limit:
         if re.match(PROLOGUE + r"SELECT\s+DISTINCT\b", received, re.I) and len(set(got)) != len(got):
             return "wrong", len(got)
-        nolimit = WORK / "reference" / f"{q}-{f}.flat-nolimit.json"
+        nolimit = reference_file(WORK, q, f, nolimit=True)
         full = set(rows_(nolimit if nolimit.exists() else truth))  # without it: inclusion in the answers with LIMIT
         # an empty answer is correct when the LIMIT may keep only rows that contribute to no answer
         # (reference/<q>-<f>.empty-ok)
@@ -152,7 +152,7 @@ def outcome(q, f, e, rc, seconds):
                     received, re.I) and len(set(got)) != len(got):
             return "wrong", len(got)
         ref = set(rows_(truth))
-        full = WORK / "reference" / f"{q}-{f}.flat-nolimit.json"
+        full = reference_file(WORK, q, f, nolimit=True)
         if not limited:
             ok = set(got) == ref
         else:
@@ -172,6 +172,15 @@ def outcome(q, f, e, rc, seconds):
     else:
         ok = Counter(got) == Counter(ref) if not distinct else set(got) == set(ref)
     return ("correct" if ok else "wrong"), len(got)
+
+
+def reference_file(work, q, f, nolimit=False):
+    """The reference answers of query q in form f (scripts/ground_truth.py): reference/<q>-<f>.graph.json, the query
+    with SERVICE evaluated as GRAPH (LargeRDFBench since 2026-12-01), else reference/<q>-<f>.flat.json, its flat
+    version (FedShop200, and the runs in results/); -nolimit: the same without the final LIMIT."""
+    kind = "-nolimit" if nolimit else ""
+    graph = Path(work) / "reference" / f"{q}-{f}.graph{kind}.json"
+    return graph if graph.exists() else Path(work) / "reference" / f"{q}-{f}.flat{kind}.json"
 
 
 def term(v):
@@ -275,7 +284,7 @@ def truth_check(queries):
     base query: equal sets of answers mean that the rewriting into a Value/Service query preserves
     the query. The source assignment itself (the VALUES clauses) is not checked: if it missed a
     source, every correct engine would differ from the ground truth on that case."""
-    if not any((WORK / "reference").glob("*.flat.json")):
+    if not any((WORK / "reference").glob("*.flat.json")) and not any((WORK / "reference").glob("*.graph.json")):
         return []
     same, multiplicity, different, missing = 0, [], [], []
     for q in queries:
@@ -286,9 +295,9 @@ def truth_check(queries):
                 continue
             text = base_file.read_text()
             if re.search(r"\bLIMIT\s+\d+\s*$", text.strip(), re.I):
-                truth, base = ref / f"{q}-{f}.flat-nolimit.json", ref / f"{q}-nolimit.json"
+                truth, base = reference_file(WORK, q, f, nolimit=True), ref / f"{q}-nolimit.json"
             else:
-                truth, base = ref / f"{q}-{f}.flat.json", ref / f"{q}.json"
+                truth, base = reference_file(WORK, q, f), ref / f"{q}.json"
             if not truth.exists() or not base.exists():
                 missing.append(f"{q} {f}")
                 continue
@@ -346,7 +355,8 @@ def write_report(results):
            "- **Engines (as they are, `engines/README.md`):** " + ", ".join(NAMES.get(e, e) for e in ENGINES) +
            f". One run per engine × query × form; timeout {TIMEOUT:.0f} s. FedX's internal query timeout (30 s by default) "
            "is raised to the same value; no other setting is changed.",
-           CORRECTNESS_TRUTH if any((WORK / "reference").glob("*.flat.json")) else CORRECTNESS_BASE,
+           CORRECTNESS_TRUTH if any((WORK / "reference").glob("*.flat.json")) or any((WORK / "reference").glob("*.graph.json"))
+           else CORRECTNESS_BASE,
            "- **Requests and data:** taken from the proxy log within each run's time window. Engines run one at a time, so the windows do not overlap.", ""]
     out += ["## Outcomes per Engine", "",
             "| Engine | correct | wrong | error | timeout | median time of correct runs (s) |", "|---|---|---|---|---|---|"]

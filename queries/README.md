@@ -8,13 +8,15 @@ with the members addressed by path (`<http://localhost:7013/<name>/sparql>`) tha
 
 | Directory | Form | LargeRDFBench | FedShop200 | Source assignment |
 |---|---|---|---|---|
-| `base/` | – | 24 (S1–S14, C1–C10) | 180 (18 templates × 10 instances) | none: the benchmark's query |
-| `as-written/` | `svc` | 24 | – | the authors' `SERVICE` clauses |
-| `service-iri/` | `pure` | 24 | 180 | exact¹, constant `SERVICE` IRIs joined by `UNION` |
-| `gp-aware/` | `jou` | 24 | 180 | exact¹, one set of members per graph pattern (join over union) |
-| `result-aware/` | `uoj` | 24 | 180 | exact¹, the combinations of members (union over join) |
+| `base/` | – | 32 (S1–S14, C1–C10, L1–L8) | 180 (18 templates × 10 instances) | none: the benchmark's query |
+| `as-written/` | `svc` | 32 | – | the authors' `SERVICE` clauses |
+| `service-iri/` | `pure` | 32² | 180 | exact¹, constant `SERVICE` IRIs joined by `UNION` |
+| `gp-aware/` | `jou` | 32² | 180 | exact¹, one set of members per graph pattern (join over union) |
+| `result-aware/` | `uoj` | 32² | 180 | exact¹, the combinations of members (union over join) |
 
 ¹ Except the offer part of FedShop200 q07 (below).
+² LargeRDFBench since 2026-12-01: generated from the queries as written, with the authors' source assignment, which is
+not exact (C4 loses answers); the runs in `results/` used the 24 FeDivers queries with the exact assignment (below).
 
 `largerdfbench/motivation/` holds the motivating example of the paper (Fig. 1), outside the workloads: S6 with the
 source assignment of its authors as a GP-aware (`S6-jou.rq`) and a result-aware (`S6-uoj.rq`) Value/Service query,
@@ -46,6 +48,17 @@ them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
 - **SERVICE-IRI queries:** each GP-aware query with every `VALUES ?g { … } SERVICE ?g { P }` unfolded into the `UNION`
   of `SERVICE <m> { P }` over its members `m` (`scripts/unfold_values.py`): the same assignment with constant endpoints,
   the only case that the SPARQL 1.1 Federated Query recommendation specifies normatively.
+- **LargeRDFBench, since 2026-12-01** (Gabriela Montoya's proposal; `scripts/generate_queries.py --lrb-file FILE
+  --lrb-queries ZIP`): the four workloads of the 32 queries are generated from the queries as written (below) by
+  `scripts/lrb_formulations.py`: the authors' decomposition and source assignment, written in the three formulations. A
+  list of alternatives, `{ SERVICE <m1> { P } } UNION { SERVICE <m2> { P } }`, becomes `VALUES ?__gN { <m1> <m2> }`
+  (GP-aware); the result-aware query takes the cross product of the members; the SERVICE-IRI query is the GP-aware one
+  unfolded. The base queries are the 32 queries of the Interoperable Edition, `queries.zip` of Zenodo record 22140177
+  (MD5 `10a2e5fb7a69ff9da66d9d5bf977a77e`; B1–B8 named L1–L8, as in the authors' file); their projection differs from the
+  queries as written on C10 (two more variables as written) and S6 (`?news`, unbound, in the edition), and C7 as written
+  binds `?longititude` where the edition binds `?longitude`. The reference answers are those of the queries as written
+  with `SERVICE` evaluated as `GRAPH` (main `README.md`). The FeDivers queries of LargeRDFBench (below) are those of the
+  runs in `results/`.
 - **LargeRDFBench as written:** the `SERVICE` queries of the authors of LargeRDFBench, "BigRDFBench-SPARQL Endpoint
   Federation Queries-SPARQL1.1.txt", linked from the README of <https://github.com/dice-group/LargeRDFBench> (downloaded
   on 2026-11-07, sha256 `39a31b9a298615392bd627c2eca45f3e893fb2668b00ac384b2e3a547525063d`), extracted by

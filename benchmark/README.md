@@ -51,8 +51,9 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
   Before a repetition, [`scripts/workdir.py`](../scripts/workdir.py) copies them into its working directory
   `output/<federation>/r<k>/` as `queries/<query>-<code>.rq` (the text sent to the engines) and
   `queries-paths/<query>-<code>.rq` (the same, members addressed by path, for Comunica).
-- **Provenance and generation:** [`queries/README.md`](../queries/README.md). **Reference answers** (the flat version of
-  each case, evaluated by the endpoint): [main README](../README.md#reference-answers).
+- **Provenance and generation:** [`queries/README.md`](../queries/README.md). **Reference answers** (FedShop200: the flat
+  version of each case; LargeRDFBench: the query as written with `SERVICE` evaluated as `GRAPH`; both evaluated by the
+  endpoint): [main README](../README.md#reference-answers).
 - [`queries/largerdfbench/motivation/`](../queries/largerdfbench/motivation/) holds the motivating example of the paper
   (S6 with the source assignment of its authors), outside the workloads.
 
@@ -207,9 +208,12 @@ The files are those of a repetition, `output/<federation>/r<k>/`, written by
 requests in its window are its own. These measures are checked end to end against a fake engine whose instants and
 transfers are known ([`tests/README.md`](../tests/README.md)).
 
-**Correct answers.** The reference answers of a case are those of its flat version, its `SERVICE` clauses and the
-`VALUES` clauses binding service variables removed, evaluated by the endpoint over the union of the members
-([main README](../README.md#reference-answers)). Answers are compared as sets of distinct solutions, the service variables
+**Correct answers.** The reference answers of a FedShop200 case are those of its flat version, its `SERVICE` clauses and
+the `VALUES` clauses binding service variables removed, evaluated by the endpoint over the union of the members
+([main README](../README.md#reference-answers)). The LargeRDFBench workloads are generated from the queries as written by
+its authors, whose source assignment can lose answers (C4: 4,117 of the flat query's): the reference answers of a
+LargeRDFBench query are those of that assignment, the query as written with every `SERVICE` evaluated as `GRAPH` on its
+member, the same for its four forms (`scripts/ground_truth.py`; time limit `reference_timeout`, 1 h per query). Answers are compared as sets of distinct solutions, the service variables
 (`?__g…`) ignored: the union counts a triple once, while a federated evaluation finds it at every member that holds it.
 Duplicates are wrong only under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and `32.0` as
 `xsd:decimal` are equal), the parts of a `GROUP_CONCAT` value with an explicit separator are compared sorted, and the

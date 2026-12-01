@@ -1,19 +1,12 @@
-SELECT  ?predicate ?object
-WHERE
-  {   { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> { SELECT  ?predicate ?object
-            WHERE
-              { <http://dbpedia.org/resource/Barack_Obama>
-                          ?predicate  ?object
-              }
-          }
-      }
-    UNION
-      { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { SELECT  ?predicate ?object
-            WHERE
-              { ?subject  <http://www.w3.org/2002/07/owl#sameAs>  <http://dbpedia.org/resource/Barack_Obama> ;
-                          ?predicate            ?object
-              }
-          }
-      }
-  }
-
+SELECT ?predicate ?object WHERE { 
+{ 
+  { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> {  <http://dbpedia.org/resource/Barack_Obama> ?predicate ?object   } } 
+}
+ UNION 
+ { 
+    { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> {
+       ?subject <http://www.w3.org/2002/07/owl#sameAs> <http://dbpedia.org/resource/Barack_Obama> .
+        ?subject ?predicate ?object
+      } }
+   } 
+}

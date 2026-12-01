@@ -56,9 +56,11 @@ rule build_index:
 
 
 rule check_queries:
-    """Regenerate the workloads from FeDivers (and the LargeRDFBench authors' file, if given as --config lrb_file=...)
-    and compare them with queries/ (scripts/generate_queries.py)."""
-    params: lrb=lambda w: f"--lrb-file {config['lrb_file']}" if config.get("lrb_file") else ""
+    """Regenerate the workloads from their sources and compare them with queries/ (scripts/generate_queries.py):
+    FedShop200 from FeDivers; LargeRDFBench from its authors' file and the edition's queries.zip, if given as
+    --config lrb_file=... lrb_queries=..."""
+    params: lrb=lambda w: (f"--lrb-file {config['lrb_file']} --lrb-queries {config['lrb_queries']}"
+                           if config.get("lrb_file") and config.get("lrb_queries") else "")
     shell: "python3 scripts/generate_queries.py {params.lrb}"
 
 
@@ -73,7 +75,8 @@ rule workdir:
 
 
 rule truth:
-    """Reference answers: the flat version of every query, evaluated by the endpoint (scripts/ground_truth.py)."""
+    """Reference answers, evaluated by the endpoint (scripts/ground_truth.py): the flat version of every query, or for a
+    federation with reference: graph (LargeRDFBench), the query as written with SERVICE evaluated as GRAPH."""
     input: OUT + "/{fed}/truth/queries.done"
     output: touch(OUT + "/{fed}/truth/reference/truth.done")
     log: OUT + "/{fed}/truth/ground-truth.log"

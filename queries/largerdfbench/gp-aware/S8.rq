@@ -1,10 +1,10 @@
-SELECT  ?drug ?melt
-WHERE
-  { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> }
-    SERVICE ?__g1562431130
-      { SELECT  ?drug ?melt ?__g1562431130
-        WHERE
-          { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/meltingPoint>  ?melt }
-      }
-  }
-
+SELECT ?drug ?melt WHERE
+ { 
+    {
+	  { VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> } SERVICE ?__g1 {?drug <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/meltingPoint> ?melt.} } 
+	}
+    UNION
+	{
+	{ VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> } SERVICE ?__g2 {  ?drug <http://dbpedia.org/ontology/Drug/meltingPoint> ?melt . } }
+	}
+}

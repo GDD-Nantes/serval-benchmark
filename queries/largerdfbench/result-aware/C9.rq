@@ -1,30 +1,31 @@
-SELECT  *
-WHERE
-  { VALUES ( ?__g1562431130 ?__g117392763 ) {
+Prefix dbpedia: <http://dbpedia.org/ontology/>
+Prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+Prefix owl: <http://www.w3.org/2002/07/owl#>
+Prefix drugbank: <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/>
+SELECT * WHERE 
+{
+  VALUES ( ?__g1 ?__g2 ) {
       ( <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> )
     }
-    { SERVICE ?__g1562431130
-        { ?Drug  a  <http://dbpedia.org/ontology/Drug>}
-      SERVICE ?__g117392763
-        { ?drugbankDrug
-                    <http://www.w3.org/2002/07/owl#sameAs>  ?Drug .
-          ?InteractionName
-                    <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug1>  ?drugbankDrug ;
-                    <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/interactionDrug2>  ?drugbankDrug2 ;
-                    <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/text>  ?IntEffect}
+	SERVICE ?__g1 { ?Drug rdf:type dbpedia:Drug .}
+	SERVICE ?__g2 { 
+	?drugbankDrug owl:sameAs ?Drug .
+	?InteractionName drugbank:interactionDrug1 ?drugbankDrug .
+	?InteractionName drugbank:interactionDrug2 ?drugbankDrug2 .
+	?InteractionName drugbank:text ?IntEffect 
+	}
+optional
+{
+  VALUES ( ?__g1 ?__g2 ?__g3 ) {
+      ( <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> )
     }
-    OPTIONAL
-      { VALUES ( ?__g1562431130 ?__g1467211248 ?__g117392763 ) {
-          ( <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> )
-        }
-        SERVICE ?__g1467211248
-          { ?drugbankDrug
-                      <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/affectedOrganism>  "Humans and other mammals" ;
-                      <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/description>  ?description ;
-                      <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/structure>  ?structure ;
-                      <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/casRegistryNumber>  ?casRegistryNumber}
-      }
-  }
-ORDER BY ?drugbankDrug
-LIMIT   100
-
+	SERVICE ?__g3 {
+	?drugbankDrug  drugbank:affectedOrganism 'Humans and other mammals';
+	drugbank:description ?description ;
+	drugbank:structure ?structure ;
+	drugbank:casRegistryNumber ?casRegistryNumber
+	}
+}
+}
+order by (?drugbankDrug)
+limit 100

@@ -1,13 +1,5 @@
-SELECT  ?name ?location
-WHERE
-  { SELECT  ?name ?location
-    WHERE
-      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?germany  <http://www.geonames.org/ontology#name>  "Federal Republic of Germany" .
-              ?location  <http://www.geonames.org/ontology#parentFeature>  ?germany}
-        }
-        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> { ?artist  <http://xmlns.com/foaf/0.1/based_near>  ?location ;
-                       <http://xmlns.com/foaf/0.1/name>  ?name}
-        }
-      }
-  }
-
+SELECT ?name ?location 
+WHERE {
+{ { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> {?artist <http://xmlns.com/foaf/0.1/name> ?name . ?artist <http://xmlns.com/foaf/0.1/based_near> ?location .} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> {?artist <http://xmlns.com/foaf/0.1/name> ?name . ?artist <http://xmlns.com/foaf/0.1/based_near> ?location .} } }
+ { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> {?location <http://www.geonames.org/ontology#parentFeature> ?germany . ?germany <http://www.geonames.org/ontology#name> 'Federal Republic of Germany'} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> {?location <http://www.geonames.org/ontology#parentFeature> ?germany . ?germany <http://www.geonames.org/ontology#name> 'Federal Republic of Germany'} } }
+}

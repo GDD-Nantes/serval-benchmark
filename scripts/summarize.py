@@ -25,7 +25,7 @@ from common import CONFIG, FORMS, ROOT, path, step
 
 FAILURES = ["wrong", "error", "timeout"]
 LABELS = {code: workload for workload, code in FORMS.items()}
-NAMES = {"jena": "Jena 6.2.0", "rdf4j": "RDF4J 5.3.2", "fedx": "FedX 5.3.2", "fedx-modified": "FedX (modified)",
+NAMES = {"jena": "Jena 6.3.0", "rdf4j": "RDF4J 6.1.0", "fedx": "FedX 6.1.0", "fedx-modified": "FedX (modified)",
          "hefquin": "HeFQUIN 0.0.14", "hefquin-patched": "HeFQUIN (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
          "qlever": "QLever (client)", "virtuoso": "Virtuoso (client)"}
 

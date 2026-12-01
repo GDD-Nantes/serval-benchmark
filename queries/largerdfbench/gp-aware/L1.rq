@@ -1,0 +1,20 @@
+PREFIX tcga: <http://tcga.deri.ie/schema/> 
+SELECT   ?expValue 
+WHERE
+{
+  {
+   { VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-E> } SERVICE ?__g1 {
+   ?s	tcga:bcr_patient_barcode	<http://tcga.deri.ie/TCGA-37-3789>.  
+   <http://tcga.deri.ie/TCGA-37-3789>	tcga:result	?results. 
+   ?results  tcga:RPKM ?expValue.
+   } }
+  }
+UNION
+  {
+   { VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A> } SERVICE ?__g2 {
+   ?uri	tcga:bcr_patient_barcode	<http://tcga.deri.ie/TCGA-37-3789>.  
+   <http://tcga.deri.ie/TCGA-37-3789>	tcga:result	?geneResults. 
+   ?geneResults  tcga:scaled_estimate ?expValue.
+   } }
+  }
+}

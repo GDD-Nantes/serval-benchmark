@@ -1,18 +1,12 @@
-SELECT  ?president ?party ?page
-WHERE
-  { SELECT  ?__g1562431130 ?__g117392763 ?president ?party ?page
-    WHERE
-      { { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> }
-          SERVICE ?__g1562431130
-            { ?president  a                   <http://dbpedia.org/ontology/President> ;
-                        <http://dbpedia.org/ontology/nationality>  <http://dbpedia.org/resource/United_States> ;
-                        <http://dbpedia.org/ontology/party>  ?party}
-        }
-        { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> }
-          SERVICE ?__g117392763
-            { ?x  <http://www.w3.org/2002/07/owl#sameAs>  ?president ;
-                  <http://data.nytimes.com/elements/topicPage>  ?page}
-        }
-      }
-  }
-
+SELECT ?president ?party ?page 
+WHERE { 
+  { VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> } SERVICE ?__g1 {
+     ?president <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/President> .
+	 ?president <http://dbpedia.org/ontology/nationality> <http://dbpedia.org/resource/United_States> .
+	 ?president <http://dbpedia.org/ontology/party> ?party .
+	 } }
+   { VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> } SERVICE ?__g2 {
+    ?x <http://data.nytimes.com/elements/topicPage> ?page .
+	?x <http://www.w3.org/2002/07/owl#sameAs> ?president .
+	} }
+ }

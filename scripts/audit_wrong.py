@@ -29,6 +29,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evaluate import reference_file  # noqa: E402
+
 GROUP_CONCAT = re.compile(r"GROUP_CONCAT\s*\([^;()]*;\s*SEPARATOR\s*=\s*(['\"])(.*?)\1\s*\)\s*AS\s*\?(\w+)", re.I)
 MAX_BYTES = 300 * 10**6  # larger answer files are skipped (memory)
 NUMERIC = re.compile(r"^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$")
@@ -81,7 +84,7 @@ def audit(work):
         received = (work / "queries" / f"{q}-{f}.rq").read_text()
         concat = {var: sep for _, sep, var in GROUP_CONCAT.findall(received)}
         ref = work / "reference"
-        truth, nolimit = ref / f"{q}-{f}.flat.json", ref / f"{q}-{f}.flat-nolimit.json"
+        truth, nolimit = reference_file(ref.parent, q, f), reference_file(ref.parent, q, f, nolimit=True)
         if not truth.exists():
             truth, nolimit = ref / f"{q}.json", ref / f"{q}-nolimit.json"
         run = work / "runs" / f"{q}-{f}-{e}.json"

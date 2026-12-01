@@ -1,18 +1,16 @@
-SELECT  ?actor ?news
+SELECT ?actor ?news 
 WHERE
-  { SELECT  ?__g1562431130 ?__g117392763 ?actor ?news
-    WHERE
-      { VALUES ( ?__g1562431130 ?__g117392763 ) {
-          ( <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
-        }
-        { SERVICE ?__g1562431130
-            { ?film   <http://purl.org/dc/terms/title>  "Tarzan" ;
-                      <http://data.linkedmdb.org/resource/movie/actor>  ?actor .
-              ?actor  <http://www.w3.org/2002/07/owl#sameAs>  ?x}
-          SERVICE ?__g117392763
-            { ?y  <http://www.w3.org/2002/07/owl#sameAs>  ?x ;
-                  <http://data.nytimes.com/elements/topicPage>  ?news}
-        }
-      }
-  }
-
+ {
+   VALUES ( ?__g1 ?__g2 ) {
+       ( <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> )
+     }
+   SERVICE ?__g1 {
+   ?film <http://purl.org/dc/terms/title> 'Tarzan' . 
+   ?film <http://data.linkedmdb.org/resource/movie/actor> ?actor .
+   ?actor <http://www.w3.org/2002/07/owl#sameAs> ?x.
+   } 
+   SERVICE ?__g2 {
+   ?y <http://www.w3.org/2002/07/owl#sameAs> ?x .
+   ?y <http://data.nytimes.com/elements/topicPage> ?news
+   }
+ }

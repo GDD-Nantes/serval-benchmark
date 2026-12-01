@@ -1,25 +1,29 @@
-SELECT  ?artist ?name ?location ?anylocation
-WHERE
-  { SELECT DISTINCT  ?artist ?name ?location ?anylocation
-    WHERE
-      { { { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> { ?artist  a                     <http://purl.org/ontology/mo/MusicArtist> ;
-                           <http://xmlns.com/foaf/0.1/name>  ?name ;
-                           <http://xmlns.com/foaf/0.1/based_near>  ?location}
-            }
-            { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?location  <http://www.geonames.org/ontology#parentFeature>  ?locationName} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?location  <http://www.geonames.org/ontology#parentFeature>  ?locationName} }
-            }
-          }
-          { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?locationName
-                          <http://www.geonames.org/ontology#name>  ?anylocation} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?locationName
-                          <http://www.geonames.org/ontology#name>  ?anylocation} }
-          }
-        }
-        { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { ?nytLocation  <http://www.w3.org/2002/07/owl#sameAs>  ?location ;
-                        <http://data.nytimes.com/elements/topicPage>  ?news}
-        }
-        OPTIONAL
-          { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { ?location  <http://www.geonames.org/ontology#name>  "Islamic Republic of Afghanistan"}
-          }
-      }
-  }
-
+PREFIX foaf: 		<http://xmlns.com/foaf/0.1/>
+PREFIX geonames: 	<http://www.geonames.org/ontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX mo:   		<http://purl.org/ontology/mo/>
+PREFIX nytimes:         <http://data.nytimes.com/elements/>
+SELECT DISTINCT ?artist ?name ?location ?anylocation
+WHERE {
+	{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> { 
+		?artist a mo:MusicArtist ;
+		foaf:name ?name ;
+		foaf:based_near ?location .
+	} }
+	{ { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> { 
+		?location geonames:parentFeature ?locationName .
+		?locationName geonames:name ?anylocation .
+		} } UNION { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { 
+		?location geonames:parentFeature ?locationName .
+		?locationName geonames:name ?anylocation .
+		} } }	 
+{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/NYT> { 
+		?nytLocation owl:sameAs ?location.
+	   ?nytLocation nytimes:topicPage ?news 
+	   } }
+	
+OPTIONAL
+{
+  { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> {    ?locationName geonames:name 'Islamic Republic of Afghanistan' .} }
+}
+}

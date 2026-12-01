@@ -1,0 +1,24 @@
+PREFIX tcga: <http://tcga.deri.ie/schema/>
+PREFIX dbpedia: <http://dbpedia.org/ontology/>
+SELECT  ?chromosome ?expressionValue
+WHERE
+{
+{
+	{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A> {
+	?uri tcga:bcr_patient_barcode <http://tcga.deri.ie/TCGA-D9-A1X3> .
+	<http://tcga.deri.ie/TCGA-D9-A1X3> tcga:result ?recordNo .
+	?recordNo tcga:chromosome   ?chromosome.
+	?recordNo tcga:protein_expression_value ?expressionValue.
+	} }
+}
+UNION
+{
+	{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-M> {
+	?s tcga:bcr_patient_barcode <http://tcga.deri.ie/TCGA-D9-A1X3> .
+	<http://tcga.deri.ie/TCGA-D9-A1X3> tcga:result ?results .
+	?results tcga:chromosome   ?chromosome.
+	?results tcga:beta_value ?expressionValue.
+	} }
+}
+FILTER (?expressionValue > 0.05)
+}

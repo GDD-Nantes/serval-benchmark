@@ -1,21 +1,24 @@
-SELECT  ?actor ?movie ?movieTitle ?movieDate ?birthDate ?spouseName
-WHERE
-  { VALUES ( ?__g1562431130 ?__g117392763 ) {
+PREFIX linkedmdb: <http://data.linkedmdb.org/resource/movie/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dbpedia: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?actor ?movie ?movieTitle ?movieDate ?birthDate ?spouseName
+{
+  VALUES ( ?__g1 ?__g2 ) {
       ( <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> )
     }
-    { { SERVICE ?__g1562431130
-          { ?actor    <http://www.w3.org/2000/01/rdf-schema#label>  ?actor_name_en ;
-                      <http://dbpedia.org/ontology/birthDate>  ?birthDate ;
-                      <http://dbpedia.org/ontology/spouse>  ?spouseURI .
-            ?spouseURI  <http://www.w3.org/2000/01/rdf-schema#label>  ?spouseName}
-        SERVICE ?__g117392763
-          { ?imdbactor  <http://data.linkedmdb.org/resource/movie/actor_name>  ?actor_name .
-            ?movie    <http://data.linkedmdb.org/resource/movie/actor>  ?imdbactor ;
-                      <http://purl.org/dc/terms/title>  ?movieTitle ;
-                      <http://purl.org/dc/terms/date>  ?movieDate}
-      }
-      FILTER ( str(?actor_name_en) = str(?actor_name) )
-    }
-  }
-LIMIT   500
-
+	SERVICE ?__g1 {
+		?actor rdfs:label ?actor_name_en;
+        dbpedia:birthDate ?birthDate ;
+		dbpedia:spouse ?spouseURI .
+		?spouseURI rdfs:label ?spouseName .
+	}
+ 	SERVICE ?__g2 { 
+	?imdbactor linkedmdb:actor_name ?actor_name.
+	?movie linkedmdb:actor ?imdbactor ;
+    dcterms:title ?movieTitle ;
+    dcterms:date ?movieDate
+	}
+FILTER(STR(?actor_name_en) = STR(?actor_name))
+} 
+limit 500

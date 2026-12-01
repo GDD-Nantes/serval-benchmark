@@ -1,20 +1,28 @@
-SELECT DISTINCT  ?drug ?drugDesc ?molecularWeightAverage ?compound ?ReactionTitle ?ChemicalEquation
+PREFIX drugbank: <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/> 
+PREFIX drugtype: <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugtype/>
+PREFIX kegg: <http://bio2rdf.org/ns/kegg#>
+PREFIX chebi: <http://bio2rdf.org/ns/bio2rdf#>
+PREFIX purl: <http://purl.org/dc/elements/1.1/>
+SELECT distinct ?drug	?drugDesc ?molecularWeightAverage 	?compound   ?ReactionTitle    ?ChemicalEquation 
 WHERE
-  { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/drugType>  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugtype/smallMolecule> ;
-                 <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/description>  ?drugDesc ;
-                 <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/keggCompoundId>  ?compound}
-    }
-    { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> { ?enzyme   <http://bio2rdf.org/ns/kegg#xSubstrate>  ?compound .
-          ?Chemicalreaction
-                    <http://bio2rdf.org/ns/kegg#xEnzyme>  ?enzyme ;
-                    <http://bio2rdf.org/ns/kegg#equation>  ?ChemicalEquation ;
-                    <http://purl.org/dc/elements/1.1/title>  ?ReactionTitle}
-    }
-    OPTIONAL
-      { { SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { ?drug  <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/molecularWeightAverage>  ?molecularWeightAverage}
-        }
-        FILTER ( ?molecularWeightAverage > 114 )
-      }
-  }
-LIMIT   1000
-
+{
+	{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> {
+	?drug 			drugbank:description 	?drugDesc .
+	?drug 			drugbank:drugType 	    drugtype:smallMolecule .
+	?drug 			drugbank:keggCompoundId ?compound. 
+	} }
+	{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/KEGG> {
+	?enzyme 		kegg:xSubstrate 		?compound .
+	?Chemicalreaction 	kegg:xEnzyme 		?enzyme .
+	?Chemicalreaction	kegg:equation 		?ChemicalEquation .
+	?Chemicalreaction 	purl:title 			?ReactionTitle
+	} }
+	OPTIONAL 
+	{ 
+		{ SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/DrugBank> { 
+			?drug drugbank:molecularWeightAverage ?molecularWeightAverage.
+			FILTER (?molecularWeightAverage > 114) 
+		} }
+	}
+} 
+LIMIT 1000

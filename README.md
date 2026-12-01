@@ -162,6 +162,16 @@ The results are in `output/<federation>/truth/reference/`: `<query>-<form>.flat.
 assignment, and the flat version contains no `SERVICE` clause, so correctness does not depend on how an engine reads
 `SERVICE` with a variable endpoint, which the SPARQL 1.1 recommendation leaves informative [7].
 
+**LargeRDFBench (since 2026-12-01): the query as written, with `SERVICE` as `GRAPH`.** Its four workloads are generated
+from the queries as written by its authors (`queries/README.md`), whose source assignment is not exact: on C4 it loses
+4,117 of the flat query's answers. The reference answers of a LargeRDFBench query are therefore those of that assignment:
+the query as written with every `SERVICE <member>` evaluated as `GRAPH <graph of the member>`, as bags, sent to QLever
+directly with a time limit of 1 h (`federations.largerdfbench.reference`, `reference_timeout`). They are written as
+`<query>-svc.graph.json` (and `.graph-nolimit.json`) and copied for the three other forms, which have the same answers
+(checked on QLever and Virtuoso by `scripts/check_lrb_formulations.py`). `GRAPH` and `SERVICE` agree unless two `SERVICE`
+clauses can join on a blank node; only SWDFood has blank nodes, and no query has two clauses on it. The engines are
+still compared on sets of distinct answers.
+
 A SERVICE-IRI query is unfolded from the GP-aware query, so its flat version only repeats the flat GP-aware query as
 `UNION` branches, once per member. Its reference files are copies of the GP-aware ones. Evaluated as such, the repeated
 branches exhaust QLever's memory on some FedShop200 queries, and with `LIMIT` they fill the `LIMIT` with duplicates.

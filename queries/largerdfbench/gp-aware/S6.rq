@@ -1,17 +1,5 @@
-SELECT  ?name ?location
-WHERE
-  { SELECT  ?__g1562431130 ?__g117392763 ?name ?location
-    WHERE
-      { { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-          SERVICE ?__g1562431130
-            { ?germany  <http://www.geonames.org/ontology#name>  "Federal Republic of Germany" .
-              ?location  <http://www.geonames.org/ontology#parentFeature>  ?germany}
-        }
-        { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> }
-          SERVICE ?__g117392763
-            { ?artist  <http://xmlns.com/foaf/0.1/based_near>  ?location ;
-                       <http://xmlns.com/foaf/0.1/name>  ?name}
-        }
-      }
-  }
-
+SELECT ?name ?location 
+WHERE {
+{ VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/Jamendo> <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> } SERVICE ?__g1 {?artist <http://xmlns.com/foaf/0.1/name> ?name . ?artist <http://xmlns.com/foaf/0.1/based_near> ?location .} }
+ { VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> <http://localhost:7013/?default-graph-uri=http://example.org/NYT> } SERVICE ?__g2 {?location <http://www.geonames.org/ontology#parentFeature> ?germany . ?germany <http://www.geonames.org/ontology#name> 'Federal Republic of Germany'} }
+}

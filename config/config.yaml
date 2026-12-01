@@ -2,8 +2,9 @@
 
 # Downloads (Zenodo archives) and QLever indexes: about 30 GB (endpoint/build-index.sh)
 data: serval-data
-# Working directories, results, logs and traces of the runs
-output: output
+# Working directories, results, logs and traces of the runs: the campaign of 2026-12 (latest releases, the 32
+# LargeRDFBench queries as written); output/ holds the runs in results/
+output: output-2026-12
 
 # Timeout of a run, in seconds (the engine is killed after it)
 timeout: 120
@@ -58,6 +59,10 @@ federations:
     check_graph: http://example.org/GeoNames
     repetitions: 3
     workloads: [as-written, service-iri, gp-aware, result-aware]
+    # reference answers (scripts/ground_truth.py): the queries as written with SERVICE evaluated as GRAPH, as bags, since
+    # the workloads are generated from them (2026-12-01); their time limit in seconds, 1 h per query (L5: 46 min)
+    reference: graph
+    reference_timeout: 3600
   fedshop200:
     qlever_port: 7001
     virtuoso_port: 7021

@@ -1,23 +1,12 @@
-SELECT  ?predicate ?object
-WHERE
-  {   { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> }
-        SERVICE ?__g1562431130
-          { SELECT  ?predicate ?object ?__g1562431130
-            WHERE
-              { <http://dbpedia.org/resource/Barack_Obama>
-                          ?predicate  ?object
-              }
-          }
-      }
-    UNION
-      { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> }
-        SERVICE ?__g117392763
-          { SELECT  ?predicate ?object ?__g117392763
-            WHERE
-              { ?subject  <http://www.w3.org/2002/07/owl#sameAs>  <http://dbpedia.org/resource/Barack_Obama> ;
-                          ?predicate            ?object
-              }
-          }
-      }
-  }
-
+SELECT ?predicate ?object WHERE { 
+{ 
+  { VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> } SERVICE ?__g1 {  <http://dbpedia.org/resource/Barack_Obama> ?predicate ?object   } } 
+}
+ UNION 
+ { 
+    { VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> } SERVICE ?__g2 {
+       ?subject <http://www.w3.org/2002/07/owl#sameAs> <http://dbpedia.org/resource/Barack_Obama> .
+        ?subject ?predicate ?object
+      } }
+   } 
+}

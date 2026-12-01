@@ -1,23 +1,23 @@
-SELECT  ?actor ?filmTitle ?news ?variants ?articleCount ?first_use ?latest_use
-WHERE
-  { SELECT  ?__g1562431130 ?__g117392763 ?actor ?filmTitle ?news ?variants ?articleCount ?first_use ?latest_use
-    WHERE
-      { { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> }
-          SERVICE ?__g1562431130
-            { ?film   <http://purl.org/dc/terms/title>  ?filmTitle ;
-                      <http://data.linkedmdb.org/resource/movie/actor>  ?actor .
-              ?actor  <http://www.w3.org/2002/07/owl#sameAs>  ?dbpediaURI}
-        }
-        { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> }
-          SERVICE ?__g117392763
-            { ?nytURI  <http://www.w3.org/2002/07/owl#sameAs>  ?dbpediaURI ;
-                       <http://data.nytimes.com/elements/topicPage>  ?news ;
-                       <http://data.nytimes.com/elements/number_of_variants>  ?variants ;
-                       <http://data.nytimes.com/elements/associated_article_count>  ?articleCount ;
-                       <http://data.nytimes.com/elements/first_use>  ?first_use ;
-                       <http://data.nytimes.com/elements/latest_use>  ?latest_use}
-        }
-      }
-    ORDER BY ?actor
-  }
-
+PREFIX linkedmdb: <http://data.linkedmdb.org/resource/movie/>
+ PREFIX dcterms: <http://purl.org/dc/terms/>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+ PREFIX purl: <http://purl.org/dc/terms/>
+ PREFIX nytimes: <http://data.nytimes.com/elements/>
+ SELECT ?actor ?filmTitle ?news ?variants ?articleCount ?first_use ?latest_use
+ WHERE 
+ {
+	{ VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/LMDB> } SERVICE ?__g1 { 
+	?film purl:title 			?filmTitle .
+	?film linkedmdb:actor 			?actor .
+	?actor owl:sameAs 			?dbpediaURI.
+	} }
+	{ VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> } SERVICE ?__g2 { 
+	?nytURI owl:sameAs 			?dbpediaURI .
+	?nytURI nytimes:topicPage 		?news ;
+ 	nytimes:number_of_variants 	?variants;
+ 	nytimes:associated_article_count ?articleCount;
+ 	nytimes:first_use 		?first_use;
+ 	nytimes:latest_use 		?latest_use
+	} }
+ }
+ order by (?actor)

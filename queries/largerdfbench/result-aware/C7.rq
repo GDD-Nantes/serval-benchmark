@@ -1,24 +1,31 @@
-SELECT  ?author ?role ?paper ?place ?capital ?latitude ?longitude ?proceedings
-WHERE
-  { SELECT DISTINCT  ?__g1562431130 ?__g117392763 ?author ?role ?paper ?place ?capital ?latitude ?longitude ?proceedings
-    WHERE
-      { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> }
-        SERVICE ?__g1562431130
-          { ?proceedings  <http://data.semanticweb.org/ns/swc/ontology#relatedToEvent>  <http://data.semanticweb.org/conference/eswc/2010> .
-            ?paper    <http://data.semanticweb.org/ns/swc/ontology#isPartOf>  ?proceedings ;
-                      <http://swrc.ontoware.org/ontology#author>  ?author .
-            ?role     <http://data.semanticweb.org/ns/swc/ontology#heldBy>  ?author ;
-                      <http://data.semanticweb.org/ns/swc/ontology#isRoleAt>  <http://data.semanticweb.org/conference/eswc/2010> .
-            ?author   <http://xmlns.com/foaf/0.1/based_near>  ?place}
-        OPTIONAL
-          { VALUES ( ?__g1562431130 ?__g117392763 ) {
-              ( <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> )
-            }
-            SERVICE ?__g117392763
-              { ?place  <http://dbpedia.org/ontology/capital>  ?capital ;
-                        <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  ?latitude ;
-                        <http://www.w3.org/2003/01/geo/wgs84_pos#long>  ?longitude}
-          }
-      }
-  }
-
+prefix swc: <http://data.semanticweb.org/ns/swc/ontology#>
+prefix swrc: <http://swrc.ontoware.org/ontology#>
+prefix eswc: <http://data.semanticweb.org/conference/eswc/>
+prefix foaf: <http://xmlns.com/foaf/0.1/>
+prefix dbpedia: <http://dbpedia.org/ontology/>
+prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT  DISTINCT ?author ?role ?paper ?place ?capital ?latitude ?longitude  ?proceedings WHERE 
+{
+  VALUES ( ?__g1 ) {
+      ( <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> )
+    }
+	SERVICE ?__g1 { 
+	?role swc:isRoleAt  eswc:2010.
+	?role swc:heldBy ?author .
+	?proceedings swc:relatedToEvent eswc:2010.
+	?paper swrc:author ?author .
+	?author foaf:based_near ?place.
+	?paper swc:isPartOf ?proceedings .
+	}
+optional
+{
+  VALUES ( ?__g1 ?__g2 ) {
+      ( <http://localhost:7013/?default-graph-uri=http://example.org/SWDFood> <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> )
+    }
+	SERVICE ?__g2 {
+	?place dbpedia:capital ?capital;
+	geo:lat ?latitude;	
+	geo:long ?longititude.
+	}
+}
+}

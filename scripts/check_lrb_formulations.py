@@ -44,7 +44,7 @@ MEMBER = re.compile(r"<http://localhost:\d+/\?default-graph-uri=([^<>\s]+)>")
 
 
 def as_graph(text):
-    return re.sub(r"\bSERVICE(\s+SILENT)?\s+", "GRAPH ", MEMBER.sub(r"<\1>", text), flags=re.I)
+    return ground_truth.as_graph(text)
 
 
 def no_limit(text):

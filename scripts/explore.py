@@ -44,12 +44,12 @@ QUERY_DIRS = {code: name for name, code in FORMS.items()}  # svc -> as-written, 
 # The engines in the order of the paper's tables, with their labels and the line styles of its figures: the
 # categorical slots of a validated palette, one hue per engine; the two clients share a gray, told apart by the dash,
 # and the patched HeFQUIN keeps HeFQUIN's hue with a dash.
-ENGINES = [("jena", "Jena 6.2.0", "#eda100", ""), ("rdf4j", "RDF4J 5.3.2", "#e87ba4", ""),
-           ("fedx", "FedX 5.3.2", "#2a78d6", ""), ("hefquin", "HeFQUIN 0.0.14", "#1baf7a", ""),
+ENGINES = [("jena", "Jena 6.3.0", "#eda100", ""), ("rdf4j", "RDF4J 6.1.0", "#e87ba4", ""),
+           ("fedx", "FedX 6.1.0", "#2a78d6", ""), ("hefquin", "HeFQUIN 0.0.14", "#1baf7a", ""),
            ("comunica-dev", "Comunica (dev.)", "#008300", ""), ("comunica", "Comunica 5.5.1", "#008300", ""),
            ("fedx-modified", "FedX, modified", "#eb6834", ""),
            ("hefquin-patched", "HeFQUIN, patched", "#1baf7a", "5 3"), ("qlever", "QLever (client)", "#52514e", ""),
-           ("virtuoso", "Virtuoso 7.2.7 (client)", "#52514e", "7 3 2 3")]
+           ("virtuoso", "Virtuoso 7.2.17 (client)", "#52514e", "7 3 2 3")]
 # Engines run by the benchmark that are not released engines: a local test build (HeFQUIN with a few defects fixed),
 # kept in the results but left out of the explorer by default (main(): --all shows them)
 UNOFFICIAL = {"hefquin-patched"}

@@ -1,47 +1,27 @@
-SELECT  ?countryName ?countryCode ?locationMap ?population ?longitude ?latitude ?nationalAnthem ?foundingDate ?largestCity ?ethnicGroup ?motto
-WHERE
-  { SELECT DISTINCT  ?__g1562431130 ?__g117392763 ?__g1467211248 ?__g102948884 ?__g662969970 ?__g2023087525 ?__g595021505 ?countryName ?countryCode ?locationMap ?population ?longitude ?latitude ?nationalAnthem ?foundingDate ?largestCity ?ethnicGroup ?motto
-    WHERE
-      { { { { { { VALUES ?__g1562431130 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-                  SERVICE ?__g1562431130
-                    { ?NYTplace  <http://www.geonames.org/ontology#population>  ?population}
-                }
-                { VALUES ?__g117392763 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-                  SERVICE ?__g117392763
-                    { ?NYTplace  <http://www.geonames.org/ontology#countryCode>  ?countryCode}
-                }
-              }
-              { VALUES ?__g1467211248 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-                SERVICE ?__g1467211248
-                  { ?NYTplace  <http://www.geonames.org/ontology#name>  ?countryName}
-              }
-            }
-            { VALUES ?__g102948884 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-              SERVICE ?__g102948884
-                { ?NYTplace  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  ?longitude}
-            }
-          }
-          { VALUES ?__g662969970 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-            SERVICE ?__g662969970
-              { ?NYTplace  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  ?latitude}
-          }
-        }
-        { VALUES ?__g2023087525 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> }
-          SERVICE ?__g2023087525
-            { ?NYTplace  <http://www.w3.org/2002/07/owl#sameAs>  ?geonameplace}
-        }
-        OPTIONAL
-          { VALUES ?__g595021505 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> }
-            SERVICE ?__g595021505
-              { ?geonameplace
-                          <http://dbpedia.org/ontology/anthem>  ?nationalAnthem ;
-                          <http://dbpedia.org/ontology/ethnicGroup>  ?ethnicGroup ;
-                          <http://dbpedia.org/ontology/motto>  ?motto ;
-                          <http://dbpedia.org/ontology/largestCity>  ?largestCity ;
-                          <http://dbpedia.org/ontology/capital>  ?capital ;
-                          <http://dbpedia.org/ontology/foundingDate>  ?foundingDate}
-          }
-      }
-    LIMIT   50
-  }
-
+prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+prefix geonames: <http://www.geonames.org/ontology#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+Prefix dbpedia: <http://dbpedia.org/ontology/>
+select distinct ?countryName ?countryCode ?locationMap ?population ?longitude ?latitude ?nationalAnthem ?foundingDate ?largestCity ?ethnicGroup ?motto
+{
+	{ VALUES ?__g1 { <http://localhost:7013/?default-graph-uri=http://example.org/NYT> <http://localhost:7013/?default-graph-uri=http://example.org/GeoNames> } SERVICE ?__g1 { 
+	   ?NYTplace geonames:name ?countryName;
+		geonames:countryCode ?countryCode;
+		geonames:population  ?population;
+		geo:long   ?longitude;
+		geo:lat     ?latitude;
+		owl:sameAs   ?geonameplace.
+	  } }
+OPTIONAL
+{
+	{ VALUES ?__g2 { <http://localhost:7013/?default-graph-uri=http://example.org/DBPedia-Subset> } SERVICE ?__g2 {
+		?geonameplace dbpedia:capital ?capital;
+		dbpedia:anthem ?nationalAnthem;
+		dbpedia:foundingDate ?foundingDate;
+		dbpedia:largestCity ?largestCity;
+		dbpedia:ethnicGroup ?ethnicGroup;
+		dbpedia:motto ?motto.
+		} }
+}
+}
+LIMIT 50
