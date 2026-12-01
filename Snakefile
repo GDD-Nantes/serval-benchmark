@@ -55,12 +55,18 @@ rule build_index:
     shell: "python3 scripts/index.py build {wildcards.fed}"
 
 
+def lrb_args(wildcards):
+    """--lrb-file and --lrb-queries for scripts/generate_queries.py, from --config lrb_file=... lrb_queries=..."""
+    if config.get("lrb_file") and config.get("lrb_queries"):
+        return f"--lrb-file {config['lrb_file']} --lrb-queries {config['lrb_queries']}"
+    return ""
+
+
 rule check_queries:
     """Regenerate the workloads from their sources and compare them with queries/ (scripts/generate_queries.py):
     FedShop200 from FeDivers; LargeRDFBench from its authors' file and the edition's queries.zip, if given as
     --config lrb_file=... lrb_queries=..."""
-    params: lrb=lambda w: (f"--lrb-file {config['lrb_file']} --lrb-queries {config['lrb_queries']}"
-                           if config.get("lrb_file") and config.get("lrb_queries") else "")
+    params: lrb=lrb_args
     shell: "python3 scripts/generate_queries.py {params.lrb}"
 
 
