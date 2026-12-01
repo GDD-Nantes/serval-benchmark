@@ -29,4 +29,4 @@ Federation engine for SPARQL query processing.
                           Dry run, no execution.
   -h, --help              Display this help message.
 WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
-Picked up JAVA_TOOL_OPTIONS: -Xmx16088m
+Picked up JAVA_TOOL_OPTIONS: -Xmx12g

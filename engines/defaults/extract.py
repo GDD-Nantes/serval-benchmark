@@ -31,7 +31,7 @@ LIMITS = ["--cpuset-cpus", CONFIG["engines"]["cpus"], "--memory", CONFIG["engine
           "-e", f"NODE_OPTIONS={engine_memory()['node']}"]
 H = "/opt/serval/hefquin/HeFQUIN-0.0.14"
 HJAR = f"{H}/libs/hefquin-cli-0.0.14.jar"
-CQS = "/opt/serval/comunica-dev/engines/config-query-sparql"
+CQS = "/opt/serval/comunica/engines/config-query-sparql"
 
 
 def box(cmd, network="none", timeout=90):
@@ -75,7 +75,7 @@ print(len(seen), "files;", "other imports:", sorted(other))
 '''
 (OUT / "comunica").mkdir(exist_ok=True)
 (OUT / "find_imports.py").write_text(FIND)
-rc, out, err = box(f"cp /opt/serval/comunica-dev/engines/query-sparql/config/config-default.json comunica/ && "
+rc, out, err = box(f"cp /opt/serval/comunica/engines/query-sparql/config/config-default.json comunica/ && "
                    f"python3 find_imports.py {CQS} comunica/config-query-sparql")
 (OUT / "find_imports.py").unlink()
 print("comunica:", rc, out.strip(), err[-300:])
@@ -214,8 +214,8 @@ COMMANDS = {
                       f"--union-workers 1000 --join-workers 1000 --lj-workers 1000 -o r-fedx-modified.json -f q.rq "
                       f"--fm={ENDPOINT}"),
     "hefquin": f"{H}/bin/hefquin --query q.rq --federationDescription federation.ttl --results=JSON > r-hefquin.json",
-    "comunica-dev": ("node /opt/serval/comunica-dev/engines/query-sparql/bin/query.js -f q.rq "
-                     "--serviceAllowVariableTargets -t application/sparql-results+json > r-comunica-dev.json"),
+    "comunica": ("node /opt/serval/comunica/engines/query-sparql/bin/query.js -f q.rq "
+                     "--serviceAllowVariableTargets -t application/sparql-results+json > r-comunica.json"),
 }
 SERVERS = {"qlever": "http://127.0.0.1:7051/", "virtuoso": "http://127.0.0.1:7031/sparql"}
 for engine in list(COMMANDS) + list(SERVERS):

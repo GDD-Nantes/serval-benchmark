@@ -5,6 +5,7 @@
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-describe-to-constructs-subject/^5.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-assign-sources-exhaustive/^5.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-join-bgp/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-path-to-patterns/^5.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-bgp-to-join/^5.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-join-connected/^5.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-optimize-query-operation-prune-empty-source-operations/^5.0.0/components/context.jsonld",
@@ -66,11 +67,20 @@
       ]
     },
     {
+      "@id": "urn:comunica:default:optimize-query-operation/actors#path-to-patterns",
+      "@type": "ActorOptimizeQueryOperationPathToPatterns",
+      "beforeActors": [
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#assign-sources-exhaustive" },
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#annotate-union-order" }
+      ]
+    },
+    {
       "@id": "urn:comunica:default:optimize-query-operation/actors#assign-sources-exhaustive",
       "@type": "ActorOptimizeQueryOperationAssignSourcesExhaustive",
       "beforeActors": [
         { "@id": "urn:comunica:default:optimize-query-operation/actors#join-bgp" },
-        { "@id": "urn:comunica:default:optimize-query-operation/actors#distinct-terms-pushdown" }
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#distinct-terms-pushdown" },
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#annotate-union-order" }
       ]
     },
     {
@@ -99,7 +109,8 @@
       "@type": "ActorOptimizeQueryOperationPruneEmptySourceOperations",
       "useAskIfSupported": false,
       "beforeActors": [
-        { "@id": "urn:comunica:default:optimize-query-operation/actors#filter-pushdown" }
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#filter-pushdown" },
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#annotate-union-order" }
       ]
     },
     {
@@ -113,7 +124,8 @@
       "@id": "urn:comunica:default:optimize-query-operation/actors#filter-pushdown",
       "@type": "ActorOptimizeQueryOperationFilterPushdown",
       "beforeActors": [
-        { "@id": "urn:comunica:default:optimize-query-operation/actors#group-sources" }
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#group-sources" },
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#annotate-union-order" }
       ]
     },
     {
@@ -125,7 +137,10 @@
     },
     {
       "@id": "urn:comunica:default:optimize-query-operation/actors#group-sources",
-      "@type": "ActorOptimizeQueryOperationGroupSources"
+      "@type": "ActorOptimizeQueryOperationGroupSources",
+      "beforeActors": [
+        { "@id": "urn:comunica:default:optimize-query-operation/actors#annotate-union-order" }
+      ]
     },
     {
       "@id": "urn:comunica:default:optimize-query-operation/actors#construct-distinct",

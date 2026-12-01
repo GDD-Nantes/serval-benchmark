@@ -1,0 +1,5 @@
+se/liu/ida/hefquin/cli/modules/ModServer.class config/DefaultConfDescr.ttl
+se/liu/ida/hefquin/cli/modules/ModServer.class config/DefaultFedConf.ttl
+se/liu/ida/hefquin/engine/HeFQUINEngineBuilder.class config/DefaultConfDescr.ttl
+se/liu/ida/hefquin/service/SharedResourceInitializer.class config/DefaultConfDescr.ttl
+se/liu/ida/hefquin/service/SharedResourceInitializer.class config/DefaultFedConf.ttl
