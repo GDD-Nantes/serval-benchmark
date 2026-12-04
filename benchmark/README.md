@@ -192,7 +192,7 @@ then pauses 1 s.
 
 | Measure | Definition | File, column |
 |---|---|---|
-| **Outcome** | **correct**: the distinct answers equal the reference answers of the query (details below); **wrong**: other answers; **error**: a non-zero exit code, or answers that cannot be parsed; **timeout**: exit code 124, or 137 after at least 120 s | `results.csv`, `outcome` |
+| **Outcome** | **correct**: the answers equal the reference answers of the query, as multisets (details below); **wrong**: other answers; **error**: a non-zero exit code, or answers that cannot be parsed; **timeout**: exit code 124, or 137 after at least 120 s | `results.csv`, `outcome` |
 | **Answers** | rows of the engine's SPARQL JSON results, duplicates included | `results.csv`, `answers` |
 | **Process time** | `t − s`: from the call of `docker run` (clients: `curl`) to its return. For the client engines, it includes the start of the container and of the runtime (JVM, Node.js), the loading of the engine, the planning, the execution, the writing of the answers, and the exit; for QLever and Virtuoso, already running, only the HTTP exchange | `results.csv`, `seconds`; `exec-times.csv`, `wall` |
 | **Execution time** | `answered − first`, where `first` is the earliest arrival at the proxy among the run's HTTP calls (the completion time of a log line minus its duration), and `answered` the last modification time of the answer file, both from `s`. It leaves out the start-up and the exit, which depend on the engine's runtime, not on how it executes `SERVICE` queries. Undefined for a run without requests or without answer file | `exec-times.csv`, `exec` (with `first`, `last`: completion of the last request, `answered`) |
@@ -211,15 +211,17 @@ transfers are known ([`tests/README.md`](../tests/README.md)).
 **Correct answers.** The reference answers of a query are those of its iri query (LargeRDFBench: the query as written
 by its authors; FedShop200: the SERVICE-IRI query) with every `SERVICE` evaluated as `GRAPH` on its member, the same for
 all its formulations (`scripts/ground_truth.py`; time limit `reference_timeout`, 1 h per query;
-[main README](../README.md#reference-answers)). Neither federation has blank nodes that two `SERVICE` clauses could join
-on, so these are the answers of the query. Its flat version, the `SERVICE` clauses and the `VALUES` clauses binding
+[main README](../README.md#reference-answers)). In every query of both federations, at most one `SERVICE` clause may
+address a member with blank nodes, and no reference answer holds one (`truth/blank-nodes.md`), so these are the answers
+of the query. Its flat version, the `SERVICE` clauses and the `VALUES` clauses binding
 service variables removed, evaluated over the union of the members, checks the source assignment: it differs on
-LargeRDFBench C4 (4,117 answers lost by the authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`). Answers are compared as sets of distinct solutions, the service variables
-(`?__g…`) ignored: the union counts a triple once, while a federated evaluation finds it at every member that holds it.
-Duplicates are wrong only under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and `32.0` as
+LargeRDFBench C4 (4,117 answers lost by the authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`). Answers are compared as multisets, the service variables (`?__g…`)
+ignored: each solution must occur as often as in the reference answers (since 2026-12-04; as sets before, when the flat
+version, which counts a triple once even when several members hold it, was the reference of FedShop200).
+Duplicates are therefore wrong whenever the reference has none, in particular under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and `32.0` as
 `xsd:decimal` are equal), the parts of a `GROUP_CONCAT` value with an explicit separator are compared sorted, and the
 order of the answers is never compared. For a query whose last clause is `LIMIT n`, the answers must be included in the
-reference answers without `LIMIT`, number at most `n`, and either number `n` or cover all of them, since ties in
+reference answers without `LIMIT` (no solution more often than there), number at most `n`, and either number `n` or be all of them, since ties in
 `ORDER BY` make the exact prefix engine-dependent. The rules for a `LIMIT` inside the query, and for a reference without
 `LIMIT` that the endpoint could not compute (LargeRDFBench C5), are in the header of
 [`scripts/evaluate.py`](../scripts/evaluate.py). Why each failed run failed, from its standard error or from the

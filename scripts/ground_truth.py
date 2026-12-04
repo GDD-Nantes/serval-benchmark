@@ -4,7 +4,7 @@ query without source assignment (no SERVICE clause, no VALUES clause binding a s
 no GRAPH clause), evaluated centrally over the union of the graphs. Engines are compared with it
 on sets of answers (evaluate.py): the union of the graphs counts a triple once even when several
 members hold it, whereas a federated evaluation finds it at each of them (LargeRDFBench S7, C3,
-C10), so multiplicities are not compared. The base query, evaluated in the same way, checks the
+C10), so multiplicities are not compared against it (against the GRAPH references below, they are). The base query, evaluated in the same way, checks the
 source assignment (same answers).
 
 QLever plans each nested group { … } separately and joins its whole result as one block (it has
@@ -37,12 +37,14 @@ forms, which have the same answers. The iri form is the query as written (svc) w
 other forms are generated from it, scripts/check_lrb_formulations.py), otherwise the SERVICE-IRI query (pure). Each
 endpoint of the proxy serves one graph, so SERVICE as GRAPH has the semantics of SERVICE unless two SERVICE clauses
 join on a blank node, whose scope is the response of one endpoint: FedShop200 has no blank node, and in LargeRDFBench
-only SWDFood has some, which no query joins with another clause on the same member. The flat references are computed
+only SWDFood has some, which no query joins with another clause on the same member (checked by
+scripts/check_assignment.py --blank-nodes). The flat references are computed
 as well: they check the source assignment (scripts/check_assignment.py), since an assignment can lose answers
 (LargeRDFBench C4) or place an OPTIONAL inside SERVICE (FedShop200 q07i), and evaluate.py takes the GRAPH reference
 where there is one. The GRAPH queries go to the backend directly (not through the proxy, whose log is the campaign's),
 with the time limit federations.<fed>.reference_timeout: QLever's timeout parameter, with its access token (L5 takes
-46 min). A query without an iri form (the motivation queries) keeps its flat reference.
+46 min). A query without an iri form in the working directory (the motivation queries S6-jou and S6-uoj) takes
+its query as written, queries/<fed>/as-written/<q>.rq (iri_query).
 
 Usage: [WORK=dir] [FED=federation] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
   FED  default: the name of WORK's parent directory (OUTPUT/<federation>/truth)
@@ -298,22 +300,39 @@ def copy_reference(source, target, kinds=("flat", "flat-nolimit")):
                 shutil.copyfile(ref / f"{source}.{kind}{suffix}", ref / f"{target}.{kind}{suffix}")
 
 
+def iri_query(work, q):
+    """The iri query of q, whose answers with SERVICE as GRAPH are the reference answers of all its forms: the query as
+    written (svc) where the working directory has one, otherwise the SERVICE-IRI query (pure), otherwise
+    queries/<fed>/as-written/<q>.rq (the motivation queries); None if there is none. Also used by evaluate.py
+    (answers_of_graph)."""
+    for form in ("svc", "pure"):
+        if (Path(work) / "queries" / f"{q}-{form}.rq").exists():
+            return Path(work) / "queries" / f"{q}-{form}.rq"
+    written = HERE.parent / "queries" / FED / "as-written" / f"{q}.rq"
+    return written if written.exists() else None
+
+
 def graph_references(files, url, seconds):
-    """The GRAPH references: of each query's iri form (svc if the query has one, otherwise pure), copied for its other
-    forms; returns the files they cover."""
+    """The GRAPH references: of each query's iri form (iri_query), copied for its other forms; returns the files they
+    cover. A query as written that is not in the working directory is named <q>-svc there (its reference files)."""
     done = []
-    stems = {qf.stem for qf in files}
-    iri = [qf for qf in files if qf.stem.endswith("-svc")] + \
-          [qf for qf in files if qf.stem.endswith("-pure") and qf.stem[:-5] + "-svc" not in stems]
-    for src in iri:
-        q, form = src.stem.rsplit("-", 1)
-        query = as_graph(src.read_text())
+    sources = []
+    for q in sorted({qf.stem.rsplit("-", 1)[0] for qf in files}):
+        path = iri_query(WORK, q)
+        if path is not None:
+            sources.append((path.stem if path.parent == WORK / "queries" else f"{q}-svc", path))
+    for stem, path in sources:
+        src = WORK / "queries" / f"{stem}.rq"  # its name in the working directory, for the copies
+        q, form = stem.rsplit("-", 1)
+        query = as_graph(path.read_text())
         out = [save(WORK / "reference" / f"{q}-{form}.graph.json", query, url, seconds)]
         if LIMIT.search(query.strip()):
             out.append("without LIMIT " + save(WORK / "reference" / f"{q}-{form}.graph-nolimit.json",
                                                 LIMIT.sub("", query.strip()), url, seconds))
-        print(src.stem, "(SERVICE as GRAPH)", "; ".join(out), flush=True)
-        done.append(src)
+        note = "" if path.parent == src.parent else f" (the query as written, {path.relative_to(HERE.parent)})"
+        print(stem, "(SERVICE as GRAPH)", "; ".join(out) + note, flush=True)
+        if src.exists():
+            done.append(src)
         for f in ("svc", "pure", "jou", "uoj"):
             other = src.with_name(f"{q}-{f}.rq")
             if f != form and other.exists():

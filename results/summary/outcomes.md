@@ -12,7 +12,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | RDF4J 6.1.0 | 23 | 0 | 1 | 8 | 1.59 | 212 |
 | FedX 6.1.0 | 25 | 0 | 3 | 4 | 1.42 | 94 |
 | FeDivers-exec | 24 | 0 | 3 | 5 | 1.84 | 94 |
-| HeFQUIN 0.0.14 | 29 | 0 | 0 | 3 | 1.37 | 197 |
+| HeFQUIN 0.0.14 | 28 | 1 | 0 | 3 | 1.33 | 179 |
 | Comunica 5.5.1 | 28 | 0 | 0 | 4 | 1.57 | 173 |
 | QLever 0.6.0 (client) | 25 | 2 | 0 | 5 | 1.24 | 82 |
 | Virtuoso 7.2.17 (client) | 15 | 1 | 9 | 7 | 0.13 | 155 |
@@ -40,7 +40,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | RDF4J 6.1.0 | 18 | 0 | 1 | 13 | 1.15 | 150 |
 | FedX 6.1.0 | 22 | 0 | 1 | 9 | 0.66 | 139 |
 | FeDivers-exec | 25 | 0 | 2 | 5 | 0.48 | 107 |
-| HeFQUIN 0.0.14 | 21 | 0 | 8 | 3 | 1.28 | 89 |
+| HeFQUIN 0.0.14 | 20 | 1 | 8 | 3 | 0.84 | 71 |
 | Comunica 5.5.1 | 22 | 0 | 4 | 6 | 0.77 | 45 |
 | QLever 0.6.0 (client) | 0 | 0 | 32 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 32 | 0 | nan | 0 |

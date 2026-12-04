@@ -4,19 +4,22 @@ timeout; ENGINES: the engines evaluated) and write REPORT.md and results.csv the
 evaluate).
 
 Outcome of a run (engine as it is, timeout T):
-  correct   the distinct answers equal those of the ground truth (scripts/ground_truth.py): the iri form of the query
-            with SERVICE evaluated as GRAPH on its members (reference/<q>-<form>.graph.json; LargeRDFBench since
-            2026-12-01, FedShop200 since 2026-12-04), or, where there is none, the flat version of the query the
-            engine received (no SERVICE, no VALUES binding a service variable, no GRAPH), evaluated centrally over the
-            union of the graphs (reference/<q>-<form>.flat.json; the campaign of 2026-11). Multiplicities are not
-            compared, since the union counts a triple once even when several members hold it, but duplicates are wrong under a
-            DISTINCT of the query received. Numeric literals are compared by value ("32" and "32.0" as xsd:decimal are
+  correct   the answers equal those of the ground truth (scripts/ground_truth.py): the iri form of the query with
+            SERVICE evaluated as GRAPH on its members (reference/<q>-<form>.graph.json; LargeRDFBench since
+            2026-12-01, FedShop200 since 2026-12-04), compared as multisets (since 2026-12-04: an answer must occur
+            as often as in the reference); or, where there is none, the flat version of the query the engine received
+            (no SERVICE, no VALUES binding a service variable, no GRAPH), evaluated centrally over the union of the
+            graphs (reference/<q>-<form>.flat.json; the campaign of 2026-11), compared as sets, since the union counts
+            a triple once even when several members hold it. Duplicates are wrong under a DISTINCT of the query
+            received (after its prologue). Numeric literals are compared by value ("32" and "32.0" as xsd:decimal are
             the same answer: Virtuoso rewrites the lexical form of the decimals it receives); the order of the answers
             is never compared. For a query with LIMIT, the answers must be included in the ground truth without LIMIT
-            and number at most LIMIT, and either fill the LIMIT or cover all the distinct answers (ties in ORDER BY
-            make the exact prefix engine-dependent). When the ground truth without LIMIT could not be computed
-            (reference/<q>-<form>.flat-nolimit.invalid), inclusion in the answers of the base query is checked on the
-            endpoint instead (answers_of_base). When the query received has a LIMIT that is not its last clause, the
+            (as multisets: no answer more often than there) and number at most LIMIT, and either fill the LIMIT or be
+            all the answers (ties in ORDER BY make the exact prefix engine-dependent). When the ground truth without
+            LIMIT could not be computed (reference/<q>-<form>.graph-nolimit.invalid: LargeRDFBench C5), the inclusion
+            is checked on the endpoint instead: in the answers of the iri query with SERVICE as GRAPH, restricted to
+            the run's answers (answers_of_graph, since 2026-12-04; until then in those of the base query,
+            answers_of_base, which reads the union of the graphs and can accept a row built from other members). When the query received has a LIMIT that is not its last clause, the
             answers must be included in the ground truth without any LIMIT, and not be empty when the ground truth is
             not (unless reference/<q>-<form>.empty-ok says that the LIMIT may keep only rows that contribute to no
             answer). The value of a GROUP_CONCAT aggregate with an explicit separator is compared with its parts
@@ -100,13 +103,15 @@ def number(value):
     return "0" if d == 0 else str(d.normalize())
 
 
-def rows(path, concat=None):
+def row(b, concat=None):
     # ?__g… are the service variables of the Value/Service queries; a query with SELECT * also
     # projects them (LargeRDFBench C9), but the base query has no such variables
-    data = json.loads(Path(path).read_text())
-    return [tuple(sorted((k, number(v["value"]) if v.get("datatype") in NUMERIC else canonical(k, v["value"], concat or {}))
-                         for k, v in b.items() if not k.startswith("__g")))
-            for b in data["results"]["bindings"]]
+    return tuple(sorted((k, number(v["value"]) if v.get("datatype") in NUMERIC else canonical(k, v["value"], concat or {}))
+                        for k, v in b.items() if not k.startswith("__g")))
+
+
+def rows(path, concat=None):
+    return [row(b, concat) for b in json.loads(Path(path).read_text())["results"]["bindings"]]
 
 
 PROLOGUE = r"\s*((PREFIX|BASE)[^\n]*\n\s*|#[^\n]*\n\s*)*"  # before the SELECT of a query with a prologue
@@ -133,35 +138,49 @@ def outcome(q, f, e, rc, seconds):
     limited = re.search(r"\bLIMIT\s+\d+\s*$", base.strip(), re.I) is not None
     truth = reference_file(WORK, q, f)
     inner_limit = len(re.findall(r"\bLIMIT\s+\d+", received, re.I)) > int(limited)
+    # The GRAPH references keep the multiplicities of the query: answers are compared with them as multisets (since
+    # 2026-12-04). The flat references count a triple once even when several members hold it: sets.
+    bags = ".graph" in truth.name
+
+    def same(a, b):
+        return Counter(a) == Counter(b) if bags else set(a) == set(b)
+
+    def within(a, b):
+        return not Counter(a) - Counter(b) if bags else set(a) <= set(b)
+    # DISTINCT of the query the engine received, after its prologue (PREFIX, BASE, comments: LargeRDFBench's queries as
+    # written; until 2026-12-04 the prologue was not skipped when the query has a base query, so duplicates under
+    # DISTINCT went undetected in them): Fedivers may keep a DISTINCT in a sub-query that also projects the service
+    # variables, and then one row per combination of sources is right
+    distinct = re.match(PROLOGUE + r"SELECT\s+DISTINCT\b", received, re.I) is not None
     if truth.exists() and inner_limit:
-        if re.match(PROLOGUE + r"SELECT\s+DISTINCT\b", received, re.I) and len(set(got)) != len(got):
+        if distinct and len(set(got)) != len(got):
             return "wrong", len(got)
         nolimit = reference_file(WORK, q, f, nolimit=True)
-        full = set(rows_(nolimit if nolimit.exists() else truth))  # without it: inclusion in the answers with LIMIT
+        full = rows_(nolimit if nolimit.exists() else truth)  # without it: inclusion in the answers with LIMIT
         # an empty answer is correct when the LIMIT may keep only rows that contribute to no answer
         # (reference/<q>-<f>.empty-ok)
         empty_ok = (WORK / "reference" / f"{q}-{f}.empty-ok").exists()
-        ok = set(got) <= full and (len(got) > 0 or not rows_(truth) or empty_ok)
+        ok = within(got, full) and (len(got) > 0 or not rows_(truth) or empty_ok)
         return ("correct" if ok else "wrong"), len(got)
     alt = WORK / "reference" / f"{q}-{f}.alt.json"
     if truth.exists() and alt.exists() and not limited:
-        ok = set(got) in (set(rows_(truth)), set(rows_(alt)))
+        ok = same(got, rows_(truth)) or same(got, rows_(alt))
         return ("correct" if ok else "wrong"), len(got)
     if truth.exists():
-        # DISTINCT of the query the engine received: Fedivers may keep it in a sub-query that also
-        # projects the service variables, and then one row per combination of sources is right
-        if re.match(PROLOGUE + r"SELECT\s+DISTINCT\b" if not base_file.exists() else r"\s*SELECT\s+DISTINCT\b",
-                    received, re.I) and len(set(got)) != len(got):
+        if distinct and len(set(got)) != len(got):
             return "wrong", len(got)
-        ref = set(rows_(truth))
+        ref = rows_(truth)
         full = reference_file(WORK, q, f, nolimit=True)
+        if bags and ".graph" not in full.name:  # never a flat reference against a GRAPH one
+            full = truth.with_name(f"{q}-{f}.graph-nolimit.json")
         if not limited:
-            ok = set(got) == ref
+            ok = same(got, ref)
         else:
             limit = int(re.search(r"\bLIMIT\s+(\d+)\s*$", base.strip(), re.I)[1])
-            available = set(rows_(full)) if full.exists() else ref
-            included = set(got) <= available if full.exists() else answers_of_base(base, run, got)
-            ok = included and len(got) <= limit and (len(got) == limit or set(got) == available)
+            available = rows_(full) if full.exists() else ref
+            included = within(got, available) if full.exists() else (
+                answers_of_graph(q, run, got, concat) if bags else answers_of_base(base, run, got))
+            ok = included and len(got) <= limit and (len(got) == limit or same(got, available))
         return ("correct" if ok else "wrong"), len(got)
     ref = rows_(WORK / "reference" / f"{q}.json")
     nolimit = WORK / "reference" / f"{q}-nolimit.json"
@@ -196,29 +215,61 @@ def term(v):
     return f'"{s}"^^<{v["datatype"]}>' if "datatype" in v else f'"{s}"'
 
 
-def answers_of_base(base, path, got):
-    """True if every answer of the run (with its multiplicity) is an answer of the base query.
-    The base query without LIMIT, restricted to the run's answers by VALUES, is evaluated on the
-    endpoint. Used for LIMIT queries whose answers without LIMIT could not be computed (C5 of
-    LargeRDFBench: stopped by QLever's 600 s timeout)."""
+def restricted(query, path):
+    """The query without its final LIMIT, restricted by VALUES (at the start of its WHERE group) to the answers of the
+    run in path; None if the run has no answer."""
     bindings = json.loads(Path(path).read_text())["results"]["bindings"]
     if not bindings:
-        return True
+        return None
     if any(v["type"] == "bnode" for b in bindings for v in b.values()):
-        return False  # blank nodes cannot be bound in VALUES
-    names = sorted({k for b in bindings for k in b})
+        raise ValueError("blank nodes cannot be bound in VALUES")
+    names = sorted({k for b in bindings for k in b if not k.startswith("__g")})
     distinct = {tuple(term(b[n]) if n in b else "UNDEF" for n in names) for b in bindings}
     values = (f"VALUES ({' '.join('?' + n for n in names)}) {{ "
               + " ".join("(" + " ".join(r) + ")" for r in distinct) + " }")
-    body = re.sub(r"\bLIMIT\s+\d+\s*$", "", base.strip(), flags=re.I)
+    body = re.sub(r"\bLIMIT\s+\d+\s*$", "", query.strip(), flags=re.I)
     group = re.search(r"\bSELECT\b[^{]*\{", body, re.I)  # the WHERE group
-    query = body[:group.end()] + " " + values + " " + body[group.end():]
-    req = urllib.request.Request(base_url(), data=query.encode("utf-8"), method="POST", headers={
+    return body[:group.end()] + " " + values + " " + body[group.end():]
+
+
+def found_in(query, url, got, concat=None, seconds=600):
+    """True if every answer of the run (got, with its multiplicity) is an answer of the query evaluated at url."""
+    req = urllib.request.Request(url, data=query.encode("utf-8"), method="POST", headers={
         "Content-Type": "application/sparql-query", "Accept": "application/sparql-results+json"})
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        data = json.loads(resp.read())
-    found = Counter(tuple(sorted((k, v["value"]) for k, v in b.items())) for b in data["results"]["bindings"])
-    return all(n <= found[r] for r, n in Counter(got).items())
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(req, timeout=seconds + 60) as resp:
+        data = json.loads(resp.read(), strict=False)
+    found = Counter(row(b, concat) for b in data["results"]["bindings"])
+    return not Counter(got) - found
+
+
+def answers_of_graph(q, path, got, concat=None):
+    """True if every answer of the run (with its multiplicity) is an answer of the iri query of q with SERVICE as GRAPH
+    (scripts/ground_truth.py: iri_query, as_graph), the query of the reference answers, without LIMIT and restricted
+    by VALUES to the run's answers, on the backend (as the GRAPH references). Used for LIMIT queries whose reference
+    without LIMIT could not be computed (LargeRDFBench C5: QLever's limit of 1 h)."""
+    sys.path.insert(0, str(HERE))
+    import ground_truth
+    try:
+        query = restricted(ground_truth.as_graph(ground_truth.iri_query(WORK, q).read_text()), path)
+    except ValueError:
+        return False  # blank nodes: the GRAPH references have none
+    if query is None:
+        return True
+    url, seconds = ground_truth.graph_settings()
+    return found_in(query, url, got, concat, seconds)
+
+
+def answers_of_base(base, path, got):
+    """True if every answer of the run (with its multiplicity) is an answer of the base query.
+    The base query without LIMIT, restricted to the run's answers by VALUES, is evaluated on the
+    endpoint. Used for LIMIT queries whose answers without LIMIT could not be computed, with flat references (C5 of
+    LargeRDFBench until 2026-12-04: stopped by QLever's 600 s timeout)."""
+    try:
+        query = restricted(base, path)
+    except ValueError:
+        return False  # blank nodes cannot be bound in VALUES
+    return query is None or found_in(query, base_url(), got)
 
 
 def proxy_windows():
@@ -272,14 +323,15 @@ CORRECTNESS_BASE = ("- **Correctness:** answers are compared with the base query
                     "For queries with `LIMIT`, any result of the right size that is included in the answers without `LIMIT` "
                     "is accepted, because ties in `ORDER BY` make the exact prefix engine-dependent. Numeric literals are compared "
                     "by value.")
-CORRECTNESS_TRUTH = ("- **Correctness (ground truth):** the distinct answers of a run are compared with those of the flat version "
-                     "of the Value/Service query it received (no `SERVICE`, no `VALUES`, no `GRAPH`), evaluated centrally over the "
-                     "union of the graphs on the same endpoint (`ground_truth.py`). Multiplicities are not compared, because the "
-                     "union counts a triple once even when several members hold it, whereas a federated evaluation finds it at "
-                     "each of them; duplicates are wrong when the query received is `SELECT DISTINCT`. For queries with `LIMIT`, the answers must be included "
-                     "in the ground truth without `LIMIT` and either fill the `LIMIT` or cover all the distinct answers, because "
-                     "ties in `ORDER BY` make the exact prefix engine-dependent. The service variables `?__g…` are ignored. Numeric "
-                     "literals are compared by value (`\"32\"` and `\"32.0\"` as `xsd:decimal` are the same answer).")
+CORRECTNESS_TRUTH = ("- **Correctness (reference answers):** the answers of a run are compared, as multisets, with those of the "
+                     "iri query with every `SERVICE` evaluated as `GRAPH` on its member, evaluated centrally on the same "
+                     "endpoint (`ground_truth.py`; the same for the three formulations). Where a query has no such reference, "
+                     "the distinct answers are compared with those of its flat version (no `SERVICE`, no `VALUES`, no `GRAPH`), "
+                     "since the union of the graphs counts a triple once even when several members hold it. Duplicates are "
+                     "wrong when the query received is `SELECT DISTINCT`. For queries with `LIMIT`, the answers must be "
+                     "included in the reference without `LIMIT` and either fill the `LIMIT` or be all its answers, because "
+                     "ties in `ORDER BY` make the exact prefix engine-dependent. The service variables `?__g…` are ignored. "
+                     "Numeric literals are compared by value (`\"32\"` and `\"32.0\"` as `xsd:decimal` are the same answer).")
 
 
 def truth_check(queries):

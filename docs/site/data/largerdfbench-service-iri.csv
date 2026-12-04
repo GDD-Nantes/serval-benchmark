@@ -18,7 +18,7 @@ LargeRDFBench,iri,S1,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.022,2,0.0
 LargeRDFBench,iri,L2,svc,jena,"Jena 6.3.0",correct,5.653,15,137.539400,correct correct correct
 LargeRDFBench,iri,L2,svc,rdf4j,"RDF4J 6.1.0",timeout,,23592,8.849500,timeout timeout timeout
 LargeRDFBench,iri,L2,svc,fedx,"FedX 6.1.0",correct,3.337,15,10.583800,correct correct correct
-LargeRDFBench,iri,L2,svc,hefquin,"HeFQUIN 0.0.14",correct,17.932,6,93.513500,correct correct correct
+LargeRDFBench,iri,L2,svc,hefquin,"HeFQUIN 0.0.14",wrong,,6,93.513500,wrong wrong wrong
 LargeRDFBench,iri,L2,svc,comunica,"Comunica 5.5.1",correct,20.168,7,8.977400,correct correct correct
 LargeRDFBench,iri,L2,svc,fedx-modified,"FeDivers-exec",correct,3.221,15,10.583800,correct correct correct
 LargeRDFBench,iri,L2,svc,qlever,"QLever 0.6.0 (client)",correct,9.898,2,93.772300,correct correct correct

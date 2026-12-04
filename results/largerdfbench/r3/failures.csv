@@ -51,6 +51,9 @@ C9,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena mach
 C9,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
 L1,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
 L2,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L2,pure,hefquin,wrong,0,,365775 rows returned (152899 distinct); the reference has 152899 distinct rows; 212876 duplicate rows under SELECT DISTINCT
+L2,svc,hefquin,wrong,0,,365775 rows returned (152899 distinct); the reference has 152899 distinct rows; 212876 duplicate rows under SELECT DISTINCT
+L2,uoj,hefquin,wrong,0,,365775 rows returned (152899 distinct); the reference has 152899 distinct rows; 212876 duplicate rows under SELECT DISTINCT
 L3,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
 L4,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
 L5,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,

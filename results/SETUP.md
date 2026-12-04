@@ -122,7 +122,8 @@ request to its last write of the answers), reasons of failures (`scripts/failure
 (`scripts/trace_metrics.py`), median run of the three repetitions (`scripts/summarize.py`). Reference answers
 (`scripts/ground_truth.py`): each iri query (LargeRDFBench: as written; FedShop200: SERVICE-IRI) with `SERVICE`
 evaluated as `GRAPH`, sent to QLever directly with a limit of 1 h (`reference: graph`); for FedShop200 since 2026-12-04,
-when its runs were judged again (below), until then the flat version of each query. Their definitions: `benchmark/README.md`. Their tests: `tests/README.md`.
+when its runs were judged again (below), until then the flat version of each query. Answers are compared with them as
+multisets since 2026-12-04 (as sets before). Their definitions: `benchmark/README.md`. Their tests: `tests/README.md`.
 
 ## What ran, when, and at which commit
 
@@ -173,6 +174,31 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   without running any engine again. In each repetition, 17 runs change, all on q07i, from wrong to correct (iri 7,
   var-jou 5, var-uoj 5); no other outcome and no measure changes. The 179 other FedShop200 queries have the same distinct
   answers either way.
+- **Both federations judged again as multisets (2026-12-04).** The `GRAPH` references keep the multiplicities of the
+  queries, so `scripts/evaluate.py` now compares the answers with them as multisets (each answer as often as in the
+  reference; the flat references stay sets). It also skips the prologue (`PREFIX`, `BASE`) of the query received before
+  looking for `SELECT DISTINCT`: until then, duplicates under `DISTINCT` went undetected in the LargeRDFBench queries as
+  written, which have a prologue. The six repetitions were judged again with `evaluate.py`, `exec_times.py` and
+  `failures.py`, without running any engine again (the LargeRDFBench endpoint was started for C5, whose answers are
+  checked on it), and the outcome of the changed runs set in `trace-runs.csv`. FedShop200 does not change.
+  LargeRDFBench changes on L2 with HeFQUIN only, from correct to wrong (`svc`, `pure` and var-uoj; 3 runs per
+  repetition): it returns 365,775 rows, 152,899 distinct, for a `SELECT DISTINCT` query. No measure changes.
+- **The motivating example judged against the `GRAPH` reference (2026-12-04).** Its references were the flat versions
+  of S6-jou and S6-uoj; `scripts/ground_truth.py` now takes S6 as written as their iri query
+  (`motivation-truth/ground-truth.log`: 11 rows, as the flat versions). The three repetitions judged again: no outcome
+  and no measure changes (`REPORT.md`: the text of the correctness rule, and FeDivers-exec for the modified FedX).
+- **C5 judged against its `GRAPH` form (2026-12-04).** C5's reference without `LIMIT` could not be computed (QLever
+  stopped it after 1 h: `.graph-nolimit.invalid`). The inclusion of a run's answers was checked in the answers of the
+  base query, restricted to them by `VALUES`, which reads the union of the graphs; it is now checked, as a multiset, in
+  those of C5 as written with `SERVICE` as `GRAPH`, restricted in the same way (`answers_of_graph`). The three
+  repetitions judged again: the 12 runs with answers (QLever and RDF4J, `svc` and `pure`; 500 rows, 488 or 500
+  distinct) stay correct, and nothing else changes.
+- **Blank nodes (2026-12-04).** `scripts/check_assignment.py --blank-nodes` checks that `SERVICE` as `GRAPH` has the
+  semantics of `SERVICE` (`truth/blank-nodes.md`): in every form of every query, at most one `SERVICE` clause may
+  address a member with blank nodes, and no reference answer holds one. It holds for both federations. FedShop200: none
+  of the 196 members addressed by the queries has a blank node. LargeRDFBench: only SWDFood has some (9,380 triples
+  with a blank node); C7, C8 and S6 have one clause on it, which binds a blank node in 0 of 77, 0 of 612 and 511 of
+  3,187 of its solutions; none of the 140 `GRAPH` reference files holds a blank node.
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

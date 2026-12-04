@@ -76,8 +76,8 @@ behind a proxy that exposes one endpoint per member and logs every request. The 
 run, the harness waits until the endpoint is idle (<a href="protocol.html">protocol</a>).</li>
 <li><strong>Correctness.</strong> The reference answers of a query are those of its iri query with every
 <span class="kw">SERVICE</span> clause evaluated as <span class="kw">GRAPH</span> on its member (neither federation has
-blank nodes that two <span class="kw">SERVICE</span> clauses could join on). Answers are compared as sets; duplicates are
-wrong only when the query is <span class="kw">SELECT DISTINCT</span>; numbers are compared by value; for a query with
+blank nodes that two <span class="kw">SERVICE</span> clauses could join on). Answers are compared as multisets: each
+solution must occur as often as in the reference; numbers are compared by value; for a query with
 <span class="kw">LIMIT</span>, any answer of the right size included in the answers without
 <span class="kw">LIMIT</span> is accepted.</li>
 <li><strong>Calls and data.</strong> HTTP calls to the member endpoints and bytes received by the engine, from the log

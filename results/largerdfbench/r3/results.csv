@@ -172,9 +172,9 @@ L1,pure,hefquin,correct,4.02,227192,4,25.0429,0,0.0016
 L1,svc,hefquin,correct,3.92,227192,4,25.0429,0,0.0016
 L1,uoj,hefquin,correct,4.67,227192,4,25.0429,0,0.0016
 L2,jou,hefquin,error,2.01,,0,0.0,0,
-L2,pure,hefquin,correct,21.05,365775,6,93.5135,0,0.0027
-L2,svc,hefquin,correct,20.16,365775,6,93.5135,0,0.0027
-L2,uoj,hefquin,correct,20.35,365775,6,93.5135,0,0.0027
+L2,pure,hefquin,wrong,21.05,365775,6,93.5135,0,0.0027
+L2,svc,hefquin,wrong,20.16,365775,6,93.5135,0,0.0027
+L2,uoj,hefquin,wrong,20.35,365775,6,93.5135,0,0.0027
 L3,jou,hefquin,error,1.91,,0,0.0,0,
 L3,pure,hefquin,correct,16.95,257158,5,6.1542,0,0.0022
 L3,svc,hefquin,correct,16.45,257158,5,6.1542,0,0.0022

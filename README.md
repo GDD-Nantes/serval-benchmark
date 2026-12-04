@@ -149,14 +149,18 @@ started). `snakemake -c1 -n largerdfbench` lists what remains to be done.
 The reference answers of a query (`scripts/ground_truth.py`, rule `truth`) are those of the query itself: its **iri
 query with every `SERVICE <member>` evaluated as `GRAPH <graph of the member>`**, as bags (`reference: graph` in
 `config/config.yaml`; LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04). Each endpoint of the proxy serves one
-graph, so this is the semantics of `SERVICE`, unless two `SERVICE` clauses join on a blank node, whose scope is the
-response of one endpoint: FedShop200 has no blank node, and in LargeRDFBench only SWDFood has some, with no query having
-two clauses on it. The iri query is the query as written for LargeRDFBench and the SERVICE-IRI query for FedShop200; it is
+graph, so this is the semantics of `SERVICE`, unless a blank node that comes through two different responses is
+compared (in a join, a `FILTER`, `DISTINCT` or `GROUP BY`): the scope of a blank node is the response of one endpoint,
+whereas `GRAPH` reads the node of the store. `scripts/check_assignment.py --blank-nodes` checks a sufficient condition:
+in every form of a query, at most one `SERVICE` clause may address a member with blank nodes, and no reference answer
+holds a blank node (`output/<federation>/truth/blank-nodes.md`; `snakemake -c1 output/largerdfbench/truth/blank-nodes.md`
+with the endpoint started). It holds for every query of both federations: FedShop200 has no blank node; in
+LargeRDFBench only SWDFood has some, and C7, C8 and S6 have one clause on it (`results/*/truth/blank-nodes.md`). The iri query is the query as written for LargeRDFBench and the SERVICE-IRI query for FedShop200; it is
 sent to QLever directly with a time limit of 1 h (`reference_timeout`), written as `<query>-<form>.graph.json` (and
 `.graph-nolimit.json`), and copied for the other formulations, which have the same answers. The reference contains no
 `SERVICE` clause with a variable, so correctness does not depend on how an engine reads `SERVICE` with a variable
-endpoint, which the SPARQL 1.1 recommendation leaves informative [7]. The engines are compared on sets of distinct
-answers.
+endpoint, which the SPARQL 1.1 recommendation leaves informative [7]. Since this reference keeps the multiplicities of
+the query, the answers of the engines are compared with it as multisets (since 2026-12-04; as sets before).
 
 The **flat version** of every query is computed as well, as a check of the source assignment: the query that the engine
 receives, with its source assignment removed, evaluated by the endpoint as if the federation were one dataset (until
@@ -168,8 +172,9 @@ receives, with its source assignment removed, evaluated by the endpoint as if th
 2. The flat query is sent to the endpoint without `default-graph-uri`: QLever's default graph is then the union of all
    the members (a triple held by several members counts once).
 3. A query with `LIMIT` is also evaluated without it, for the inclusion checks of the evaluation. If the endpoint stops
-   it (600 s; LargeRDFBench C5), the answers of an engine are checked for inclusion in those of the base query on the
-   endpoint instead.
+   it (LargeRDFBench C5, as `GRAPH` and flat), the answers of an engine are checked for inclusion, as a multiset, in
+   those of the iri query as `GRAPH` restricted to them by `VALUES`, on the endpoint (since 2026-12-04; in those of the
+   base query before, which reads the union of the graphs).
 
 The flat references are in `output/<federation>/truth/reference/` too: `<query>-<form>.flat.json`, and
 `.flat-nolimit.json` (or `.flat-nolimit.invalid`); `scripts/evaluate.py` takes the `GRAPH` reference where there is one.
@@ -197,12 +202,14 @@ its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
 
 `scripts/evaluate.py` compares the answers of every run with the reference answers of its query:
 
-- **correct**: the same set of distinct solutions (the service variables `?__g…` ignored). Multiplicities are not
-  compared, since the union of the members counts a triple once while a federated evaluation finds it at every member
-  that holds it; duplicates are wrong only under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and
-  `32.0` as `xsd:decimal` are the same); the order of the answers is never compared; the parts of a `GROUP_CONCAT`
-  value are compared sorted. With a final `LIMIT`, the answers must be included in those without `LIMIT`, and either
-  fill the `LIMIT` or cover all of them (ties in `ORDER BY` make the exact prefix engine-dependent).
+- **correct**: the same solutions, each as often as in the reference answers, i.e., the same multiset (the service
+  variables `?__g…` ignored; since 2026-12-04, when the reference answers keep the multiplicities of the query; against
+  a flat reference, which counts a triple once even when several members hold it, the same set of distinct solutions).
+  Duplicates are wrong under `SELECT DISTINCT`, after the prologue of the query. Numeric literals are compared by value
+  (`32` and `32.0` as `xsd:decimal` are the same); the order of the answers is never compared; the parts of a
+  `GROUP_CONCAT` value are compared sorted. With a final `LIMIT`, the answers must be included in those without
+  `LIMIT` (no solution more often than there), and either fill the `LIMIT` or be all of them (ties in `ORDER BY` make
+  the exact prefix engine-dependent).
 - **wrong**: other answers; **error**: a non-zero exit code or answers that cannot be parsed; **timeout**: stopped
   after 120 s.
 

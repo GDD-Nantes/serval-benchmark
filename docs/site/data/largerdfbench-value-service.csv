@@ -42,7 +42,7 @@ LargeRDFBench,Value/Service,L2,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,
 LargeRDFBench,Value/Service,L2,uoj,jena,"Jena 6.3.0",correct,5.910,15,137.539400,correct correct correct
 LargeRDFBench,Value/Service,L2,uoj,rdf4j,"RDF4J 6.1.0",timeout,,23678,8.872200,timeout timeout timeout
 LargeRDFBench,Value/Service,L2,uoj,fedx,"FedX 6.1.0",timeout,,1,320.200700,timeout timeout timeout
-LargeRDFBench,Value/Service,L2,uoj,hefquin,"HeFQUIN 0.0.14",correct,17.943,6,93.513500,correct correct correct
+LargeRDFBench,Value/Service,L2,uoj,hefquin,"HeFQUIN 0.0.14",wrong,,6,93.513500,wrong wrong wrong
 LargeRDFBench,Value/Service,L2,uoj,comunica,"Comunica 5.5.1",timeout,,152,74.706600,timeout timeout timeout
 LargeRDFBench,Value/Service,L2,uoj,fedx-modified,"FeDivers-exec",timeout,,1,228.122600,timeout timeout timeout
 LargeRDFBench,Value/Service,L2,uoj,qlever,"QLever 0.6.0 (client)",error,,0,0.000000,error error error

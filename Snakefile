@@ -93,7 +93,9 @@ rule truth:
 
 
 rule motivation_truth:
-    """Reference answers of the motivation queries: their flat versions, as for the other queries."""
+    """Reference answers of the motivation queries: as for the other queries, the query as written (S6) with SERVICE
+    evaluated as GRAPH, copied for S6-jou and S6-uoj (since 2026-12-04; their flat versions before, still computed as
+    a check)."""
     input: OUT + "/largerdfbench/motivation-truth/queries.done"
     output: touch(OUT + "/largerdfbench/motivation-truth/reference/truth.done")
     log: OUT + "/largerdfbench/motivation-truth/ground-truth.log"
@@ -112,6 +114,18 @@ rule check_assignment:
     shell:
         "python3 scripts/endpoint.py check {wildcards.fed} && "
         "python3 scripts/check_assignment.py {wildcards.fed} > {log} 2>&1"
+
+
+rule blank_nodes:
+    """SERVICE as GRAPH, the query of the reference answers, has the semantics of SERVICE: a sufficient condition on the
+    blank nodes of the members, the queries and the references (scripts/check_assignment.py --blank-nodes). With the
+    endpoint started, not while engines run: snakemake -c1 output/<fed>/truth/blank-nodes.md"""
+    input: OUT + "/{fed}/truth/reference/truth.done"
+    output: OUT + "/{fed}/truth/blank-nodes.md"
+    log: OUT + "/{fed}/truth/blank-nodes.log"
+    shell:
+        "python3 scripts/endpoint.py check {wildcards.fed} && "
+        "python3 scripts/check_assignment.py {wildcards.fed} --blank-nodes > {log} 2>&1"
 
 
 rule run:
