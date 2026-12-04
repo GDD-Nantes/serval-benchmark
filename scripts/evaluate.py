@@ -347,13 +347,19 @@ def write_report(results):
     by = {(r["query"], r["form"], r["engine"]): r for r in results}
     queries = sorted({r["query"] for r in results}, key=query_order)
     forms = [(f, label) for f, label in FORMS if any(r["form"] == f for r in results)]
-    shape = ("as " + ", ".join(label for _, label in forms) + " queries (`queries/README.md`): the Value/Service and "
-             "SERVICE-IRI queries carry the exact (result-aware) source assignment of FeDivers, the queries as written "
-             "the source assignment of the authors of LargeRDFBench; no `SILENT`.")
+    if FED == "fedshop200":
+        origin = ("the JoU and UoJ queries carry the exact source assignment of FeDivers, and the SERVICE-IRI queries are "
+                  "unfolded from the JoU ones")
+    elif WORK.name.startswith("motivation"):
+        origin = "written by hand from S6 as written, with the source assignment of the authors of LargeRDFBench"
+    else:
+        origin = ("the queries as written carry the source assignment of the authors of LargeRDFBench, and the other forms "
+                  "are generated from them with the same assignment (UoJ: the cross product of the members of its clauses)")
+    shape = ("as " + ", ".join(label for _, label in forms) + f" queries (`queries/README.md`): {origin}; no `SILENT`.")
     if FED == "fedshop200":
         instances = sorted({q[-1] for q in queries})
         templates = sorted({q[:-1] for q in queries})
-        which = f"{len(instances)} instances of each of {len(templates)} FedShop200 templates (q07 is missing from FeDivers)"
+        which = f"{len(instances)} instances of each of {len(templates)} FedShop200 templates"
         title = "FedShop200"
     else:
         which = f"the {len(queries)} LargeRDFBench queries (" + ", ".join(queries) + ")"

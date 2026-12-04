@@ -203,7 +203,11 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   the base query, a check of the former reference that no query uses any more (every query has its `GRAPH`
   reference); on LargeRDFBench it read "Not compared" for every query. Removed from `scripts/evaluate.py` and from
   the nine reports (`fedshop200/rK`, `largerdfbench/rK`, `largerdfbench/motivation-rK`); the reports regenerated on
-  wan from `results.csv` with the new code are identical to them. Nothing else changes.
+  wan from `results.csv` with the new code are identical to them. Nothing else changes. Then their line "Queries"
+  corrected: q07 is no longer said to be missing from FeDivers, and the provenance is given per federation
+  (FedShop200: the JoU and UoJ queries of FeDivers, the SERVICE-IRI ones unfolded from the JoU ones; LargeRDFBench:
+  the other forms generated from the queries as written; the motivating example: written by hand from S6); the nine
+  reports regenerated on wan from `results.csv` (`write_report` only, no judging).
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.
