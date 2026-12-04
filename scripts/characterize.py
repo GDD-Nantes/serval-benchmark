@@ -1,12 +1,13 @@
 """Characterize the queries of SERVAL: what an executor receives.
 
-For each federation (FedShop200: its 18 templates; LargeRDFBench: S1-S14, C1-C10), from the workloads as the engines
-receive them (queries/<fed>/{base,gp-aware,result-aware,service-iri}):
+For each federation (FedShop200: its 18 templates; LargeRDFBench: S1-S14, C1-C10, L1-L8), from the workloads as the
+engines receive them (queries/<fed>/{base,gp-aware,result-aware}, and the iri queries: queries/fedshop200/service-iri,
+queries/largerdfbench/as-written):
   - from the base query: triple patterns, shape, and SPARQL features;
-  - from the GP-aware version: SERVICE clauses, endpoints per clause, and what the SERVICE clauses contain (triple
-    patterns, FILTER, OPTIONAL, UNION, sub-queries);
-  - from the result-aware version: combinations of endpoints (rows of the multi-variable VALUES clauses);
-  - from the SERVICE-IRI version (scripts/unfold_values.py): SERVICE clauses;
+  - from the var-jou version (gp-aware): SERVICE clauses, endpoints per clause, and what the SERVICE clauses contain
+    (triple patterns, FILTER, OPTIONAL, UNION, sub-queries);
+  - from the var-uoj version (result-aware): combinations of endpoints (rows of the multi-variable VALUES clauses);
+  - from the iri version: SERVICE clauses;
   - the size of each formulation.
 Shape of the base query, on its triple patterns joined by shared subjects or objects (variables or IRIs): star (one
 term shared by all triple patterns), path (the triple patterns form a chain), hybrid (otherwise).
@@ -107,8 +108,9 @@ def body_profile(body, prologue=""):
 
 def profile(fed, queries=None):
     queries = queries or ROOT / "queries"
+    iri = "as-written" if fed == "largerdfbench" else "service-iri"  # LargeRDFBench: its queries as written are its iri
     base_dir, files = queries / fed / "base", {k: (queries / fed / d, ".rq") for k, d in
-                                               (("jou", "gp-aware"), ("uoj", "result-aware"), ("pure", "service-iri"))}
+                                               (("jou", "gp-aware"), ("uoj", "result-aware"), ("pure", iri))}
     names = sorted(f.stem for f in files["uoj"][0].glob("*" + files["uoj"][1]))
     rows = []
     for q in names:
@@ -153,32 +155,33 @@ def summary(label, rows):
         "SERVICE clauses per query": med_max([r["services"] for r in rows]),
         "Triple patterns per SERVICE clause": med_max(stps),
         "Endpoints per SERVICE clause": med_max(eps),
-        "Combinations (result-aware)": med_max([r["combos"] for r in rows]),
-        "SERVICE clauses, SERVICE-IRI": med_max([r["pure_services"] for r in rows]),
+        "Combinations (var-uoj)": med_max([r["combos"] for r in rows]),
+        "SERVICE clauses, iri": med_max([r["pure_services"] for r in rows]),
         "FILTER / OPTIONAL in SERVICE": f"{count('svc_filter')} / {count('svc_optional')}",
         "UNION / sub-query in SERVICE": f"{count('svc_union')} / {count('svc_subquery')}",
-        "Size (KB), SERVICE-IRI": med_max([r["kb"]["pure"] for r in rows], "{:,.1f}"),
-        "Size (KB), GP-aware": med_max([r["kb"]["jou"] for r in rows], "{:,.1f}"),
-        "Size (KB), result-aware": med_max([r["kb"]["uoj"] for r in rows], "{:,.1f}"),
+        "Size (KB), iri": med_max([r["kb"]["pure"] for r in rows], "{:,.1f}"),
+        "Size (KB), var-jou": med_max([r["kb"]["jou"] for r in rows], "{:,.1f}"),
+        "Size (KB), var-uoj": med_max([r["kb"]["uoj"] for r in rows], "{:,.1f}"),
     }
 
 
 def latex(cols):
     keys = [k for k in cols[0] if k not in ("label", "n")]
-    head = " & ".join(f"{c['label']} ({c['n']})" for c in cols)
+    head = " & ".join(f"\\shortstack[r]{{{c['label']}\\\\({c['n']})}}" for c in cols)  # two lines: the table fits
     kw = lambda s: re.sub(r"\b(SERVICE|FILTER|OPTIONAL|UNION|DISTINCT|ORDER BY|LIMIT)\b", r"\\kw{\1}", s)  # noqa: E731
     lines = [f"{kw(k)} & " + " & ".join(c[k] for c in cols) + " \\\\" for k in keys]
     return ("\\begin{table}[t]\n\\centering\n"
-            "\\caption{Characteristics of the \\serval queries (in parentheses: number of queries; LRB~S, LRB~C: the "
-            "simple (S1--S14) and complex (C1--C10) queries of LargeRDFBench). Base query: the "
+            "\\caption{Characteristics of the \\serval queries (in parentheses: number of queries; LRB~S, LRB~C, LRB~L: "
+            "the simple (S1--S14), complex (C1--C10), and large-data (L1--L8) queries of LargeRDFBench). Base query: the "
             "query of the federated benchmark; shape of its triple patterns joined by shared subjects or objects: star "
-            "(one term shared by all), path (a chain), hybrid (otherwise). \\kw{SERVICE} clauses: GP-aware version, "
+            "(one term shared by all), path (a chain), hybrid (otherwise). \\kw{SERVICE} clauses: var-jou version, "
             "one per graph pattern. Median / maximum over the queries, or over the \\kw{SERVICE} clauses; "
             "counts are numbers of queries.}\n"
-            "\\label{tab:characteristics}\n\\footnotesize\n\\setlength{\\tabcolsep}{4pt}\n"
+            "\\label{tab:characteristics}\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
             f"\\begin{{tabular}}{{@{{}}l{'r' * len(cols)}@{{}}}}\n\\toprule\n & {head} \\\\\n\\midrule\n"
-            + "\\multicolumn{4}{@{}l}{\\emph{Base query}} \\\\\n" + "\n".join(lines[:4])
-            + "\n\\midrule\n\\multicolumn{4}{@{}l}{\\emph{Source assignment and formulations}} \\\\\n" + "\n".join(lines[4:]) +
+            + f"\\multicolumn{{{len(cols) + 1}}}{{@{{}}l}}{{\\emph{{Base query}}}} \\\\\n" + "\n".join(lines[:4])
+            + f"\n\\midrule\n\\multicolumn{{{len(cols) + 1}}}{{@{{}}l}}{{\\emph{{Source assignment and formulations}}}} \\\\\n"
+            + "\n".join(lines[4:]) +
             "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
 
 
@@ -188,6 +191,7 @@ def main():
     fs = profile("fedshop200", queries)
     cols = [summary("LRB S", [r for r in lrb if r["q"].startswith("S")]),
             summary("LRB C", [r for r in lrb if r["q"].startswith("C")]),
+            summary("LRB L", [r for r in lrb if r["q"].startswith("L")]),
             summary("FedShop200", fs)]
     for k in cols[0]:
         print(f"{k:45}", " | ".join(str(c[k]) for c in cols))

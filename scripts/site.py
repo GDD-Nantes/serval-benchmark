@@ -767,16 +767,19 @@ def characteristics_table():
         lrb, fs = characterize.profile("largerdfbench"), characterize.profile("fedshop200")
     cols = [characterize.summary("LRB S", [r for r in lrb if r["q"].startswith("S")]),
             characterize.summary("LRB C", [r for r in lrb if r["q"].startswith("C")]),
+            characterize.summary("LRB L", [r for r in lrb if r["q"].startswith("L")]),
             characterize.summary("FedShop200", fs)]
     keys = [k for k in cols[0] if k not in ("label", "n")]
     head = '<th scope="col" class="l"></th>' + "".join(f'<th scope="col" class="r">{esc(c["label"])} ({c["n"]})</th>' for c in cols)
-    trs = ['<tr class="section"><th colspan="4" class="l">Base query</th></tr>']
+    span = len(cols) + 1
+    trs = [f'<tr class="section"><th colspan="{span}" class="l">Base query</th></tr>']
     for k, key in enumerate(keys):
         if k == 4:
-            trs.append('<tr class="section"><th colspan="4" class="l">Source assignment and formulations</th></tr>')
+            trs.append(f'<tr class="section"><th colspan="{span}" class="l">Source assignment and formulations</th></tr>')
         trs.append(f'<tr><th scope="row" class="l">{kw(key)}</th>' + "".join(f'<td class="r">{esc(c[key])}</td>' for c in cols) + "</tr>")
     return (caption("What an engine receives (<code>scripts/characterize.py</code>; in parentheses: number of queries; LRB S, "
-                    "LRB C: the simple and complex queries of LargeRDFBench). Base query: the query of the federated "
+                    "LRB C, LRB L: the simple (S1&ndash;S14), complex (C1&ndash;C10), and large-data (L1&ndash;L8) queries "
+                    "of LargeRDFBench). Base query: the query of the federated "
                     "benchmark; shape of its triple patterns joined by shared subjects or objects: star (one term shared by "
                     "all), path (a chain), hybrid (otherwise). <span class=\"kw\">SERVICE</span> clauses: var-jou version, "
                     "one per graph pattern. Median / maximum over the queries, or over the <span class=\"kw\">SERVICE</span> "

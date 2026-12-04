@@ -331,6 +331,7 @@ def features(trace, workdirs, out):
 
 
 GROUPS = {"svc": "iri", "pure": "iri", "jou": "Value/Service", "uoj": "Value/Service"}
+GROUP_ORDER = ["iri", "Value/Service"]  # rows of an engine: iri first
 
 
 NAMES = {"jena": "Jena", "rdf4j": "RDF4J", "fedx": "FedX", "fedx-nomembers": "FedX, no members",
@@ -384,7 +385,8 @@ def summary(paths, latex, markdown, exclude=()):
     for r in rows:
         by[(r["engine"], GROUPS.get(r["form"], r["form"]))].append(r)
     out = []
-    for (engine, group), rs in sorted(by.items(), key=lambda kv: (ORDER.index(kv[0][0]) if kv[0][0] in ORDER else 99, kv[0][1])):
+    for (engine, group), rs in sorted(by.items(), key=lambda kv: (ORDER.index(kv[0][0]) if kv[0][0] in ORDER else 99,
+                                                         GROUP_ORDER.index(kv[0][1]) if kv[0][1] in GROUP_ORDER else 9, kv[0][1])):
         active = [r for r in rs if int(r["data"]) > 0]
         n = lambda k: sum(int(r[k]) for r in rs)  # noqa: E731
         data = n("data")
