@@ -93,10 +93,15 @@ def service_bodies(text, pattern):
         yield text[m.end():end - 1]
 
 
-def body_profile(body):
+PROLOGUE = re.compile(r"^[ \t]*(?:PREFIX|BASE)\b[^\n]*$", re.I | re.M)
+
+
+def body_profile(body, prologue=""):
+    """The profile of the body of a SERVICE clause, parsed with the PREFIX and BASE declarations of its query (the
+    LargeRDFBench queries as written use prefixed names, e.g. drugbank: in C9)."""
     out = {"tps": [], "filter": False, "optional": False, "union": False, "subquery": False,
            "orderby": False, "distinct": False, "limit": False}
-    walk(prepareQuery(f"SELECT * WHERE {{ {body} }}").algebra, out)
+    walk(prepareQuery(f"{prologue}\nSELECT * WHERE {{ {body} }}").algebra, out)
     return out
 
 
@@ -109,7 +114,8 @@ def profile(fed, queries=None):
     for q in names:
         b = base_profile((base_dir / f"{q}.sparql").read_text())
         jou, uoj, pure = ((files[k][0] / f"{q}{files[k][1]}").read_text() for k in ("jou", "uoj", "pure"))
-        bodies = [body_profile(x) for x in service_bodies(jou, SERVICE_VAR)]
+        pro = "\n".join(m.group(0) for m in PROLOGUE.finditer(jou))
+        bodies = [body_profile(x, pro) for x in service_bodies(jou, SERVICE_VAR)]
         endpoints = [len(IRI.findall(m.group(2))) for m in VALUES1.finditer(jou)]
         combos = 0
         for m in VALUESN.finditer(uoj):

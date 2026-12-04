@@ -3,7 +3,7 @@
 # that the publisher gives (Maven: the checksums of Maven Central, --strict-checksums); Rdf4jRun is compiled from this
 # repository. Build: python3 engines/build.py (or docker build engines/).
 # Every engine and runtime is the latest release on the freeze date, 2026-12-01 (rule of 2026-12-01: no development
-# versions); the only exception is the modified FedX, which has no release. The image of the runs in results/,
+# versions); the only exception is the modified FedX, which has no release. The image of the campaign of 2026-11,
 # serval/engines:2026-11-12, had Temurin 21.0.13, Node.js 22.23.2, Jena 6.2.0, RDF4J 5.3.2, Comunica at git 9b43a2c and
 # QLever a96c6ce as base (results/SETUP.md); engines/compare_images.py compares two images file by file.
 #   /opt/serval/jdk            Temurin JDK 25.0.5.1+2, the latest LTS (Jena, RDF4J, FedX, the modified FedX, HeFQUIN;

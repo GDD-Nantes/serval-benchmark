@@ -1,189 +1,28 @@
 query,form,engine,outcome,exit,message,detail
-C1,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-C1,pure,hefquin,wrong,0,,1000 rows returned (955 distinct); the reference has 1000 distinct rows; 45 duplicate rows under SELECT DISTINCT
-C1,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
-C10,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C10,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C10,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C2,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C2,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C2,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C3,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C3,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C3,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C4,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C4,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C4,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C5,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-C5,pure,hefquin,timeout,124,,stopped by the timeout
-C5,svc,hefquin,timeout,124,,stopped by the timeout
-C5,uoj,hefquin,timeout,124,,stopped by the timeout
-C6,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C6,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C6,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C7,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C7,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C7,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C8,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-C8,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-C8,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-C9,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-C9,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
-S1,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-S1,pure,hefquin,wrong,0,Exception 1: Performing the remote execution of a query at the SPARQL endpoint with service URI http://localhost:7013/?default-graph-uri=http://example.org/NYT caused an exception (type: org.apache.jena.sparql.engine.http.QueryExceptionHTTP) with the following message: Bad Request,77 rows returned (77 distinct); the reference has 90 distinct rows; 13 reference rows are missing
-S1,uoj,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-S10,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S10,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S10,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S11,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S11,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S11,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S12,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S12,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S12,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S13,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S13,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S13,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S14,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S14,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S14,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S2,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S2,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S2,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S3,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S3,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S3,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S4,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S4,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S4,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S5,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S5,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S5,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S6,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S6,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S6,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S7,jou,hefquin,error,0,java.lang.UnsupportedOperationException,
-S7,pure,hefquin,error,0,java.lang.UnsupportedOperationException,
-S7,uoj,hefquin,error,0,java.lang.UnsupportedOperationException,
-S8,jou,hefquin,error,0,"Cannot invoke ""org.apache.jena.sparql.expr.ExprTransform.transform(org.apache.jena.sparql.expr.ExprVar)"" because ""exprTransform"" is null",
-S8,uoj,hefquin,error,0,"Cannot invoke ""org.apache.jena.sparql.expr.ExprTransform.transform(org.apache.jena.sparql.expr.ExprVar)"" because ""exprTransform"" is null",
-S9,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-S9,pure,hefquin,wrong,0,Exception 1: Performing the remote execution of a query at the SPARQL endpoint with service URI http://localhost:7013/?default-graph-uri=http://example.org/DrugBank caused an exception (type: org.apache.jena.sparql.engine.http.QueryExceptionHTTP) with the following message: Bad Request,319 rows returned (319 distinct); the reference has 332 distinct rows; 13 reference rows are missing
-S9,uoj,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-C3,uoj,hefquin-patched,timeout,124,,stopped by the timeout
-C4,jou,hefquin-patched,timeout,124,,stopped by the timeout
-C4,pure,hefquin-patched,timeout,124,,stopped by the timeout
-C4,uoj,hefquin-patched,timeout,124,,stopped by the timeout
-C5,jou,hefquin-patched,timeout,124,,stopped by the timeout
-C5,pure,hefquin-patched,timeout,124,,stopped by the timeout
-C5,svc,hefquin-patched,timeout,124,,stopped by the timeout
-C5,uoj,hefquin-patched,timeout,124,,stopped by the timeout
-C1,jou,comunica-dev,timeout,124,"WARN: Error occurred while filtering. { error: { [Error: Argument types not valid for operator: '""<""' with '[{""expressionType"":""term"",""typedValue"":114,""dataType"":""http://www.w3.org/2001/XMLSchema#integer"",""strValue"":""114"",""termType"":""literal""},{""expressionType"":""term"",""typedValue"":""6963.425"",""dataType"":""http://www.w3.org/2001/XMLSchema#string"",""strValue"":""6963.425"",""termType"":""literal""}]",stopped by the timeout
-C2,jou,comunica-dev,timeout,124,,stopped by the timeout
-C2,pure,comunica-dev,timeout,124,,stopped by the timeout
-C2,svc,comunica-dev,timeout,124,,stopped by the timeout
-C2,uoj,comunica-dev,timeout,124,,stopped by the timeout
-C3,jou,comunica-dev,timeout,124,,stopped by the timeout
-C3,uoj,comunica-dev,timeout,124,,stopped by the timeout
-C4,jou,comunica-dev,timeout,124,WARN: Metadata extraction for http://localhost:7013/NYT/sparql failed: Fetch timed out for http://localhost:7013/NYT/sparql after 3000 ms { actor: 'urn:comunica:default:query-source-dereference-link/actors#dereference' },stopped by the timeout
-C5,jou,comunica-dev,timeout,124,,stopped by the timeout
-C5,pure,comunica-dev,timeout,124,,stopped by the timeout
-C5,svc,comunica-dev,timeout,124,,stopped by the timeout
-C5,uoj,comunica-dev,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
-S9,uoj,comunica-dev,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
-C1,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C1,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C1,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C1,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C10,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C10,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C2,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C2,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C2,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C2,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C3,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C3,pure,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: ssg_print_equiv_retval_expn(): union selid is out of scope,
-C3,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C3,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C4,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C4,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C4,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C4,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C5,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C5,pure,virtuoso,timeout,124,,stopped by the timeout
-C5,svc,virtuoso,timeout,124,,stopped by the timeout
-C5,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C6,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C6,pure,virtuoso,timeout,124,,stopped by the timeout
-C6,svc,virtuoso,timeout,124,,stopped by the timeout
-C6,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C7,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C7,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C7,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C7,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C8,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C8,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C8,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C8,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C9,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C9,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C9,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-C9,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S1,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S1,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S10,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S10,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S11,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S11,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S12,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S12,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S13,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S13,pure,virtuoso,timeout,124,,stopped by the timeout
-S13,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S14,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S14,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-S14,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
-S14,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S2,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S2,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S3,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S3,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S4,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S4,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S5,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S5,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S6,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S6,svc,virtuoso,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
-S6,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S7,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S7,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S8,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S8,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S9,jou,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-S9,uoj,virtuoso,error,1,Virtuoso 37000 Error SP031: SPARQL compiler: Internal error: Usupported combination of subqueries and service invocations,
-C1,jou,fedx,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
-C1,pure,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
-C1,svc,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
-C1,uoj,fedx,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
-C4,jou,fedx,timeout,124,,stopped by the timeout
-C4,pure,fedx,timeout,124,,stopped by the timeout
-C4,uoj,fedx,timeout,124,,stopped by the timeout
-C5,jou,fedx,timeout,124,,stopped by the timeout
-C5,pure,fedx,timeout,124,,stopped by the timeout
-C5,svc,fedx,timeout,124,,stopped by the timeout
-C5,uoj,fedx,timeout,124,,stopped by the timeout
-C6,jou,fedx,timeout,124,,stopped by the timeout
-C6,uoj,fedx,timeout,124,,stopped by the timeout
-C9,jou,fedx,timeout,124,,stopped by the timeout
-C9,pure,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
-C9,svc,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
-C9,uoj,fedx,timeout,124,,stopped by the timeout
-S10,jou,fedx,timeout,124,,stopped by the timeout
-S10,uoj,fedx,timeout,124,,stopped by the timeout
-S7,jou,fedx,timeout,124,,stopped by the timeout
-S7,uoj,fedx,timeout,124,,stopped by the timeout
-S9,pure,fedx,error,1,"Tried to allocate 8 GB, but only 6 GB were available",
-S9,svc,fedx,wrong,0,,319 rows returned (319 distinct); the reference has 332 distinct rows; 13 reference rows are missing
+C5,jou,jena,timeout,124,,stopped by the timeout
+C5,pure,jena,timeout,124,,stopped by the timeout
+C5,svc,jena,timeout,124,,stopped by the timeout
+C5,uoj,jena,timeout,124,,stopped by the timeout
+C6,jou,jena,timeout,124,,stopped by the timeout
+C6,pure,jena,timeout,124,,stopped by the timeout
+C6,svc,jena,timeout,124,,stopped by the timeout
+C6,uoj,jena,timeout,124,,stopped by the timeout
+C9,jou,jena,timeout,124,,stopped by the timeout
+C9,pure,jena,timeout,124,,stopped by the timeout
+C9,svc,jena,timeout,124,,stopped by the timeout
+C9,uoj,jena,timeout,124,,stopped by the timeout
+L5,jou,jena,timeout,124,,stopped by the timeout
+L5,pure,jena,timeout,124,,stopped by the timeout
+L5,svc,jena,timeout,124,,stopped by the timeout
+L5,uoj,jena,timeout,124,,stopped by the timeout
+L6,jou,jena,timeout,124,,stopped by the timeout
+L6,pure,jena,timeout,124,,stopped by the timeout
+L6,svc,jena,timeout,124,,stopped by the timeout
+L6,uoj,jena,timeout,124,,stopped by the timeout
+S6,jou,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,pure,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,svc,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,uoj,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
 C1,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C1,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C10,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
@@ -195,14 +34,13 @@ C3,pure,qlever,timeout,124,,stopped by the timeout
 C3,svc,qlever,timeout,124,,stopped by the timeout
 C3,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C4,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
-C4,pure,qlever,timeout,124,,stopped by the timeout
 C4,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C5,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C5,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C6,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C6,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C7,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
-C7,pure,qlever,wrong,0,,70 rows returned (70 distinct); the reference has 92 distinct rows; 22 reference rows are missing
+C7,pure,qlever,wrong,0,,60 rows returned (60 distinct); the reference has 82 distinct rows; 22 reference rows are missing
 C7,svc,qlever,wrong,0,,60 rows returned (60 distinct); the reference has 82 distinct rows; 22 reference rows are missing
 C7,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C8,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
@@ -211,6 +49,28 @@ C8,svc,qlever,wrong,0,,2898 rows returned (2898 distinct); the reference has 307
 C8,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C9,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 C9,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L1,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L1,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L2,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L2,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L3,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L3,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L4,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L4,pure,qlever,timeout,124,,stopped by the timeout
+L4,svc,qlever,timeout,124,,stopped by the timeout
+L4,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L5,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L5,pure,qlever,timeout,124,,stopped by the timeout
+L5,svc,qlever,timeout,124,,stopped by the timeout
+L5,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L6,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L6,pure,qlever,timeout,124,,stopped by the timeout
+L6,svc,qlever,timeout,124,,stopped by the timeout
+L6,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L7,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L7,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L8,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L8,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 S1,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 S1,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 S10,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
@@ -241,61 +101,142 @@ S9,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently n
 S9,pure,qlever,timeout,124,,stopped by the timeout
 S9,svc,qlever,timeout,124,,stopped by the timeout
 S9,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
-C1,jou,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
-C1,pure,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
-C1,svc,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
-C1,uoj,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
-C4,jou,fedx-modified,timeout,124,,stopped by the timeout
-C4,pure,fedx-modified,timeout,124,,stopped by the timeout
-C4,uoj,fedx-modified,timeout,124,,stopped by the timeout
-C5,jou,fedx-modified,timeout,137,,stopped by the timeout
-C5,pure,fedx-modified,timeout,124,,stopped by the timeout
-C5,svc,fedx-modified,timeout,124,,stopped by the timeout
-C5,uoj,fedx-modified,timeout,137,,stopped by the timeout
-C9,jou,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document.,
-C9,pure,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
-C9,svc,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
-C9,uoj,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document.,
-S9,pure,fedx-modified,error,1,"Tried to allocate 8 GB, but only 6 GB were available",
-S9,svc,fedx-modified,wrong,0,,319 rows returned (319 distinct); the reference has 332 distinct rows; 13 reference rows are missing
-C3,uoj,jena,timeout,124,,stopped by the timeout
-C4,jou,jena,timeout,124,,stopped by the timeout
-C5,jou,jena,timeout,124,,stopped by the timeout
-C5,pure,jena,timeout,124,,stopped by the timeout
-C5,svc,jena,timeout,124,,stopped by the timeout
-C5,uoj,jena,timeout,124,,stopped by the timeout
-C6,jou,jena,timeout,124,,stopped by the timeout
-C6,pure,jena,timeout,124,,stopped by the timeout
-C6,svc,jena,timeout,124,,stopped by the timeout
-C6,uoj,jena,timeout,124,,stopped by the timeout
-C9,jou,jena,timeout,124,,stopped by the timeout
-C9,pure,jena,timeout,124,,stopped by the timeout
-C9,svc,jena,timeout,124,,stopped by the timeout
-C9,uoj,jena,timeout,124,,stopped by the timeout
-S13,jou,jena,timeout,124,,stopped by the timeout
-S13,pure,jena,timeout,124,,stopped by the timeout
-S13,uoj,jena,timeout,124,,stopped by the timeout
-S6,svc,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+C1,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C1,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C1,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C1,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C10,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C10,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C2,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C2,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C2,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C2,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C3,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C3,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C3,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C3,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C4,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C4,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C4,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C4,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C5,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C5,pure,virtuoso,timeout,124,,stopped by the timeout
+C5,svc,virtuoso,timeout,124,,stopped by the timeout
+C5,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C6,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C6,pure,virtuoso,timeout,124,,stopped by the timeout
+C6,svc,virtuoso,timeout,124,,stopped by the timeout
+C6,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C7,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C7,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C7,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C7,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C8,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C8,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C8,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C8,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C9,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+C9,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C9,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+C9,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L1,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L1,pure,virtuoso,timeout,124,,stopped by the timeout
+L1,svc,virtuoso,timeout,124,,stopped by the timeout
+L1,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L2,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L2,pure,virtuoso,timeout,124,,stopped by the timeout
+L2,svc,virtuoso,timeout,124,,stopped by the timeout
+L2,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L3,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L3,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L4,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L4,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L5,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L5,pure,virtuoso,timeout,124,,stopped by the timeout
+L5,svc,virtuoso,timeout,124,,stopped by the timeout
+L5,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L6,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L6,pure,virtuoso,error,1,"Virtuoso 42000 Error SR596: Unable to place abnormally long XML tree, 2097151 elements are above 2097151 limit",
+L6,svc,virtuoso,error,1,"Virtuoso 42000 Error SR596: Unable to place abnormally long XML tree, 2097151 elements are above 2097151 limit",
+L6,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L7,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L7,pure,virtuoso,timeout,124,,stopped by the timeout
+L7,svc,virtuoso,timeout,124,,stopped by the timeout
+L7,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L8,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L8,pure,virtuoso,timeout,124,,stopped by the timeout
+L8,svc,virtuoso,timeout,124,,stopped by the timeout
+L8,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S1,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S1,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S10,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S10,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S11,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S11,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S12,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S12,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S13,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S13,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S14,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S14,pure,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+S14,svc,virtuoso,error,1,"Virtuoso RDFZZ Error DB.DBA.SPARQL_REXEC('http://localhost:7013/', ...) returned unsupported Content-Type 'application/json'",
+S14,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S2,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S2,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S3,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S3,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S4,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S4,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S5,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S5,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S6,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S6,pure,virtuoso,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,svc,virtuoso,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S7,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S7,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S8,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S8,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S9,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S9,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
 C1,jou,rdf4j,timeout,124,,stopped by the timeout
 C1,pure,rdf4j,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
 C1,svc,rdf4j,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
 C1,uoj,rdf4j,timeout,124,,stopped by the timeout
 C3,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
-C3,uoj,rdf4j,timeout,124,,stopped by the timeout
+C3,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
 C5,jou,rdf4j,timeout,124,,stopped by the timeout
-C5,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
+C5,uoj,rdf4j,timeout,124,,stopped by the timeout
 C6,jou,rdf4j,timeout,124,,stopped by the timeout
 C6,uoj,rdf4j,timeout,124,,stopped by the timeout
 C9,jou,rdf4j,timeout,124,,stopped by the timeout
 C9,pure,rdf4j,timeout,124,,stopped by the timeout
 C9,svc,rdf4j,timeout,124,,stopped by the timeout
 C9,uoj,rdf4j,timeout,124,,stopped by the timeout
-S1,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
-S1,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
+L2,jou,rdf4j,timeout,124,,stopped by the timeout
+L2,pure,rdf4j,timeout,124,,stopped by the timeout
+L2,svc,rdf4j,timeout,124,,stopped by the timeout
+L2,uoj,rdf4j,timeout,124,,stopped by the timeout
+L3,jou,rdf4j,timeout,124,,stopped by the timeout
+L3,pure,rdf4j,timeout,124,,stopped by the timeout
+L3,svc,rdf4j,timeout,124,,stopped by the timeout
+L3,uoj,rdf4j,timeout,124,,stopped by the timeout
+L4,jou,rdf4j,timeout,124,,stopped by the timeout
+L4,pure,rdf4j,timeout,124,,stopped by the timeout
+L4,svc,rdf4j,timeout,124,,stopped by the timeout
+L4,uoj,rdf4j,timeout,124,,stopped by the timeout
+L5,jou,rdf4j,timeout,124,,stopped by the timeout
+L5,pure,rdf4j,timeout,124,,stopped by the timeout
+L5,svc,rdf4j,timeout,124,,stopped by the timeout
+L5,uoj,rdf4j,timeout,124,,stopped by the timeout
+L6,jou,rdf4j,timeout,124,,stopped by the timeout
+L6,pure,rdf4j,timeout,124,,stopped by the timeout
+L6,svc,rdf4j,timeout,124,,stopped by the timeout
+L6,uoj,rdf4j,timeout,124,,stopped by the timeout
+L7,pure,rdf4j,timeout,124,,stopped by the timeout
+L7,svc,rdf4j,timeout,124,,stopped by the timeout
 S10,jou,rdf4j,timeout,124,,stopped by the timeout
 S10,uoj,rdf4j,timeout,124,,stopped by the timeout
-S13,jou,rdf4j,timeout,124,,stopped by the timeout
-S13,uoj,rdf4j,timeout,124,,stopped by the timeout
 S14,jou,rdf4j,timeout,124,,stopped by the timeout
 S14,pure,rdf4j,timeout,124,,stopped by the timeout
 S14,svc,rdf4j,timeout,124,,stopped by the timeout
@@ -304,7 +245,143 @@ S3,jou,rdf4j,timeout,124,,stopped by the timeout
 S3,uoj,rdf4j,timeout,124,,stopped by the timeout
 S6,jou,rdf4j,timeout,124,,stopped by the timeout
 S6,uoj,rdf4j,timeout,124,,stopped by the timeout
-S8,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
-S8,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
-S9,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
-S9,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
+C1,jou,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
+C1,pure,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
+C1,svc,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
+C1,uoj,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
+C5,jou,fedx-modified,timeout,137,,stopped by the timeout
+C5,pure,fedx-modified,timeout,124,,stopped by the timeout
+C5,svc,fedx-modified,timeout,124,,stopped by the timeout
+C5,uoj,fedx-modified,timeout,137,,stopped by the timeout
+C9,jou,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document.,
+C9,pure,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
+C9,svc,fedx-modified,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
+C9,uoj,fedx-modified,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document.,
+L2,jou,fedx-modified,timeout,124,,stopped by the timeout
+L2,uoj,fedx-modified,timeout,124,,stopped by the timeout
+L3,jou,fedx-modified,timeout,137,OpenJDK 64-Bit Server VM warning: Exception java.lang.OutOfMemoryError occurred dispatching signal SIGTERM to handler- the VM may need to be forcibly terminated,stopped by the timeout
+L3,uoj,fedx-modified,timeout,137,OpenJDK 64-Bit Server VM warning: Exception java.lang.OutOfMemoryError occurred dispatching signal SIGTERM to handler- the VM may need to be forcibly terminated,stopped by the timeout
+L4,pure,fedx-modified,timeout,124,,stopped by the timeout
+L4,svc,fedx-modified,timeout,124,,stopped by the timeout
+L5,jou,fedx-modified,timeout,137,,stopped by the timeout
+L5,pure,fedx-modified,timeout,124,,stopped by the timeout
+L5,svc,fedx-modified,timeout,124,,stopped by the timeout
+L5,uoj,fedx-modified,timeout,137,"Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread ""rdf4j-SharedHttpClientSessionManager-2""",stopped by the timeout
+L6,jou,fedx-modified,timeout,137,,stopped by the timeout
+L6,pure,fedx-modified,timeout,124,,stopped by the timeout
+L6,svc,fedx-modified,timeout,124,,stopped by the timeout
+L6,uoj,fedx-modified,timeout,137,,stopped by the timeout
+L7,pure,fedx-modified,timeout,124,,stopped by the timeout
+L7,svc,fedx-modified,timeout,124,,stopped by the timeout
+S9,pure,fedx-modified,error,1,"Tried to allocate 8 GB, but only 8 GB were available",
+S9,svc,fedx-modified,error,1,"Tried to allocate 8 GB, but only 8 GB were available",
+C1,jou,fedx,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
+C1,pure,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
+C1,svc,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document..,
+C1,uoj,fedx,error,1,QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 2566; columnNumber: 277; An invalid XML character (Unicode: 0x3) was found in the element content of the document.,
+C2,jou,fedx,timeout,124,,stopped by the timeout
+C2,uoj,fedx,timeout,124,,stopped by the timeout
+C5,jou,fedx,timeout,124,,stopped by the timeout
+C5,pure,fedx,timeout,124,,stopped by the timeout
+C5,svc,fedx,timeout,124,,stopped by the timeout
+C5,uoj,fedx,timeout,124,,stopped by the timeout
+C9,jou,fedx,timeout,124,,stopped by the timeout
+C9,pure,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
+C9,svc,fedx,error,1,QueryEvaluationException: @ sparql_localhost:7013_?default-graph-uri=example.org_DrugBank - QueryResultParseException: org.xml.sax.SAXParseException; lineNumber: 11; columnNumber: 771; An invalid XML character (Unicode: 0x19) was found in the element content of the document..,
+C9,uoj,fedx,timeout,124,,stopped by the timeout
+L2,jou,fedx,timeout,124,,stopped by the timeout
+L2,uoj,fedx,timeout,124,,stopped by the timeout
+L3,jou,fedx,timeout,124,,stopped by the timeout
+L3,uoj,fedx,timeout,124,,stopped by the timeout
+L5,jou,fedx,timeout,124,,stopped by the timeout
+L5,pure,fedx,timeout,124,,stopped by the timeout
+L5,svc,fedx,timeout,124,,stopped by the timeout
+L5,uoj,fedx,timeout,124,,stopped by the timeout
+L6,jou,fedx,timeout,124,,stopped by the timeout
+L6,pure,fedx,timeout,124,,stopped by the timeout
+L6,svc,fedx,timeout,124,,stopped by the timeout
+L6,uoj,fedx,timeout,124,,stopped by the timeout
+L7,jou,fedx,timeout,124,,stopped by the timeout
+L7,pure,fedx,timeout,124,,stopped by the timeout
+L7,svc,fedx,timeout,124,,stopped by the timeout
+L7,uoj,fedx,timeout,124,,stopped by the timeout
+S10,jou,fedx,timeout,124,,stopped by the timeout
+S10,uoj,fedx,timeout,124,,stopped by the timeout
+S9,pure,fedx,error,1,"Tried to allocate 8 GB, but only 8 GB were available",
+S9,svc,fedx,error,1,"Tried to allocate 8 GB, but only 8 GB were available",
+C1,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+C1,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+C2,jou,comunica,timeout,124,,stopped by the timeout
+C2,pure,comunica,timeout,124,,stopped by the timeout
+C2,svc,comunica,timeout,124,,stopped by the timeout
+C2,uoj,comunica,timeout,124,,stopped by the timeout
+C3,jou,comunica,timeout,124,,stopped by the timeout
+C3,uoj,comunica,timeout,124,,stopped by the timeout
+C5,jou,comunica,timeout,124,,stopped by the timeout
+C5,pure,comunica,timeout,124,,stopped by the timeout
+C5,svc,comunica,timeout,124,,stopped by the timeout
+C5,uoj,comunica,timeout,124,,stopped by the timeout
+L2,jou,comunica,timeout,124,,stopped by the timeout
+L2,uoj,comunica,timeout,124,,stopped by the timeout
+L4,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+L4,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+L5,jou,comunica,timeout,124,,stopped by the timeout
+L5,pure,comunica,timeout,124,,stopped by the timeout
+L5,svc,comunica,timeout,124,,stopped by the timeout
+L5,uoj,comunica,error,1,"Tried to allocate 664 MB, but only 662.8 MB were available",
+L6,jou,comunica,timeout,124,,stopped by the timeout
+L6,pure,comunica,timeout,124,,stopped by the timeout
+L6,svc,comunica,timeout,124,,stopped by the timeout
+L6,uoj,comunica,timeout,124,,stopped by the timeout
+L7,jou,comunica,timeout,124,,stopped by the timeout
+L7,uoj,comunica,timeout,124,,stopped by the timeout
+S9,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+C1,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C1,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C10,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C2,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C2,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C3,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C3,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C4,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalStateException): null,
+C4,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C5,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C5,pure,hefquin,timeout,124,,stopped by the timeout
+C5,svc,hefquin,timeout,124,,stopped by the timeout
+C5,uoj,hefquin,timeout,124,,stopped by the timeout
+C6,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C7,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C7,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C8,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C8,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C9,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+C9,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+L1,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L2,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L3,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L4,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L5,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L5,pure,hefquin,timeout,124,,stopped by the timeout
+L5,svc,hefquin,timeout,124,,stopped by the timeout
+L5,uoj,hefquin,timeout,124,,stopped by the timeout
+L6,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L6,pure,hefquin,timeout,124,FederationAccessException: Performing the remote execution of a query at the SPARQL endpoint with service URI http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A caused an exception (type: org.apache.jena.sparql.engine.http.QueryExceptionHTTP) with the following message: Server Error,stopped by the timeout
+L6,svc,hefquin,timeout,124,FederationAccessException: Performing the remote execution of a query at the SPARQL endpoint with service URI http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A caused an exception (type: org.apache.jena.sparql.engine.http.QueryExceptionHTTP) with the following message: Server Error,stopped by the timeout
+L6,uoj,hefquin,timeout,124,FederationAccessException: Performing the remote execution of a query at the SPARQL endpoint with service URI http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-A caused an exception (type: org.apache.jena.sparql.engine.http.QueryExceptionHTTP) with the following message: Server Error,stopped by the timeout
+L7,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L8,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S1,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S10,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S11,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S12,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S13,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S14,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S14,uoj,hefquin,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+S2,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S3,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S4,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S5,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S6,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalStateException): null,
+S7,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalStateException): null,
+S8,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+S9,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The data of a SERVAL federation: download its archive from Zenodo, then build its QLever index with the QLever image
-of the benchmark (v0.6.0; git a96c6ce for the runs in results/), or, with --backend virtuoso, a Virtuoso 7.2.17
+of the benchmark (v0.6.0; git a96c6ce for the campaign of 2026-11), or, with --backend virtuoso, a Virtuoso 7.2.17
 database of the same data
 (scripts/virtuoso.py), for running the benchmark with Virtuoso as the data backend.
 

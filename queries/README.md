@@ -6,67 +6,75 @@ the SERVAL proxy serves them: `<http://localhost:7013/?default-graph-uri=G>` for
 `scripts/workdir.py` copies them into the working directories of the runs, as `<query>-<form>.rq`, and writes the copy
 with the members addressed by path (`<http://localhost:7013/<name>/sparql>`) that Comunica runs.
 
-| Directory | Form | LargeRDFBench | FedShop200 | Source assignment |
-|---|---|---|---|---|
-| `base/` | – | 32 (S1–S14, C1–C10, L1–L8) | 180 (18 templates × 10 instances) | none: the benchmark's query |
-| `as-written/` | `svc` | 32 | – | the authors' `SERVICE` clauses |
-| `service-iri/` | `pure` | 32² | 180 | exact¹, constant `SERVICE` IRIs joined by `UNION` |
-| `gp-aware/` | `jou` | 32² | 180 | exact¹, one set of members per graph pattern (join over union) |
-| `result-aware/` | `uoj` | 32² | 180 | exact¹, the combinations of members (union over join) |
+| Directory | Form | Label | LargeRDFBench | FedShop200 | Source assignment |
+|---|---|---|---|---|---|
+| `base/` | – | – | 32 (S1–S14, C1–C10, L1–L8) | 180 (18 templates × 10 instances) | none: the benchmark's query |
+| `as-written/` | `svc` | iri (LargeRDFBench) | 32³ | – | the authors' `SERVICE` clauses |
+| `service-iri/` | `pure` | iri (FedShop200) | 32²˒³ | 180 | exact¹, constant `SERVICE` IRIs joined by `UNION` |
+| `gp-aware/` | `jou` | var-jou | 32² | 180 | exact¹, one set of members per graph pattern (join over union) |
+| `result-aware/` | `uoj` | var-uoj | 32² | 180 | exact¹, the combinations of members (union over join) |
 
-¹ FedShop200 q07: FeDivers' published queries since 2026-12-01; the runs in `results/` used a separate generation whose offer part was not exact (below).
+The labels (2026-12-04) name a formulation by the shape of its query: iri, constant endpoints; var-jou and var-uoj, a
+variable endpoint bound by `VALUES`, as a join over unions or a union over joins (abbreviated iri, varj, varu). The
+directories, workloads (`config/config.yaml`) and form codes keep their earlier names: `service-iri`, `gp-aware`
+and `result-aware`, after the earlier names of these formulations (SERVICE-IRI, GP-aware, result-aware).
+
+¹ FedShop200 q07: FeDivers' published queries since 2026-12-01; the campaign of 2026-11 used a separate generation whose offer part was not exact (below).
 ² LargeRDFBench since 2026-12-01: generated from the queries as written, with the authors' source assignment, which is
-not exact (C4 loses answers); the runs in `results/` used the 24 FeDivers queries with the exact assignment (below).
+not exact (C4 loses answers); the campaign of 2026-11 used the 24 FeDivers queries with the exact assignment (below).
+³ LargeRDFBench's iri workload is `as-written/` (2026-12-04): its `service-iri/` queries are the same queries up
+to braces, dots and blanks, with the same `SERVICE` IRIs (the same outcome in all 256 pairs of query and engine of the
+campaign of 2026-12), so they are no longer run (`config/config.yaml`, `results/SETUP.md`).
 
 `largerdfbench/motivation/` holds the motivating example of the paper (Fig. 1), outside the workloads: S6 with the
-source assignment of its authors as a GP-aware (`S6-jou.rq`) and a result-aware (`S6-uoj.rq`) Value/Service query,
+source assignment of its authors as a var-jou (`S6-jou.rq`) and a var-uoj (`S6-uoj.rq`) Value/Service query,
 written by hand from S6 as written (`as-written/S6.rq`), with the same four endpoints; `snakemake -c1 motivation` runs
 them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
 
 ## Provenance
 
-- **Base, GP-aware and result-aware queries:** the FeDivers experiments, <https://github.com/GDD-Nantes/fedivers-experiments>,
-  commit `c3084ef9d6fc11dcd17630ee6af7d62d6e7b24e8` (2026-11-22; `d3bca618…` of 2026-09-03 for the runs in `results/`,
+- **Base, var-jou and var-uoj queries:** the FeDivers experiments, <https://github.com/GDD-Nantes/fedivers-experiments>,
+  commit `c3084ef9d6fc11dcd17630ee6af7d62d6e7b24e8` (2026-11-22; `d3bca618…` of 2026-09-03 for the campaign of 2026-11,
   identical but for q07), directories `queries/<federation>/{base,jou_id,uoj_id}`:
   Value/Service queries with the exact source assignment of FeDivers' "id" strategy (the summary of each member is its
   data, so the assignment has no false positive). Two changes: `SERVICE SILENT` becomes `SERVICE`, so that failed calls
   surface as errors instead of empty solutions (`scripts/normalize_queries.py`), and the member IRIs of FeDivers
   (`<http://localhost:99x0/sparql?default-graph-uri=G>`, or the bare graph IRI `<G>`) become those of the SERVAL proxy.
-- **FedShop200 q07, since 2026-12-01:** the GP-aware queries that FeDivers published on 2026-11-22 (commit `c3084ef`,
+- **FedShop200 q07, since 2026-12-01:** the var-jou queries that FeDivers published on 2026-11-22 (commit `c3084ef`,
   "added missing q07s", `jou_id` only), with the same two changes. Their decomposition puts the offer part, an `OPTIONAL`
   with its date `FILTER`, inside the `SERVICE` clause of the product part, whose members are the 8 rating sites and the
-  vendor. The result-aware queries are written by `scripts/generate_queries.py` (`result_aware_optional`), as FeDivers
-  writes `OPTIONAL` parts; the SERVICE-IRI queries are unfolded as for the others. *To check on the endpoint* (Pascal
+  vendor. The var-uoj queries are written by `scripts/generate_queries.py` (`result_aware_optional`), as FeDivers
+  writes `OPTIONAL` parts; the iri queries are unfolded as for the others. *To check on the endpoint* (Pascal
   Molli's decision of 2026-12-01, before the FedShop200 runs of the campaign of 2026-12): the offer `OPTIONAL` evaluated
   at each member gives the rows of the product without offer at the rating sites, which the flat version does not give
   when an offer passes the `FILTER` (q07i).
-- **FedShop200 q07 of the runs in `results/`, GP-aware queries:** a separate, unpublished run of the FeDivers generator by the authors of
+- **FedShop200 q07 of the campaign of 2026-11, var-jou queries:** a separate, unpublished run of the FeDivers generator by the authors of
   FeDivers (2026-05-19) for the 10 instances of q07, with ASK-based source selection (`sources/fedshop200-q07/README.md`): each `SERVICE` clause lists the members where an `ASK` query on its basic graph pattern succeeds,
   without the `FILTER` of its group. Kept as received in `sources/fedshop200-q07/` (with the metadata of the
   generation), and processed by `scripts/generate_queries.py`: an `OPTIONAL` group whose `VALUES` clause is empty
   (`VALUES ( ) { }`, written when no member matches, followed by `SERVICE` with an unbound variable) is removed
-  (q07b, q07e, q07h: the offer part, which no member answers); then the same two changes as above. The result-aware
+  (q07b, q07e, q07h: the offer part, which no member answers); then the same two changes as above. The var-uoj
   queries are written by the same script, as FeDivers writes `OPTIONAL` parts (LargeRDFBench C3): each `OPTIONAL`
   repeats the service variable of the required part in its `VALUES` clause, one row per pair of a required member and
   an optional member. Checked on the endpoint (2026-11-14), for every instance: the base query, the flat version and
-  the three formulations with `SERVICE` as `GRAPH` have the same answers, as bags (q07d: the SERVICE-IRI query; its
+  the three formulations with `SERVICE` as `GRAPH` have the same answers, as bags (q07d: the iri query; its
   Value/Service queries as `GRAPH` exceed QLever's memory); every member of the product and review parts contributes
   answers. The offer part is not exact: it lists the vendors whose offers match the pattern but not its date `FILTER`
   (q07a, c, d, f, g, j: no vendor contributes; q07i: 1 of 2).
-- **SERVICE-IRI queries:** each GP-aware query with every `VALUES ?g { … } SERVICE ?g { P }` unfolded into the `UNION`
+- **iri queries:** each var-jou query with every `VALUES ?g { … } SERVICE ?g { P }` unfolded into the `UNION`
   of `SERVICE <m> { P }` over its members `m` (`scripts/unfold_values.py`): the same assignment with constant endpoints,
   the only case that the SPARQL 1.1 Federated Query recommendation specifies normatively.
 - **LargeRDFBench, since 2026-12-01** (Gabriela Montoya's proposal; `scripts/generate_queries.py --lrb-file FILE
   --lrb-queries ZIP`): the four workloads of the 32 queries are generated from the queries as written (below) by
   `scripts/lrb_formulations.py`: the authors' decomposition and source assignment, written in the three formulations. A
   list of alternatives, `{ SERVICE <m1> { P } } UNION { SERVICE <m2> { P } }`, becomes `VALUES ?__gN { <m1> <m2> }`
-  (GP-aware); the result-aware query takes the cross product of the members; the SERVICE-IRI query is the GP-aware one
+  (var-jou); the var-uoj query takes the cross product of the members; the iri query is the var-jou one
   unfolded. The base queries are the 32 queries of the Interoperable Edition, `queries.zip` of Zenodo record 22140177
   (MD5 `10a2e5fb7a69ff9da66d9d5bf977a77e`; B1–B8 named L1–L8, as in the authors' file); their projection differs from the
   queries as written on C10 (two more variables as written) and S6 (`?news`, unbound, in the edition), and C7 as written
   binds `?longititude` where the edition binds `?longitude`. The reference answers are those of the queries as written
   with `SERVICE` evaluated as `GRAPH` (main `README.md`). The FeDivers queries of LargeRDFBench (below) are those of the
-  runs in `results/`.
+  campaign of 2026-11.
 - **LargeRDFBench as written:** the `SERVICE` queries of the authors of LargeRDFBench, "BigRDFBench-SPARQL Endpoint
   Federation Queries-SPARQL1.1.txt", linked from the README of <https://github.com/dice-group/LargeRDFBench> (downloaded
   on 2026-11-07, sha256 `39a31b9a298615392bd627c2eca45f3e893fb2668b00ac384b2e3a547525063d`), extracted by

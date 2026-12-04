@@ -8,11 +8,13 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
 - **Federations:** [LargeRDFBench](https://github.com/dice-group/LargeRDFBench) [1] in its Interoperable Edition [2]
   (13 members, 1.0 billion triples) and [FedShop200](https://github.com/GDD-Nantes/FedShop) [3] (200 members, 43 million
   quads), each loaded into one [QLever](https://github.com/ad-freiburg/qlever) [4] index, every member a named graph.
-- **Workloads** (`queries/README.md`): each query in three formulations of the same exact source assignment, computed by
-  [FeDivers](https://hal.science/hal-05784639) [5, 6]: SERVICE-IRI (constant endpoints, the case that the
+- **Workloads** (`queries/README.md`): each query in three formulations of the same source assignment: iri
+  (constant endpoints, the case that the
   [SPARQL 1.1 Federated Query](https://www.w3.org/TR/sparql11-federated-query/) recommendation [7] specifies
-  normatively), GP-aware and result-aware Value/Service queries (`SERVICE ?g` bound by `VALUES`); for LargeRDFBench, also
-  the queries as written by its authors. LargeRDFBench: 4 × 24 cases; FedShop200: 3 × 180 cases.
+  normatively), var-jou and var-uoj Value/Service queries (`SERVICE ?g` bound by `VALUES`). FedShop200: the exact
+  source assignment computed by [FeDivers](https://hal.science/hal-05784639) [5, 6]; LargeRDFBench: its 32 queries as
+  written by its authors, which are its iri queries, with their own source assignment. LargeRDFBench: 3 × 32
+  cases; FedShop200: 3 × 180 cases.
 - **Engines** (`engines/README.md`): [Apache Jena](https://jena.apache.org/) [8], [Eclipse RDF4J](https://rdf4j.org/)
   [9], [FedX](https://rdf4j.org/documentation/programming/federation/) [10] and the modified FedX of the FeDivers
   experiments [6], [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) [11],
@@ -50,7 +52,7 @@ paths are set in `config/config.yaml`.
 `serval/engines:2026-12-01`, built from `engines/Dockerfile` and loaded from its archive (`engines/README.md`); the
 endpoint, the official QLever image of release v0.6.0, `adfreiburg/qlever@sha256:3a777f06…`, unchanged, also the
 QLever client; and Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`), the Virtuoso client. Every
-version is the latest release on 2026-12-01; the runs in `results/` used `serval/engines:2026-11-12`, QLever git
+version is the latest release on 2026-12-01; the campaign of 2026-11 used `serval/engines:2026-11-12`, QLever git
 `a96c6ce` and Virtuoso 7.2.7. The last two come from Docker Hub. Load them,
 and set up the QLever and Virtuoso clients:
 
@@ -121,7 +123,7 @@ needs its own output directory (`output` in `config/config.yaml`), since the pro
 are those of one backend.
 
 **Optional: the motivating example.** LargeRDFBench S6 with the source assignment of its authors (Jamendo and SWDFood
-for the artists, GeoNames and NYT for the places) as a GP-aware and a result-aware Value/Service query (Fig. 1 of the
+for the artists, GeoNames and NYT for the places) as a var-jou and a var-uoj Value/Service query (Fig. 1 of the
 paper; `queries/largerdfbench/motivation/`), in its own working directories, with the LargeRDFBench endpoint started; S6
 as written is part of step 4:
 
@@ -162,7 +164,7 @@ The results are in `output/<federation>/truth/reference/`: `<query>-<form>.flat.
 assignment, and the flat version contains no `SERVICE` clause, so correctness does not depend on how an engine reads
 `SERVICE` with a variable endpoint, which the SPARQL 1.1 recommendation leaves informative [7].
 
-**LargeRDFBench (since 2026-12-01): the query as written, with `SERVICE` as `GRAPH`.** Its four workloads are generated
+**LargeRDFBench (since 2026-12-01): the query as written, with `SERVICE` as `GRAPH`.** Its workloads are generated
 from the queries as written by its authors (`queries/README.md`), whose source assignment is not exact: on C4 it loses
 4,117 of the flat query's answers. The reference answers of a LargeRDFBench query are therefore those of that assignment:
 the query as written with every `SERVICE <member>` evaluated as `GRAPH <graph of the member>`, as bags, sent to QLever
@@ -172,19 +174,20 @@ directly with a time limit of 1 h (`federations.largerdfbench.reference`, `refer
 clauses can join on a blank node; only SWDFood has blank nodes, and no query has two clauses on it. The engines are
 still compared on sets of distinct answers.
 
-A SERVICE-IRI query is unfolded from the GP-aware query, so its flat version only repeats the flat GP-aware query as
-`UNION` branches, once per member. Its reference files are copies of the GP-aware ones. Evaluated as such, the repeated
+An iri query is unfolded from the var-jou query, so its flat version only repeats the flat var-jou query as
+`UNION` branches, once per member. Its reference files are copies of the var-jou ones. Evaluated as such, the repeated
 branches exhaust QLever's memory on some FedShop200 queries, and with `LIMIT` they fill the `LIMIT` with duplicates.
 
 **The assignment loses no answer.** With an exact source assignment, a correct federated evaluation returns exactly the
-reference answers. `scripts/check_assignment.py` checks this: each SERVICE-IRI query and each LargeRDFBench query as
+reference answers. `scripts/check_assignment.py` checks this: each iri query and each LargeRDFBench query as
 written, with its `SERVICE` clauses replaced by `GRAPH` clauses on the same members, must have the same answers as the
 flat version (without `LIMIT`). Run it with the endpoint started, before or after the runs:
 
     snakemake -c1 output/largerdfbench/truth/assignment.md
 
-In the experiments of the paper, every SERVICE-IRI query passed (FedShop200 170 of 170, LargeRDFBench 23 of 24, C5 not
-computed). The assignment of the LargeRDFBench authors loses 4,117 of the 74,936 answers of C4 without `LIMIT`, which
+In the campaign of the paper (2026-12), 179 of the 180 FedShop200 iri queries passed. On q07i, whose `OPTIONAL`
+part is inside the `SERVICE` clause of each member, the query with `SERVICE` as `GRAPH` has 7 more distinct answers than
+the flat version (`results/fedshop200/truth/assignment.md`, `results/SETUP.md`). The assignment of the LargeRDFBench authors loses 4,117 of the 74,936 answers of C4 without `LIMIT`, which
 its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
 
 ## How a run is judged

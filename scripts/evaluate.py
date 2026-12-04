@@ -177,7 +177,7 @@ def outcome(q, f, e, rc, seconds):
 def reference_file(work, q, f, nolimit=False):
     """The reference answers of query q in form f (scripts/ground_truth.py): reference/<q>-<f>.graph.json, the query
     with SERVICE evaluated as GRAPH (LargeRDFBench since 2026-12-01), else reference/<q>-<f>.flat.json, its flat
-    version (FedShop200, and the runs in results/); -nolimit: the same without the final LIMIT."""
+    version (FedShop200, and the campaign of 2026-11); -nolimit: the same without the final LIMIT."""
     kind = "-nolimit" if nolimit else ""
     graph = Path(work) / "reference" / f"{q}-{f}.graph{kind}.json"
     return graph if graph.exists() else Path(work) / "reference" / f"{q}-{f}.flat{kind}.json"

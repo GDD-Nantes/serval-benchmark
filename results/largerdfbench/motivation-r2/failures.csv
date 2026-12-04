@@ -1,0 +1,10 @@
+query,form,engine,outcome,exit,message,detail
+S6,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+S6,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+S6,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S6,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+S6,jou,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,uoj,jena,wrong,0,,621387 rows returned (522 distinct); the reference has 11 distinct rows; 511 returned rows are not reference answers
+S6,jou,rdf4j,timeout,124,,stopped by the timeout
+S6,uoj,rdf4j,timeout,124,,stopped by the timeout
+S6,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalStateException): null,

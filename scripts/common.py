@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = yaml.safe_load(open(ROOT / "config" / "config.yaml"))
 
 # QLever: the endpoint and the QLever client
-# the latest releases on the freeze date 2026-12-01 (the runs in results/: QLever git a96c6ce, sha256:cdb1516d…,
+# the latest releases on the freeze date 2026-12-01 (the campaign of 2026-11: QLever git a96c6ce, sha256:cdb1516d…,
 # and Virtuoso 7.2.7): QLever v0.6.0 (git 6c5861a, Docker tag commit-6c5861a652), Virtuoso 7.2.17 (below)
 QLEVER_IMAGE = "adfreiburg/qlever@sha256:3a777f06c3c3755b5b5a73614d9527a2d20f76ecf3df78db7b9f307a6f3cbcf8"
 # Virtuoso 7.2.17: the image 7.2.17-r25-g6eb68b6-ubuntu (2026-05-19), whose binary is the release 7.2.17.3243 of
@@ -22,6 +22,15 @@ VIRTUOSO_IMAGE = "openlink/virtuoso-opensource-7@sha256:2a9914b95f8a52927a73947c
 
 # workload (directory of queries/<federation>/) -> form, the suffix of the query files in a working directory
 FORMS = {"as-written": "svc", "service-iri": "pure", "gp-aware": "jou", "result-aware": "uoj"}
+# how the reports name a workload (2026-12-04): iri, constant endpoints; var-jou and var-uoj, a variable endpoint bound by
+# VALUES, join over union and union over join. LargeRDFBench's queries as written are its iri queries (config/config.yaml)
+WORKLOAD_LABELS = {"as-written": "iri (as written)", "service-iri": "iri", "gp-aware": "var-jou", "result-aware": "var-uoj"}
+
+
+def reported_forms(fed):
+    """The forms that the reports show for a federation: those of its workloads in config/config.yaml. The runs of
+    other forms stay in the result files (LargeRDFBench's service-iri queries in the campaign of 2026-12)."""
+    return {FORMS[w] for w in federation(fed)["workloads"]}
 
 
 def engine_memory():

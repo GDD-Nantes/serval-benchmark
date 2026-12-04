@@ -4,7 +4,7 @@
     of config/config.yaml (engines.archive);
   - QLever v0.6.0 (the endpoint and the QLever client), by digest;
   - Virtuoso 7.2.17 (the Virtuoso client and the Virtuoso backend), by digest.
-The latest releases on 2026-12-01; the runs in results/ used QLever git a96c6ce and Virtuoso 7.2.7 (results/SETUP.md).
+The latest releases on 2026-12-01; the campaign of 2026-11 used QLever git a96c6ce and Virtuoso 7.2.7.
 
 Usage: python3 scripts/images.py
 """

@@ -21,6 +21,7 @@ liveness probe, service description; repeated: the same query to the same member
 Usage: trace_metrics.py runs TRACE WORKDIR... -o runs.csv
        trace_metrics.py summary RUNS.csv... [--markdown FILE] [--latex FILE]   (per engine and formulation group;
                                                                                  the LaTeX table: per engine)
+       (RUNS.csv=svc,jou: only the runs of these forms in that file)
 """
 import argparse
 import csv
@@ -133,8 +134,19 @@ def runs_table(trace, workdirs, out):
     print(f"{len(runs)} runs -> {out}", file=sys.stderr)
 
 
+def read_runs(paths, exclude=()):
+    """The rows of the runs.csv files, each given as PATH or PATH=FORM,FORM (only these forms), without the excluded
+    engines."""
+    rows = []
+    for p in paths:
+        p, _, forms = p.partition("=")
+        keep = set(forms.split(",")) if forms else None
+        rows += [r for r in csv.DictReader(open(p)) if r["engine"] not in exclude and (keep is None or r["form"] in keep)]
+    return rows
+
+
 def summary(paths, markdown, exclude=()):
-    rows = [r for p in paths for r in csv.DictReader(open(p)) if r["engine"] not in exclude]
+    rows = read_runs(paths, exclude)
     by = defaultdict(list)
     for r in rows:
         engine = "comunica-paths" if r["work"].endswith("comunica-paths") else r["engine"]
@@ -165,7 +177,7 @@ def latex(paths, path, exclude=()):
     """Per engine, over all its runs: data requests, the share of repeated requests and of the endpoint work they
     cost, the share of the work spent on probes, the waits for the proxy's cap per second of work, the median share
     of the execution time with a request at the endpoint (correct runs), the endpoint work, bytes per answer."""
-    rows = [r for p in paths for r in csv.DictReader(open(p)) if r["engine"] not in exclude]
+    rows = read_runs(paths, exclude)
     by = defaultdict(list)
     for r in rows:
         by["comunica-paths" if r["work"].endswith("comunica-paths") else r["engine"]].append(r)

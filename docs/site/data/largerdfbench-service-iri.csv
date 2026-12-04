@@ -1,193 +1,257 @@
 federation,formulation,query,form,engine_id,engine,outcome,execution_time_s,calls,data_received_mb,runs
-LargeRDFBench,SERVICE-IRI,S1,pure,jena,"Jena 6.2.0",correct,0.083,2,0.017100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S1,pure,rdf4j,"RDF4J 5.3.2",correct,0.061,2,0.003000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S1,pure,fedx,"FedX 5.3.2",correct,0.064,2,0.003000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S1,pure,hefquin,"HeFQUIN 0.0.14",wrong,,4,0.015700,wrong wrong wrong
-LargeRDFBench,SERVICE-IRI,S1,pure,comunica-dev,"Comunica (dev.)",correct,0.164,6,0.003900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S1,pure,fedx-modified,"FedX, modified",correct,0.064,2,0.003000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S1,pure,qlever,"QLever (client)",correct,0.025,2,0.017100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S1,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.027,2,0.021700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,jena,"Jena 6.2.0",correct,0.066,2,0.000500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,rdf4j,"RDF4J 5.3.2",correct,0.058,2,0.000400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,fedx,"FedX 5.3.2",correct,0.062,2,0.000400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S2,pure,comunica-dev,"Comunica (dev.)",correct,0.166,6,0.001400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,fedx-modified,"FedX, modified",correct,0.062,2,0.000400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,qlever,"QLever (client)",correct,0.013,2,0.000500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S2,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.008,2,0.000600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,jena,"Jena 6.2.0",correct,0.152,11,0.003400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,rdf4j,"RDF4J 5.3.2",correct,18.483,1417,0.675500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,fedx,"FedX 5.3.2",correct,0.079,11,0.001900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S3,pure,comunica-dev,"Comunica (dev.)",correct,0.177,7,0.001900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,fedx-modified,"FedX, modified",correct,0.081,11,0.001900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,qlever,"QLever (client)",correct,0.619,2,5.974700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S3,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.075,11,0.004400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,jena,"Jena 6.2.0",correct,0.088,3,0.001000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,rdf4j,"RDF4J 5.3.2",correct,0.072,2,0.000500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,fedx,"FedX 5.3.2",correct,0.074,3,0.000600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S4,pure,comunica-dev,"Comunica (dev.)",correct,0.205,7,0.001700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,fedx-modified,"FedX, modified",correct,0.069,3,0.000600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,qlever,"QLever (client)",correct,0.621,2,5.803400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S4,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.022,3,0.001000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,jena,"Jena 6.2.0",correct,0.111,7,0.002000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,rdf4j,"RDF4J 5.3.2",correct,0.064,2,0.000600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,fedx,"FedX 5.3.2",correct,0.070,7,0.001200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S5,pure,comunica-dev,"Comunica (dev.)",correct,0.172,7,0.001700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,fedx-modified,"FedX, modified",correct,0.064,7,0.001200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,qlever,"QLever (client)",correct,0.391,2,3.224100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S5,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.035,7,0.002600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,jena,"Jena 6.2.0",correct,5.294,1217,0.304300,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,rdf4j,"RDF4J 5.3.2",correct,1.338,83,0.017500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,fedx,"FedX 5.3.2",correct,1.676,1217,0.161700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S6,pure,comunica-dev,"Comunica (dev.)",correct,0.699,157,0.027200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,fedx-modified,"FedX, modified",correct,1.716,1217,0.161700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,qlever,"QLever (client)",correct,0.145,2,0.787800,correct correct correct
-LargeRDFBench,SERVICE-IRI,S6,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,3.858,1217,0.311200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,jena,"Jena 6.2.0",correct,0.559,119,0.021000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,rdf4j,"RDF4J 5.3.2",correct,0.604,117,0.015600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,fedx,"FedX 5.3.2",correct,0.380,115,0.016500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S7,pure,comunica-dev,"Comunica (dev.)",correct,0.315,23,0.004400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,fedx-modified,"FedX, modified",correct,0.369,115,0.016500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,qlever,"QLever (client)",correct,0.049,4,0.008800,correct correct correct
-LargeRDFBench,SERVICE-IRI,S7,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.302,119,0.031000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,jena,"Jena 6.2.0",correct,0.131,1,0.172200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,rdf4j,"RDF4J 5.3.2",correct,0.116,1,0.011800,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,fedx,"FedX 5.3.2",correct,0.122,1,0.011800,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,hefquin,"HeFQUIN 0.0.14",correct,0.257,2,0.172400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,comunica-dev,"Comunica (dev.)",correct,0.187,3,0.012000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,fedx-modified,"FedX, modified",correct,0.121,1,0.011800,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,qlever,"QLever (client)",correct,0.032,1,0.172200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S8,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.276,1,0.233900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S9,pure,jena,"Jena 6.2.0",correct,0.149,11,0.068700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S9,pure,rdf4j,"RDF4J 5.3.2",correct,0.081,3,0.007500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S9,pure,fedx,"FedX 5.3.2",error,,3,0.008000,error error error
-LargeRDFBench,SERVICE-IRI,S9,pure,hefquin,"HeFQUIN 0.0.14",wrong,,6,0.066900,wrong wrong wrong
-LargeRDFBench,SERVICE-IRI,S9,pure,comunica-dev,"Comunica (dev.)",correct,3.179,9,0.008300,correct correct correct
-LargeRDFBench,SERVICE-IRI,S9,pure,fedx-modified,"FedX, modified",error,,3,0.008000,error error error
-LargeRDFBench,SERVICE-IRI,S9,pure,qlever,"QLever (client)",timeout,,2,0.065400,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,S9,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.106,11,0.087300,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,jena,"Jena 6.2.0",correct,66.718,4349,4.554900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,rdf4j,"RDF4J 5.3.2",correct,8.004,291,0.310800,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,fedx,"FedX 5.3.2",correct,12.917,4349,0.891300,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S10,pure,comunica-dev,"Comunica (dev.)",correct,2.990,549,0.333100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,fedx-modified,"FedX, modified",correct,12.316,4349,0.891300,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,qlever,"QLever (client)",correct,3.374,2,34.749900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S10,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,65.779,4349,3.547700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,jena,"Jena 6.2.0",correct,0.092,3,0.001900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,rdf4j,"RDF4J 5.3.2",correct,0.068,2,0.000900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,fedx,"FedX 5.3.2",correct,0.071,3,0.001000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S11,pure,comunica-dev,"Comunica (dev.)",correct,0.190,7,0.002300,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,fedx-modified,"FedX, modified",correct,0.067,3,0.001000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,qlever,"QLever (client)",correct,1.064,2,9.523100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S11,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,0.028,3,0.001600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,jena,"Jena 6.2.0",correct,13.249,2633,0.785500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,rdf4j,"RDF4J 5.3.2",correct,9.664,1716,0.322900,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,fedx,"FedX 5.3.2",correct,2.268,1356,0.277100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S12,pure,comunica-dev,"Comunica (dev.)",correct,1.197,227,0.101200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,fedx-modified,"FedX, modified",correct,2.098,1347,0.274500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,qlever,"QLever (client)",correct,1.199,3,5.800200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S12,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,7.891,1735,0.776500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S13,pure,jena,"Jena 6.2.0",timeout,,25365,9.035200,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,S13,pure,rdf4j,"RDF4J 5.3.2",correct,0.136,5,0.002200,correct correct correct
-LargeRDFBench,SERVICE-IRI,S13,pure,fedx,"FedX 5.3.2",correct,48.329,32518,4.420500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S13,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S13,pure,comunica-dev,"Comunica (dev.)",correct,0.216,11,0.003700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S13,pure,fedx-modified,"FedX, modified",correct,43.132,32518,4.420500,correct correct correct
-LargeRDFBench,SERVICE-IRI,S13,pure,qlever,"QLever (client)",correct,0.791,2,6.478400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S13,pure,virtuoso,"Virtuoso 7.2.7 (client)",timeout,,26644,10.043600,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,S14,pure,jena,"Jena 6.2.0",correct,17.805,2868,0.890600,correct correct correct
-LargeRDFBench,SERVICE-IRI,S14,pure,rdf4j,"RDF4J 5.3.2",timeout,,151,0.053400,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,S14,pure,fedx,"FedX 5.3.2",correct,2.836,1313,0.341000,correct correct correct
-LargeRDFBench,SERVICE-IRI,S14,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,S14,pure,comunica-dev,"Comunica (dev.)",correct,0.979,163,0.136700,correct correct correct
-LargeRDFBench,SERVICE-IRI,S14,pure,fedx-modified,"FedX, modified",correct,2.647,1302,0.338400,correct correct correct
-LargeRDFBench,SERVICE-IRI,S14,pure,qlever,"QLever (client)",correct,1.524,3,12.219100,correct correct correct
-LargeRDFBench,SERVICE-IRI,S14,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,2,0.264300,error error error
-LargeRDFBench,SERVICE-IRI,C1,pure,jena,"Jena 6.2.0",correct,4.304,1073,1.052200,correct correct correct
-LargeRDFBench,SERVICE-IRI,C1,pure,rdf4j,"RDF4J 5.3.2",error,,668,0.372300,error error error
-LargeRDFBench,SERVICE-IRI,C1,pure,fedx,"FedX 5.3.2",error,,1,0.131400,error error error
-LargeRDFBench,SERVICE-IRI,C1,pure,hefquin,"HeFQUIN 0.0.14",wrong,,73,2.103400,wrong wrong wrong
-LargeRDFBench,SERVICE-IRI,C1,pure,comunica-dev,"Comunica (dev.)",correct,0.884,137,0.423500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C1,pure,fedx-modified,"FedX, modified",error,,1,0.131400,error error error
-LargeRDFBench,SERVICE-IRI,C1,pure,qlever,"QLever (client)",correct,1.612,3,15.606800,correct correct correct
-LargeRDFBench,SERVICE-IRI,C1,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,1037,1.848000,error error error
-LargeRDFBench,SERVICE-IRI,C2,pure,jena,"Jena 6.2.0",correct,14.170,2615,0.659500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C2,pure,rdf4j,"RDF4J 5.3.2",correct,9.282,1344,0.211500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C2,pure,fedx,"FedX 5.3.2",correct,2.527,1338,0.237600,correct correct correct
-LargeRDFBench,SERVICE-IRI,C2,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C2,pure,comunica-dev,"Comunica (dev.)",timeout,,10,0.899100,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C2,pure,fedx-modified,"FedX, modified",correct,2.288,1329,0.235500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C2,pure,qlever,"QLever (client)",correct,5.469,5,6.352100,correct correct correct
-LargeRDFBench,SERVICE-IRI,C2,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,1337,0.641300,error error error
-LargeRDFBench,SERVICE-IRI,C3,pure,jena,"Jena 6.2.0",correct,97.400,21937,3.753000,correct correct correct
-LargeRDFBench,SERVICE-IRI,C3,pure,rdf4j,"RDF4J 5.3.2",correct,23.261,3321,0.510000,correct correct correct
-LargeRDFBench,SERVICE-IRI,C3,pure,fedx,"FedX 5.3.2",correct,5.640,3300,0.509500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C3,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C3,pure,comunica-dev,"Comunica (dev.)",correct,8.603,963,3.050400,correct correct correct
-LargeRDFBench,SERVICE-IRI,C3,pure,fedx-modified,"FedX, modified",correct,5.174,3300,0.509500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C3,pure,qlever,"QLever (client)",timeout,,3,1075.694800,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C3,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C4,pure,jena,"Jena 6.2.0",correct,4.078,899,0.304700,correct correct correct
-LargeRDFBench,SERVICE-IRI,C4,pure,rdf4j,"RDF4J 5.3.2",correct,4.036,825,1.898600,correct correct correct
-LargeRDFBench,SERVICE-IRI,C4,pure,fedx,"FedX 5.3.2",timeout,,79694,13.436800,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C4,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C4,pure,comunica-dev,"Comunica (dev.)",correct,1.436,29,4.009700,correct correct correct
-LargeRDFBench,SERVICE-IRI,C4,pure,fedx-modified,"FedX, modified",timeout,,85997,14.296500,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C4,pure,qlever,"QLever (client)",timeout,,5,901.644300,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C4,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,1285,0.555600,error error error
-LargeRDFBench,SERVICE-IRI,C5,pure,jena,"Jena 6.2.0",timeout,,48,2626.247100,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C5,pure,rdf4j,"RDF4J 5.3.2",correct,27.727,20,103.742800,correct correct correct
-LargeRDFBench,SERVICE-IRI,C5,pure,fedx,"FedX 5.3.2",timeout,,110,481.689100,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C5,pure,hefquin,"HeFQUIN 0.0.14",timeout,,4,60.208200,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C5,pure,comunica-dev,"Comunica (dev.)",timeout,,6,5.427600,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C5,pure,fedx-modified,"FedX, modified",timeout,,111,485.064200,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C5,pure,qlever,"QLever (client)",correct,16.957,2,58.678400,correct correct correct
-LargeRDFBench,SERVICE-IRI,C5,pure,virtuoso,"Virtuoso 7.2.7 (client)",timeout,,1,57.057200,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C6,pure,jena,"Jena 6.2.0",timeout,,5720,8.103700,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C6,pure,rdf4j,"RDF4J 5.3.2",correct,57.747,1583,0.695800,correct correct correct
-LargeRDFBench,SERVICE-IRI,C6,pure,fedx,"FedX 5.3.2",correct,37.403,15741,2.779900,correct correct correct
-LargeRDFBench,SERVICE-IRI,C6,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C6,pure,comunica-dev,"Comunica (dev.)",correct,18.614,1973,0.757900,correct correct correct
-LargeRDFBench,SERVICE-IRI,C6,pure,fedx-modified,"FedX, modified",correct,38.766,15741,2.779900,correct correct correct
-LargeRDFBench,SERVICE-IRI,C6,pure,qlever,"QLever (client)",correct,1.554,2,17.870400,correct correct correct
-LargeRDFBench,SERVICE-IRI,C6,pure,virtuoso,"Virtuoso 7.2.7 (client)",timeout,,6222,8.646900,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C7,pure,jena,"Jena 6.2.0",correct,0.598,78,0.065100,correct correct correct
-LargeRDFBench,SERVICE-IRI,C7,pure,rdf4j,"RDF4J 5.3.2",correct,0.608,78,0.019100,correct correct correct
-LargeRDFBench,SERVICE-IRI,C7,pure,fedx,"FedX 5.3.2",correct,0.623,78,0.019100,correct correct correct
-LargeRDFBench,SERVICE-IRI,C7,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C7,pure,comunica-dev,"Comunica (dev.)",correct,0.331,6,0.035200,correct correct correct
-LargeRDFBench,SERVICE-IRI,C7,pure,fedx-modified,"FedX, modified",correct,0.623,78,0.019100,correct correct correct
-LargeRDFBench,SERVICE-IRI,C7,pure,qlever,"QLever (client)",wrong,,2,0.458700,wrong wrong wrong
-LargeRDFBench,SERVICE-IRI,C7,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,2,0.043500,error error error
-LargeRDFBench,SERVICE-IRI,C8,pure,jena,"Jena 6.2.0",correct,4.702,613,1.657800,correct correct correct
-LargeRDFBench,SERVICE-IRI,C8,pure,rdf4j,"RDF4J 5.3.2",correct,4.351,613,0.238500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C8,pure,fedx,"FedX 5.3.2",correct,4.304,613,0.238500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C8,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C8,pure,comunica-dev,"Comunica (dev.)",correct,0.528,6,0.042400,correct correct correct
-LargeRDFBench,SERVICE-IRI,C8,pure,fedx-modified,"FedX, modified",correct,4.200,613,0.238500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C8,pure,qlever,"QLever (client)",wrong,,2,0.908700,wrong wrong wrong
-LargeRDFBench,SERVICE-IRI,C8,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,2,0.375600,error error error
-LargeRDFBench,SERVICE-IRI,C9,pure,jena,"Jena 6.2.0",timeout,,12714,8.983500,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C9,pure,rdf4j,"RDF4J 5.3.2",timeout,,258,0.148300,timeout timeout timeout
-LargeRDFBench,SERVICE-IRI,C9,pure,fedx,"FedX 5.3.2",error,,8829,2.569500,error error error
-LargeRDFBench,SERVICE-IRI,C9,pure,hefquin,"HeFQUIN 0.0.14",correct,2.991,164,5.136800,correct correct correct
-LargeRDFBench,SERVICE-IRI,C9,pure,comunica-dev,"Comunica (dev.)",correct,3.105,551,0.515900,correct correct correct
-LargeRDFBench,SERVICE-IRI,C9,pure,fedx-modified,"FedX, modified",error,,7610,2.062400,error error error
-LargeRDFBench,SERVICE-IRI,C9,pure,qlever,"QLever (client)",correct,3.321,3,36.997200,correct correct correct
-LargeRDFBench,SERVICE-IRI,C9,pure,virtuoso,"Virtuoso 7.2.7 (client)",error,,4350,6.283000,error error error
-LargeRDFBench,SERVICE-IRI,C10,pure,jena,"Jena 6.2.0",correct,67.886,8340,2.679400,correct correct correct
-LargeRDFBench,SERVICE-IRI,C10,pure,rdf4j,"RDF4J 5.3.2",correct,3.610,432,0.093100,correct correct correct
-LargeRDFBench,SERVICE-IRI,C10,pure,fedx,"FedX 5.3.2",correct,2.423,1170,0.255300,correct correct correct
-LargeRDFBench,SERVICE-IRI,C10,pure,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,SERVICE-IRI,C10,pure,comunica-dev,"Comunica (dev.)",correct,1.271,379,0.067500,correct correct correct
-LargeRDFBench,SERVICE-IRI,C10,pure,fedx-modified,"FedX, modified",correct,2.279,1169,0.255000,correct correct correct
-LargeRDFBench,SERVICE-IRI,C10,pure,qlever,"QLever (client)",correct,0.237,6,0.605200,correct correct correct
-LargeRDFBench,SERVICE-IRI,C10,pure,virtuoso,"Virtuoso 7.2.7 (client)",correct,41.027,5758,2.900300,correct correct correct
+LargeRDFBench,iri,L1,svc,jena,"Jena 6.3.0",correct,2.355,2,58.324300,correct correct correct
+LargeRDFBench,iri,L1,svc,rdf4j,"RDF4J 6.1.0",correct,1.589,2,3.120800,correct correct correct
+LargeRDFBench,iri,L1,svc,fedx,"FedX 6.1.0",correct,1.418,2,3.120800,correct correct correct
+LargeRDFBench,iri,L1,svc,hefquin,"HeFQUIN 0.0.14",correct,1.760,4,25.042900,correct correct correct
+LargeRDFBench,iri,L1,svc,comunica,"Comunica 5.5.1",correct,3.718,6,3.066300,correct correct correct
+LargeRDFBench,iri,L1,svc,fedx-modified,"FedX, modified",correct,1.522,2,3.120800,correct correct correct
+LargeRDFBench,iri,L1,svc,qlever,"QLever (client)",correct,5.544,2,58.324300,correct correct correct
+LargeRDFBench,iri,L1,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,1,28.378200,timeout timeout timeout
+LargeRDFBench,iri,S1,svc,jena,"Jena 6.3.0",correct,0.101,2,0.018200,correct correct correct
+LargeRDFBench,iri,S1,svc,rdf4j,"RDF4J 6.1.0",correct,0.060,2,0.003000,correct correct correct
+LargeRDFBench,iri,S1,svc,fedx,"FedX 6.1.0",correct,0.089,2,0.003000,correct correct correct
+LargeRDFBench,iri,S1,svc,hefquin,"HeFQUIN 0.0.14",correct,0.151,4,0.017500,correct correct correct
+LargeRDFBench,iri,S1,svc,comunica,"Comunica 5.5.1",correct,0.171,6,0.003900,correct correct correct
+LargeRDFBench,iri,S1,svc,fedx-modified,"FedX, modified",correct,0.071,2,0.003000,correct correct correct
+LargeRDFBench,iri,S1,svc,qlever,"QLever (client)",correct,0.018,2,0.018200,correct correct correct
+LargeRDFBench,iri,S1,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.022,2,0.021700,correct correct correct
+LargeRDFBench,iri,L2,svc,jena,"Jena 6.3.0",correct,5.653,15,137.539400,correct correct correct
+LargeRDFBench,iri,L2,svc,rdf4j,"RDF4J 6.1.0",timeout,,23592,8.849500,timeout timeout timeout
+LargeRDFBench,iri,L2,svc,fedx,"FedX 6.1.0",correct,3.337,15,10.583800,correct correct correct
+LargeRDFBench,iri,L2,svc,hefquin,"HeFQUIN 0.0.14",correct,17.932,6,93.513500,correct correct correct
+LargeRDFBench,iri,L2,svc,comunica,"Comunica 5.5.1",correct,20.168,7,8.977400,correct correct correct
+LargeRDFBench,iri,L2,svc,fedx-modified,"FedX, modified",correct,3.221,15,10.583800,correct correct correct
+LargeRDFBench,iri,L2,svc,qlever,"QLever (client)",correct,9.898,2,93.772300,correct correct correct
+LargeRDFBench,iri,L2,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,2,26.116200,timeout timeout timeout
+LargeRDFBench,iri,S2,svc,jena,"Jena 6.3.0",correct,0.068,2,0.000500,correct correct correct
+LargeRDFBench,iri,S2,svc,rdf4j,"RDF4J 6.1.0",correct,0.060,2,0.000400,correct correct correct
+LargeRDFBench,iri,S2,svc,fedx,"FedX 6.1.0",correct,0.063,2,0.000400,correct correct correct
+LargeRDFBench,iri,S2,svc,hefquin,"HeFQUIN 0.0.14",correct,0.211,5,0.001100,correct correct correct
+LargeRDFBench,iri,S2,svc,comunica,"Comunica 5.5.1",correct,0.154,6,0.001400,correct correct correct
+LargeRDFBench,iri,S2,svc,fedx-modified,"FedX, modified",correct,0.060,2,0.000400,correct correct correct
+LargeRDFBench,iri,S2,svc,qlever,"QLever (client)",correct,0.012,2,0.000500,correct correct correct
+LargeRDFBench,iri,S2,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.007,2,0.000600,correct correct correct
+LargeRDFBench,iri,L3,svc,jena,"Jena 6.3.0",correct,6.969,12,50.169400,correct correct correct
+LargeRDFBench,iri,L3,svc,rdf4j,"RDF4J 6.1.0",timeout,,29213,6.444100,timeout timeout timeout
+LargeRDFBench,iri,L3,svc,fedx,"FedX 6.1.0",correct,4.599,12,3.609800,correct correct correct
+LargeRDFBench,iri,L3,svc,hefquin,"HeFQUIN 0.0.14",correct,14.195,5,6.154200,correct correct correct
+LargeRDFBench,iri,L3,svc,comunica,"Comunica 5.5.1",correct,9.985,7,2.270800,correct correct correct
+LargeRDFBench,iri,L3,svc,fedx-modified,"FedX, modified",correct,4.741,12,3.609800,correct correct correct
+LargeRDFBench,iri,L3,svc,qlever,"QLever (client)",correct,1.238,2,6.155300,correct correct correct
+LargeRDFBench,iri,L3,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,65.583,12,40.518500,correct correct correct
+LargeRDFBench,iri,S3,svc,jena,"Jena 6.3.0",correct,0.156,11,0.003400,correct correct correct
+LargeRDFBench,iri,S3,svc,rdf4j,"RDF4J 6.1.0",correct,17.901,1417,0.675500,correct correct correct
+LargeRDFBench,iri,S3,svc,fedx,"FedX 6.1.0",correct,0.109,11,0.001900,correct correct correct
+LargeRDFBench,iri,S3,svc,hefquin,"HeFQUIN 0.0.14",correct,0.233,5,0.003300,correct correct correct
+LargeRDFBench,iri,S3,svc,comunica,"Comunica 5.5.1",correct,0.182,7,0.001900,correct correct correct
+LargeRDFBench,iri,S3,svc,fedx-modified,"FedX, modified",correct,0.077,11,0.001900,correct correct correct
+LargeRDFBench,iri,S3,svc,qlever,"QLever (client)",correct,0.607,2,5.974700,correct correct correct
+LargeRDFBench,iri,S3,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.068,11,0.004400,correct correct correct
+LargeRDFBench,iri,L4,svc,jena,"Jena 6.3.0",correct,0.233,2,0.000300,correct correct correct
+LargeRDFBench,iri,L4,svc,rdf4j,"RDF4J 6.1.0",timeout,,8222,5.537800,timeout timeout timeout
+LargeRDFBench,iri,L4,svc,fedx,"FedX 6.1.0",correct,0.159,2,0.000300,correct correct correct
+LargeRDFBench,iri,L4,svc,hefquin,"HeFQUIN 0.0.14",correct,1.508,3,0.000700,correct correct correct
+LargeRDFBench,iri,L4,svc,comunica,"Comunica 5.5.1",correct,1.795,6,0.001300,correct correct correct
+LargeRDFBench,iri,L4,svc,fedx-modified,"FedX, modified",timeout,,20762,212.654500,timeout timeout timeout
+LargeRDFBench,iri,L4,svc,qlever,"QLever (client)",timeout,,2,0.000300,timeout timeout timeout
+LargeRDFBench,iri,L4,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.132,2,0.000400,correct correct correct
+LargeRDFBench,iri,S4,svc,jena,"Jena 6.3.0",correct,0.085,3,0.001000,correct correct correct
+LargeRDFBench,iri,S4,svc,rdf4j,"RDF4J 6.1.0",correct,0.076,2,0.000500,correct correct correct
+LargeRDFBench,iri,S4,svc,fedx,"FedX 6.1.0",correct,0.086,3,0.000600,correct correct correct
+LargeRDFBench,iri,S4,svc,hefquin,"HeFQUIN 0.0.14",correct,0.245,6,0.001700,correct correct correct
+LargeRDFBench,iri,S4,svc,comunica,"Comunica 5.5.1",correct,0.193,7,0.001700,correct correct correct
+LargeRDFBench,iri,S4,svc,fedx-modified,"FedX, modified",correct,0.070,3,0.000600,correct correct correct
+LargeRDFBench,iri,S4,svc,qlever,"QLever (client)",correct,0.607,2,5.803400,correct correct correct
+LargeRDFBench,iri,S4,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.024,3,0.001000,correct correct correct
+LargeRDFBench,iri,L5,svc,jena,"Jena 6.3.0",timeout,,3,3728.748600,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,rdf4j,"RDF4J 6.1.0",timeout,,3,296.551100,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,fedx,"FedX 6.1.0",timeout,,47,264.307400,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,hefquin,"HeFQUIN 0.0.14",timeout,,6,3108.896400,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,comunica,"Comunica 5.5.1",timeout,,12,105.306900,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,fedx-modified,"FedX, modified",timeout,,47,347.337700,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,qlever,"QLever (client)",timeout,,2,7.344500,timeout timeout timeout
+LargeRDFBench,iri,L5,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,0,0.000000,timeout timeout timeout
+LargeRDFBench,iri,S5,svc,jena,"Jena 6.3.0",correct,0.111,7,0.002000,correct correct correct
+LargeRDFBench,iri,S5,svc,rdf4j,"RDF4J 6.1.0",correct,0.077,2,0.000600,correct correct correct
+LargeRDFBench,iri,S5,svc,fedx,"FedX 6.1.0",correct,0.092,7,0.001200,correct correct correct
+LargeRDFBench,iri,S5,svc,hefquin,"HeFQUIN 0.0.14",correct,0.221,5,0.002300,correct correct correct
+LargeRDFBench,iri,S5,svc,comunica,"Comunica 5.5.1",correct,0.168,7,0.001700,correct correct correct
+LargeRDFBench,iri,S5,svc,fedx-modified,"FedX, modified",correct,0.071,7,0.001200,correct correct correct
+LargeRDFBench,iri,S5,svc,qlever,"QLever (client)",correct,0.372,2,3.224100,correct correct correct
+LargeRDFBench,iri,S5,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.031,7,0.002600,correct correct correct
+LargeRDFBench,iri,L6,svc,jena,"Jena 6.3.0",timeout,,2,4507.710300,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,rdf4j,"RDF4J 6.1.0",timeout,,2,388.694500,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,fedx,"FedX 6.1.0",timeout,,10,381.821600,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,hefquin,"HeFQUIN 0.0.14",timeout,,3,0.037400,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,comunica,"Comunica 5.5.1",timeout,,13,122.674200,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,fedx-modified,"FedX, modified",timeout,,10,365.761200,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,qlever,"QLever (client)",timeout,,1,0.005000,timeout timeout timeout
+LargeRDFBench,iri,L6,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,12968.049700,error error error
+LargeRDFBench,iri,S6,svc,jena,"Jena 6.3.0",wrong,,12864,46.162200,wrong wrong wrong
+LargeRDFBench,iri,S6,svc,rdf4j,"RDF4J 6.1.0",correct,1.373,168,0.034900,correct correct correct
+LargeRDFBench,iri,S6,svc,fedx,"FedX 6.1.0",correct,3.240,2434,0.317500,correct correct correct
+LargeRDFBench,iri,S6,svc,hefquin,"HeFQUIN 0.0.14",correct,1.372,90,0.100100,correct correct correct
+LargeRDFBench,iri,S6,svc,comunica,"Comunica 5.5.1",correct,0.377,12,0.124200,correct correct correct
+LargeRDFBench,iri,S6,svc,fedx-modified,"FedX, modified",correct,3.153,2434,0.317500,correct correct correct
+LargeRDFBench,iri,S6,svc,qlever,"QLever (client)",correct,0.265,4,1.495700,correct correct correct
+LargeRDFBench,iri,S6,svc,virtuoso,"Virtuoso 7.2.17 (client)",wrong,,12866,70.718800,wrong wrong wrong
+LargeRDFBench,iri,L7,svc,jena,"Jena 6.3.0",correct,59.850,8780,199.243900,correct correct correct
+LargeRDFBench,iri,L7,svc,rdf4j,"RDF4J 6.1.0",timeout,,50415,10.498600,timeout timeout timeout
+LargeRDFBench,iri,L7,svc,fedx,"FedX 6.1.0",timeout,,79105,10.007700,timeout timeout timeout
+LargeRDFBench,iri,L7,svc,hefquin,"HeFQUIN 0.0.14",correct,16.420,9,67.579600,correct correct correct
+LargeRDFBench,iri,L7,svc,comunica,"Comunica 5.5.1",correct,45.804,7073,11.350200,correct correct correct
+LargeRDFBench,iri,L7,svc,fedx-modified,"FedX, modified",timeout,,86309,10.253600,timeout timeout timeout
+LargeRDFBench,iri,L7,svc,qlever,"QLever (client)",correct,8.354,3,66.220200,correct correct correct
+LargeRDFBench,iri,L7,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,11982,98.620500,timeout timeout timeout
+LargeRDFBench,iri,S7,svc,jena,"Jena 6.3.0",correct,2.189,259,0.062900,correct correct correct
+LargeRDFBench,iri,S7,svc,rdf4j,"RDF4J 6.1.0",correct,0.470,20,0.004300,correct correct correct
+LargeRDFBench,iri,S7,svc,fedx,"FedX 6.1.0",correct,0.535,259,0.034200,correct correct correct
+LargeRDFBench,iri,S7,svc,hefquin,"HeFQUIN 0.0.14",correct,0.311,17,0.021100,correct correct correct
+LargeRDFBench,iri,S7,svc,comunica,"Comunica 5.5.1",correct,0.341,41,0.007500,correct correct correct
+LargeRDFBench,iri,S7,svc,fedx-modified,"FedX, modified",correct,0.515,259,0.034200,correct correct correct
+LargeRDFBench,iri,S7,svc,qlever,"QLever (client)",correct,0.063,3,0.036100,correct correct correct
+LargeRDFBench,iri,S7,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.632,259,0.092900,correct correct correct
+LargeRDFBench,iri,L8,svc,jena,"Jena 6.3.0",correct,5.921,2,122.553200,correct correct correct
+LargeRDFBench,iri,L8,svc,rdf4j,"RDF4J 6.1.0",correct,2.858,2,7.366800,correct correct correct
+LargeRDFBench,iri,L8,svc,fedx,"FedX 6.1.0",correct,7.963,2,5.718200,correct correct correct
+LargeRDFBench,iri,L8,svc,hefquin,"HeFQUIN 0.0.14",correct,8.948,4,50.145500,correct correct correct
+LargeRDFBench,iri,L8,svc,comunica,"Comunica 5.5.1",correct,14.247,6,5.396900,correct correct correct
+LargeRDFBench,iri,L8,svc,fedx-modified,"FedX, modified",correct,8.413,2,5.718200,correct correct correct
+LargeRDFBench,iri,L8,svc,qlever,"QLever (client)",correct,14.064,2,122.553200,correct correct correct
+LargeRDFBench,iri,L8,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,2,86.343200,timeout timeout timeout
+LargeRDFBench,iri,S8,svc,jena,"Jena 6.3.0",correct,0.143,2,0.172300,correct correct correct
+LargeRDFBench,iri,S8,svc,rdf4j,"RDF4J 6.1.0",correct,0.125,2,0.012000,correct correct correct
+LargeRDFBench,iri,S8,svc,fedx,"FedX 6.1.0",correct,0.137,2,0.012000,correct correct correct
+LargeRDFBench,iri,S8,svc,hefquin,"HeFQUIN 0.0.14",correct,0.229,3,0.172600,correct correct correct
+LargeRDFBench,iri,S8,svc,comunica,"Comunica 5.5.1",correct,0.192,6,0.012600,correct correct correct
+LargeRDFBench,iri,S8,svc,fedx-modified,"FedX, modified",correct,0.123,2,0.012000,correct correct correct
+LargeRDFBench,iri,S8,svc,qlever,"QLever (client)",correct,0.039,2,0.172300,correct correct correct
+LargeRDFBench,iri,S8,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.281,2,0.234100,correct correct correct
+LargeRDFBench,iri,S9,svc,jena,"Jena 6.3.0",correct,0.158,11,0.068700,correct correct correct
+LargeRDFBench,iri,S9,svc,rdf4j,"RDF4J 6.1.0",correct,0.076,3,0.007500,correct correct correct
+LargeRDFBench,iri,S9,svc,fedx,"FedX 6.1.0",error,,3,0.008000,error error error
+LargeRDFBench,iri,S9,svc,hefquin,"HeFQUIN 0.0.14",correct,4.234,7,0.069700,correct correct correct
+LargeRDFBench,iri,S9,svc,comunica,"Comunica 5.5.1",correct,3.172,9,0.008300,correct correct correct
+LargeRDFBench,iri,S9,svc,fedx-modified,"FedX, modified",error,,3,0.008000,error error error
+LargeRDFBench,iri,S9,svc,qlever,"QLever (client)",timeout,,2,0.065400,timeout timeout timeout
+LargeRDFBench,iri,S9,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.106,11,0.087300,correct correct correct
+LargeRDFBench,iri,S10,svc,jena,"Jena 6.3.0",correct,65.678,4349,4.554900,correct correct correct
+LargeRDFBench,iri,S10,svc,rdf4j,"RDF4J 6.1.0",correct,7.750,291,0.315300,correct correct correct
+LargeRDFBench,iri,S10,svc,fedx,"FedX 6.1.0",correct,12.751,4349,0.906000,correct correct correct
+LargeRDFBench,iri,S10,svc,hefquin,"HeFQUIN 0.0.14",correct,2.557,149,4.675000,correct correct correct
+LargeRDFBench,iri,S10,svc,comunica,"Comunica 5.5.1",correct,2.905,549,0.333400,correct correct correct
+LargeRDFBench,iri,S10,svc,fedx-modified,"FedX, modified",correct,12.245,4349,0.906000,correct correct correct
+LargeRDFBench,iri,S10,svc,qlever,"QLever (client)",correct,3.303,2,34.749900,correct correct correct
+LargeRDFBench,iri,S10,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,62.692,4349,3.547700,correct correct correct
+LargeRDFBench,iri,S11,svc,jena,"Jena 6.3.0",correct,0.090,3,0.001900,correct correct correct
+LargeRDFBench,iri,S11,svc,rdf4j,"RDF4J 6.1.0",correct,0.075,2,0.000900,correct correct correct
+LargeRDFBench,iri,S11,svc,fedx,"FedX 6.1.0",correct,0.084,3,0.001000,correct correct correct
+LargeRDFBench,iri,S11,svc,hefquin,"HeFQUIN 0.0.14",correct,0.241,6,0.002600,correct correct correct
+LargeRDFBench,iri,S11,svc,comunica,"Comunica 5.5.1",correct,0.200,7,0.002300,correct correct correct
+LargeRDFBench,iri,S11,svc,fedx-modified,"FedX, modified",correct,0.073,3,0.001000,correct correct correct
+LargeRDFBench,iri,S11,svc,qlever,"QLever (client)",correct,1.061,2,9.523100,correct correct correct
+LargeRDFBench,iri,S11,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.026,3,0.001600,correct correct correct
+LargeRDFBench,iri,S12,svc,jena,"Jena 6.3.0",correct,12.995,2633,0.785500,correct correct correct
+LargeRDFBench,iri,S12,svc,rdf4j,"RDF4J 6.1.0",correct,9.569,1716,0.322900,correct correct correct
+LargeRDFBench,iri,S12,svc,fedx,"FedX 6.1.0",correct,2.266,1356,0.277100,correct correct correct
+LargeRDFBench,iri,S12,svc,hefquin,"HeFQUIN 0.0.14",correct,1.297,63,0.466300,correct correct correct
+LargeRDFBench,iri,S12,svc,comunica,"Comunica 5.5.1",correct,1.149,227,0.101200,correct correct correct
+LargeRDFBench,iri,S12,svc,fedx-modified,"FedX, modified",correct,2.160,1347,0.274500,correct correct correct
+LargeRDFBench,iri,S12,svc,qlever,"QLever (client)",correct,0.980,3,9.651800,correct correct correct
+LargeRDFBench,iri,S12,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,7.345,1735,0.776500,correct correct correct
+LargeRDFBench,iri,S13,svc,jena,"Jena 6.3.0",correct,0.479,48,0.016400,correct correct correct
+LargeRDFBench,iri,S13,svc,rdf4j,"RDF4J 6.1.0",correct,0.146,5,0.002200,correct correct correct
+LargeRDFBench,iri,S13,svc,fedx,"FedX 6.1.0",correct,0.197,48,0.009300,correct correct correct
+LargeRDFBench,iri,S13,svc,hefquin,"HeFQUIN 0.0.14",correct,0.250,6,0.013700,correct correct correct
+LargeRDFBench,iri,S13,svc,comunica,"Comunica 5.5.1",correct,0.199,11,0.003700,correct correct correct
+LargeRDFBench,iri,S13,svc,fedx-modified,"FedX, modified",correct,0.164,48,0.009300,correct correct correct
+LargeRDFBench,iri,S13,svc,qlever,"QLever (client)",correct,0.754,2,6.478400,correct correct correct
+LargeRDFBench,iri,S13,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.311,48,0.019800,correct correct correct
+LargeRDFBench,iri,S14,svc,jena,"Jena 6.3.0",correct,17.828,2868,0.890600,correct correct correct
+LargeRDFBench,iri,S14,svc,rdf4j,"RDF4J 6.1.0",timeout,,157,0.054400,timeout timeout timeout
+LargeRDFBench,iri,S14,svc,fedx,"FedX 6.1.0",correct,2.835,1313,0.341900,correct correct correct
+LargeRDFBench,iri,S14,svc,hefquin,"HeFQUIN 0.0.14",correct,1.581,83,0.698400,correct correct correct
+LargeRDFBench,iri,S14,svc,comunica,"Comunica 5.5.1",correct,5.075,2836,0.508800,correct correct correct
+LargeRDFBench,iri,S14,svc,fedx-modified,"FedX, modified",correct,2.613,1302,0.338900,correct correct correct
+LargeRDFBench,iri,S14,svc,qlever,"QLever (client)",correct,1.480,3,12.219100,correct correct correct
+LargeRDFBench,iri,S14,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.264300,error error error
+LargeRDFBench,iri,C1,svc,jena,"Jena 6.3.0",correct,5.072,1073,0.986300,correct correct correct
+LargeRDFBench,iri,C1,svc,rdf4j,"RDF4J 6.1.0",error,,668,0.347700,error error error
+LargeRDFBench,iri,C1,svc,fedx,"FedX 6.1.0",error,,1,0.131400,error error error
+LargeRDFBench,iri,C1,svc,hefquin,"HeFQUIN 0.0.14",correct,0.840,40,2.099100,correct correct correct
+LargeRDFBench,iri,C1,svc,comunica,"Comunica 5.5.1",correct,0.664,137,0.423500,correct correct correct
+LargeRDFBench,iri,C1,svc,fedx-modified,"FedX, modified",error,,1,0.131400,error error error
+LargeRDFBench,iri,C1,svc,qlever,"QLever (client)",correct,1.507,3,14.847800,correct correct correct
+LargeRDFBench,iri,C1,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,1037,1.848100,error error error
+LargeRDFBench,iri,C2,svc,jena,"Jena 6.3.0",correct,18.842,3890,0.796500,correct correct correct
+LargeRDFBench,iri,C2,svc,rdf4j,"RDF4J 6.1.0",correct,13.118,2675,0.425900,correct correct correct
+LargeRDFBench,iri,C2,svc,fedx,"FedX 6.1.0",correct,2.435,1338,0.237700,correct correct correct
+LargeRDFBench,iri,C2,svc,hefquin,"HeFQUIN 0.0.14",correct,65.787,56,4.202000,correct correct correct
+LargeRDFBench,iri,C2,svc,comunica,"Comunica 5.5.1",timeout,,10,0.899100,timeout timeout timeout
+LargeRDFBench,iri,C2,svc,fedx-modified,"FedX, modified",correct,2.456,1329,0.235500,correct correct correct
+LargeRDFBench,iri,C2,svc,qlever,"QLever (client)",correct,4.963,6,7.952900,correct correct correct
+LargeRDFBench,iri,C2,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,2668,0.880800,error error error
+LargeRDFBench,iri,C3,svc,jena,"Jena 6.3.0",correct,75.463,10786,2.479700,correct correct correct
+LargeRDFBench,iri,C3,svc,rdf4j,"RDF4J 6.1.0",correct,57.621,10786,1.859800,correct correct correct
+LargeRDFBench,iri,C3,svc,fedx,"FedX 6.1.0",correct,5.548,3264,0.504100,correct correct correct
+LargeRDFBench,iri,C3,svc,hefquin,"HeFQUIN 0.0.14",correct,2.589,93,0.634300,correct correct correct
+LargeRDFBench,iri,C3,svc,comunica,"Comunica 5.5.1",correct,6.600,920,0.201600,correct correct correct
+LargeRDFBench,iri,C3,svc,fedx-modified,"FedX, modified",correct,5.228,3264,0.504100,correct correct correct
+LargeRDFBench,iri,C3,svc,qlever,"QLever (client)",timeout,,0,0.000000,timeout timeout timeout
+LargeRDFBench,iri,C3,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,3246,2.064600,error error error
+LargeRDFBench,iri,C4,svc,jena,"Jena 6.3.0",correct,0.755,53,0.448300,correct correct correct
+LargeRDFBench,iri,C4,svc,rdf4j,"RDF4J 6.1.0",correct,2.418,53,2.918400,correct correct correct
+LargeRDFBench,iri,C4,svc,fedx,"FedX 6.1.0",correct,0.802,53,0.120000,correct correct correct
+LargeRDFBench,iri,C4,svc,hefquin,"HeFQUIN 0.0.14",correct,41.422,2378,24.228300,correct correct correct
+LargeRDFBench,iri,C4,svc,comunica,"Comunica 5.5.1",correct,1.743,117,0.336000,correct correct correct
+LargeRDFBench,iri,C4,svc,fedx-modified,"FedX, modified",correct,0.799,53,0.271600,correct correct correct
+LargeRDFBench,iri,C4,svc,qlever,"QLever (client)",correct,5.134,3,28.651300,correct correct correct
+LargeRDFBench,iri,C4,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.591400,error error error
+LargeRDFBench,iri,C5,svc,jena,"Jena 6.3.0",timeout,,49,2661.389900,timeout timeout timeout
+LargeRDFBench,iri,C5,svc,rdf4j,"RDF4J 6.1.0",correct,16.730,20,103.742800,correct correct correct
+LargeRDFBench,iri,C5,svc,fedx,"FedX 6.1.0",timeout,,126,568.248200,timeout timeout timeout
+LargeRDFBench,iri,C5,svc,hefquin,"HeFQUIN 0.0.14",timeout,,4,60.208200,timeout timeout timeout
+LargeRDFBench,iri,C5,svc,comunica,"Comunica 5.5.1",timeout,,6,5.427600,timeout timeout timeout
+LargeRDFBench,iri,C5,svc,fedx-modified,"FedX, modified",timeout,,115,505.440400,timeout timeout timeout
+LargeRDFBench,iri,C5,svc,qlever,"QLever (client)",correct,16.371,2,58.729900,correct correct correct
+LargeRDFBench,iri,C5,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,1,57.057200,timeout timeout timeout
+LargeRDFBench,iri,C6,svc,jena,"Jena 6.3.0",timeout,,5883,8.130100,timeout timeout timeout
+LargeRDFBench,iri,C6,svc,rdf4j,"RDF4J 6.1.0",correct,56.557,1583,0.695800,correct correct correct
+LargeRDFBench,iri,C6,svc,fedx,"FedX 6.1.0",correct,38.246,15741,2.779900,correct correct correct
+LargeRDFBench,iri,C6,svc,hefquin,"HeFQUIN 0.0.14",correct,8.329,528,10.840100,correct correct correct
+LargeRDFBench,iri,C6,svc,comunica,"Comunica 5.5.1",correct,18.535,1973,0.755300,correct correct correct
+LargeRDFBench,iri,C6,svc,fedx-modified,"FedX, modified",correct,38.782,15741,2.779900,correct correct correct
+LargeRDFBench,iri,C6,svc,qlever,"QLever (client)",correct,1.578,2,17.870400,correct correct correct
+LargeRDFBench,iri,C6,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,6392,8.693800,timeout timeout timeout
+LargeRDFBench,iri,C7,svc,jena,"Jena 6.3.0",correct,0.607,78,0.065400,correct correct correct
+LargeRDFBench,iri,C7,svc,rdf4j,"RDF4J 6.1.0",correct,0.653,78,0.019200,correct correct correct
+LargeRDFBench,iri,C7,svc,fedx,"FedX 6.1.0",correct,0.635,78,0.019200,correct correct correct
+LargeRDFBench,iri,C7,svc,hefquin,"HeFQUIN 0.0.14",correct,0.311,4,0.041700,correct correct correct
+LargeRDFBench,iri,C7,svc,comunica,"Comunica 5.5.1",correct,0.450,96,0.019800,correct correct correct
+LargeRDFBench,iri,C7,svc,fedx-modified,"FedX, modified",correct,0.617,78,0.019200,correct correct correct
+LargeRDFBench,iri,C7,svc,qlever,"QLever (client)",wrong,,2,0.461100,wrong wrong wrong
+LargeRDFBench,iri,C7,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.043500,error error error
+LargeRDFBench,iri,C8,svc,jena,"Jena 6.3.0",correct,4.599,613,1.657800,correct correct correct
+LargeRDFBench,iri,C8,svc,rdf4j,"RDF4J 6.1.0",correct,4.303,613,0.238500,correct correct correct
+LargeRDFBench,iri,C8,svc,fedx,"FedX 6.1.0",correct,4.416,613,0.238500,correct correct correct
+LargeRDFBench,iri,C8,svc,hefquin,"HeFQUIN 0.0.14",correct,0.525,4,0.348300,correct correct correct
+LargeRDFBench,iri,C8,svc,comunica,"Comunica 5.5.1",correct,2.443,676,0.213300,correct correct correct
+LargeRDFBench,iri,C8,svc,fedx-modified,"FedX, modified",correct,4.193,613,0.238500,correct correct correct
+LargeRDFBench,iri,C8,svc,qlever,"QLever (client)",wrong,,2,0.908700,wrong wrong wrong
+LargeRDFBench,iri,C8,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.375600,error error error
+LargeRDFBench,iri,C9,svc,jena,"Jena 6.3.0",timeout,,12890,9.118000,timeout timeout timeout
+LargeRDFBench,iri,C9,svc,rdf4j,"RDF4J 6.1.0",timeout,,258,0.148300,timeout timeout timeout
+LargeRDFBench,iri,C9,svc,fedx,"FedX 6.1.0",error,,8864,2.586600,error error error
+LargeRDFBench,iri,C9,svc,hefquin,"HeFQUIN 0.0.14",correct,3.077,164,5.135800,correct correct correct
+LargeRDFBench,iri,C9,svc,comunica,"Comunica 5.5.1",correct,30.588,10030,3.218400,correct correct correct
+LargeRDFBench,iri,C9,svc,fedx-modified,"FedX, modified",error,,5718,1.495400,error error error
+LargeRDFBench,iri,C9,svc,qlever,"QLever (client)",correct,3.408,3,36.997200,correct correct correct
+LargeRDFBench,iri,C9,svc,virtuoso,"Virtuoso 7.2.17 (client)",error,,4350,6.283000,error error error
+LargeRDFBench,iri,C10,svc,jena,"Jena 6.3.0",correct,40.674,4229,1.739000,correct correct correct
+LargeRDFBench,iri,C10,svc,rdf4j,"RDF4J 6.1.0",correct,18.836,1789,0.400800,correct correct correct
+LargeRDFBench,iri,C10,svc,fedx,"FedX 6.1.0",correct,2.403,858,0.218200,correct correct correct
+LargeRDFBench,iri,C10,svc,hefquin,"HeFQUIN 0.0.14",correct,0.402,13,0.063300,correct correct correct
+LargeRDFBench,iri,C10,svc,comunica,"Comunica 5.5.1",correct,1.393,161,0.132000,correct correct correct
+LargeRDFBench,iri,C10,svc,fedx-modified,"FedX, modified",correct,2.421,856,0.217500,correct correct correct
+LargeRDFBench,iri,C10,svc,qlever,"QLever (client)",correct,0.175,3,0.933300,correct correct correct
+LargeRDFBench,iri,C10,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,16.749,1789,1.091500,correct correct correct

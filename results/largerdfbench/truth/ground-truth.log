@@ -1,96 +1,128 @@
-C1-jou 1000 rows; without LIMIT 3690 rows
-C1-pure 1000 rows; without LIMIT 3690 rows
-C1-svc 1000 rows; without LIMIT 3690 rows
-C1-uoj 1000 rows; without LIMIT 3690 rows
-C10-jou 102 rows
-C10-pure 102 rows
-C10-svc 102 rows
-C10-uoj 102 rows
-C2-jou 4 rows
-C2-pure 4 rows
-C2-svc 4 rows
-C2-uoj 4 rows
-C3-jou 9 rows
-C3-pure 9 rows
-C3-svc 9 rows
-C3-uoj 9 rows
-C4-jou 50 rows; without LIMIT 74936 rows
-C4-pure 50 rows; without LIMIT 74936 rows
-C4-svc 50 rows; without LIMIT 74936 rows
-C4-uoj 50 rows; without LIMIT 74936 rows
-C5-jou 500 rows; without LIMIT invalid (kept as .invalid)
-C5-pure 500 rows; without LIMIT invalid (kept as .invalid)
-C5-svc 500 rows; without LIMIT invalid (kept as .invalid)
-C5-uoj 500 rows; without LIMIT invalid (kept as .invalid)
-C6-jou 148 rows
-C6-pure 148 rows
-C6-svc 148 rows
-C6-uoj 148 rows
-C7-jou 92 rows
-C7-pure 92 rows
-C7-svc 82 rows
-C7-uoj 92 rows
-C8-jou 3073 rows
-C8-pure 3073 rows
-C8-svc 3073 rows
-C8-uoj 3073 rows
-C9-jou 100 rows; without LIMIT 9054 rows
-C9-pure 100 rows; without LIMIT 9054 rows
-C9-svc 100 rows; without LIMIT 9054 rows
-C9-uoj 100 rows; without LIMIT 9054 rows
-S1-jou 90 rows
-S1-pure 90 rows
-S1-svc 90 rows
-S1-uoj 90 rows
-S10-jou 9054 rows
-S10-pure 9054 rows
-S10-svc 9054 rows
-S10-uoj 9054 rows
-S11-jou 3 rows
-S11-pure 3 rows
-S11-svc 3 rows
-S11-uoj 3 rows
-S12-jou 393 rows
-S12-pure 393 rows
-S12-svc 393 rows
-S12-uoj 393 rows
-S13-jou 28 rows
-S13-pure 28 rows
-S13-svc 28 rows
-S13-uoj 28 rows
-S14-jou 1620 rows
-S14-pure 1620 rows
-S14-svc 1620 rows
-S14-uoj 1620 rows
-S2-jou 1 rows
-S2-pure 1 rows
-S2-svc 1 rows
-S2-uoj 1 rows
-S3-jou 2 rows
-S3-pure 2 rows
-S3-svc 2 rows
-S3-uoj 2 rows
-S4-jou 1 rows
-S4-pure 1 rows
-S4-svc 1 rows
-S4-uoj 1 rows
-S5-jou 2 rows
-S5-pure 2 rows
-S5-svc 2 rows
-S5-uoj 2 rows
-S6-jou 11 rows
-S6-pure 11 rows
-S6-svc 44 rows
-S6-uoj 11 rows
-S7-jou 1 rows
-S7-pure 2 rows
-S7-svc 2 rows
-S7-uoj 1 rows
-S8-jou 1159 rows
-S8-pure 1159 rows
-S8-svc 1159 rows
-S8-uoj 1159 rows
-S9-jou 333 rows
-S9-pure 333 rows
-S9-svc 333 rows
-S9-uoj 333 rows
+C1-svc (SERVICE as GRAPH) 1000 rows; without LIMIT 3690 rows
+C1-pure answers of C1-svc
+C1-jou answers of C1-svc
+C1-uoj answers of C1-svc
+C10-svc (SERVICE as GRAPH) 102 rows
+C10-pure answers of C10-svc
+C10-jou answers of C10-svc
+C10-uoj answers of C10-svc
+C2-svc (SERVICE as GRAPH) 4 rows
+C2-pure answers of C2-svc
+C2-jou answers of C2-svc
+C2-uoj answers of C2-svc
+C3-svc (SERVICE as GRAPH) 9 rows
+C3-pure answers of C3-svc
+C3-jou answers of C3-svc
+C3-uoj answers of C3-svc
+C4-svc (SERVICE as GRAPH) 50 rows; without LIMIT 70819 rows
+C4-pure answers of C4-svc
+C4-jou answers of C4-svc
+C4-uoj answers of C4-svc
+C5-svc (SERVICE as GRAPH) 500 rows; without LIMIT invalid (kept as .invalid)
+C5-pure answers of C5-svc
+C5-jou answers of C5-svc
+C5-uoj answers of C5-svc
+C6-svc (SERVICE as GRAPH) 148 rows
+C6-pure answers of C6-svc
+C6-jou answers of C6-svc
+C6-uoj answers of C6-svc
+C7-svc (SERVICE as GRAPH) 82 rows
+C7-pure answers of C7-svc
+C7-jou answers of C7-svc
+C7-uoj answers of C7-svc
+C8-svc (SERVICE as GRAPH) 3073 rows
+C8-pure answers of C8-svc
+C8-jou answers of C8-svc
+C8-uoj answers of C8-svc
+C9-svc (SERVICE as GRAPH) 100 rows; without LIMIT 9054 rows
+C9-pure answers of C9-svc
+C9-jou answers of C9-svc
+C9-uoj answers of C9-svc
+L1-svc (SERVICE as GRAPH) 227192 rows
+L1-pure answers of L1-svc
+L1-jou answers of L1-svc
+L1-uoj answers of L1-svc
+L2-svc (SERVICE as GRAPH) 152899 rows
+L2-pure answers of L2-svc
+L2-jou answers of L2-svc
+L2-uoj answers of L2-svc
+L3-svc (SERVICE as GRAPH) 257158 rows
+L3-pure answers of L3-svc
+L3-jou answers of L3-svc
+L3-uoj answers of L3-svc
+L4-svc (SERVICE as GRAPH) 0 rows
+L4-pure answers of L4-svc
+L4-jou answers of L4-svc
+L4-uoj answers of L4-svc
+L5-svc (SERVICE as GRAPH) 190575 rows
+L5-pure answers of L5-svc
+L5-jou answers of L5-svc
+L5-uoj answers of L5-svc
+L6-svc (SERVICE as GRAPH) HTTP 429 (kept as .error)
+L6-pure answers of L6-svc
+L6-jou answers of L6-svc
+L6-uoj answers of L6-svc
+L7-svc (SERVICE as GRAPH) 80459 rows
+L7-pure answers of L7-svc
+L7-jou answers of L7-svc
+L7-uoj answers of L7-svc
+L8-svc (SERVICE as GRAPH) 306705 rows
+L8-pure answers of L8-svc
+L8-jou answers of L8-svc
+L8-uoj answers of L8-svc
+S1-svc (SERVICE as GRAPH) 90 rows
+S1-pure answers of S1-svc
+S1-jou answers of S1-svc
+S1-uoj answers of S1-svc
+S10-svc (SERVICE as GRAPH) 9054 rows
+S10-pure answers of S10-svc
+S10-jou answers of S10-svc
+S10-uoj answers of S10-svc
+S11-svc (SERVICE as GRAPH) 3 rows
+S11-pure answers of S11-svc
+S11-jou answers of S11-svc
+S11-uoj answers of S11-svc
+S12-svc (SERVICE as GRAPH) 393 rows
+S12-pure answers of S12-svc
+S12-jou answers of S12-svc
+S12-uoj answers of S12-svc
+S13-svc (SERVICE as GRAPH) 28 rows
+S13-pure answers of S13-svc
+S13-jou answers of S13-svc
+S13-uoj answers of S13-svc
+S14-svc (SERVICE as GRAPH) 1620 rows
+S14-pure answers of S14-svc
+S14-jou answers of S14-svc
+S14-uoj answers of S14-svc
+S2-svc (SERVICE as GRAPH) 1 rows
+S2-pure answers of S2-svc
+S2-jou answers of S2-svc
+S2-uoj answers of S2-svc
+S3-svc (SERVICE as GRAPH) 2 rows
+S3-pure answers of S3-svc
+S3-jou answers of S3-svc
+S3-uoj answers of S3-svc
+S4-svc (SERVICE as GRAPH) 1 rows
+S4-pure answers of S4-svc
+S4-jou answers of S4-svc
+S4-uoj answers of S4-svc
+S5-svc (SERVICE as GRAPH) 2 rows
+S5-pure answers of S5-svc
+S5-jou answers of S5-svc
+S5-uoj answers of S5-svc
+S6-svc (SERVICE as GRAPH) 11 rows
+S6-pure answers of S6-svc
+S6-jou answers of S6-svc
+S6-uoj answers of S6-svc
+S7-svc (SERVICE as GRAPH) 1 rows
+S7-pure answers of S7-svc
+S7-jou answers of S7-svc
+S7-uoj answers of S7-svc
+S8-svc (SERVICE as GRAPH) 1159 rows
+S8-pure answers of S8-svc
+S8-jou answers of S8-svc
+S8-uoj answers of S8-svc
+S9-svc (SERVICE as GRAPH) 333 rows
+S9-pure answers of S9-svc
+S9-jou answers of S9-svc
+S9-uoj answers of S9-svc

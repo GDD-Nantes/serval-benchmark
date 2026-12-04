@@ -17,7 +17,7 @@ set -euo pipefail
 FED=${1:?usage: build-index.sh fedshop200|largerdfbench [DATA]}
 mkdir -p "${2:-serval-data}"
 DATA=$(cd "${2:-serval-data}" && pwd)
-IMAGE=adfreiburg/qlever@sha256:3a777f06c3c3755b5b5a73614d9527a2d20f76ecf3df78db7b9f307a6f3cbcf8   # v0.6.0 (a96c6ce for the runs in results/)
+IMAGE=adfreiburg/qlever@sha256:3a777f06c3c3755b5b5a73614d9527a2d20f76ecf3df78db7b9f307a6f3cbcf8   # v0.6.0 (a96c6ce for the campaign of 2026-11)
 case $FED in
   fedshop200)    RECORD=12204740 ZIP=fedshop_dataset.zip MD5=37848f6f38f0e24e13dfec4bc8820b05 ;;
   largerdfbench) RECORD=22140177 ZIP=rdf_datasets.zip MD5=d3b1dcedf94af4114d7a75f8f0fa141b ;;

@@ -178,7 +178,7 @@
   }
 
   // The cases shown: those of a federation (or all, S.fed -1) and a formulation (or all, S.form "all"). A case is
-  // named by its query, followed, under "All", by its federation (LRB, FS) and its formulation: e.g. q05a · FS · GP-aware
+  // named by its query, followed, under "All", by its federation (LRB, FS) and its formulation: e.g. q05a · FS · var-jou
   var FED_SHORT = FED_KEYS.map(function (k) { return k.toUpperCase(); });
   function formsAt(fed) { return fed < 0 ? FORM_ORDER.filter(function (f) { return formsOf.some(function (x) { return x.indexOf(f) >= 0; }); }) : formsOf[fed]; }
   function scope() {
@@ -270,6 +270,8 @@
 
   // Controls: one row above the views
   readHash();
+  // a formulation that the federation does not have (LargeRDFBench: its iri queries are those as written, svc)
+  if (S.form !== "all" && formsAt(S.fed).indexOf(S.form) < 0) { S.form = formsAt(S.fed)[0]; }
   var controls = el("div", {"class": "controls"});
   function seg(name, options, get, set) {
     var fs = el("fieldset", {}, [el("legend", {text: name})]);
@@ -290,7 +292,7 @@
   }
   var segs = [
     seg("Federation", FEDS.map(function (f, i) { return [i, f]; }).concat([[-1, "All"]]), function () { return S.fed; },
-        function (v) { S.fed = v; if (S.form !== "all" && formsAt(v).indexOf(S.form) < 0) { S.form = "pure"; } }),
+        function (v) { S.fed = v; if (S.form !== "all" && formsAt(v).indexOf(S.form) < 0) { S.form = formsAt(v)[0]; } }),
     seg("Formulation", FORM_ORDER.map(function (f) { return [f, D.forms[f]]; }).concat([["all", "All"]]), function () { return S.form; },
         function (v) { S.form = v; }),
     seg("Measure", Object.keys(METRICS).map(function (k) { return [k, METRICS[k].label]; }), function () { return S.metric; },

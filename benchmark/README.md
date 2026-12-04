@@ -39,14 +39,14 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
 
 | Formulation | Code | LargeRDFBench | FedShop200 | Source assignment |
 |---|---|---|---|---|
-| as written | `svc` | [`as-written/`](../queries/largerdfbench/as-written/) 24 | – | the `SERVICE` clauses of the LargeRDFBench authors |
-| SERVICE-IRI | `pure` | [`service-iri/`](../queries/largerdfbench/service-iri/) 24 | [`service-iri/`](../queries/fedshop200/service-iri/) 180 | exact; constant `SERVICE` IRIs joined by `UNION` |
-| GP-aware | `jou` | [`gp-aware/`](../queries/largerdfbench/gp-aware/) 24 | [`gp-aware/`](../queries/fedshop200/gp-aware/) 180 | exact; `VALUES ?g {…} SERVICE ?g {…}`, one set of members per graph pattern |
-| result-aware | `uoj` | [`result-aware/`](../queries/largerdfbench/result-aware/) 24 | [`result-aware/`](../queries/fedshop200/result-aware/) 180 | exact; one `VALUES` row per combination of members |
-| (none) | – | [`base/`](../queries/largerdfbench/base/) 24 | [`base/`](../queries/fedshop200/base/) 180 | the benchmark's query, not run |
+| iri | `svc` (LargeRDFBench), `pure` (FedShop200) | [`as-written/`](../queries/largerdfbench/as-written/) 32, the queries as written | [`service-iri/`](../queries/fedshop200/service-iri/) 180 | FedShop200: exact; LargeRDFBench: its authors'; constant `SERVICE` IRIs joined by `UNION` |
+| var-jou | `jou` | [`gp-aware/`](../queries/largerdfbench/gp-aware/) 32 | [`gp-aware/`](../queries/fedshop200/gp-aware/) 180 | the same; `VALUES ?g {…} SERVICE ?g {…}`, one set of members per graph pattern |
+| var-uoj | `uoj` | [`result-aware/`](../queries/largerdfbench/result-aware/) 32 | [`result-aware/`](../queries/fedshop200/result-aware/) 180 | the same; one `VALUES` row per combination of members |
+| (none) | – | [`base/`](../queries/largerdfbench/base/) 32 | [`base/`](../queries/fedshop200/base/) 180 | the benchmark's query, not run |
 
-- **Cases:** LargeRDFBench 4 × 24 = 96 (S1–S14, C1–C10), FedShop200 3 × 180 = 540 (18 templates × 10 instances
-  `a`–`j`), 636 in all.
+- **Cases:** LargeRDFBench 3 × 32 = 96 (S1–S14, C1–C10, L1–L8), FedShop200 3 × 180 = 540 (18 templates × 10 instances
+  `a`–`j`), 636 in all. LargeRDFBench's generated [`service-iri/`](../queries/largerdfbench/service-iri/) queries are
+  its queries as written up to braces and blanks, and are not run (`queries/README.md`).
 - **Files:** one file per query, `<query>.rq` (base queries: `<query>.sparql`), members written as proxy endpoints.
   Before a repetition, [`scripts/workdir.py`](../scripts/workdir.py) copies them into its working directory
   `output/<federation>/r<k>/` as `queries/<query>-<code>.rq` (the text sent to the engines) and
@@ -64,11 +64,11 @@ All containers run on one server: the endpoint on cores 0–7, the engines on co
 
 | Container | Image | Role | Network, port | Cores, memory | Started by |
 |---|---|---|---|---|---|
-| `serval-qlever-largerdfbench`, `serval-qlever-fedshop200` | QLever | the endpoint of a federation | published on `127.0.0.1:7011`, `127.0.0.1:7001` | 0–7; QLever limits itself to 16 GB (`endpoint.memory`; 6 GB for the runs in `results/`) | `python3 scripts/endpoint.py start <federation>` |
+| `serval-qlever-largerdfbench`, `serval-qlever-fedshop200` | QLever | the endpoint of a federation | published on `127.0.0.1:7011`, `127.0.0.1:7001` | 0–7; QLever limits itself to 16 GB (`endpoint.memory`; 6 GB for the campaign of 2026-11) | `python3 scripts/endpoint.py start <federation>` |
 | (none: a process on the host) | – | the SERVAL proxy in front of the endpoint | 7013, 7003 | 0–7 (`taskset`) | the same command |
-| `serval-engine` | `serval/engines:2026-12-01` | one run of a client engine; removed after the run | host network | 8–15; 16 GB, no swap (24 GB for the runs in `results/`) | [`scripts/run_engines.py`](../scripts/run_engines.py), for every run |
-| `serval-qlever-client` | QLever | QLever as an engine: a SPARQL server without data | host network, 7051 | 8–15; 16 GB, no swap (24 GB for the runs in `results/`) | `python3 engines/clients.py start` |
-| `serval-virtuoso-client` | Virtuoso 7.2.17 | Virtuoso as an engine: a SPARQL server without data | host network, 7031 (isql 7032) | 8–15; 16 GB, no swap (24 GB for the runs in `results/`) | `python3 engines/clients.py start` |
+| `serval-engine` | `serval/engines:2026-12-01` | one run of a client engine; removed after the run | host network | 8–15; 16 GB, no swap (24 GB for the campaign of 2026-11) | [`scripts/run_engines.py`](../scripts/run_engines.py), for every run |
+| `serval-qlever-client` | QLever | QLever as an engine: a SPARQL server without data | host network, 7051 | 8–15; 16 GB, no swap (24 GB for the campaign of 2026-11) | `python3 engines/clients.py start` |
+| `serval-virtuoso-client` | Virtuoso 7.2.17 | Virtuoso as an engine: a SPARQL server without data | host network, 7031 (isql 7032) | 8–15; 16 GB, no swap (24 GB for the campaign of 2026-11) | `python3 engines/clients.py start` |
 
 ### Images
 
@@ -78,7 +78,7 @@ All containers run on one server: the endpoint on cores 0–7, the engines on co
 | QLever v0.6.0 | `adfreiburg/qlever@sha256:3a777f06c3c3755b5b5a73614d9527a2d20f76ecf3df78db7b9f307a6f3cbcf8` (Docker tag `commit-6c5861a652`, git `6c5861a`, the release v0.6.0), also the base of the engine image | Docker Hub, pulled by `scripts/images.py` |
 | Virtuoso 7.2.17 | `openlink/virtuoso-opensource-7@sha256:2a9914b95f8a52927a73947c87ec2727f78f87d38e41c38c379efb121f9cbed1` (tag `7.2.17-r25-g6eb68b6-ubuntu`, the release binary 7.2.17.3243; the floating tag `7.2.17` holds a 7.2.18-dev build) | Docker Hub, pulled by `scripts/images.py` |
 
-The runs in `results/` used `serval/engines:2026-11-12` (image ID `sha256:35abdb111a38…`; rebuilt from the publishers'
+The campaign of 2026-11 used `serval/engines:2026-11-12` (image ID `sha256:35abdb111a38…`; rebuilt from the publishers'
 releases, it has the same files: [`results/engine-image-check.md`](../results/engine-image-check.md)), QLever git
 `a96c6ce` (`adfreiburg/qlever@sha256:cdb1516d…`) and Virtuoso 7.2.7 (`results/SETUP.md`).
 
@@ -116,7 +116,7 @@ added delay or refused calls ([`endpoint/check_endpoint.py`](../endpoint/check_e
 `WORK=$PWD/output/<federation>/r<k>`. The timeout runs inside the container: `timeout` sends SIGTERM after 120 s, and
 SIGKILL 10 s later. Every engine has a container of 16 GB (`engines.memory`) and an own memory limit of 12 GB
 (`engines.work_memory_gb`), with room for its runtime: the JVM heap of the Java engines (`JAVA_TOOL_OPTIONS`) and
-Node.js's heap for Comunica (`NODE_OPTIONS`). The runs in `results/` had a container of 24 GB, a JVM heap of 15.7 GB
+Node.js's heap for Comunica (`NODE_OPTIONS`). The campaign of 2026-11 had a container of 24 GB, a JVM heap of 15.7 GB
 (`-Xmx16088m`, what the JVM takes on the server without a container) and Node.js's default heap of 4.1 GB.
 
     docker run --rm --name serval-engine --network host --cpuset-cpus 8-15 --memory 16g --memory-swap 16g \
@@ -144,7 +144,7 @@ to read it from the image: [`engines/defaults/README.md`](../engines/defaults/RE
 `-e HTTP_PROXY= -e http_proxy= -e HTTPS_PROXY= -e https_proxy= -e NO_PROXY=localhost,127.0.0.1
 -e no_proxy=localhost,127.0.0.1`. The QLever client has an index of one triple
 ([`serval-data/clients/qlever/`](../serval-data/clients/qlever/), built by `clients.py setup`) and the settings of the
-endpoint, except its memory: 12 GB, as every engine (6 GB for the runs in `results/`):
+endpoint, except its memory: 12 GB, as every engine (6 GB for the campaign of 2026-11):
 
     docker run -d --name serval-qlever-client --network host NOPROXY --cpuset-cpus 8-15 --memory 16g --memory-swap 16g \
       -u $(id -u):$(id -g) -v $PWD/serval-data/clients/qlever:/data -w /data --entrypoint /qlever/qlever-server \
@@ -153,7 +153,7 @@ endpoint, except its memory: 12 GB, as every engine (6 GB for the runs in `resul
 
 The Virtuoso client has an empty database ([`serval-data/clients/virtuoso/`](../serval-data/clients/virtuoso/)) and the
 configuration [`engines/virtuoso-client.ini`](../engines/virtuoso-client.ini), written at each start with
-`MaxQueryMem = 9G`: with its 340,000 buffers of 8 KB (2.6 GB), the 12 GB of an engine (6G for the runs in `results/`);
+`MaxQueryMem = 9G`: with its 340,000 buffers of 8 KB (2.6 GB), the 12 GB of an engine (6G for the campaign of 2026-11);
 its SPARQL user is then granted
 `SPARQL_LOAD_SERVICE_DATA`, `select` on `DB.DBA.SPARQL_SINV_2` and `execute` on `DB.DBA.SPARQL_SINV_IMP`, which Virtuoso
 requires to execute `SERVICE` clauses:

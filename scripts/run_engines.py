@@ -32,7 +32,7 @@ import virtuoso  # noqa: E402
 # the engines inside the image (engines/Dockerfile)
 J6, R, RUNNERS = "/opt/serval/jena/lib", "/opt/serval/rdf4j/lib", "/opt/serval/runners/build"
 H = "/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin"
-CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"  # the development version of the runs in results/
+CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"  # the development version of the campaign of 2026-11
 CREL = "/opt/serval/comunica/engines/query-sparql/bin/query.js"  # the release (engines/Dockerfile)
 FEDX_MOD = "/opt/serval/fedx-custom/custom-fedx.jar"
 SERVERS = {"qlever": "http://127.0.0.1:7051/", "virtuoso": "http://127.0.0.1:7031/sparql"}

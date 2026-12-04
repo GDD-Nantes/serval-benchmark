@@ -39,22 +39,26 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import CONFIG, ROOT  # noqa: E402
+from common import CONFIG, ROOT, reported_forms  # noqa: E402
 import explore  # noqa: E402
 import summarize  # noqa: E402
 
-ENGINES = [(e, label, color, dash) for e, label, color, dash in explore.ENGINES if e not in explore.UNOFFICIAL]
+# the engines of the benchmark (config/config.yaml), released ones only
+ENGINES = [(e, label, color, dash) for e, label, color, dash in explore.ENGINES
+           if e not in explore.UNOFFICIAL and e in CONFIG["engines"]["list"]]
 IDS = [e for e, _, _, _ in ENGINES]
 LABEL = {e: label for e, label, _, _ in ENGINES}
 SERVERS = {"qlever", "virtuoso"}  # SPARQL servers without data, used as clients of the endpoint
 VS_ENGINES = [e for e in IDS if e not in SERVERS]  # the servers reject every Value/Service query
 FEDS = {"largerdfbench": "LargeRDFBench", "fedshop200": "FedShop200"}
 # groups of formulations per federation: (title, slug, forms)
-GROUPS = {"largerdfbench": [("as written", "as-written", ("svc",)), ("SERVICE-IRI", "service-iri", ("pure",)),
-                            ("Value/Service", "value-service", ("jou", "uoj"))],
-          "fedshop200": [("SERVICE-IRI", "service-iri", ("pure",)), ("Value/Service", "value-service", ("jou", "uoj"))]}
-VERSIONS = [("jou", "G"), ("uoj", "R")]
-VERSION_NAME = {"jou": "GP-aware (join over union, JoU)", "uoj": "result-aware (union over join, UoJ)"}
+# LargeRDFBench's iri queries are its queries as written (form svc; config/config.yaml)
+GROUPS = {"largerdfbench": [("iri", "service-iri", ("svc",)), ("Value/Service", "value-service", ("jou", "uoj"))],
+          "fedshop200": [("iri", "service-iri", ("pure",)), ("Value/Service", "value-service", ("jou", "uoj"))]}
+# the iri form of each federation
+SIRI = {fed: gs[0][2][0] for fed, gs in GROUPS.items()}
+VERSIONS = [("jou", "J"), ("uoj", "U")]
+VERSION_NAME = {"jou": "var-jou (join over union, JoU)", "uoj": "var-uoj (union over join, UoJ)"}
 LETTER = {"correct": "\u2713", "wrong": "W", "error": "E", "timeout": "T"}
 TIMEOUT = CONFIG["timeout"]
 # what no file of the site may contain: an engine that is not released, a private IPv4 address, a local home path
@@ -99,8 +103,10 @@ def attr(name, value):
 # The median runs
 
 def load_fed(results, fed):
-    """{(query, form, engine): median run} of a federation."""
-    return median_runs([results / fed / f"r{k}" for k in range(1, CONFIG["federations"][fed]["repetitions"] + 1)])
+    """{(query, form, engine): median run} of a federation, in the forms of its workloads (config/config.yaml)."""
+    forms = reported_forms(fed)
+    runs = median_runs([results / fed / f"r{k}" for k in range(1, CONFIG["federations"][fed]["repetitions"] + 1)])
+    return {k: r for k, r in runs.items() if k[1] in forms}
 
 
 def median_runs(reps):
@@ -427,7 +433,7 @@ def perquery_pages(site, data):
                 "Per template: medians over its 10 instances, the time over the correct ones; a superscript counts the "
                 "failed instances.")
         return caption(
-            f"{FEDS[fed]} as {what}, {per}{' and version (G: GP-aware, R: result-aware)' if versions else ''}: execution "
+            f"{FEDS[fed]} as {what}, {per}{' and version (J: var-jou, U: var-uoj)' if versions else ''}: execution "
             f"time (s; {see}), HTTP calls to the endpoints{', and data received (bytes)' if with_bytes else ''} for every "
             f"engine; {runs_label(fed)} per case, a failed run counting as infinitely slow. E: error, T: timeout "
             f"({TIMEOUT}\u202fs), W: wrong answers; the calls{' and data' if with_bytes else ''} of failed runs are in gray. "
@@ -435,29 +441,25 @@ def perquery_pages(site, data):
 
     reject = "<p>QLever (client) and Virtuoso (client) reject every Value/Service query (see the <a href=\"outcomes.html\">outcomes</a>).</p>"
     pages = [
-        ("lrb-as-written.html", "LargeRDFBench as written, per query",
-         "<p>The <span class=\"kw\">SERVICE</span>-IRI queries of the authors of LargeRDFBench, with their source "
-         "assignment.</p>" + cap("largerdfbench", "written by its authors", "per query", False, False, True),
-         build_rows(lrb, IDS, ["svc"]), IDS, False, False, False),
-        ("lrb-service-iri.html", 'LargeRDFBench as <span class="kw">SERVICE</span>-IRI queries, per query',
-         "<p>The queries with their exact source assignment, each graph pattern copied once per contributing member "
-         "into a <span class=\"kw\">SERVICE</span> clause with a constant IRI.</p>"
-         + cap("largerdfbench", '<span class="kw">SERVICE</span>-IRI queries', "per query", False, False, True),
-         build_rows(lrb, IDS, ["pure"]), IDS, False, False, False),
+        ("lrb-service-iri.html", 'LargeRDFBench as iri queries, per query',
+         "<p>The iri queries of LargeRDFBench are its queries as written by its "
+         "authors, with their source assignment (<a href=\"index.html\">overview</a>).</p>"
+         + cap("largerdfbench", 'iri queries', "per query", False, False, True),
+         build_rows(lrb, IDS, [SIRI["largerdfbench"]]), IDS, False, False, False),
         ("lrb-value-service.html", "LargeRDFBench as Value/Service queries, per query and version",
          reject + cap("largerdfbench", "Value/Service queries", "per query", True, True, True),
          build_rows(lrb, VS_ENGINES, ["jou", "uoj"]), VS_ENGINES, True, True, False),
-        ("fedshop200-service-iri.html", 'FedShop200 as <span class="kw">SERVICE</span>-IRI queries, per template',
+        ("fedshop200-service-iri.html", 'FedShop200 as iri queries, per template',
          '<p>Per instance: <a href="fedshop200-service-iri-instances.html">every instance of every template</a>.</p>'
-         + cap("fedshop200", '<span class="kw">SERVICE</span>-IRI queries', "per template", False, False, False),
+         + cap("fedshop200", 'iri queries', "per template", False, False, False),
          build_rows(fs, IDS, ["pure"], template), IDS, False, False, False),
         ("fedshop200-value-service.html", "FedShop200 as Value/Service queries, per template and version",
          '<p>Per instance: <a href="fedshop200-value-service-instances.html">every instance of every template</a>.</p>'
          + reject + cap("fedshop200", "Value/Service queries", "per template", True, True, False),
          build_rows(fs, VS_ENGINES, ["jou", "uoj"], template), VS_ENGINES, True, True, False),
-        ("fedshop200-service-iri-instances.html", 'FedShop200 as <span class="kw">SERVICE</span>-IRI queries, per instance',
+        ("fedshop200-service-iri-instances.html", 'FedShop200 as iri queries, per instance',
          '<p>Per template: <a href="fedshop200-service-iri.html">medians over the 10 instances</a>.</p>'
-         + cap("fedshop200", '<span class="kw">SERVICE</span>-IRI queries', "per instance", False, False, True),
+         + cap("fedshop200", 'iri queries', "per instance", False, False, True),
          build_rows(fs, IDS, ["pure"], separate=by_template), IDS, False, False, True),
         ("fedshop200-value-service-instances.html", "FedShop200 as Value/Service queries, per instance and version",
          '<p>Per template: <a href="fedshop200-value-service.html">medians over the 10 instances</a>.</p>'
@@ -496,19 +498,18 @@ def write_data(site, data):
 
 def perquery_index(site):
     files = "".join(f'<li><a href="data/{f}">{esc(f)}</a></li>' for f in data_files())
-    n = {fed: len({q for q, f, _ in site.data[fed] if f == "pure"}) for fed in FEDS}
+    n = {fed: len({q for q, f, _ in site.data[fed] if f == SIRI[fed]}) for fed in FEDS}
     body = f"""<p>One table per federation and formulation, for every engine: execution time (s), HTTP calls to the member
 endpoints and, for Value/Service queries, data received. A case is a query in one formulation; on FedShop200, a query is
 an instance of a template.</p>
 <h2>LargeRDFBench ({runs_label("largerdfbench")})</h2>
 <ul>
-<li><a href="lrb-as-written.html">As written</a>: the <span class="kw">SERVICE</span>-IRI queries of the authors of LargeRDFBench, with their source assignment ({n["largerdfbench"]} queries).</li>
-<li><a href="lrb-service-iri.html"><span class="kw">SERVICE</span>-IRI</a>: the exact source assignment ({n["largerdfbench"]} queries).</li>
-<li><a href="lrb-value-service.html">Value/Service</a>: GP-aware and result-aware versions ({n["largerdfbench"]} queries, {2 * n["largerdfbench"]} cases).</li>
+<li><a href="lrb-service-iri.html">iri</a>: the queries as written by the authors of LargeRDFBench, with their source assignment ({n["largerdfbench"]} queries).</li>
+<li><a href="lrb-value-service.html">Value/Service</a>: var-jou and var-uoj versions ({n["largerdfbench"]} queries, {2 * n["largerdfbench"]} cases).</li>
 </ul>
 <h2>FedShop200 ({runs_label("fedshop200")})</h2>
 <ul>
-<li><span class="kw">SERVICE</span>-IRI: <a href="fedshop200-service-iri.html">per template</a> (medians over the 10 instances) and <a href="fedshop200-service-iri-instances.html">per instance</a> ({n["fedshop200"]} queries).</li>
+<li>iri: <a href="fedshop200-service-iri.html">per template</a> (medians over the 10 instances) and <a href="fedshop200-service-iri-instances.html">per instance</a> ({n["fedshop200"]} queries).</li>
 <li>Value/Service: <a href="fedshop200-value-service.html">per template</a> and <a href="fedshop200-value-service-instances.html">per instance</a> ({n["fedshop200"]} queries, {2 * n["fedshop200"]} cases).</li>
 </ul>
 <h2 id="data">Data</h2>
@@ -694,6 +695,36 @@ def human(v):
     return f"{v:,.0f}"
 
 
+def overlap_note(results):
+    """The triples that several members of LargeRDFBench share (results/data-stats/largerdfbench-duplicates*.csv,
+    scripts/data_duplicates.py)."""
+    d = results / "data-stats"
+    if not (d / "largerdfbench-duplicates.csv").exists() or not (d / "largerdfbench-duplicates-shared.csv").exists():
+        return ""
+    with open(d / "largerdfbench-duplicates.csv", encoding="utf-8") as f:
+        members = list(csv.DictReader(f))
+    combos = {}
+    with open(d / "largerdfbench-duplicates-shared.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            combos.setdefault(r["members"], [int(r["shared_triples"]), []])[1].append((r["predicate"], int(r["triples"])))
+    local = lambda p: p.strip("<>").replace("#", "/").rsplit("/", 1)[-1]
+    parts = []
+    for label, (n, preds) in sorted(combos.items(), key=lambda x: -x[1][0]):
+        names = label.split("+")
+        where = " and ".join(names) if len(names) == 2 else ", ".join(names[:-1]) + " and " + names[-1]
+        top = ", ".join(f"<code>{esc(local(p))}</code>" for p, _ in sorted(preds, key=lambda x: -x[1])[:2])
+        parts.append(f"{n:,} in {where} ({top}{', …' if len(preds) > 2 else ''})")
+    total = sum(n for n, _ in combos.values())
+    repeated = sum(int(r["repeated"]) for r in members)
+    return ('<p class="note">The members of LargeRDFBench overlap: ' + f"{total:,} distinct triples are in two or three "
+            "members: " + "; ".join(parts) + ". Under <code>SERVICE</code>, each member answers with its own copy; over "
+            "the union of the members (the flat query on the endpoint), such a triple counts once per member, so a query "
+            "without <code>DISTINCT</code> that matches it can return more rows (L1 and L8 join on "
+            "<code>bcr_patient_barcode</code>). The 200 members of FedShop200 share no triple. The dumps also repeat "
+            f"lines inside a member ({repeated:,} in LargeRDFBench, 19,920,504 in FedShop200), which loading "
+            "removes (<code>results/data-stats/README.md</code>).</p>")
+
+
 def federations_table(results):
     cols = []
     for fed in ("fedshop200", "largerdfbench"):
@@ -722,7 +753,7 @@ def federations_table(results):
     return (caption("The federations: per member, minimum / median / maximum (<code>results/data-stats/</code>, computed on the data of "
                     "the endpoint).")
             + f'<div class="table-wrap"><table class="results"><thead><tr>{head}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
-            + note)
+            + note + overlap_note(results))
 
 
 def characteristics_table():
@@ -742,7 +773,7 @@ def characteristics_table():
     return (caption("What an engine receives (<code>scripts/characterize.py</code>; in parentheses: number of queries; LRB S, "
                     "LRB C: the simple and complex queries of LargeRDFBench). Base query: the query of the federated "
                     "benchmark; shape of its triple patterns joined by shared subjects or objects: star (one term shared by "
-                    "all), path (a chain), hybrid (otherwise). <span class=\"kw\">SERVICE</span> clauses: GP-aware version, "
+                    "all), path (a chain), hybrid (otherwise). <span class=\"kw\">SERVICE</span> clauses: var-jou version, "
                     "one per graph pattern. Median / maximum over the queries, or over the <span class=\"kw\">SERVICE</span> "
                     "clauses; counts are numbers of queries.")
             + f'<div class="table-wrap"><table class="results"><thead><tr>{head}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
@@ -768,25 +799,24 @@ def engines_section():
 def index_page(site, data):
     count = lambda fed, f: len({q for q, ff, _ in data[fed] if ff == f})  # noqa: E731
     workloads = ('<div class="table-wrap"><table class="results"><thead><tr><th scope="col" class="l">Federation</th>'
-                 '<th scope="col" class="r">as written</th><th scope="col" class="r"><span class="kw">SERVICE</span>-IRI</th>'
-                 '<th scope="col" class="r">GP-aware (JoU)</th><th scope="col" class="r">result-aware (UoJ)</th></tr></thead><tbody>'
+                 '<th scope="col" class="r">iri</th>'
+                 '<th scope="col" class="r">var-jou (JoU)</th><th scope="col" class="r">var-uoj (UoJ)</th></tr></thead><tbody>'
                  + "".join(f'<tr><th scope="row" class="l">{FEDS[fed]}</th>'
-                           + "".join(f'<td class="r">{count(fed, f) or "–"}</td>' for f in ("svc", "pure", "jou", "uoj"))
+                           + "".join(f'<td class="r">{count(fed, f) or "–"}</td>' for f in (SIRI[fed], "jou", "uoj"))
                            + "</tr>" for fed in ("largerdfbench", "fedshop200"))
                  + "</tbody></table></div>")
     templates = {template(q) for q, _, _ in data["fedshop200"]}
     engines_html, shown = engines_section()
     e_cpus, x_cpus = CONFIG["endpoint"]["cpus"], CONFIG["engines"]["cpus"]
-    # the container of the runs in results/ (results/SETUP.md), not config/config.yaml, which holds the settings of the
-    # next campaign (16g since 2026-12-01)
-    memory = "24\u202fGB"
+    # the container of the runs in results/ (results/SETUP.md; 24 GB for the campaign of 2026-11)
+    memory = "16\u202fGB"
     reps = sorted({CONFIG["federations"][f]["repetitions"] for f in FEDS})
     rep_text = {1: "once", 2: "twice", 3: "three times"}.get(reps[0], f"{reps[0]} times") if len(reps) == 1 else \
         " or ".join(map(str, reps)) + " times"
     body = f"""<p class="lead">SERVAL (<strong>SERV</strong>ice/<strong>VAL</strong>ues) is a benchmark for the execution of
-SPARQL <span class="kw">SERVICE</span> queries. It takes the queries of two federated benchmarks, FedShop and
-LargeRDFBench, together with their exact source assignment, i.e., for each query, the members of the federation that
-contribute to its answers. It writes each query in several formulations that must return the same answers, runs existing
+SPARQL <span class="kw">SERVICE</span> queries. It takes the queries of two federated benchmarks: those of FedShop with
+their exact source assignment, i.e., for each query, the members of the federation that contribute to its answers, and
+those of LargeRDFBench as written by its authors, with their own source assignment. It writes each query in several formulations that must return the same answers, runs existing
 engines, as they are, on all of them against frozen federations, and checks every answer against reference answers.</p>
 <p>These pages give the results in <code>results/</code> of the benchmark repository, for the {len(IDS)} engines below. The
 <a href="../index.html">explorer</a> shows the same cases interactively.</p>
@@ -804,22 +834,21 @@ engines, as they are, on all of them against frozen federations, and checks ever
 <h2>Federations</h2>
 {federations_table(site.results)}
 <h2>Queries and formulations</h2>
-<p>LargeRDFBench provides its simple (S1–S14) and complex (C1–C10) queries; FedShop200 provides {len(templates)} query
+<p>LargeRDFBench provides its simple (S1–S14), complex (C1–C10) and large (L1–L8) queries; FedShop200 provides {len(templates)} query
 templates with 10 instances each. The same source assignment is written in several formulations, which must return the
 same answers but are executed differently:</p>
 <dl>
-<dt>As written (LargeRDFBench only)</dt>
-<dd>The <span class="kw">SERVICE</span>-IRI queries as written by the authors of LargeRDFBench, with their own source
-assignment, which differs from the exact one on a few queries: S6, for instance, also addresses SWDFood and NYT, which
-contribute no answer (<a href="s6.html">query S6</a>).</dd>
-<dt><span class="kw">SERVICE</span>-IRI</dt>
+<dt>iri</dt>
 <dd>Each graph pattern is copied once per member that contributes to it, inside a <span class="kw">SERVICE</span> clause
-with that member as constant endpoint, and the copies are combined with <span class="kw">UNION</span>. These queries are
-unfolded from the GP-aware queries (<code>scripts/unfold_values.py</code>).</dd>
-<dt>GP-aware Value/Service (join over union, JoU; G in the tables)</dt>
+with that member as constant endpoint, and the copies are combined with <span class="kw">UNION</span>. For FedShop200,
+these queries are unfolded from the var-jou queries (<code>scripts/unfold_values.py</code>). For LargeRDFBench, they
+are the queries as written by its authors, with their own source assignment, which is not exact: C4 loses answers with
+it, and S6, for instance, also addresses SWDFood and NYT, which contribute no answer (<a href="s6.html">query S6</a>);
+its var-jou and var-uoj queries are generated from them (<code>scripts/lrb_formulations.py</code>).</dd>
+<dt>var-jou (join over union, JoU; J in the tables)</dt>
 <dd>Each <span class="kw">SERVICE</span> clause has a variable as endpoint, bound by its own single-variable
 <span class="kw">VALUES</span> clause that lists the members of its graph pattern.</dd>
-<dt>Result-aware Value/Service (union over join, UoJ; R in the tables)</dt>
+<dt>var-uoj (union over join, UoJ; U in the tables)</dt>
 <dd>A multi-variable <span class="kw">VALUES</span> clause enumerates the combinations of members that contribute to the
 answers, one row per combination.</dd>
 </dl>
@@ -870,20 +899,21 @@ def figures_page(site, data):
     measures = [("cactus", "Execution time", "execution time (s)", "time", 0.01, "virtual best engine"),
                 ("cactus-calls", "HTTP calls", "HTTP calls", "requests", 1, "fewest calls"),
                 ("cactus-data", "Data received", "data received (bytes)", "bytes", 100, "least data")]
-    forms = [("pure", "SERVICE-IRI"), ("jou", "GP-aware"), ("uoj", "result-aware")]
+    forms = [(None, "iri"), ("jou", "var-jou"), ("uoj", "var-uoj")]  # None: the iri form (SIRI)
     values = {"time": lambda r: r["time"], "requests": lambda r: r["requests"], "bytes": lambda r: r["mb"] * 1e6}
     styles = {e: (color, dash) for e, _, color, dash in ENGINES}
     body = ["""<p>Each curve shows, for one engine, the values of its correct cases in increasing order, per federation
 (rows) and formulation (columns, one case per query): the further right and the lower a curve, the more cases the engine
 solves and the less it spends. The dotted curve takes, for each case, the best value among the correct engines. Each case
 is the median run of its repetitions; times below 0.01\u202fs are drawn at 0.01\u202fs, calls from 1, data from 100 bytes.
-LargeRDFBench as written is in its <a href="lrb-as-written.html">per-query table</a>.</p>"""]
+The iri queries of LargeRDFBench are its queries as written.</p>"""]
     drawn = {}
     for name, title, axis, key, floor, dotted in measures:
         value = values[key]
         fig, axes = plt.subplots(2, 3, figsize=(10.5, 6.2), sharey="row", squeeze=False)
         for i, fed in enumerate(("largerdfbench", "fedshop200")):
             for j, (form, ftitle) in enumerate(forms):
+                form = form or SIRI[fed]
                 ax = axes[i][j]
                 rows = {k: r for k, r in data[fed].items() if k[1] == form and r["outcome"] == "correct"}
                 best = {}
@@ -923,7 +953,7 @@ LargeRDFBench as written is in its <a href="lrb-as-written.html">per-query table
         plt.close(fig)
         body.append(f'<h2 id="{name}">{title}</h2><figure class="plot"><img src="figures/{name}.svg" alt="Cactus plots: cases '
                     f'solved correctly within a given {axis.split(" (")[0]}, per federation (LargeRDFBench, FedShop200) and '
-                    f'formulation (SERVICE-IRI, GP-aware, result-aware), one curve per engine, and the {dotted}." '
+                    f'formulation (iri, var-jou, var-uoj), one curve per engine, and the {dotted}." '
                     f'width="1000"></figure><p><a href="figures/{name}.pdf">The figure as PDF</a>.</p>')
     body.append('<p>The numbers behind each curve are in the <a href="per-query.html">per-query tables</a> and their '
                 '<a href="per-query.html#data">CSV files</a>.</p>')
@@ -945,7 +975,9 @@ def trace_sample(results):
         w = csv.DictWriter(f, fieldnames=list(fs_rows[0]))
         w.writeheader()
         w.writerows(fs_rows)
-    return features, [results / "largerdfbench" / "r1" / "trace-runs.csv", tmp / "fs-runs.csv"], tmp
+    # LargeRDFBench: the runs of its workloads only (trace_metrics.py reads PATH=FORMS)
+    lrb = "%s=%s" % (results / "largerdfbench" / "r1" / "trace-runs.csv", ",".join(sorted(reported_forms("largerdfbench"))))
+    return features, [lrb, tmp / "fs-runs.csv"], tmp
 
 
 def strategies_page(site):
@@ -1000,7 +1032,7 @@ def strategies_page(site):
     n_runs = "/".join(map(str, sorted(set(per_engine.values()))))
     strategies = (caption(
         f"Strategies of the engines, inferred from the requests they send to the endpoint ({n_runs} runs per engine; "
-        "<span class=\"kw\">SERVICE</span>-IRI includes LargeRDFBench as written). Runs: runs with at least one data "
+        "iri includes LargeRDFBench as written). Runs: runs with at least one data "
         "request; requests: median number of data requests per run. A request is bound if it contains a constant that the "
         "query does not contain; each run is counted under the mechanism of most of its bound requests: none (no bound "
         "request: each <span class=\"kw\">SERVICE</span> clause is fetched as it is), substitution (one binding per "
@@ -1044,8 +1076,8 @@ def s6_page(site, data):
     lrb = data["largerdfbench"]
     reps = sorted((site.results / "largerdfbench").glob("motivation-r*"), key=lambda d: int(d.name.split("-r")[1]))
     motivation = median_runs(reps)
-    cols = [("svc", "as written", lrb), ("jou", "GP-aware Value/Service", motivation),
-            ("uoj", "result-aware Value/Service", motivation)]
+    cols = [("svc", "as written (iri)", lrb), ("jou", "var-jou", motivation),
+            ("uoj", "var-uoj", motivation)]
     best = {}
     for f, _, src in cols:
         t = [src[("S6", f, e)]["time"] for e in IDS if ("S6", f, e) in src and src[("S6", f, e)]["outcome"] == "correct"]
@@ -1075,15 +1107,16 @@ def s6_page(site, data):
     ref = set(re.findall(r"S6-\w+ (\d+) rows", truth.read_text())) if truth.exists() else set()
     queries = []
     for f, title in (("svc", 'As written, with <span class="kw">SERVICE</span> and <span class="kw">UNION</span>'),
-                     ("jou", "As a GP-aware Value/Service query"), ("uoj", "As a result-aware Value/Service query")):
-        p = site.results / "largerdfbench" / "motivation-queries" / f"S6-{f}.rq"
+                     ("jou", "As a var-jou query"), ("uoj", "As a var-uoj query")):
+        p = (ROOT / "queries" / "largerdfbench" / "as-written" / "S6.rq" if f == "svc" else
+             ROOT / "queries" / "largerdfbench" / "motivation" / f"S6-{f}.rq")
         if p.exists():
             queries.append(f"<h3>{title}</h3><pre><code>{esc(p.read_text(encoding='utf-8').strip())}</code></pre>")
     answers = f" ({ref.pop()} reference answers)" if len(ref) == 1 else ""
     body = (f"""<p>Query S6 of LargeRDFBench finds the artists based in Germany across four endpoints: Jamendo and SWDFood
 for artists and their locations, GeoNames and NYT for places in Germany. On the data, only Jamendo and GeoNames contribute
 to the answers{answers}. The table shows how the engines execute it as written by the authors of LargeRDFBench, and as
-GP-aware and result-aware Value/Service queries that keep the same four endpoints.</p>"""
+var-jou and var-uoj queries that keep the same four endpoints.</p>"""
             + caption(f"LargeRDFBench S6 with the source assignment of its authors, in three formulations "
                       f"({runs_label('largerdfbench')}; timeout {TIMEOUT}\u202fs): execution time (s; "
                       "<a href=\"index.html#setting\">see the setting</a>), HTTP calls to the endpoints, and data received "
@@ -1091,8 +1124,8 @@ GP-aware and result-aware Value/Service queries that keep the same four endpoint
                       "superscript counts the runs with another outcome. The fastest engine of each formulation is in bold. "
                       f"{COMUNICA_NOTE} {SERVER_NOTE}")
             + LEGEND + table
-            + "<h2>The queries</h2><p>The query files as run (<code>results/largerdfbench/motivation-queries/</code>; the "
-              "Value/Service versions are also in <code>queries/largerdfbench/motivation/</code>).</p>" + "".join(queries))
+            + "<h2>The queries</h2><p>The query files as run: <code>queries/largerdfbench/as-written/S6.rq</code> and "
+              "the Value/Service versions in <code>queries/largerdfbench/motivation/</code>.</p>" + "".join(queries))
     site.page("s6.html", "LargeRDFBench query S6", body,
               description="SERVAL: LargeRDFBench S6 as written and as Value/Service queries")
     return present

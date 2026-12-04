@@ -3,24 +3,24 @@
 Every engine runs as it is, in its default configuration, on every query; the only setting changed is FedX's own query
 timeout, raised to the timeout of the runs. Each engine, runtime and image is the latest release on the freeze date of
 the campaign, 2026-12-01: no development versions (rule of 2026-12-01). The only exception is the modified FedX, which
-has no release. The runs in `results/` used earlier versions, given in parentheses below (`results/SETUP.md`).
+has no release. The campaign of 2026-11 used earlier versions, given in parentheses below (`results/SETUP.md` at commit `2e9e338`).
 
 | Engine (`config/config.yaml`) | Version | How it runs |
 |---|---|---|
-| `jena` | [Apache Jena](https://jena.apache.org/) 6.3.0 (`results/`: 6.2.0) | `arq.query` |
-| `rdf4j` | [Eclipse RDF4J](https://rdf4j.org/) 6.1.0 (`results/`: 5.3.2) | `Rdf4jRun rdf4j` (`engines/runners`) |
-| `fedx` | [FedX](https://rdf4j.org/documentation/programming/federation/) 6.1.0 (RDF4J; `results/`: 5.3.2), the members declared | `Rdf4jRun fedx` |
+| `jena` | [Apache Jena](https://jena.apache.org/) 6.3.0 (2026-11: 6.2.0) | `arq.query` |
+| `rdf4j` | [Eclipse RDF4J](https://rdf4j.org/) 6.1.0 (2026-11: 5.3.2) | `Rdf4jRun rdf4j` (`engines/runners`) |
+| `fedx` | [FedX](https://rdf4j.org/documentation/programming/federation/) 6.1.0 (RDF4J; 2026-11: 5.3.2), the members declared | `Rdf4jRun fedx` |
 | `fedx-modified` | the modified FedX of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) (`jars/custom-fedx.jar`): bound joins as `VALUES` blocks of 30, parallel union and join workers | its command line |
 | `hefquin` | [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) 0.0.14 (release) | `bin/hefquin`, a federation description of the members |
-| `comunica` | [Comunica](https://comunica.dev/) 5.5.1 (the git tag `v5.5.1` of the release), with `--serviceAllowVariableTargets`; members addressed by path, since its HTTP client drops the query string of endpoint IRIs. `results/`: engine `comunica-dev`, the development version (`master`, commit [`9b43a2c`](https://github.com/comunica/comunica/commit/9b43a2c) of 2026-10-26, which fixed `SERVICE` with a variable endpoint before any release had the fix; 5.5.1 contains that commit) | `query-sparql` |
-| `qlever` | [QLever](https://github.com/ad-freiburg/qlever) [v0.6.0](https://github.com/ad-freiburg/qlever/releases/tag/v0.6.0) (`results/`: git `a96c6ce`), a server without data used as a client | HTTP, port 7051 (`engines/clients.py`) |
-| `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.17) 7.2.17 (`results/`: 7.2.7), a server without data used as a client | HTTP, port 7031 (`engines/clients.py`) |
+| `comunica` | [Comunica](https://comunica.dev/) 5.5.1 (the git tag `v5.5.1` of the release), with `--serviceAllowVariableTargets`; members addressed by path, since its HTTP client drops the query string of endpoint IRIs. 2026-11: engine `comunica-dev`, the development version (`master`, commit [`9b43a2c`](https://github.com/comunica/comunica/commit/9b43a2c) of 2026-10-26, which fixed `SERVICE` with a variable endpoint before any release had the fix; 5.5.1 contains that commit) | `query-sparql` |
+| `qlever` | [QLever](https://github.com/ad-freiburg/qlever) [v0.6.0](https://github.com/ad-freiburg/qlever/releases/tag/v0.6.0) (2026-11: git `a96c6ce`), a server without data used as a client | HTTP, port 7051 (`engines/clients.py`) |
+| `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.17) 7.2.17 (2026-11: 7.2.7), a server without data used as a client | HTTP, port 7031 (`engines/clients.py`) |
 
 ## Images
 
 - `serval/engines:2026-12-01`: the client engines (`engines/Dockerfile`), with [Temurin](https://adoptium.net/) JDK 25.0.5.1+2 and [Node.js](https://nodejs.org/) 26.14.0, the latest LTS releases (RDF4J 6 requires Java 25).
   `python3 scripts/images.py` loads it from its archive (`config/config.yaml`, `engines.archive`; to be published with
-  the release): the very image of the experiments. The runs in `results/` used `serval/engines:2026-11-12` (JDK
+  the release): the very image of the experiments. The campaign of 2026-11 used `serval/engines:2026-11-12` (JDK
   21.0.13+9, Node.js 22.23.2).
 
   `python3 engines/build.py` builds the image from `engines/Dockerfile` alone (`docker build engines/`). Each release
@@ -33,12 +33,12 @@ has no release. The runs in `results/` used earlier versions, given in parenthes
   Comunica is fetched at its git commit and built with the lock file of that commit. `Rdf4jRun` is compiled from this
   repository. The downloads use the proxy of the Docker client, if any.
 
-  The image of the runs in `results/` was built from local copies of the same files. Rebuilt from the Dockerfile on
+  The image of the campaign of 2026-11 was built from local copies of the same files. Rebuilt from the Dockerfile on
   2026-11-22, that image has the same files, byte for byte, except for products of Comunica's build that SERVAL does not
   run (`results/engine-image-check.md`). `python3 engines/compare_images.py IMAGE_A IMAGE_B` repeats this comparison.
   `build.py` refuses to replace an existing image or archive: build under another tag (`--tag`) to compare.
-- QLever v0.6.0 (`adfreiburg/qlever@sha256:3a777f06…`, Docker tag `commit-6c5861a652`): the endpoint and the QLever client (`results/`: git `a96c6ce`, `sha256:cdb1516d…`).
-- Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`, tag `7.2.17-r25-g6eb68b6-ubuntu`; `results/`: `7.2.7`): the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP
+- QLever v0.6.0 (`adfreiburg/qlever@sha256:3a777f06…`, Docker tag `commit-6c5861a652`): the endpoint and the QLever client (2026-11: git `a96c6ce`, `sha256:cdb1516d…`).
+- Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`, tag `7.2.17-r25-g6eb68b6-ubuntu`; 2026-11: `7.2.7`): the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP
   port 7031, the limits of the Virtuoso endpoint of FeDivers).
 
 The QLever and Virtuoso clients are not in the engine image: they run from these official images, unchanged (pulled
@@ -50,7 +50,7 @@ Each run of a client engine starts a container of the engine image on the host n
 and memory (`config/config.yaml`: `engines.cpus`, `engines.memory`, 16 GB, no swap). Every engine's own memory limit
 is `engines.work_memory_gb` (12 GB): the JVM heap of the Java engines, Node.js's heap for Comunica, the QLever client's
 `-m`, the Virtuoso client's `MaxQueryMem` plus its buffers. The QLever and Virtuoso clients run in their own containers
-with the same limits. The runs in `results/` had containers of 24 GB, a JVM heap of 15.7 GB (`-Xmx16088m`), Node.js's
+with the same limits. The campaign of 2026-11 had containers of 24 GB, a JVM heap of 15.7 GB (`-Xmx16088m`), Node.js's
 default of 4.1 GB, and 6 GB for the two clients (`results/SETUP.md`).
 
 The configuration of each engine (what the benchmark sets, the defaults that apply otherwise, and how to read them from

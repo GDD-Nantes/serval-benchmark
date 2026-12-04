@@ -35,11 +35,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import CONFIG, FORMS, ROOT, path  # noqa: E402
+from common import CONFIG, FORMS, ROOT, path, reported_forms  # noqa: E402
 from summarize import combine, load  # noqa: E402
 
 FEDERATIONS = {"largerdfbench": "LargeRDFBench", "fedshop200": "FedShop200"}
-FORM_LABELS = {"svc": "as written", "pure": "SERVICE-IRI", "jou": "GP-aware", "uoj": "result-aware"}
+# LargeRDFBench's queries as written (svc) are its iri queries (config/config.yaml)
+FORM_LABELS = {"svc": "iri (as written)", "pure": "iri", "jou": "var-jou", "uoj": "var-uoj"}
 QUERY_DIRS = {code: name for name, code in FORMS.items()}  # svc -> as-written, ...
 # The engines in the order of the paper's tables, with their labels and the line styles of its figures: the
 # categorical slots of a validated palette, one hue per engine; the two clients share a gray, told apart by the dash,
@@ -98,7 +99,7 @@ def build(output, exclude=()):
                 each.setdefault((x["query"], x["form"], x["engine"]), []).append(x)
         cases[fed] = [(r, fails[int(r["rep"]) - 1].get((r["query"], r["form"], r["engine"]), ("", "", "")),
                        each[(r["query"], r["form"], r["engine"])] if len(reps) > 1 else None)
-                      for r in combine(loaded) if r["engine"] not in exclude]
+                      for r in combine(loaded) if r["engine"] not in exclude and r["form"] in reported_forms(fed)]
     present = {r["engine"] for rows in cases.values() for r, _, _ in rows}
     engines = [e for e in ENGINES if e[0] in present] + [(e, e, "#737373", "2 2") for e in sorted(present - {x[0] for x in ENGINES})]
     index = {e[0]: i for i, e in enumerate(engines)}

@@ -70,7 +70,7 @@
 - q07f: same answers (6 distinct answers as GRAPH, 6 in the reference answers)
 - q07g: same answers (7 distinct answers as GRAPH, 7 in the reference answers)
 - q07h: same answers (6 distinct answers as GRAPH, 6 in the reference answers)
-- q07i: same answers (7 distinct answers as GRAPH, 7 in the reference answers)
+- q07i: DIFFERENT: 0 missing, 7 extra (14 distinct answers as GRAPH, 7 in the reference answers)
 - q07j: same answers (11 distinct answers as GRAPH, 11 in the reference answers)
 - q08a: same answers (1 distinct answers as GRAPH, 1 in the reference answers, without LIMIT)
 - q08b: same answers (1 distinct answers as GRAPH, 1 in the reference answers, without LIMIT)

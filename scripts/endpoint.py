@@ -7,7 +7,7 @@ endpoint's cores. Settings and ports: config/config.yaml.
 
 Two backends hold the same data, one at a time, behind the same proxy port, so that every query of the benchmark runs
 unchanged on either:
-  qlever    QLever v0.6.0 (git a96c6ce for the runs in results/), the backend of the experiments, on the index of scripts/index.py, with the result
+  qlever    QLever v0.6.0 (git a96c6ce for the campaign of 2026-11), the backend of the experiments, on the index of scripts/index.py, with the result
             cache disabled (disable-caching=true; a cache of size 0 still stores empty results), a query timeout of
             600 s, the memory of endpoint.memory (-m) and as many simultaneous queries as the proxy's cap
   virtuoso  Virtuoso 7.2.17 on the database of scripts/index.py build FED --backend virtuoso, with the settings of

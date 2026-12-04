@@ -12,8 +12,8 @@
                                    authors' source assignment, 32 queries; base/ is queries.zip of the Interoperable
                                    Edition (B1-B8 named L1-L8). The FeDivers queries of LargeRDFBench are no longer used.
   FedShop200 q07                   published by FeDivers on 2026-11-22 (commit c3084ef9) as GP-aware queries only
-                                   (jou_id): its result-aware queries are written by result_aware_optional. The runs in
-                                   results/ used a separate, unpublished generation (queries/sources/fedshop200-q07/).
+                                   (jou_id): its result-aware queries are written by result_aware_optional. The campaign
+                                   of 2026-11 used a separate, unpublished generation (queries/sources/fedshop200-q07/).
 The base queries are kept for the queries that have the other workloads.
 
 Without --fedivers, the queries/ directory of the FeDivers experiments at that commit is fetched with git (sparse,

@@ -217,7 +217,7 @@ def classify(text, query):
     else:
         mechanism, block = "unbound", 0
     kw = {k: bool(re.search(r"\b" + k.replace(" ", r"\s+") + r"\b", upper)) for k in KEYWORDS}
-    # several SERVICE clauses sent as one request, as the branches of a UNION (e.g., the clauses of a SERVICE-IRI query
+    # several SERVICE clauses sent as one request, as the branches of a UNION (e.g., the clauses of an iri query
     # that address the same member)
     branches = len(re.findall(r"\bUNION\b", upper)) + 1 if mechanism != "union" and not query.union_in_service else 1
     pushed_filters = len(filters) - len(join_filters) > query.filters_in_service * branches
@@ -330,7 +330,7 @@ def features(trace, workdirs, out):
           file=sys.stderr)
 
 
-GROUPS = {"svc": "SERVICE-IRI", "pure": "SERVICE-IRI", "jou": "Value/Service", "uoj": "Value/Service"}
+GROUPS = {"svc": "iri", "pure": "iri", "jou": "Value/Service", "uoj": "Value/Service"}
 
 
 NAMES = {"jena": "Jena", "rdf4j": "RDF4J", "fedx": "FedX", "fedx-nomembers": "FedX, no members",

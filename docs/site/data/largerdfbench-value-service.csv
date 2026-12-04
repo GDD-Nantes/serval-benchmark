@@ -1,385 +1,513 @@
 federation,formulation,query,form,engine_id,engine,outcome,execution_time_s,calls,data_received_mb,runs
-LargeRDFBench,Value/Service,S1,jou,jena,"Jena 6.2.0",correct,0.082,2,0.017100,correct correct correct
-LargeRDFBench,Value/Service,S1,jou,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,jou,fedx,"FedX 5.3.2",correct,0.063,2,0.003000,correct correct correct
+LargeRDFBench,Value/Service,L1,jou,jena,"Jena 6.3.0",correct,2.539,2,58.324300,correct correct correct
+LargeRDFBench,Value/Service,L1,jou,rdf4j,"RDF4J 6.1.0",correct,1.472,2,3.120800,correct correct correct
+LargeRDFBench,Value/Service,L1,jou,fedx,"FedX 6.1.0",correct,2.530,2,3.120800,correct correct correct
+LargeRDFBench,Value/Service,L1,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L1,jou,comunica,"Comunica 5.5.1",correct,4.317,6,3.066300,correct correct correct
+LargeRDFBench,Value/Service,L1,jou,fedx-modified,"FedX, modified",correct,3.006,2,3.120800,correct correct correct
+LargeRDFBench,Value/Service,L1,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L1,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L1,uoj,jena,"Jena 6.3.0",correct,2.448,2,58.324300,correct correct correct
+LargeRDFBench,Value/Service,L1,uoj,rdf4j,"RDF4J 6.1.0",correct,1.642,2,3.120800,correct correct correct
+LargeRDFBench,Value/Service,L1,uoj,fedx,"FedX 6.1.0",correct,2.515,2,3.120800,correct correct correct
+LargeRDFBench,Value/Service,L1,uoj,hefquin,"HeFQUIN 0.0.14",correct,2.496,4,25.042900,correct correct correct
+LargeRDFBench,Value/Service,L1,uoj,comunica,"Comunica 5.5.1",correct,4.708,6,3.066300,correct correct correct
+LargeRDFBench,Value/Service,L1,uoj,fedx-modified,"FedX, modified",correct,2.749,2,3.120800,correct correct correct
+LargeRDFBench,Value/Service,L1,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L1,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S1,jou,jena,"Jena 6.3.0",correct,0.093,2,0.018200,correct correct correct
+LargeRDFBench,Value/Service,S1,jou,rdf4j,"RDF4J 6.1.0",correct,0.059,2,0.003000,correct correct correct
+LargeRDFBench,Value/Service,S1,jou,fedx,"FedX 6.1.0",correct,0.074,2,0.003000,correct correct correct
 LargeRDFBench,Value/Service,S1,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,jou,comunica-dev,"Comunica (dev.)",correct,0.167,6,0.004000,correct correct correct
-LargeRDFBench,Value/Service,S1,jou,fedx-modified,"FedX, modified",correct,0.067,2,0.003000,correct correct correct
+LargeRDFBench,Value/Service,S1,jou,comunica,"Comunica 5.5.1",correct,0.149,6,0.003900,correct correct correct
+LargeRDFBench,Value/Service,S1,jou,fedx-modified,"FedX, modified",correct,0.080,2,0.003000,correct correct correct
 LargeRDFBench,Value/Service,S1,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,uoj,jena,"Jena 6.2.0",correct,0.085,2,0.017100,correct correct correct
-LargeRDFBench,Value/Service,S1,uoj,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,uoj,fedx,"FedX 5.3.2",correct,0.067,2,0.003000,correct correct correct
-LargeRDFBench,Value/Service,S1,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,uoj,comunica-dev,"Comunica (dev.)",correct,0.153,6,0.004000,correct correct correct
-LargeRDFBench,Value/Service,S1,uoj,fedx-modified,"FedX, modified",correct,0.064,2,0.003000,correct correct correct
+LargeRDFBench,Value/Service,S1,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S1,uoj,jena,"Jena 6.3.0",correct,0.098,2,0.018200,correct correct correct
+LargeRDFBench,Value/Service,S1,uoj,rdf4j,"RDF4J 6.1.0",correct,0.059,2,0.003000,correct correct correct
+LargeRDFBench,Value/Service,S1,uoj,fedx,"FedX 6.1.0",correct,0.080,2,0.003000,correct correct correct
+LargeRDFBench,Value/Service,S1,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.183,4,0.017500,correct correct correct
+LargeRDFBench,Value/Service,S1,uoj,comunica,"Comunica 5.5.1",correct,0.156,6,0.003900,correct correct correct
+LargeRDFBench,Value/Service,S1,uoj,fedx-modified,"FedX, modified",correct,0.070,2,0.003000,correct correct correct
 LargeRDFBench,Value/Service,S1,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S1,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S2,jou,jena,"Jena 6.2.0",correct,0.073,2,0.000500,correct correct correct
-LargeRDFBench,Value/Service,S2,jou,rdf4j,"RDF4J 5.3.2",correct,0.052,2,0.000400,correct correct correct
-LargeRDFBench,Value/Service,S2,jou,fedx,"FedX 5.3.2",correct,0.056,2,0.000400,correct correct correct
+LargeRDFBench,Value/Service,S1,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L2,jou,jena,"Jena 6.3.0",correct,6.052,15,137.539400,correct correct correct
+LargeRDFBench,Value/Service,L2,jou,rdf4j,"RDF4J 6.1.0",timeout,,23100,8.719600,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,jou,fedx,"FedX 6.1.0",timeout,,1,316.272600,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L2,jou,comunica,"Comunica 5.5.1",timeout,,76,58.606400,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,jou,fedx-modified,"FedX, modified",timeout,,1,245.940200,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L2,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L2,uoj,jena,"Jena 6.3.0",correct,5.910,15,137.539400,correct correct correct
+LargeRDFBench,Value/Service,L2,uoj,rdf4j,"RDF4J 6.1.0",timeout,,23678,8.872200,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,uoj,fedx,"FedX 6.1.0",timeout,,1,320.200700,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,uoj,hefquin,"HeFQUIN 0.0.14",correct,17.943,6,93.513500,correct correct correct
+LargeRDFBench,Value/Service,L2,uoj,comunica,"Comunica 5.5.1",timeout,,152,74.706600,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,uoj,fedx-modified,"FedX, modified",timeout,,1,228.122600,timeout timeout timeout
+LargeRDFBench,Value/Service,L2,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L2,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S2,jou,jena,"Jena 6.3.0",correct,0.084,2,0.000500,correct correct correct
+LargeRDFBench,Value/Service,S2,jou,rdf4j,"RDF4J 6.1.0",correct,0.058,2,0.000400,correct correct correct
+LargeRDFBench,Value/Service,S2,jou,fedx,"FedX 6.1.0",correct,0.069,2,0.000400,correct correct correct
 LargeRDFBench,Value/Service,S2,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S2,jou,comunica-dev,"Comunica (dev.)",correct,0.174,6,0.001400,correct correct correct
-LargeRDFBench,Value/Service,S2,jou,fedx-modified,"FedX, modified",correct,0.055,2,0.000400,correct correct correct
+LargeRDFBench,Value/Service,S2,jou,comunica,"Comunica 5.5.1",correct,0.185,6,0.001400,correct correct correct
+LargeRDFBench,Value/Service,S2,jou,fedx-modified,"FedX, modified",correct,0.058,2,0.000400,correct correct correct
 LargeRDFBench,Value/Service,S2,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S2,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S2,uoj,jena,"Jena 6.2.0",correct,0.060,2,0.000500,correct correct correct
-LargeRDFBench,Value/Service,S2,uoj,rdf4j,"RDF4J 5.3.2",correct,0.055,2,0.000400,correct correct correct
-LargeRDFBench,Value/Service,S2,uoj,fedx,"FedX 5.3.2",correct,0.058,2,0.000400,correct correct correct
-LargeRDFBench,Value/Service,S2,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S2,uoj,comunica-dev,"Comunica (dev.)",correct,0.154,6,0.001400,correct correct correct
-LargeRDFBench,Value/Service,S2,uoj,fedx-modified,"FedX, modified",correct,0.057,2,0.000400,correct correct correct
+LargeRDFBench,Value/Service,S2,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S2,uoj,jena,"Jena 6.3.0",correct,0.069,2,0.000500,correct correct correct
+LargeRDFBench,Value/Service,S2,uoj,rdf4j,"RDF4J 6.1.0",correct,0.054,2,0.000400,correct correct correct
+LargeRDFBench,Value/Service,S2,uoj,fedx,"FedX 6.1.0",correct,0.071,2,0.000400,correct correct correct
+LargeRDFBench,Value/Service,S2,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.214,5,0.001100,correct correct correct
+LargeRDFBench,Value/Service,S2,uoj,comunica,"Comunica 5.5.1",correct,0.154,6,0.001400,correct correct correct
+LargeRDFBench,Value/Service,S2,uoj,fedx-modified,"FedX, modified",correct,0.053,2,0.000400,correct correct correct
 LargeRDFBench,Value/Service,S2,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S2,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S3,jou,jena,"Jena 6.2.0",correct,0.164,11,0.003400,correct correct correct
-LargeRDFBench,Value/Service,S3,jou,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.611700,timeout timeout timeout
-LargeRDFBench,Value/Service,S3,jou,fedx,"FedX 5.3.2",correct,0.152,11,0.001900,correct correct correct
+LargeRDFBench,Value/Service,S2,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L3,jou,jena,"Jena 6.3.0",correct,11.269,12,50.169400,correct correct correct
+LargeRDFBench,Value/Service,L3,jou,rdf4j,"RDF4J 6.1.0",timeout,,28973,6.412700,timeout timeout timeout
+LargeRDFBench,Value/Service,L3,jou,fedx,"FedX 6.1.0",timeout,,1,324.108300,timeout timeout timeout
+LargeRDFBench,Value/Service,L3,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L3,jou,comunica,"Comunica 5.5.1",correct,14.560,58,3.562900,correct correct correct
+LargeRDFBench,Value/Service,L3,jou,fedx-modified,"FedX, modified",timeout,,1,236.752900,timeout timeout timeout
+LargeRDFBench,Value/Service,L3,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L3,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L3,uoj,jena,"Jena 6.3.0",correct,9.653,12,50.169400,correct correct correct
+LargeRDFBench,Value/Service,L3,uoj,rdf4j,"RDF4J 6.1.0",timeout,,29152,6.436100,timeout timeout timeout
+LargeRDFBench,Value/Service,L3,uoj,fedx,"FedX 6.1.0",timeout,,1,307.175400,timeout timeout timeout
+LargeRDFBench,Value/Service,L3,uoj,hefquin,"HeFQUIN 0.0.14",correct,19.848,5,6.154200,correct correct correct
+LargeRDFBench,Value/Service,L3,uoj,comunica,"Comunica 5.5.1",correct,12.270,56,3.562400,correct correct correct
+LargeRDFBench,Value/Service,L3,uoj,fedx-modified,"FedX, modified",timeout,,1,219.287500,timeout timeout timeout
+LargeRDFBench,Value/Service,L3,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L3,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S3,jou,jena,"Jena 6.3.0",correct,0.163,11,0.003400,correct correct correct
+LargeRDFBench,Value/Service,S3,jou,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.611700,timeout timeout timeout
+LargeRDFBench,Value/Service,S3,jou,fedx,"FedX 6.1.0",correct,0.157,11,0.001900,correct correct correct
 LargeRDFBench,Value/Service,S3,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S3,jou,comunica-dev,"Comunica (dev.)",correct,0.665,37,0.008200,correct correct correct
-LargeRDFBench,Value/Service,S3,jou,fedx-modified,"FedX, modified",correct,0.071,2,0.000800,correct correct correct
+LargeRDFBench,Value/Service,S3,jou,comunica,"Comunica 5.5.1",correct,0.615,37,0.008200,correct correct correct
+LargeRDFBench,Value/Service,S3,jou,fedx-modified,"FedX, modified",correct,0.072,2,0.000800,correct correct correct
 LargeRDFBench,Value/Service,S3,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S3,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S3,uoj,jena,"Jena 6.2.0",correct,0.150,11,0.003400,correct correct correct
-LargeRDFBench,Value/Service,S3,uoj,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.611700,timeout timeout timeout
-LargeRDFBench,Value/Service,S3,uoj,fedx,"FedX 5.3.2",correct,0.148,11,0.001900,correct correct correct
-LargeRDFBench,Value/Service,S3,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S3,uoj,comunica-dev,"Comunica (dev.)",correct,0.607,35,0.007700,correct correct correct
-LargeRDFBench,Value/Service,S3,uoj,fedx-modified,"FedX, modified",correct,0.069,2,0.000800,correct correct correct
+LargeRDFBench,Value/Service,S3,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S3,uoj,jena,"Jena 6.3.0",correct,0.145,11,0.003400,correct correct correct
+LargeRDFBench,Value/Service,S3,uoj,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.611700,timeout timeout timeout
+LargeRDFBench,Value/Service,S3,uoj,fedx,"FedX 6.1.0",correct,0.164,11,0.001900,correct correct correct
+LargeRDFBench,Value/Service,S3,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.229,5,0.003300,correct correct correct
+LargeRDFBench,Value/Service,S3,uoj,comunica,"Comunica 5.5.1",correct,0.564,35,0.007700,correct correct correct
+LargeRDFBench,Value/Service,S3,uoj,fedx-modified,"FedX, modified",correct,0.072,2,0.000800,correct correct correct
 LargeRDFBench,Value/Service,S3,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S3,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S4,jou,jena,"Jena 6.2.0",correct,0.099,3,0.001000,correct correct correct
-LargeRDFBench,Value/Service,S4,jou,rdf4j,"RDF4J 5.3.2",correct,0.072,3,0.000600,correct correct correct
-LargeRDFBench,Value/Service,S4,jou,fedx,"FedX 5.3.2",correct,0.077,3,0.000600,correct correct correct
+LargeRDFBench,Value/Service,S3,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,jou,jena,"Jena 6.3.0",correct,0.245,2,0.000300,correct correct correct
+LargeRDFBench,Value/Service,L4,jou,rdf4j,"RDF4J 6.1.0",timeout,,1027,2.733300,timeout timeout timeout
+LargeRDFBench,Value/Service,L4,jou,fedx,"FedX 6.1.0",correct,0.169,2,0.000300,correct correct correct
+LargeRDFBench,Value/Service,L4,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,jou,comunica,"Comunica 5.5.1",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,jou,fedx-modified,"FedX, modified",correct,0.164,2,0.000300,correct correct correct
+LargeRDFBench,Value/Service,L4,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,uoj,jena,"Jena 6.3.0",correct,0.236,2,0.000300,correct correct correct
+LargeRDFBench,Value/Service,L4,uoj,rdf4j,"RDF4J 6.1.0",timeout,,1027,2.733300,timeout timeout timeout
+LargeRDFBench,Value/Service,L4,uoj,fedx,"FedX 6.1.0",correct,0.158,2,0.000300,correct correct correct
+LargeRDFBench,Value/Service,L4,uoj,hefquin,"HeFQUIN 0.0.14",correct,1.535,3,0.000700,correct correct correct
+LargeRDFBench,Value/Service,L4,uoj,comunica,"Comunica 5.5.1",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,uoj,fedx-modified,"FedX, modified",correct,0.173,2,0.000300,correct correct correct
+LargeRDFBench,Value/Service,L4,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L4,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S4,jou,jena,"Jena 6.3.0",correct,0.101,3,0.001000,correct correct correct
+LargeRDFBench,Value/Service,S4,jou,rdf4j,"RDF4J 6.1.0",correct,0.077,3,0.000600,correct correct correct
+LargeRDFBench,Value/Service,S4,jou,fedx,"FedX 6.1.0",correct,0.094,3,0.000600,correct correct correct
 LargeRDFBench,Value/Service,S4,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S4,jou,comunica-dev,"Comunica (dev.)",correct,0.312,13,0.003100,correct correct correct
-LargeRDFBench,Value/Service,S4,jou,fedx-modified,"FedX, modified",correct,0.074,2,0.000500,correct correct correct
+LargeRDFBench,Value/Service,S4,jou,comunica,"Comunica 5.5.1",correct,0.342,13,0.003100,correct correct correct
+LargeRDFBench,Value/Service,S4,jou,fedx-modified,"FedX, modified",correct,0.080,2,0.000500,correct correct correct
 LargeRDFBench,Value/Service,S4,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S4,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S4,uoj,jena,"Jena 6.2.0",correct,0.082,3,0.001000,correct correct correct
-LargeRDFBench,Value/Service,S4,uoj,rdf4j,"RDF4J 5.3.2",correct,0.073,3,0.000600,correct correct correct
-LargeRDFBench,Value/Service,S4,uoj,fedx,"FedX 5.3.2",correct,0.080,3,0.000600,correct correct correct
-LargeRDFBench,Value/Service,S4,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S4,uoj,comunica-dev,"Comunica (dev.)",correct,0.274,11,0.002600,correct correct correct
-LargeRDFBench,Value/Service,S4,uoj,fedx-modified,"FedX, modified",correct,0.072,2,0.000500,correct correct correct
+LargeRDFBench,Value/Service,S4,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S4,uoj,jena,"Jena 6.3.0",correct,0.082,3,0.001000,correct correct correct
+LargeRDFBench,Value/Service,S4,uoj,rdf4j,"RDF4J 6.1.0",correct,0.083,3,0.000600,correct correct correct
+LargeRDFBench,Value/Service,S4,uoj,fedx,"FedX 6.1.0",correct,0.095,3,0.000600,correct correct correct
+LargeRDFBench,Value/Service,S4,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.257,6,0.001700,correct correct correct
+LargeRDFBench,Value/Service,S4,uoj,comunica,"Comunica 5.5.1",correct,0.259,11,0.002600,correct correct correct
+LargeRDFBench,Value/Service,S4,uoj,fedx-modified,"FedX, modified",correct,0.076,2,0.000500,correct correct correct
 LargeRDFBench,Value/Service,S4,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S4,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S5,jou,jena,"Jena 6.2.0",correct,0.118,7,0.002000,correct correct correct
-LargeRDFBench,Value/Service,S5,jou,rdf4j,"RDF4J 5.3.2",correct,0.098,7,0.001200,correct correct correct
-LargeRDFBench,Value/Service,S5,jou,fedx,"FedX 5.3.2",correct,0.103,7,0.001200,correct correct correct
+LargeRDFBench,Value/Service,S4,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L5,jou,jena,"Jena 6.3.0",timeout,,27,3463.336700,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,jou,rdf4j,"RDF4J 6.1.0",timeout,,3,301.830800,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,jou,fedx,"FedX 6.1.0",timeout,,29,236.089400,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L5,jou,comunica,"Comunica 5.5.1",timeout,,85,97.717900,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,jou,fedx-modified,"FedX, modified",timeout,,3,28.795700,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L5,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L5,uoj,jena,"Jena 6.3.0",timeout,,3,3807.391800,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,uoj,rdf4j,"RDF4J 6.1.0",timeout,,3,312.619700,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,uoj,fedx,"FedX 6.1.0",timeout,,29,323.555300,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,uoj,hefquin,"HeFQUIN 0.0.14",timeout,,6,3083.866900,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,uoj,comunica,"Comunica 5.5.1",error,,28,0.008200,error error error
+LargeRDFBench,Value/Service,L5,uoj,fedx-modified,"FedX, modified",timeout,,3,28.431200,timeout timeout timeout
+LargeRDFBench,Value/Service,L5,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L5,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S5,jou,jena,"Jena 6.3.0",correct,0.119,7,0.002000,correct correct correct
+LargeRDFBench,Value/Service,S5,jou,rdf4j,"RDF4J 6.1.0",correct,0.099,7,0.001200,correct correct correct
+LargeRDFBench,Value/Service,S5,jou,fedx,"FedX 6.1.0",correct,0.110,7,0.001200,correct correct correct
 LargeRDFBench,Value/Service,S5,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S5,jou,comunica-dev,"Comunica (dev.)",correct,0.475,25,0.005600,correct correct correct
-LargeRDFBench,Value/Service,S5,jou,fedx-modified,"FedX, modified",correct,0.069,2,0.000600,correct correct correct
+LargeRDFBench,Value/Service,S5,jou,comunica,"Comunica 5.5.1",correct,0.472,25,0.005600,correct correct correct
+LargeRDFBench,Value/Service,S5,jou,fedx-modified,"FedX, modified",correct,0.070,2,0.000600,correct correct correct
 LargeRDFBench,Value/Service,S5,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S5,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S5,uoj,jena,"Jena 6.2.0",correct,0.101,7,0.002000,correct correct correct
-LargeRDFBench,Value/Service,S5,uoj,rdf4j,"RDF4J 5.3.2",correct,0.093,7,0.001200,correct correct correct
-LargeRDFBench,Value/Service,S5,uoj,fedx,"FedX 5.3.2",correct,0.103,7,0.001200,correct correct correct
-LargeRDFBench,Value/Service,S5,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S5,uoj,comunica-dev,"Comunica (dev.)",correct,0.452,23,0.005100,correct correct correct
-LargeRDFBench,Value/Service,S5,uoj,fedx-modified,"FedX, modified",correct,0.063,2,0.000600,correct correct correct
+LargeRDFBench,Value/Service,S5,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S5,uoj,jena,"Jena 6.3.0",correct,0.104,7,0.002000,correct correct correct
+LargeRDFBench,Value/Service,S5,uoj,rdf4j,"RDF4J 6.1.0",correct,0.092,7,0.001200,correct correct correct
+LargeRDFBench,Value/Service,S5,uoj,fedx,"FedX 6.1.0",correct,0.107,7,0.001200,correct correct correct
+LargeRDFBench,Value/Service,S5,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.227,5,0.002300,correct correct correct
+LargeRDFBench,Value/Service,S5,uoj,comunica,"Comunica 5.5.1",correct,0.395,23,0.005100,correct correct correct
+LargeRDFBench,Value/Service,S5,uoj,fedx-modified,"FedX, modified",correct,0.067,2,0.000600,correct correct correct
 LargeRDFBench,Value/Service,S5,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S5,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S6,jou,jena,"Jena 6.2.0",correct,5.345,1217,0.304300,correct correct correct
-LargeRDFBench,Value/Service,S6,jou,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.137200,timeout timeout timeout
-LargeRDFBench,Value/Service,S6,jou,fedx,"FedX 5.3.2",correct,1.770,1217,0.161700,correct correct correct
+LargeRDFBench,Value/Service,S5,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L6,jou,jena,"Jena 6.3.0",timeout,,2,4520.424300,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,jou,rdf4j,"RDF4J 6.1.0",timeout,,2,403.825200,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,jou,fedx,"FedX 6.1.0",timeout,,12,20.775900,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L6,jou,comunica,"Comunica 5.5.1",timeout,,18,173.940000,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,jou,fedx-modified,"FedX, modified",timeout,,3,102.863400,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L6,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L6,uoj,jena,"Jena 6.3.0",timeout,,2,4517.147500,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,uoj,rdf4j,"RDF4J 6.1.0",timeout,,2,399.503900,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,uoj,fedx,"FedX 6.1.0",timeout,,12,20.775900,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,uoj,hefquin,"HeFQUIN 0.0.14",timeout,,3,0.037400,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,uoj,comunica,"Comunica 5.5.1",timeout,,16,167.508700,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,uoj,fedx-modified,"FedX, modified",timeout,,3,107.455000,timeout timeout timeout
+LargeRDFBench,Value/Service,L6,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L6,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S6,jou,jena,"Jena 6.3.0",wrong,,12864,46.162300,wrong wrong wrong
+LargeRDFBench,Value/Service,S6,jou,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.188800,timeout timeout timeout
+LargeRDFBench,Value/Service,S6,jou,fedx,"FedX 6.1.0",correct,3.565,2436,0.323400,correct correct correct
 LargeRDFBench,Value/Service,S6,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S6,jou,comunica-dev,"Comunica (dev.)",correct,0.411,8,0.066100,correct correct correct
-LargeRDFBench,Value/Service,S6,jou,fedx-modified,"FedX, modified",correct,0.404,42,0.011800,correct correct correct
+LargeRDFBench,Value/Service,S6,jou,comunica,"Comunica 5.5.1",correct,0.669,24,0.133000,correct correct correct
+LargeRDFBench,Value/Service,S6,jou,fedx-modified,"FedX, modified",correct,0.658,84,0.017600,correct correct correct
 LargeRDFBench,Value/Service,S6,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S6,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S6,uoj,jena,"Jena 6.2.0",correct,5.489,1217,0.304300,correct correct correct
-LargeRDFBench,Value/Service,S6,uoj,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.137200,timeout timeout timeout
-LargeRDFBench,Value/Service,S6,uoj,fedx,"FedX 5.3.2",correct,1.765,1217,0.161700,correct correct correct
-LargeRDFBench,Value/Service,S6,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S6,uoj,comunica-dev,"Comunica (dev.)",correct,0.323,6,0.065600,correct correct correct
-LargeRDFBench,Value/Service,S6,uoj,fedx-modified,"FedX, modified",correct,0.407,42,0.011800,correct correct correct
+LargeRDFBench,Value/Service,S6,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S6,uoj,jena,"Jena 6.3.0",wrong,,12866,47.488800,wrong wrong wrong
+LargeRDFBench,Value/Service,S6,uoj,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.188800,timeout timeout timeout
+LargeRDFBench,Value/Service,S6,uoj,fedx,"FedX 6.1.0",correct,3.521,2436,0.323400,correct correct correct
+LargeRDFBench,Value/Service,S6,uoj,hefquin,"HeFQUIN 0.0.14",correct,1.425,90,0.100100,correct correct correct
+LargeRDFBench,Value/Service,S6,uoj,comunica,"Comunica 5.5.1",correct,0.529,20,0.131900,correct correct correct
+LargeRDFBench,Value/Service,S6,uoj,fedx-modified,"FedX, modified",correct,0.651,166,0.029000,correct correct correct
 LargeRDFBench,Value/Service,S6,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S6,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S7,jou,jena,"Jena 6.2.0",correct,0.590,119,0.021000,correct correct correct
-LargeRDFBench,Value/Service,S7,jou,rdf4j,"RDF4J 5.3.2",correct,11.752,3566,0.163700,correct correct correct
-LargeRDFBench,Value/Service,S7,jou,fedx,"FedX 5.3.2",timeout,,27,12.473800,timeout timeout timeout
+LargeRDFBench,Value/Service,S6,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L7,jou,jena,"Jena 6.3.0",correct,62.622,8780,199.243900,correct correct correct
+LargeRDFBench,Value/Service,L7,jou,rdf4j,"RDF4J 6.1.0",correct,59.418,8780,13.885300,correct correct correct
+LargeRDFBench,Value/Service,L7,jou,fedx,"FedX 6.1.0",timeout,,26,0.114800,timeout timeout timeout
+LargeRDFBench,Value/Service,L7,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L7,jou,comunica,"Comunica 5.5.1",timeout,,9967,9.510800,timeout timeout timeout
+LargeRDFBench,Value/Service,L7,jou,fedx-modified,"FedX, modified",correct,69.206,18503,15.311600,correct correct correct
+LargeRDFBench,Value/Service,L7,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L7,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L7,uoj,jena,"Jena 6.3.0",correct,62.713,8780,199.243900,correct correct correct
+LargeRDFBench,Value/Service,L7,uoj,rdf4j,"RDF4J 6.1.0",correct,56.176,8780,13.885300,correct correct correct
+LargeRDFBench,Value/Service,L7,uoj,fedx,"FedX 6.1.0",timeout,,26,0.108700,timeout timeout timeout
+LargeRDFBench,Value/Service,L7,uoj,hefquin,"HeFQUIN 0.0.14",correct,16.662,9,67.579600,correct correct correct
+LargeRDFBench,Value/Service,L7,uoj,comunica,"Comunica 5.5.1",timeout,,10664,10.155400,timeout timeout timeout
+LargeRDFBench,Value/Service,L7,uoj,fedx-modified,"FedX, modified",correct,68.779,18503,15.312000,correct correct correct
+LargeRDFBench,Value/Service,L7,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L7,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S7,jou,jena,"Jena 6.3.0",correct,2.141,259,0.062900,correct correct correct
+LargeRDFBench,Value/Service,S7,jou,rdf4j,"RDF4J 6.1.0",correct,1.997,259,0.034200,correct correct correct
+LargeRDFBench,Value/Service,S7,jou,fedx,"FedX 6.1.0",correct,0.635,259,0.034200,correct correct correct
 LargeRDFBench,Value/Service,S7,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S7,jou,comunica-dev,"Comunica (dev.)",correct,1.325,33,0.505500,correct correct correct
-LargeRDFBench,Value/Service,S7,jou,fedx-modified,"FedX, modified",correct,2.976,717,0.602300,correct correct correct
+LargeRDFBench,Value/Service,S7,jou,comunica,"Comunica 5.5.1",correct,0.760,19,0.485800,correct correct correct
+LargeRDFBench,Value/Service,S7,jou,fedx-modified,"FedX, modified",correct,5.572,1417,0.690100,correct correct correct
 LargeRDFBench,Value/Service,S7,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S7,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S7,uoj,jena,"Jena 6.2.0",correct,0.556,119,0.021000,correct correct correct
-LargeRDFBench,Value/Service,S7,uoj,rdf4j,"RDF4J 5.3.2",correct,11.692,3566,0.163700,correct correct correct
-LargeRDFBench,Value/Service,S7,uoj,fedx,"FedX 5.3.2",timeout,,27,12.473800,timeout timeout timeout
-LargeRDFBench,Value/Service,S7,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S7,uoj,comunica-dev,"Comunica (dev.)",correct,0.706,32,0.025000,correct correct correct
-LargeRDFBench,Value/Service,S7,uoj,fedx-modified,"FedX, modified",correct,0.131,7,0.001900,correct correct correct
+LargeRDFBench,Value/Service,S7,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S7,uoj,jena,"Jena 6.3.0",correct,2.186,259,0.062900,correct correct correct
+LargeRDFBench,Value/Service,S7,uoj,rdf4j,"RDF4J 6.1.0",correct,1.976,259,0.034200,correct correct correct
+LargeRDFBench,Value/Service,S7,uoj,fedx,"FedX 6.1.0",correct,0.597,259,0.034200,correct correct correct
+LargeRDFBench,Value/Service,S7,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.373,17,0.020900,correct correct correct
+LargeRDFBench,Value/Service,S7,uoj,comunica,"Comunica 5.5.1",correct,0.625,17,0.485300,correct correct correct
+LargeRDFBench,Value/Service,S7,uoj,fedx-modified,"FedX, modified",correct,0.150,11,0.003100,correct correct correct
 LargeRDFBench,Value/Service,S7,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S7,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,jou,jena,"Jena 6.2.0",correct,0.137,1,0.172200,correct correct correct
-LargeRDFBench,Value/Service,S8,jou,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,jou,fedx,"FedX 5.3.2",correct,0.122,1,0.011800,correct correct correct
+LargeRDFBench,Value/Service,S7,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L8,jou,jena,"Jena 6.3.0",correct,6.234,2,122.553200,correct correct correct
+LargeRDFBench,Value/Service,L8,jou,rdf4j,"RDF4J 6.1.0",correct,2.566,2,7.366800,correct correct correct
+LargeRDFBench,Value/Service,L8,jou,fedx,"FedX 6.1.0",correct,4.184,2,7.366800,correct correct correct
+LargeRDFBench,Value/Service,L8,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L8,jou,comunica,"Comunica 5.5.1",correct,13.416,6,6.944700,correct correct correct
+LargeRDFBench,Value/Service,L8,jou,fedx-modified,"FedX, modified",correct,4.412,2,7.366800,correct correct correct
+LargeRDFBench,Value/Service,L8,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L8,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L8,uoj,jena,"Jena 6.3.0",correct,6.051,2,122.553200,correct correct correct
+LargeRDFBench,Value/Service,L8,uoj,rdf4j,"RDF4J 6.1.0",correct,2.853,2,7.366800,correct correct correct
+LargeRDFBench,Value/Service,L8,uoj,fedx,"FedX 6.1.0",correct,4.269,2,7.366800,correct correct correct
+LargeRDFBench,Value/Service,L8,uoj,hefquin,"HeFQUIN 0.0.14",correct,9.975,4,50.145500,correct correct correct
+LargeRDFBench,Value/Service,L8,uoj,comunica,"Comunica 5.5.1",correct,12.396,6,6.944700,correct correct correct
+LargeRDFBench,Value/Service,L8,uoj,fedx-modified,"FedX, modified",correct,4.858,2,7.366800,correct correct correct
+LargeRDFBench,Value/Service,L8,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,L8,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S8,jou,jena,"Jena 6.3.0",correct,0.130,2,0.172300,correct correct correct
+LargeRDFBench,Value/Service,S8,jou,rdf4j,"RDF4J 6.1.0",correct,0.115,2,0.012000,correct correct correct
+LargeRDFBench,Value/Service,S8,jou,fedx,"FedX 6.1.0",correct,0.136,2,0.012000,correct correct correct
 LargeRDFBench,Value/Service,S8,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,jou,comunica-dev,"Comunica (dev.)",correct,0.199,3,0.012400,correct correct correct
-LargeRDFBench,Value/Service,S8,jou,fedx-modified,"FedX, modified",correct,0.119,1,0.011800,correct correct correct
+LargeRDFBench,Value/Service,S8,jou,comunica,"Comunica 5.5.1",correct,0.197,6,0.012600,correct correct correct
+LargeRDFBench,Value/Service,S8,jou,fedx-modified,"FedX, modified",correct,0.134,2,0.012000,correct correct correct
 LargeRDFBench,Value/Service,S8,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,uoj,jena,"Jena 6.2.0",correct,0.123,1,0.172200,correct correct correct
-LargeRDFBench,Value/Service,S8,uoj,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,uoj,fedx,"FedX 5.3.2",correct,0.118,1,0.011800,correct correct correct
-LargeRDFBench,Value/Service,S8,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,uoj,comunica-dev,"Comunica (dev.)",correct,0.199,3,0.012400,correct correct correct
-LargeRDFBench,Value/Service,S8,uoj,fedx-modified,"FedX, modified",correct,0.119,1,0.011800,correct correct correct
+LargeRDFBench,Value/Service,S8,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S8,uoj,jena,"Jena 6.3.0",correct,0.140,2,0.172300,correct correct correct
+LargeRDFBench,Value/Service,S8,uoj,rdf4j,"RDF4J 6.1.0",correct,0.118,2,0.012000,correct correct correct
+LargeRDFBench,Value/Service,S8,uoj,fedx,"FedX 6.1.0",correct,0.126,2,0.012000,correct correct correct
+LargeRDFBench,Value/Service,S8,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.294,3,0.172600,correct correct correct
+LargeRDFBench,Value/Service,S8,uoj,comunica,"Comunica 5.5.1",correct,0.182,6,0.012600,correct correct correct
+LargeRDFBench,Value/Service,S8,uoj,fedx-modified,"FedX, modified",correct,0.129,2,0.012000,correct correct correct
 LargeRDFBench,Value/Service,S8,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S8,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,jou,jena,"Jena 6.2.0",correct,0.165,11,0.068800,correct correct correct
-LargeRDFBench,Value/Service,S9,jou,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,jou,fedx,"FedX 5.3.2",correct,0.122,11,0.008500,correct correct correct
+LargeRDFBench,Value/Service,S8,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S9,jou,jena,"Jena 6.3.0",correct,0.163,11,0.068700,correct correct correct
+LargeRDFBench,Value/Service,S9,jou,rdf4j,"RDF4J 6.1.0",correct,0.146,11,0.008500,correct correct correct
+LargeRDFBench,Value/Service,S9,jou,fedx,"FedX 6.1.0",correct,0.131,11,0.008500,correct correct correct
 LargeRDFBench,Value/Service,S9,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,jou,comunica-dev,"Comunica (dev.)",correct,3.590,36,0.014900,correct correct correct
-LargeRDFBench,Value/Service,S9,jou,fedx-modified,"FedX, modified",correct,0.092,3,0.007500,correct correct correct
+LargeRDFBench,Value/Service,S9,jou,comunica,"Comunica 5.5.1",correct,3.580,36,0.014500,correct correct correct
+LargeRDFBench,Value/Service,S9,jou,fedx-modified,"FedX, modified",correct,0.104,3,0.007500,correct correct correct
 LargeRDFBench,Value/Service,S9,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,uoj,jena,"Jena 6.2.0",correct,0.153,11,0.068800,correct correct correct
-LargeRDFBench,Value/Service,S9,uoj,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,uoj,fedx,"FedX 5.3.2",correct,0.127,11,0.008500,correct correct correct
-LargeRDFBench,Value/Service,S9,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,uoj,comunica-dev,"Comunica (dev.)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,uoj,fedx-modified,"FedX, modified",correct,0.094,3,0.007500,correct correct correct
+LargeRDFBench,Value/Service,S9,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S9,uoj,jena,"Jena 6.3.0",correct,0.155,11,0.068700,correct correct correct
+LargeRDFBench,Value/Service,S9,uoj,rdf4j,"RDF4J 6.1.0",correct,0.127,11,0.008500,correct correct correct
+LargeRDFBench,Value/Service,S9,uoj,fedx,"FedX 6.1.0",correct,0.129,11,0.008500,correct correct correct
+LargeRDFBench,Value/Service,S9,uoj,hefquin,"HeFQUIN 0.0.14",correct,4.275,7,0.069700,correct correct correct
+LargeRDFBench,Value/Service,S9,uoj,comunica,"Comunica 5.5.1",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S9,uoj,fedx-modified,"FedX, modified",correct,0.100,3,0.007500,correct correct correct
 LargeRDFBench,Value/Service,S9,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S9,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S10,jou,jena,"Jena 6.2.0",correct,66.706,4349,4.554900,correct correct correct
-LargeRDFBench,Value/Service,S10,jou,rdf4j,"RDF4J 5.3.2",timeout,,651,0.148900,timeout timeout timeout
-LargeRDFBench,Value/Service,S10,jou,fedx,"FedX 5.3.2",timeout,,1803,0.388400,timeout timeout timeout
+LargeRDFBench,Value/Service,S9,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S10,jou,jena,"Jena 6.3.0",correct,64.786,4349,4.554900,correct correct correct
+LargeRDFBench,Value/Service,S10,jou,rdf4j,"RDF4J 6.1.0",timeout,,651,0.150900,timeout timeout timeout
+LargeRDFBench,Value/Service,S10,jou,fedx,"FedX 6.1.0",timeout,,1382,0.298000,timeout timeout timeout
 LargeRDFBench,Value/Service,S10,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S10,jou,comunica-dev,"Comunica (dev.)",correct,2.487,8,0.850000,correct correct correct
-LargeRDFBench,Value/Service,S10,jou,fedx-modified,"FedX, modified",correct,1.028,146,0.280900,correct correct correct
+LargeRDFBench,Value/Service,S10,jou,comunica,"Comunica 5.5.1",correct,2.108,8,0.853400,correct correct correct
+LargeRDFBench,Value/Service,S10,jou,fedx-modified,"FedX, modified",correct,1.124,146,0.284300,correct correct correct
 LargeRDFBench,Value/Service,S10,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S10,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S10,uoj,jena,"Jena 6.2.0",correct,66.952,4349,4.554900,correct correct correct
-LargeRDFBench,Value/Service,S10,uoj,rdf4j,"RDF4J 5.3.2",timeout,,651,0.148900,timeout timeout timeout
-LargeRDFBench,Value/Service,S10,uoj,fedx,"FedX 5.3.2",timeout,,1799,0.387300,timeout timeout timeout
-LargeRDFBench,Value/Service,S10,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S10,uoj,comunica-dev,"Comunica (dev.)",correct,2.220,6,0.849500,correct correct correct
-LargeRDFBench,Value/Service,S10,uoj,fedx-modified,"FedX, modified",correct,1.093,146,0.280900,correct correct correct
+LargeRDFBench,Value/Service,S10,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S10,uoj,jena,"Jena 6.3.0",correct,65.614,4349,4.554900,correct correct correct
+LargeRDFBench,Value/Service,S10,uoj,rdf4j,"RDF4J 6.1.0",timeout,,651,0.150900,timeout timeout timeout
+LargeRDFBench,Value/Service,S10,uoj,fedx,"FedX 6.1.0",timeout,,1776,0.389200,timeout timeout timeout
+LargeRDFBench,Value/Service,S10,uoj,hefquin,"HeFQUIN 0.0.14",correct,2.650,149,4.675000,correct correct correct
+LargeRDFBench,Value/Service,S10,uoj,comunica,"Comunica 5.5.1",correct,1.822,6,0.852800,correct correct correct
+LargeRDFBench,Value/Service,S10,uoj,fedx-modified,"FedX, modified",correct,1.049,146,0.284300,correct correct correct
 LargeRDFBench,Value/Service,S10,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S10,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S11,jou,jena,"Jena 6.2.0",correct,0.104,3,0.001900,correct correct correct
-LargeRDFBench,Value/Service,S11,jou,rdf4j,"RDF4J 5.3.2",correct,0.083,3,0.001000,correct correct correct
-LargeRDFBench,Value/Service,S11,jou,fedx,"FedX 5.3.2",correct,0.082,3,0.001000,correct correct correct
+LargeRDFBench,Value/Service,S10,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S11,jou,jena,"Jena 6.3.0",correct,0.104,3,0.001900,correct correct correct
+LargeRDFBench,Value/Service,S11,jou,rdf4j,"RDF4J 6.1.0",correct,0.086,3,0.001000,correct correct correct
+LargeRDFBench,Value/Service,S11,jou,fedx,"FedX 6.1.0",correct,0.096,3,0.001000,correct correct correct
 LargeRDFBench,Value/Service,S11,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S11,jou,comunica-dev,"Comunica (dev.)",correct,0.322,13,0.003500,correct correct correct
-LargeRDFBench,Value/Service,S11,jou,fedx-modified,"FedX, modified",correct,0.070,2,0.000900,correct correct correct
+LargeRDFBench,Value/Service,S11,jou,comunica,"Comunica 5.5.1",correct,0.351,13,0.003500,correct correct correct
+LargeRDFBench,Value/Service,S11,jou,fedx-modified,"FedX, modified",correct,0.074,2,0.000900,correct correct correct
 LargeRDFBench,Value/Service,S11,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S11,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S11,uoj,jena,"Jena 6.2.0",correct,0.090,3,0.001900,correct correct correct
-LargeRDFBench,Value/Service,S11,uoj,rdf4j,"RDF4J 5.3.2",correct,0.083,3,0.001000,correct correct correct
-LargeRDFBench,Value/Service,S11,uoj,fedx,"FedX 5.3.2",correct,0.084,3,0.001000,correct correct correct
-LargeRDFBench,Value/Service,S11,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S11,uoj,comunica-dev,"Comunica (dev.)",correct,0.260,11,0.002900,correct correct correct
-LargeRDFBench,Value/Service,S11,uoj,fedx-modified,"FedX, modified",correct,0.064,2,0.000900,correct correct correct
+LargeRDFBench,Value/Service,S11,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S11,uoj,jena,"Jena 6.3.0",correct,0.086,3,0.001900,correct correct correct
+LargeRDFBench,Value/Service,S11,uoj,rdf4j,"RDF4J 6.1.0",correct,0.081,3,0.001000,correct correct correct
+LargeRDFBench,Value/Service,S11,uoj,fedx,"FedX 6.1.0",correct,0.099,3,0.001000,correct correct correct
+LargeRDFBench,Value/Service,S11,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.233,6,0.002600,correct correct correct
+LargeRDFBench,Value/Service,S11,uoj,comunica,"Comunica 5.5.1",correct,0.274,11,0.002900,correct correct correct
+LargeRDFBench,Value/Service,S11,uoj,fedx-modified,"FedX, modified",correct,0.074,2,0.000900,correct correct correct
 LargeRDFBench,Value/Service,S11,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S11,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S12,jou,jena,"Jena 6.2.0",correct,13.284,2633,0.785500,correct correct correct
-LargeRDFBench,Value/Service,S12,jou,rdf4j,"RDF4J 5.3.2",correct,12.964,2633,0.494500,correct correct correct
-LargeRDFBench,Value/Service,S12,jou,fedx,"FedX 5.3.2",correct,2.903,1735,0.326000,correct correct correct
+LargeRDFBench,Value/Service,S11,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S12,jou,jena,"Jena 6.3.0",correct,13.162,2633,0.785500,correct correct correct
+LargeRDFBench,Value/Service,S12,jou,rdf4j,"RDF4J 6.1.0",correct,11.883,2633,0.494500,correct correct correct
+LargeRDFBench,Value/Service,S12,jou,fedx,"FedX 6.1.0",correct,2.949,1735,0.326000,correct correct correct
 LargeRDFBench,Value/Service,S12,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S12,jou,comunica-dev,"Comunica (dev.)",correct,1.606,15,0.989700,correct correct correct
-LargeRDFBench,Value/Service,S12,jou,fedx-modified,"FedX, modified",correct,0.501,60,0.052200,correct correct correct
+LargeRDFBench,Value/Service,S12,jou,comunica,"Comunica 5.5.1",correct,1.342,15,0.989700,correct correct correct
+LargeRDFBench,Value/Service,S12,jou,fedx-modified,"FedX, modified",correct,0.535,60,0.052200,correct correct correct
 LargeRDFBench,Value/Service,S12,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S12,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S12,uoj,jena,"Jena 6.2.0",correct,13.244,2633,0.785500,correct correct correct
-LargeRDFBench,Value/Service,S12,uoj,rdf4j,"RDF4J 5.3.2",correct,12.826,2633,0.494500,correct correct correct
-LargeRDFBench,Value/Service,S12,uoj,fedx,"FedX 5.3.2",correct,2.772,1735,0.326000,correct correct correct
-LargeRDFBench,Value/Service,S12,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S12,uoj,comunica-dev,"Comunica (dev.)",correct,1.392,9,0.988100,correct correct correct
-LargeRDFBench,Value/Service,S12,uoj,fedx-modified,"FedX, modified",correct,0.472,60,0.052100,correct correct correct
+LargeRDFBench,Value/Service,S12,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S12,uoj,jena,"Jena 6.3.0",correct,12.884,2633,0.785500,correct correct correct
+LargeRDFBench,Value/Service,S12,uoj,rdf4j,"RDF4J 6.1.0",correct,12.636,2633,0.494500,correct correct correct
+LargeRDFBench,Value/Service,S12,uoj,fedx,"FedX 6.1.0",correct,2.806,1735,0.326000,correct correct correct
+LargeRDFBench,Value/Service,S12,uoj,hefquin,"HeFQUIN 0.0.14",correct,1.285,63,0.466300,correct correct correct
+LargeRDFBench,Value/Service,S12,uoj,comunica,"Comunica 5.5.1",correct,1.123,9,0.988100,correct correct correct
+LargeRDFBench,Value/Service,S12,uoj,fedx-modified,"FedX, modified",correct,0.481,60,0.052200,correct correct correct
 LargeRDFBench,Value/Service,S12,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S12,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S13,jou,jena,"Jena 6.2.0",timeout,,25185,9.017000,timeout timeout timeout
-LargeRDFBench,Value/Service,S13,jou,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.578000,timeout timeout timeout
-LargeRDFBench,Value/Service,S13,jou,fedx,"FedX 5.3.2",correct,0.305,48,0.009300,correct correct correct
+LargeRDFBench,Value/Service,S12,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S13,jou,jena,"Jena 6.3.0",correct,0.516,48,0.016400,correct correct correct
+LargeRDFBench,Value/Service,S13,jou,rdf4j,"RDF4J 6.1.0",correct,0.471,48,0.009300,correct correct correct
+LargeRDFBench,Value/Service,S13,jou,fedx,"FedX 6.1.0",correct,0.327,48,0.009300,correct correct correct
 LargeRDFBench,Value/Service,S13,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S13,jou,comunica-dev,"Comunica (dev.)",correct,1.932,148,0.033200,correct correct correct
-LargeRDFBench,Value/Service,S13,jou,fedx-modified,"FedX, modified",correct,0.095,3,0.001800,correct correct correct
+LargeRDFBench,Value/Service,S13,jou,comunica,"Comunica 5.5.1",correct,1.830,148,0.033200,correct correct correct
+LargeRDFBench,Value/Service,S13,jou,fedx-modified,"FedX, modified",correct,0.100,3,0.001800,correct correct correct
 LargeRDFBench,Value/Service,S13,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S13,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S13,uoj,jena,"Jena 6.2.0",timeout,,25366,9.035300,timeout timeout timeout
-LargeRDFBench,Value/Service,S13,uoj,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.578000,timeout timeout timeout
-LargeRDFBench,Value/Service,S13,uoj,fedx,"FedX 5.3.2",correct,0.300,48,0.009300,correct correct correct
-LargeRDFBench,Value/Service,S13,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S13,uoj,comunica-dev,"Comunica (dev.)",correct,1.971,146,0.032700,correct correct correct
-LargeRDFBench,Value/Service,S13,uoj,fedx-modified,"FedX, modified",correct,0.092,3,0.001800,correct correct correct
+LargeRDFBench,Value/Service,S13,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S13,uoj,jena,"Jena 6.3.0",correct,0.484,48,0.016400,correct correct correct
+LargeRDFBench,Value/Service,S13,uoj,rdf4j,"RDF4J 6.1.0",correct,0.460,48,0.009300,correct correct correct
+LargeRDFBench,Value/Service,S13,uoj,fedx,"FedX 6.1.0",correct,0.318,48,0.009300,correct correct correct
+LargeRDFBench,Value/Service,S13,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.261,6,0.013700,correct correct correct
+LargeRDFBench,Value/Service,S13,uoj,comunica,"Comunica 5.5.1",correct,1.777,146,0.032700,correct correct correct
+LargeRDFBench,Value/Service,S13,uoj,fedx-modified,"FedX, modified",correct,0.105,3,0.001800,correct correct correct
 LargeRDFBench,Value/Service,S13,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S13,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S14,jou,jena,"Jena 6.2.0",correct,17.832,2868,0.890600,correct correct correct
-LargeRDFBench,Value/Service,S14,jou,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.222900,timeout timeout timeout
-LargeRDFBench,Value/Service,S14,jou,fedx,"FedX 5.3.2",correct,8.944,2868,0.591300,correct correct correct
+LargeRDFBench,Value/Service,S13,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S14,jou,jena,"Jena 6.3.0",correct,17.429,2868,0.890600,correct correct correct
+LargeRDFBench,Value/Service,S14,jou,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.222900,timeout timeout timeout
+LargeRDFBench,Value/Service,S14,jou,fedx,"FedX 6.1.0",correct,8.642,2868,0.591300,correct correct correct
 LargeRDFBench,Value/Service,S14,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S14,jou,comunica-dev,"Comunica (dev.)",correct,1.797,11,0.854900,correct correct correct
-LargeRDFBench,Value/Service,S14,jou,fedx-modified,"FedX, modified",correct,8.159,1663,0.377300,correct correct correct
+LargeRDFBench,Value/Service,S14,jou,comunica,"Comunica 5.5.1",correct,1.291,11,0.854900,correct correct correct
+LargeRDFBench,Value/Service,S14,jou,fedx-modified,"FedX, modified",correct,8.109,1663,0.377300,correct correct correct
 LargeRDFBench,Value/Service,S14,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S14,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S14,uoj,jena,"Jena 6.2.0",correct,17.772,2868,0.890600,correct correct correct
-LargeRDFBench,Value/Service,S14,uoj,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.222900,timeout timeout timeout
-LargeRDFBench,Value/Service,S14,uoj,fedx,"FedX 5.3.2",correct,8.742,2868,0.591300,correct correct correct
+LargeRDFBench,Value/Service,S14,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,S14,uoj,jena,"Jena 6.3.0",correct,18.044,2868,0.890600,correct correct correct
+LargeRDFBench,Value/Service,S14,uoj,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.222900,timeout timeout timeout
+LargeRDFBench,Value/Service,S14,uoj,fedx,"FedX 6.1.0",correct,8.665,2868,0.591300,correct correct correct
 LargeRDFBench,Value/Service,S14,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S14,uoj,comunica-dev,"Comunica (dev.)",correct,1.662,9,0.854400,correct correct correct
-LargeRDFBench,Value/Service,S14,uoj,fedx-modified,"FedX, modified",correct,8.024,1663,0.377300,correct correct correct
+LargeRDFBench,Value/Service,S14,uoj,comunica,"Comunica 5.5.1",correct,1.243,9,0.854400,correct correct correct
+LargeRDFBench,Value/Service,S14,uoj,fedx-modified,"FedX, modified",correct,8.061,1663,0.377300,correct correct correct
 LargeRDFBench,Value/Service,S14,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,S14,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C1,jou,jena,"Jena 6.2.0",correct,4.546,1073,1.052200,correct correct correct
-LargeRDFBench,Value/Service,C1,jou,rdf4j,"RDF4J 5.3.2",timeout,,46,0.217300,timeout timeout timeout
-LargeRDFBench,Value/Service,C1,jou,fedx,"FedX 5.3.2",error,,1,0.131400,error error error
+LargeRDFBench,Value/Service,S14,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C1,jou,jena,"Jena 6.3.0",correct,5.144,1073,0.986300,correct correct correct
+LargeRDFBench,Value/Service,C1,jou,rdf4j,"RDF4J 6.1.0",timeout,,46,0.217300,timeout timeout timeout
+LargeRDFBench,Value/Service,C1,jou,fedx,"FedX 6.1.0",error,,1,0.131400,error error error
 LargeRDFBench,Value/Service,C1,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C1,jou,comunica-dev,"Comunica (dev.)",timeout,,11,0.748100,timeout timeout timeout
+LargeRDFBench,Value/Service,C1,jou,comunica,"Comunica 5.5.1",error,,0,0.000000,error error error
 LargeRDFBench,Value/Service,C1,jou,fedx-modified,"FedX, modified",error,,1,0.131400,error error error
 LargeRDFBench,Value/Service,C1,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C1,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C1,uoj,jena,"Jena 6.2.0",correct,4.469,1073,1.052200,correct correct correct
-LargeRDFBench,Value/Service,C1,uoj,rdf4j,"RDF4J 5.3.2",timeout,,46,0.217300,timeout timeout timeout
-LargeRDFBench,Value/Service,C1,uoj,fedx,"FedX 5.3.2",error,,1,0.131400,error error error
+LargeRDFBench,Value/Service,C1,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C1,uoj,jena,"Jena 6.3.0",correct,5.155,1073,0.986300,correct correct correct
+LargeRDFBench,Value/Service,C1,uoj,rdf4j,"RDF4J 6.1.0",timeout,,46,0.217300,timeout timeout timeout
+LargeRDFBench,Value/Service,C1,uoj,fedx,"FedX 6.1.0",error,,1,0.131400,error error error
 LargeRDFBench,Value/Service,C1,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C1,uoj,comunica-dev,"Comunica (dev.)",correct,1.377,9,0.747600,correct correct correct
+LargeRDFBench,Value/Service,C1,uoj,comunica,"Comunica 5.5.1",error,,0,0.000000,error error error
 LargeRDFBench,Value/Service,C1,uoj,fedx-modified,"FedX, modified",error,,1,0.131400,error error error
 LargeRDFBench,Value/Service,C1,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C1,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C2,jou,jena,"Jena 6.2.0",correct,14.450,2615,0.659500,correct correct correct
-LargeRDFBench,Value/Service,C2,jou,rdf4j,"RDF4J 5.3.2",correct,14.377,2615,0.416500,correct correct correct
-LargeRDFBench,Value/Service,C2,jou,fedx,"FedX 5.3.2",correct,2.554,1344,0.211500,correct correct correct
+LargeRDFBench,Value/Service,C1,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C2,jou,jena,"Jena 6.3.0",correct,19.018,3890,0.796500,correct correct correct
+LargeRDFBench,Value/Service,C2,jou,rdf4j,"RDF4J 6.1.0",correct,30.348,7387,1.146500,correct correct correct
+LargeRDFBench,Value/Service,C2,jou,fedx,"FedX 6.1.0",timeout,,26,10.273700,timeout timeout timeout
 LargeRDFBench,Value/Service,C2,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C2,jou,comunica-dev,"Comunica (dev.)",timeout,,21,1.484200,timeout timeout timeout
-LargeRDFBench,Value/Service,C2,jou,fedx-modified,"FedX, modified",correct,0.546,55,0.036800,correct correct correct
+LargeRDFBench,Value/Service,C2,jou,comunica,"Comunica 5.5.1",timeout,,30,1.563300,timeout timeout timeout
+LargeRDFBench,Value/Service,C2,jou,fedx-modified,"FedX, modified",correct,0.822,140,0.072400,correct correct correct
 LargeRDFBench,Value/Service,C2,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C2,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C2,uoj,jena,"Jena 6.2.0",correct,14.695,2615,0.659500,correct correct correct
-LargeRDFBench,Value/Service,C2,uoj,rdf4j,"RDF4J 5.3.2",correct,14.557,2615,0.416500,correct correct correct
-LargeRDFBench,Value/Service,C2,uoj,fedx,"FedX 5.3.2",correct,2.498,1344,0.211500,correct correct correct
+LargeRDFBench,Value/Service,C2,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C2,uoj,jena,"Jena 6.3.0",correct,19.415,3890,0.796500,correct correct correct
+LargeRDFBench,Value/Service,C2,uoj,rdf4j,"RDF4J 6.1.0",correct,29.800,7387,1.146500,correct correct correct
+LargeRDFBench,Value/Service,C2,uoj,fedx,"FedX 6.1.0",timeout,,26,10.273700,timeout timeout timeout
 LargeRDFBench,Value/Service,C2,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C2,uoj,comunica-dev,"Comunica (dev.)",timeout,,15,1.482700,timeout timeout timeout
-LargeRDFBench,Value/Service,C2,uoj,fedx-modified,"FedX, modified",correct,0.539,55,0.036800,correct correct correct
+LargeRDFBench,Value/Service,C2,uoj,comunica,"Comunica 5.5.1",timeout,,18,1.560200,timeout timeout timeout
+LargeRDFBench,Value/Service,C2,uoj,fedx-modified,"FedX, modified",correct,0.774,140,0.072400,correct correct correct
 LargeRDFBench,Value/Service,C2,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C2,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C3,jou,jena,"Jena 6.2.0",correct,91.930,21937,3.753000,correct correct correct
-LargeRDFBench,Value/Service,C3,jou,rdf4j,"RDF4J 5.3.2",error,,421,0.078600,error error error
-LargeRDFBench,Value/Service,C3,jou,fedx,"FedX 5.3.2",correct,23.409,13074,2.015400,correct correct correct
+LargeRDFBench,Value/Service,C2,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C3,jou,jena,"Jena 6.3.0",correct,72.975,10786,2.479700,correct correct correct
+LargeRDFBench,Value/Service,C3,jou,rdf4j,"RDF4J 6.1.0",error,,315,0.117200,error error error
+LargeRDFBench,Value/Service,C3,jou,fedx,"FedX 6.1.0",correct,17.983,10787,1.921500,correct correct correct
 LargeRDFBench,Value/Service,C3,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C3,jou,comunica-dev,"Comunica (dev.)",timeout,,8012,3.088600,timeout timeout timeout
-LargeRDFBench,Value/Service,C3,jou,fedx-modified,"FedX, modified",correct,1.002,136,0.082000,correct correct correct
+LargeRDFBench,Value/Service,C3,jou,comunica,"Comunica 5.5.1",timeout,,9041,2.933700,timeout timeout timeout
+LargeRDFBench,Value/Service,C3,jou,fedx-modified,"FedX, modified",correct,0.961,123,0.080500,correct correct correct
 LargeRDFBench,Value/Service,C3,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C3,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C3,uoj,jena,"Jena 6.2.0",timeout,,27668,6.531700,timeout timeout timeout
-LargeRDFBench,Value/Service,C3,uoj,rdf4j,"RDF4J 5.3.2",timeout,,23887,6.312700,timeout timeout timeout
-LargeRDFBench,Value/Service,C3,uoj,fedx,"FedX 5.3.2",correct,22.728,13070,2.015300,correct correct correct
+LargeRDFBench,Value/Service,C3,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C3,uoj,jena,"Jena 6.3.0",correct,72.668,10787,3.098300,correct correct correct
+LargeRDFBench,Value/Service,C3,uoj,rdf4j,"RDF4J 6.1.0",error,,315,0.117200,error error error
+LargeRDFBench,Value/Service,C3,uoj,fedx,"FedX 6.1.0",correct,18.242,10787,1.921500,correct correct correct
 LargeRDFBench,Value/Service,C3,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C3,uoj,comunica-dev,"Comunica (dev.)",timeout,,7746,2.901400,timeout timeout timeout
-LargeRDFBench,Value/Service,C3,uoj,fedx-modified,"FedX, modified",correct,2.460,460,0.130000,correct correct correct
+LargeRDFBench,Value/Service,C3,uoj,comunica,"Comunica 5.5.1",timeout,,9072,2.941600,timeout timeout timeout
+LargeRDFBench,Value/Service,C3,uoj,fedx-modified,"FedX, modified",correct,2.973,589,0.257400,correct correct correct
 LargeRDFBench,Value/Service,C3,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C3,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C4,jou,jena,"Jena 6.2.0",timeout,,43026,32.544700,timeout timeout timeout
-LargeRDFBench,Value/Service,C4,jou,rdf4j,"RDF4J 5.3.2",correct,1.706,382,0.076800,correct correct correct
-LargeRDFBench,Value/Service,C4,jou,fedx,"FedX 5.3.2",timeout,,71830,68.068500,timeout timeout timeout
+LargeRDFBench,Value/Service,C3,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C4,jou,jena,"Jena 6.3.0",correct,0.818,53,0.448300,correct correct correct
+LargeRDFBench,Value/Service,C4,jou,rdf4j,"RDF4J 6.1.0",correct,1.920,53,2.918400,correct correct correct
+LargeRDFBench,Value/Service,C4,jou,fedx,"FedX 6.1.0",correct,3.317,53,2.918400,correct correct correct
 LargeRDFBench,Value/Service,C4,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C4,jou,comunica-dev,"Comunica (dev.)",timeout,,3123,77.462100,timeout timeout timeout
-LargeRDFBench,Value/Service,C4,jou,fedx-modified,"FedX, modified",timeout,,32719,11.451000,timeout timeout timeout
+LargeRDFBench,Value/Service,C4,jou,comunica,"Comunica 5.5.1",correct,0.932,8,0.052100,correct correct correct
+LargeRDFBench,Value/Service,C4,jou,fedx-modified,"FedX, modified",correct,2.945,53,2.918400,correct correct correct
 LargeRDFBench,Value/Service,C4,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C4,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C4,uoj,jena,"Jena 6.2.0",correct,3.491,482,27.745000,correct correct correct
-LargeRDFBench,Value/Service,C4,uoj,rdf4j,"RDF4J 5.3.2",correct,2.899,476,1.824700,correct correct correct
-LargeRDFBench,Value/Service,C4,uoj,fedx,"FedX 5.3.2",timeout,,69864,65.950700,timeout timeout timeout
+LargeRDFBench,Value/Service,C4,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C4,uoj,jena,"Jena 6.3.0",correct,0.765,53,0.448300,correct correct correct
+LargeRDFBench,Value/Service,C4,uoj,rdf4j,"RDF4J 6.1.0",correct,1.770,53,2.918400,correct correct correct
+LargeRDFBench,Value/Service,C4,uoj,fedx,"FedX 6.1.0",correct,2.931,53,2.918400,correct correct correct
 LargeRDFBench,Value/Service,C4,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C4,uoj,comunica-dev,"Comunica (dev.)",correct,98.873,7774,31.318100,correct correct correct
-LargeRDFBench,Value/Service,C4,uoj,fedx-modified,"FedX, modified",timeout,,47661,13.398200,timeout timeout timeout
+LargeRDFBench,Value/Service,C4,uoj,comunica,"Comunica 5.5.1",correct,0.917,11,0.055100,correct correct correct
+LargeRDFBench,Value/Service,C4,uoj,fedx-modified,"FedX, modified",correct,2.618,53,2.918400,correct correct correct
 LargeRDFBench,Value/Service,C4,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C4,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,jou,jena,"Jena 6.2.0",timeout,,47,2585.352700,timeout timeout timeout
-LargeRDFBench,Value/Service,C5,jou,rdf4j,"RDF4J 5.3.2",timeout,,10,21.487300,timeout timeout timeout
-LargeRDFBench,Value/Service,C5,jou,fedx,"FedX 5.3.2",timeout,,26,21.487300,timeout timeout timeout
+LargeRDFBench,Value/Service,C4,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C5,jou,jena,"Jena 6.3.0",timeout,,49,2656.147100,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,jou,rdf4j,"RDF4J 6.1.0",timeout,,10,21.487300,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,jou,fedx,"FedX 6.1.0",timeout,,26,21.487300,timeout timeout timeout
 LargeRDFBench,Value/Service,C5,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,jou,comunica-dev,"Comunica (dev.)",timeout,,6,5.427600,timeout timeout timeout
-LargeRDFBench,Value/Service,C5,jou,fedx-modified,"FedX, modified",timeout,,31,78.154400,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,jou,comunica,"Comunica 5.5.1",timeout,,6,5.427600,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,jou,fedx-modified,"FedX, modified",timeout,,26,39.812800,timeout timeout timeout
 LargeRDFBench,Value/Service,C5,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,uoj,jena,"Jena 6.2.0",timeout,,48,2633.464300,timeout timeout timeout
-LargeRDFBench,Value/Service,C5,uoj,rdf4j,"RDF4J 5.3.2",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,uoj,fedx,"FedX 5.3.2",timeout,,26,21.487300,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C5,uoj,jena,"Jena 6.3.0",timeout,,49,2669.778500,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,uoj,rdf4j,"RDF4J 6.1.0",timeout,,10,21.487300,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,uoj,fedx,"FedX 6.1.0",timeout,,26,21.436500,timeout timeout timeout
 LargeRDFBench,Value/Service,C5,uoj,hefquin,"HeFQUIN 0.0.14",timeout,,4,60.208200,timeout timeout timeout
-LargeRDFBench,Value/Service,C5,uoj,comunica-dev,"Comunica (dev.)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,uoj,fedx-modified,"FedX, modified",timeout,,26,46.328800,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,uoj,comunica,"Comunica 5.5.1",timeout,,6,5.427600,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,uoj,fedx-modified,"FedX, modified",timeout,,26,39.755400,timeout timeout timeout
 LargeRDFBench,Value/Service,C5,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C5,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C6,jou,jena,"Jena 6.2.0",timeout,,5719,8.103500,timeout timeout timeout
-LargeRDFBench,Value/Service,C6,jou,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.593900,timeout timeout timeout
-LargeRDFBench,Value/Service,C6,jou,fedx,"FedX 5.3.2",timeout,,19885,3.724800,timeout timeout timeout
+LargeRDFBench,Value/Service,C5,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C6,jou,jena,"Jena 6.3.0",timeout,,5890,8.131200,timeout timeout timeout
+LargeRDFBench,Value/Service,C6,jou,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.593900,timeout timeout timeout
+LargeRDFBench,Value/Service,C6,jou,fedx,"FedX 6.1.0",correct,85.911,23727,4.359100,correct correct correct
 LargeRDFBench,Value/Service,C6,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C6,jou,comunica-dev,"Comunica (dev.)",correct,1.511,8,0.917100,correct correct correct
-LargeRDFBench,Value/Service,C6,jou,fedx-modified,"FedX, modified",correct,14.815,792,0.556900,correct correct correct
+LargeRDFBench,Value/Service,C6,jou,comunica,"Comunica 5.5.1",correct,1.237,8,0.917100,correct correct correct
+LargeRDFBench,Value/Service,C6,jou,fedx-modified,"FedX, modified",correct,6.472,792,0.556900,correct correct correct
 LargeRDFBench,Value/Service,C6,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C6,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C6,uoj,jena,"Jena 6.2.0",timeout,,5684,8.097800,timeout timeout timeout
-LargeRDFBench,Value/Service,C6,uoj,rdf4j,"RDF4J 5.3.2",timeout,,1026,0.593900,timeout timeout timeout
-LargeRDFBench,Value/Service,C6,uoj,fedx,"FedX 5.3.2",timeout,,18903,3.562700,timeout timeout timeout
-LargeRDFBench,Value/Service,C6,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C6,uoj,comunica-dev,"Comunica (dev.)",correct,1.390,6,0.916600,correct correct correct
-LargeRDFBench,Value/Service,C6,uoj,fedx-modified,"FedX, modified",correct,14.961,792,0.556900,correct correct correct
+LargeRDFBench,Value/Service,C6,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C6,uoj,jena,"Jena 6.3.0",timeout,,5868,8.127700,timeout timeout timeout
+LargeRDFBench,Value/Service,C6,uoj,rdf4j,"RDF4J 6.1.0",timeout,,1026,0.593900,timeout timeout timeout
+LargeRDFBench,Value/Service,C6,uoj,fedx,"FedX 6.1.0",correct,85.739,23727,4.359100,correct correct correct
+LargeRDFBench,Value/Service,C6,uoj,hefquin,"HeFQUIN 0.0.14",correct,8.150,528,10.840100,correct correct correct
+LargeRDFBench,Value/Service,C6,uoj,comunica,"Comunica 5.5.1",correct,1.093,6,0.916600,correct correct correct
+LargeRDFBench,Value/Service,C6,uoj,fedx-modified,"FedX, modified",correct,6.474,792,0.556900,correct correct correct
 LargeRDFBench,Value/Service,C6,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C6,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C7,jou,jena,"Jena 6.2.0",correct,0.630,78,0.065100,correct correct correct
-LargeRDFBench,Value/Service,C7,jou,rdf4j,"RDF4J 5.3.2",correct,0.628,78,0.019100,correct correct correct
-LargeRDFBench,Value/Service,C7,jou,fedx,"FedX 5.3.2",correct,0.677,78,0.019100,correct correct correct
+LargeRDFBench,Value/Service,C6,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C7,jou,jena,"Jena 6.3.0",correct,0.620,78,0.065400,correct correct correct
+LargeRDFBench,Value/Service,C7,jou,rdf4j,"RDF4J 6.1.0",correct,0.643,78,0.019200,correct correct correct
+LargeRDFBench,Value/Service,C7,jou,fedx,"FedX 6.1.0",correct,0.707,78,0.019200,correct correct correct
 LargeRDFBench,Value/Service,C7,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C7,jou,comunica-dev,"Comunica (dev.)",correct,0.326,6,0.035200,correct correct correct
-LargeRDFBench,Value/Service,C7,jou,fedx-modified,"FedX, modified",correct,0.759,78,0.019100,correct correct correct
+LargeRDFBench,Value/Service,C7,jou,comunica,"Comunica 5.5.1",correct,0.288,6,0.035400,correct correct correct
+LargeRDFBench,Value/Service,C7,jou,fedx-modified,"FedX, modified",correct,0.757,78,0.019200,correct correct correct
 LargeRDFBench,Value/Service,C7,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C7,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C7,uoj,jena,"Jena 6.2.0",correct,0.639,78,0.065100,correct correct correct
-LargeRDFBench,Value/Service,C7,uoj,rdf4j,"RDF4J 5.3.2",correct,0.622,78,0.019100,correct correct correct
-LargeRDFBench,Value/Service,C7,uoj,fedx,"FedX 5.3.2",correct,0.679,78,0.019100,correct correct correct
+LargeRDFBench,Value/Service,C7,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C7,uoj,jena,"Jena 6.3.0",correct,0.640,78,0.065400,correct correct correct
+LargeRDFBench,Value/Service,C7,uoj,rdf4j,"RDF4J 6.1.0",correct,0.656,78,0.019200,correct correct correct
+LargeRDFBench,Value/Service,C7,uoj,fedx,"FedX 6.1.0",correct,0.723,78,0.019200,correct correct correct
 LargeRDFBench,Value/Service,C7,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C7,uoj,comunica-dev,"Comunica (dev.)",correct,0.331,6,0.035200,correct correct correct
-LargeRDFBench,Value/Service,C7,uoj,fedx-modified,"FedX, modified",correct,0.732,78,0.019100,correct correct correct
+LargeRDFBench,Value/Service,C7,uoj,comunica,"Comunica 5.5.1",correct,0.254,6,0.035400,correct correct correct
+LargeRDFBench,Value/Service,C7,uoj,fedx-modified,"FedX, modified",correct,0.760,78,0.019200,correct correct correct
 LargeRDFBench,Value/Service,C7,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C7,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C8,jou,jena,"Jena 6.2.0",correct,4.750,613,1.657800,correct correct correct
-LargeRDFBench,Value/Service,C8,jou,rdf4j,"RDF4J 5.3.2",correct,4.301,613,0.238500,correct correct correct
-LargeRDFBench,Value/Service,C8,jou,fedx,"FedX 5.3.2",correct,4.622,613,0.238500,correct correct correct
+LargeRDFBench,Value/Service,C7,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C8,jou,jena,"Jena 6.3.0",correct,4.722,613,1.657800,correct correct correct
+LargeRDFBench,Value/Service,C8,jou,rdf4j,"RDF4J 6.1.0",correct,4.397,613,0.238500,correct correct correct
+LargeRDFBench,Value/Service,C8,jou,fedx,"FedX 6.1.0",correct,4.762,613,0.238500,correct correct correct
 LargeRDFBench,Value/Service,C8,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C8,jou,comunica-dev,"Comunica (dev.)",correct,0.529,6,0.042400,correct correct correct
-LargeRDFBench,Value/Service,C8,jou,fedx-modified,"FedX, modified",correct,5.245,613,0.238500,correct correct correct
+LargeRDFBench,Value/Service,C8,jou,comunica,"Comunica 5.5.1",correct,0.349,6,0.042400,correct correct correct
+LargeRDFBench,Value/Service,C8,jou,fedx-modified,"FedX, modified",correct,5.260,613,0.238500,correct correct correct
 LargeRDFBench,Value/Service,C8,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C8,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C8,uoj,jena,"Jena 6.2.0",correct,4.836,613,1.657800,correct correct correct
-LargeRDFBench,Value/Service,C8,uoj,rdf4j,"RDF4J 5.3.2",correct,4.381,613,0.238500,correct correct correct
-LargeRDFBench,Value/Service,C8,uoj,fedx,"FedX 5.3.2",correct,4.703,613,0.238500,correct correct correct
+LargeRDFBench,Value/Service,C8,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C8,uoj,jena,"Jena 6.3.0",correct,4.765,613,1.657800,correct correct correct
+LargeRDFBench,Value/Service,C8,uoj,rdf4j,"RDF4J 6.1.0",correct,4.430,613,0.238500,correct correct correct
+LargeRDFBench,Value/Service,C8,uoj,fedx,"FedX 6.1.0",correct,4.763,613,0.238500,correct correct correct
 LargeRDFBench,Value/Service,C8,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C8,uoj,comunica-dev,"Comunica (dev.)",correct,0.514,6,0.042400,correct correct correct
-LargeRDFBench,Value/Service,C8,uoj,fedx-modified,"FedX, modified",correct,5.166,613,0.238500,correct correct correct
+LargeRDFBench,Value/Service,C8,uoj,comunica,"Comunica 5.5.1",correct,0.360,6,0.042400,correct correct correct
+LargeRDFBench,Value/Service,C8,uoj,fedx-modified,"FedX, modified",correct,5.222,613,0.238500,correct correct correct
 LargeRDFBench,Value/Service,C8,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C8,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C9,jou,jena,"Jena 6.2.0",timeout,,12431,8.822100,timeout timeout correct
-LargeRDFBench,Value/Service,C9,jou,rdf4j,"RDF4J 5.3.2",timeout,,651,0.160000,timeout timeout timeout
-LargeRDFBench,Value/Service,C9,jou,fedx,"FedX 5.3.2",timeout,,1803,0.419600,timeout timeout timeout
+LargeRDFBench,Value/Service,C8,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C9,jou,jena,"Jena 6.3.0",timeout,,12686,8.979100,timeout timeout timeout
+LargeRDFBench,Value/Service,C9,jou,rdf4j,"RDF4J 6.1.0",timeout,,651,0.160000,timeout timeout timeout
+LargeRDFBench,Value/Service,C9,jou,fedx,"FedX 6.1.0",timeout,,1390,0.318800,timeout timeout timeout
 LargeRDFBench,Value/Service,C9,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C9,jou,comunica-dev,"Comunica (dev.)",correct,3.048,11,1.031800,correct correct correct
-LargeRDFBench,Value/Service,C9,jou,fedx-modified,"FedX, modified",error,,5803,2.275600,error error error
+LargeRDFBench,Value/Service,C9,jou,comunica,"Comunica 5.5.1",correct,2.430,11,1.031800,correct correct correct
+LargeRDFBench,Value/Service,C9,jou,fedx-modified,"FedX, modified",error,,5010,2.008400,error error error
 LargeRDFBench,Value/Service,C9,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C9,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C9,uoj,jena,"Jena 6.2.0",timeout,,12657,8.974800,timeout timeout timeout
-LargeRDFBench,Value/Service,C9,uoj,rdf4j,"RDF4J 5.3.2",timeout,,651,0.160000,timeout timeout timeout
-LargeRDFBench,Value/Service,C9,uoj,fedx,"FedX 5.3.2",timeout,,1779,0.413800,timeout timeout timeout
+LargeRDFBench,Value/Service,C9,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C9,uoj,jena,"Jena 6.3.0",timeout,,12801,9.058000,timeout timeout timeout
+LargeRDFBench,Value/Service,C9,uoj,rdf4j,"RDF4J 6.1.0",timeout,,651,0.160000,timeout timeout timeout
+LargeRDFBench,Value/Service,C9,uoj,fedx,"FedX 6.1.0",timeout,,1404,0.320500,timeout timeout timeout
 LargeRDFBench,Value/Service,C9,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C9,uoj,comunica-dev,"Comunica (dev.)",correct,2.874,9,1.031200,correct correct correct
-LargeRDFBench,Value/Service,C9,uoj,fedx-modified,"FedX, modified",error,,4170,1.709900,error error error
+LargeRDFBench,Value/Service,C9,uoj,comunica,"Comunica 5.5.1",correct,2.259,9,1.031300,correct correct correct
+LargeRDFBench,Value/Service,C9,uoj,fedx-modified,"FedX, modified",error,,2381,1.139200,error error error
 LargeRDFBench,Value/Service,C9,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C9,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C10,jou,jena,"Jena 6.2.0",correct,70.251,8340,2.679500,correct correct correct
-LargeRDFBench,Value/Service,C10,jou,rdf4j,"RDF4J 5.3.2",correct,65.726,8340,1.630400,correct correct correct
-LargeRDFBench,Value/Service,C10,jou,fedx,"FedX 5.3.2",correct,2.485,1145,0.248400,correct correct correct
+LargeRDFBench,Value/Service,C9,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C10,jou,jena,"Jena 6.3.0",correct,40.493,4229,1.738900,correct correct correct
+LargeRDFBench,Value/Service,C10,jou,rdf4j,"RDF4J 6.1.0",correct,37.738,4229,0.923900,correct correct correct
+LargeRDFBench,Value/Service,C10,jou,fedx,"FedX 6.1.0",correct,2.880,1215,0.288800,correct correct correct
 LargeRDFBench,Value/Service,C10,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C10,jou,comunica-dev,"Comunica (dev.)",correct,6.489,397,1.510900,correct correct correct
-LargeRDFBench,Value/Service,C10,jou,fedx-modified,"FedX, modified",correct,0.314,22,0.017400,correct correct correct
+LargeRDFBench,Value/Service,C10,jou,comunica,"Comunica 5.5.1",correct,1.389,15,1.275600,correct correct correct
+LargeRDFBench,Value/Service,C10,jou,fedx-modified,"FedX, modified",correct,0.437,43,0.095000,correct correct correct
 LargeRDFBench,Value/Service,C10,jou,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C10,jou,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C10,uoj,jena,"Jena 6.2.0",correct,67.431,8340,2.679300,correct correct correct
-LargeRDFBench,Value/Service,C10,uoj,rdf4j,"RDF4J 5.3.2",correct,65.057,8340,1.630400,correct correct correct
-LargeRDFBench,Value/Service,C10,uoj,fedx,"FedX 5.3.2",correct,2.586,1145,0.248400,correct correct correct
-LargeRDFBench,Value/Service,C10,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C10,uoj,comunica-dev,"Comunica (dev.)",correct,14.420,1168,1.718100,correct correct correct
-LargeRDFBench,Value/Service,C10,uoj,fedx-modified,"FedX, modified",correct,0.363,52,0.029300,correct correct correct
+LargeRDFBench,Value/Service,C10,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C10,uoj,jena,"Jena 6.3.0",correct,40.452,4229,1.739100,correct correct correct
+LargeRDFBench,Value/Service,C10,uoj,rdf4j,"RDF4J 6.1.0",correct,37.368,4229,0.923900,correct correct correct
+LargeRDFBench,Value/Service,C10,uoj,fedx,"FedX 6.1.0",correct,2.812,1215,0.288800,correct correct correct
+LargeRDFBench,Value/Service,C10,uoj,hefquin,"HeFQUIN 0.0.14",correct,0.402,12,0.061800,correct correct correct
+LargeRDFBench,Value/Service,C10,uoj,comunica,"Comunica 5.5.1",correct,1.241,9,1.274000,correct correct correct
+LargeRDFBench,Value/Service,C10,uoj,fedx-modified,"FedX, modified",correct,0.410,43,0.095000,correct correct correct
 LargeRDFBench,Value/Service,C10,uoj,qlever,"QLever (client)",error,,0,0.000000,error error error
-LargeRDFBench,Value/Service,C10,uoj,virtuoso,"Virtuoso 7.2.7 (client)",error,,0,0.000000,error error error
+LargeRDFBench,Value/Service,C10,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
