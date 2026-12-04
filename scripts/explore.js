@@ -40,11 +40,11 @@
   function tickCount(v) { return v >= 1000 ? v / 1000 + "k" : String(v); }
   function tickBytes(v) { return fmtBytes(v).replace(".0", ""); }
   var METRICS = {
-    time: {label: "Execution time", lower: "execution time", col: 5, floor: 0.01, fmt: fmtTime, tick: tickTime, axis: "execution time per case"},
+    time: {label: "Execution time", lower: "execution time", col: 5, floor: 0.01, fmt: fmtTime, tick: tickTime, axis: "execution time per query"},
     wall: {label: "Process time", lower: "process time", col: 6, floor: 0.01, fmt: fmtTime, tick: tickTime,
-           axis: "process time per case (start-up and exit included)"},
-    calls: {label: "HTTP calls", lower: "HTTP calls", col: 7, floor: 1, fmt: fmtCount, tick: tickCount, axis: "HTTP calls per case"},
-    data: {label: "Data received", lower: "data received", col: 8, floor: 100, fmt: fmtBytes, tick: tickBytes, axis: "data received per case"}
+           axis: "process time per query (start-up and exit included)"},
+    calls: {label: "HTTP calls", lower: "HTTP calls", col: 7, floor: 1, fmt: fmtCount, tick: tickCount, axis: "HTTP calls per query"},
+    data: {label: "Data received", lower: "data received", col: 8, floor: 100, fmt: fmtBytes, tick: tickBytes, axis: "data received per query"}
   };
 
   function index(id) { for (var i = 0; i < ENG.length; i++) { if (ENG[i].id === id) { return i; } } return 0; }
@@ -218,7 +218,7 @@
   root.appendChild(controls);
 
   // View 1: cactus plot and summary
-  root.appendChild(el("h2", {id: "cactus", text: "Cases solved within a given measure"}));
+  root.appendChild(el("h2", {id: "cactus", text: "Queries answered correctly within a given measure"}));
   var cactusNote = el("p", {"class": "legend"});
   root.appendChild(cactusNote);
   var cactusBox = el("div", {"class": "chart"});
@@ -227,7 +227,7 @@
   root.appendChild(summaryBox);
 
   // View 2: two engines, case by case
-  root.appendChild(el("h2", {id: "pair", text: "Two engines, case by case"}));
+  root.appendChild(el("h2", {id: "pair", text: "Two engines, query by query"}));
   var pairControls = el("p", {"class": "filter"});
   function engineSelect(label, get, set) {
     var sel = el("select", {"aria-label": label});
@@ -249,16 +249,16 @@
   root.appendChild(pairBox);
 
   // View 3: every case, as a table or as bars; FedShop200 per template (median of its instances) or per instance
-  root.appendChild(el("h2", {id: "cases", text: "Every case"}));
+  root.appendChild(el("h2", {id: "cases", text: "Every query"}));
   var caseControls = el("div", {"class": "controls"});
   var viewSeg = seg("View", [["table", "Table"], ["bars", "Bars"]], function () { return S.view; }, function (v) { S.view = v; });
-  var groupSeg = seg("Cases", [["template", "per template"], ["instance", "per instance"]], function () { return S.group; },
+  var groupSeg = seg("Queries", [["template", "per template"], ["instance", "per instance"]], function () { return S.group; },
                      function (v) { S.group = v; });
   segs.push(viewSeg, groupSeg);
   caseControls.appendChild(viewSeg.node); caseControls.appendChild(groupSeg.node);
-  var filter = el("input", {type: "search", placeholder: "e.g. q05 or C3", autocomplete: "off", "aria-label": "Filter the cases by query"});
+  var filter = el("input", {type: "search", placeholder: "e.g. q05 or C3", autocomplete: "off", "aria-label": "Filter the queries by name"});
   filter.addEventListener("input", function () { S.filter = filter.value.trim().toLowerCase(); renderCases(selection()); });
-  var sort = el("select", {"aria-label": "Order of the cases"});
+  var sort = el("select", {"aria-label": "Order of the queries"});
   [["query", "query order"], ["best", "best value first"], ["spread", "largest spread first"]].forEach(function (o) { sort.appendChild(el("option", {value: o[0], text: o[1]})); });
   sort.addEventListener("change", function () { S.sort = sort.value; renderCases(selection()); });
   caseControls.appendChild(el("fieldset", {}, [el("legend", {text: "Filter by query"}), filter]));
@@ -303,14 +303,14 @@
   function openList(i, o) {
     var sel = selection(), qs = sel.qs.filter(function (q) { var r = sel.by[q][i]; return r && r[4] === o; });
     dialogHead([swatch(ENG[i], 16), " " + ENG[i].label + ": " + OUTCOME[o] + " \u2014 " + scope()]);
-    dialog.appendChild(el("p", {"class": "legend", text: qs.length + " of the " + sel.qs.length + " cases. Click a query for " +
-      "the case: every engine, the query, and the command that replays it."}));
+    dialog.appendChild(el("p", {"class": "legend", text: qs.length + " of the " + sel.qs.length + " queries. Click a query for " +
+      "every engine's outcome, the query, and the command that replays it."}));
     var tb = el("tbody");
     qs.forEach(function (q) {
       var r = sel.by[q][i];
       var open = el("button", {type: "button", "class": "linkish", text: q, title: "Details and query of " + q});
       open.addEventListener("click", function () {
-        openCase(q, i, {text: "\u2190 " + (qs.length > 1 ? "the " + qs.length + " cases" : "the case") + " of " + ENG[i].label + " with " +
+        openCase(q, i, {text: "\u2190 " + (qs.length > 1 ? "the " + qs.length + " queries" : "the query") + " of " + ENG[i].label + " with " +
                         {w: "wrong answers", e: "an error", t: "a timeout"}[o], fn: function () { openList(i, o); }});
       });
       tb.appendChild(el("tr", {}, [el("th", {scope: "row", "class": "l"}, [open]),
@@ -411,11 +411,11 @@
     copyCmd.addEventListener("click", function () {
       if (navigator.clipboard) { navigator.clipboard.writeText(cmd.textContent).then(function () { copyCmd.textContent = "copied"; }); }
     });
-    dialog.appendChild(el("div", {"class": "case-head"}, [el("h3", {text: "Replay this case"}),
+    dialog.appendChild(el("div", {"class": "case-head"}, [el("h3", {text: "Replay this query"}),
       el("span", {"class": "buttons"}, [pickE, copyCmd])]));
     dialog.appendChild(el("pre", {"class": "cmd"}, [cmd]));
     dialog.appendChild(el("p", {"class": "legend", text: "In a copy of the benchmark, with the endpoint of the federation " +
-      "started (python3 scripts/endpoint.py start " + D.keys[fed] + "), this command runs the case again as the " +
+      "started (python3 scripts/endpoint.py start " + D.keys[fed] + "), this command runs the query again as the " +
       "campaign ran it and prints the runs next to the recorded ones. It writes nothing to the results: the runs go to " +
       "a temporary directory, through a second endpoint proxy whose log stays there."}));
     showDialog();
@@ -452,7 +452,7 @@
     var x = function (k) { return M.l + k / Math.max(n, 1) * (W - M.l - M.r); };
     var y = logScale(m.floor, hi, H - M.b, M.t);
     var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
-                         "aria-label": "Cactus plot: " + m.label + " of the correct cases of each engine, " + scope()});
+                         "aria-label": "Cactus plot: " + m.label + " of the queries each engine answered correctly, " + scope()});
     decades(m.floor, hi).forEach(function (v) {
       svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: GRID, "stroke-width": 1}));
       svg.appendChild(text(M.l - 8, y(v) + 4, m.tick(v), {"text-anchor": "end"}));
@@ -460,7 +460,7 @@
     var step = niceStep(n);
     for (var k = 0; k <= n; k += step) { svg.appendChild(text(x(k), H - M.b + 18, String(k), {"text-anchor": "middle"})); }
     svg.appendChild(sv("line", {x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, stroke: MUTED, "stroke-width": 1}));
-    svg.appendChild(text((M.l + W - M.r) / 2, H - 8, "cases solved correctly (of " + n + ")", {"text-anchor": "middle", fill: INK}));
+    svg.appendChild(text((M.l + W - M.r) / 2, H - 8, "queries answered correctly (of " + n + ")", {"text-anchor": "middle", fill: INK}));
     svg.appendChild(text(14, (M.t + H - M.b) / 2, m.axis, {"text-anchor": "middle", fill: INK,
                                                             transform: "rotate(-90 14 " + (M.t + H - M.b) / 2 + ")"}));
     function path(pts) { return pts.map(function (p, j) { return (j ? "L" : "M") + x(j + 1).toFixed(1) + " " + y(p[0]).toFixed(1); }).join(""); }
@@ -500,14 +500,14 @@
       cross.setAttribute("x1", x(k)); cross.setAttribute("x2", x(k)); cross.setAttribute("visibility", "visible");
       dot.setAttribute("cx", x(k)); dot.setAttribute("cy", y(p[0])); dot.setAttribute("fill", pick.e.color); dot.setAttribute("visibility", "visible");
       tip.show("<b>" + esc(pick.e.label) + "</b><br>" + k + (k === 1 ? "st" : k === 2 ? "nd" : k === 3 ? "rd" : "th") +
-               " fastest of its " + pick.pts.length + " correct cases<br>" + esc(p[1]) + (pick.best ? " (" + esc(ENG[p[2]].label) + ")" : "") +
-               ": " + m.fmt(p[0]) + "<br><i>click for the case</i>", (ev.clientX - cactusBox.getBoundingClientRect().left), (ev.clientY - cactusBox.getBoundingClientRect().top));
+               " fastest of its " + pick.pts.length + " correct answers<br>" + esc(p[1]) + (pick.best ? " (" + esc(ENG[p[2]].label) + ")" : "") +
+               ": " + m.fmt(p[0]) + "<br><i>click for the query</i>", (ev.clientX - cactusBox.getBoundingClientRect().left), (ev.clientY - cactusBox.getBoundingClientRect().top));
     });
     hit.addEventListener("pointerleave", function () { tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
-    cactusNote.textContent = scope().charAt(0).toUpperCase() + scope().slice(1) + ", " + n + " cases" +
+    cactusNote.textContent = scope().charAt(0).toUpperCase() + scope().slice(1) + ", " + n + " queries" +
       (S.fed < 0 || S.form === "all" ? " (named query \u00b7 " + (S.fed < 0 ? "federation, LRB or FS" : "") +
        (S.fed < 0 && S.form === "all" ? " \u00b7 " : "") + (S.form === "all" ? "formulation" : "") + ")" : "") + ". Each curve sorts the " + m.lower +
-      " of the correct cases of an engine; dotted: the best of the engines shown for each case (with every engine and the execution time: the virtual best engine). Hover a curve for its cases. In the table below, click a W (wrong answers), E (error) or T (timeout) count for its cases.";
+      " of the queries an engine answered correctly; dotted: the best of the engines shown for each query (with every engine and the execution time: the virtual best engine). Hover a curve for its queries. In the table below, click a W (wrong answers), E (error) or T (timeout) count for its queries.";
 
     // summary table
     var rows = curves.map(function (c) {
@@ -521,10 +521,10 @@
       return {e: c.e, i: c.i, count: count, total: total, ratio: median(ratios), bestOn: bestOn};
     });
     var HEADS = {W: "wrong answers", E: "error", T: "timeout"};
-    var t = el("table", {}, [el("thead", {}, [el("tr", {}, ["Engine", "correct", "W", "E", "T", m.label + " (correct cases)",
+    var t = el("table", {}, [el("thead", {}, [el("tr", {}, ["Engine", "correct", "W", "E", "T", m.label + " (correct answers)",
       "median × best", "best on"].map(function (h, j) {
         var th = el("th", {scope: "col", "class": j ? "r" : "l", text: h});
-        if (HEADS[h]) { th.title = HEADS[h] + ": click a count for its cases"; }
+        if (HEADS[h]) { th.title = HEADS[h] + ": click a count for its queries"; }
         return th;
       }))])]);
     var tb = el("tbody");
@@ -532,7 +532,7 @@
       var n = r.count[o];
       if (!n) { return el("td", {"class": "r", text: "0"}); }
       var b = el("button", {type: "button", "class": "linkish", text: n,
-                            "aria-label": "The " + n + " cases of " + r.e.label + ": " + OUTCOME[o]});
+                            "aria-label": "The " + n + " queries of " + r.e.label + ": " + OUTCOME[o]});
       b.addEventListener("click", function () { openList(r.i, o); });
       return el("td", {"class": "r o-" + o}, [b]);
     }
@@ -649,15 +649,15 @@
       var p = pick(ev);
       if (!p) { tip.hide(); return; }
       var box = pairBox.getBoundingClientRect();
-      tip.show(describe(p) + "<br><i>click for the case</i>", ev.clientX - box.left, ev.clientY - box.top);
+      tip.show(describe(p) + "<br><i>click for the query</i>", ev.clientX - box.left, ev.clientY - box.top);
     });
     svg.addEventListener("pointerleave", function () { tip.hide(); });
     svg.style.cursor = "pointer";
     svg.addEventListener("click", function (ev) { var p = pick(ev); if (p) { openCase(p.q, S.a); } });
-    pairNote.textContent = "Each point is a case: its position gives the " + m.lower + " of " + A.label + " (horizontal) and of " +
+    pairNote.textContent = "Each point is a query: its position gives the " + m.lower + " of " + A.label + " (horizontal) and of " +
       B.label + " (vertical), on logarithmic scales. Above the dashed diagonal, " + A.label + " " + verb + "; below it, " +
-      B.label + " " + verb + ". The dotted lines mark a factor of 10. A case that only one engine answers correctly is on " +
-      "the gray strip “fails” of the other engine. Hover a point for its values; click it for the case.";
+      B.label + " " + verb + ". The dotted lines mark a factor of 10. A query that only one engine answers correctly is on " +
+      "the gray strip “fails” of the other engine. Hover a point for its values; click it for the query.";
     pairLegend.innerHTML = "";
     function key(color, label) {
       var k = sv("svg", {width: 12, height: 12, "aria-hidden": "true"});
@@ -745,13 +745,13 @@
       renderBarsLegend(shown, res.list.every(function (it) { return it.group; }));
       var hatched = shown.filter(function (i) { return ENG[i].dash; }).map(function (i) { return ENG[i].label; });
       casesLegend.textContent = "One bar per engine shown, in the order of the chips, on a logarithmic scale: the " + m.lower +
-        " of each correct case" + per + ". Black tick: the best bar of the case; W wrong answers, E error, T timeout (120 s)" +
+        " of each query answered correctly" + per + ". Black tick: the best bar of the query; W wrong answers, E error, T timeout (120 s)" +
         (hatched.length ? "; hatched: " + hatched.join(", ") : "") + ". Hover a bar for its measures; click a bar or a name (blue, underlined) for the details and the query" +
         (res.grouped ? " (for a template, its instances)." : ".");
       renderBars(res, shown);
     } else {
       barsBox.hidden = true; barsLegend.hidden = true; casesBox.hidden = false;
-      casesLegend.textContent = "The " + m.lower + " of each correct case" + per + "; bold: the best of the row among the engines shown; " +
+      casesLegend.textContent = "The " + m.lower + " of each query answered correctly" + per + "; bold: the best of the row among the engines shown; " +
         "W wrong answers, E error, T timeout (120 s). Hover a cell for its measures and why it failed; click a query or a cell for the details and the query" +
         (res.grouped ? " (for a template, its instances)." : ".");
       renderTable(res, shown);
@@ -805,7 +805,7 @@
     var tick = sv("svg", {width: 14, height: 12, "aria-hidden": "true"});
     tick.appendChild(sv("rect", {x: 3, y: 4, width: 8, height: 8, fill: "#8b8b86"}));
     tick.appendChild(sv("line", {x1: 2, x2: 12, y1: 2.5, y2: 2.5, stroke: "currentColor", "stroke-width": 1.5}));
-    barsLegend.appendChild(el("span", {"class": "sep"}, [tick, "best bar of the case"]));
+    barsLegend.appendChild(el("span", {"class": "sep"}, [tick, "best bar of the query"]));
     if (repsShown() > 1 && !grouped) {
       var wh = sv("svg", {width: 14, height: 12, "aria-hidden": "true"});
       [["7", "1", "7", "11"], ["4", "1", "10", "1"], ["4", "11", "10", "11"]].forEach(function (l) {
@@ -832,7 +832,7 @@
     // the axis starts half a decade below the resolution, so that a value at the resolution (1 call) still has a bar
     var y = logScale(m.floor / 3, hi, H - M.b, M.t), base = H - M.b;
     var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
-                         "aria-label": "Bar chart: " + m.label + " of every case and engine, " + scope()});
+                         "aria-label": "Bar chart: " + m.label + " of every query and engine, " + scope()});
     if (W > avail) { svg.style.width = W + "px"; svg.style.maxWidth = "none"; }
     var defs = sv("defs");
     shown.forEach(function (i) {

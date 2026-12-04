@@ -3034,7 +3034,7 @@ L 250.233286 218.344
      </g>
     </g>
     <g id="text_40">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="153.60213" y="398.341438" transform="rotate(-0 153.60213 398.341438)">cases solved</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="153.60213" y="398.341438" transform="rotate(-0 153.60213 398.341438)">queries answered correctly</text>
     </g>
    </g>
    <g id="matplotlib.axis_8">
@@ -5366,7 +5366,7 @@ L 489.298028 218.344
      </g>
     </g>
     <g id="text_58">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="392.666872" y="398.341438" transform="rotate(-0 392.666872 398.341438)">cases solved</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="392.666872" y="398.341438" transform="rotate(-0 392.666872 398.341438)">queries answered correctly</text>
     </g>
    </g>
    <g id="matplotlib.axis_10">
@@ -7114,7 +7114,7 @@ L 728.362769 218.344
      </g>
     </g>
     <g id="text_68">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="631.731613" y="398.341438" transform="rotate(-0 631.731613 398.341438)">cases solved</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="631.731613" y="398.341438" transform="rotate(-0 631.731613 398.341438)">queries answered correctly</text>
     </g>
    </g>
    <g id="matplotlib.axis_12">

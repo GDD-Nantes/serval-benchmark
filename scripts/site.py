@@ -4,21 +4,21 @@
 Pages (TO, default docs/site/):
   index.html       the benchmark: the federations (results/data-stats/), the queries and their formulations (queries/,
                    scripts/characterize.py), the engines (engines/README.md), and the setting (config/config.yaml)
-  outcomes.html    per federation and formulation: the correct, wrong, error and timeout cases of each engine, the
-                   virtual best engine, and the total time and fastest cases of each engine
+  outcomes.html    per federation and formulation: the correct, wrong, error and timeout queries of each engine, the
+                   virtual best engine, and the total time and fastest queries of each engine
   per-query.html   the index of the per-query tables, and the median runs as CSV files (data/)
   lrb-*.html, fedshop200-*.html
                    per query (FedShop200: per template, and per instance) and engine: execution time, HTTP calls,
                    and data received; a hover shows the outcomes of the runs and why the median run failed
-  figures.html     cases solved within a given execution time, number of calls, or amount of data (figures/)
+  figures.html     queries answered correctly within a given execution time, number of calls, or amount of data (figures/)
   strategies.html  the strategies of the engines and what they cost the endpoint, on the trace sample (results/traces/,
                    scripts/infer_strategy.py, scripts/trace_metrics.py)
   s6.html          LargeRDFBench S6 as written and as Value/Service queries (results/largerdfbench/motivation-*)
   protocol.html    the endpoint, a run, and the measures (benchmark/README.md, sections 1, 4 and 5)
 The interactive explorer is docs/index.html (scripts/explore.py); every page links to it.
 
-Each case is the median run of its repetitions (scripts/summarize.py, combine); the virtual best engine picks the
-fastest correct engine of each case. The site shows the eight released engines: explore.UNOFFICIAL is left out. The
+An engine's result on a query is its median run (scripts/summarize.py, combine); the virtual best engine picks the
+fastest correct engine of each query. The site shows the eight released engines: explore.UNOFFICIAL is left out. The
 checks at the end compare the pages with results/summary/ (outcomes.md, cases.csv) and check every link and file.
 
 Usage: python3 scripts/site.py [--results DIR] [--to DIR]   (defaults: results/ and docs/site/; exit code 1 if a check
@@ -134,8 +134,8 @@ def group_data(data, forms):
 
 
 def stats(data):
-    """Per engine: outcome counts, total time of the correct cases, cases on which it is the fastest; the virtual best
-    engine (cases, total time) and the cases on which several engines share the fastest time."""
+    """Per engine: outcome counts, total time of the queries answered correctly, queries on which it is the fastest; the
+    virtual best engine (queries, total time) and the queries on which several engines share the fastest time."""
     cases = sorted({(q, f) for q, f, _ in data})
     counts = {e: Counter(data[(q, f, e)]["outcome"] for q, f in cases if (q, f, e) in data) for e in IDS}
     best, who = {}, {}
@@ -440,7 +440,7 @@ def perquery_pages(site, data):
         return caption(
             f"{FEDS[fed]} as {what}, {per}{' and version (J: var-jou, U: var-uoj)' if versions else ''}: execution "
             f"time (s; {see}), HTTP calls to the endpoints{', and data received (bytes)' if with_bytes else ''} for every "
-            f"engine; {runs_label(fed)} per case, a failed run counting as infinitely slow. E: error, T: timeout "
+            f"engine; {runs_label(fed)} per query, a failed run counting as infinitely slow. E: error, T: timeout "
             f"({TIMEOUT}\u202fs), W: wrong answers; the calls{' and data' if with_bytes else ''} of failed runs are in gray. "
             f"{note} {COMUNICA_NOTE} {'' if versions else SERVER_NOTE + ' '}The fastest engine of each row is in bold.")
 
@@ -505,21 +505,21 @@ def perquery_index(site):
     files = "".join(f'<li><a href="data/{f}">{esc(f)}</a></li>' for f in data_files())
     n = {fed: len({q for q, f, _ in site.data[fed] if f == SIRI[fed]}) for fed in FEDS}
     body = f"""<p>One table per federation and formulation, for every engine: execution time (s), HTTP calls to the member
-endpoints and, for Value/Service queries, data received. A case is a query in one formulation; on FedShop200, a query is
+endpoints and, for Value/Service queries, data received. Each formulation of a query counts as one query; on FedShop200, a query is
 an instance of a template.</p>
 <h2>LargeRDFBench ({runs_label("largerdfbench")})</h2>
 <ul>
 <li><a href="lrb-service-iri.html">iri</a>: the queries as written by the authors of LargeRDFBench, with their source assignment ({n["largerdfbench"]} queries).</li>
-<li><a href="lrb-value-service.html">Value/Service</a>: var-jou and var-uoj versions ({n["largerdfbench"]} queries, {2 * n["largerdfbench"]} cases).</li>
+<li><a href="lrb-value-service.html">Value/Service</a>: var-jou and var-uoj versions ({2 * n["largerdfbench"]} queries: the {n["largerdfbench"]} queries in two formulations).</li>
 </ul>
 <h2>FedShop200 ({runs_label("fedshop200")})</h2>
 <ul>
 <li>iri: <a href="fedshop200-service-iri.html">per template</a> (medians over the 10 instances) and <a href="fedshop200-service-iri-instances.html">per instance</a> ({n["fedshop200"]} queries).</li>
-<li>Value/Service: <a href="fedshop200-value-service.html">per template</a> and <a href="fedshop200-value-service-instances.html">per instance</a> ({n["fedshop200"]} queries, {2 * n["fedshop200"]} cases).</li>
+<li>Value/Service: <a href="fedshop200-value-service.html">per template</a> and <a href="fedshop200-value-service-instances.html">per instance</a> ({2 * n["fedshop200"]} queries: the {n["fedshop200"]} queries in two formulations).</li>
 </ul>
 <h2 id="data">Data</h2>
-<p>The median run of every case and engine, as CSV files (one row per query, formulation and engine; execution time in
-seconds for correct runs only; data received in MB; <code>runs</code>: the outcomes of all runs of the case). The runs
+<p>The median run of every query and engine, as CSV files (one row per query, formulation and engine; execution time in
+seconds for correct runs only; data received in MB; <code>runs</code>: the outcomes of all runs of the query). The runs
 themselves are in <code>results/</code> of the repository.</p>
 <ul>{files}</ul>
 """
@@ -529,10 +529,10 @@ themselves are in <code>results/</code> of the repository.</p>
 def outcomes_page(site, data):
     """Returns {(federation, group title): stats} for the checks."""
     out = {}
-    parts = [f"""<p>Outcomes of every engine, per federation and formulation. A case is a query in one formulation (on
-FedShop200, an instance of a template); a run is <em>correct</em> when it returns the reference answers, and otherwise
-returns <em>wrong answers</em>, ends with an <em>error</em>, or reaches the <em>timeout</em> of {TIMEOUT}\u202fs. Each case
-is the median run of its repetitions. The <em>virtual best engine</em> picks the fastest correct engine of each case.
+    parts = [f"""<p>Outcomes of every engine, per federation and formulation. Each formulation of a query counts as one query (on
+FedShop200, a query is an instance of a template); a run is <em>correct</em> when it returns the reference answers, and otherwise
+returns <em>wrong answers</em>, ends with an <em>error</em>, or reaches the <em>timeout</em> of {TIMEOUT}\u202fs. An engine's
+result on a query is its median run. The <em>virtual best engine</em> picks the fastest correct engine of each query.
 Details: <a href="per-query.html">per-query tables</a>; data: <a href="per-query.html#data">CSV files</a>.</p>"""]
     for fed, gs in GROUPS.items():
         st = [(title, stats(group_data(data[fed], forms))) for title, _, forms in gs]
@@ -554,9 +554,9 @@ Details: <a href="per-query.html">per-query tables</a>; data: <a href="per-query
         body.append('<tr class="rule"><th scope="row" class="l sticky">Virtual best engine</th>%s</tr>'
                     % "".join('<td colspan="4" class="l g">%d in %.0f\u202fs</td>' % s["vbe"] for _, s in st))
         parts.append(f'<h2 id="{fed}">{FEDS[fed]}</h2>')
-        parts.append(caption(f"{FEDS[fed]} ({runs_label(fed)}): correct cases (\u2713), wrong answers (W), errors (E) and "
-                             f"timeouts (T) of each engine, per formulation (number of cases under its name), and the "
-                             f"cases that the virtual best engine solves, with their total execution time. "
+        parts.append(caption(f"{FEDS[fed]} ({runs_label(fed)}): queries answered correctly (\u2713), wrong answers (W), errors (E) and "
+                             f"timeouts (T) of each engine, per formulation (number of queries under its name), and the "
+                             f"queries that the virtual best engine answers correctly, with their total execution time. "
                              f"{COMUNICA_NOTE} {SERVER_NOTE}"))
         parts.append('<div class="table-wrap"><table class="results"><thead><tr>%s</tr><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
                      % (head1, head2, "".join(body)))
@@ -575,13 +575,13 @@ Details: <a href="per-query.html">per-query tables</a>; data: <a href="per-query
         body.append('<tr class="rule"><th scope="row" class="l sticky">Virtual best engine</th>%s</tr>'
                     % "".join('<td class="r g">%d</td><td class="r">%.0f</td><td class="r">–</td>' % s["vbe"] for _, s in st))
         ties = ", ".join(f"{title}: {s['ties']}" for title, s in st if s["ties"])
-        parts.append("<h3>Correct cases, their total execution time, and the cases on which each engine is the fastest</h3>")
+        parts.append("<h3>Queries answered correctly, their total execution time, and the queries on which each engine is the fastest</h3>")
         parts.append(caption(
-            f"{FEDS[fed]}: number of correct cases per engine, their total execution time (s; from the engine's first "
+            f"{FEDS[fed]}: number of queries answered correctly per engine, their total execution time (s; from the engine's first "
             "request to its last answer, without start-up and exit; <a href=\"index.html#setting\">see the setting</a>), "
-            "and the number of cases on which the engine is the fastest correct engine, i.e., the cases that it "
+            "and the number of queries on which the engine is the fastest correct engine, i.e., the queries that it "
             "contributes to the virtual best engine."
-            + (f" Cases on which several engines share the fastest time ({ties}) are credited to the first of them in the "
+            + (f" Queries on which several engines share the fastest time ({ties}) are credited to the first of them in the "
                "order of the table." if ties else "")))
         parts.append('<div class="table-wrap"><table class="results"><thead><tr>%s</tr><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
                      % (head1, head2, "".join(body)))
@@ -824,17 +824,17 @@ their exact source assignment, i.e., for each query, the members of the federati
 those of LargeRDFBench as written by its authors, with their own source assignment. It writes each query in several formulations that must return the same answers, runs existing
 engines, as they are, on all of them against frozen federations, and checks every answer against reference answers.</p>
 <p>These pages give the results in <code>results/</code> of the benchmark repository, for the {len(IDS)} engines below. The
-<a href="../index.html">explorer</a> shows the same cases interactively.</p>
+<a href="../index.html">explorer</a> shows the same results interactively.</p>
 <h2>Contents</h2>
 <ul>
 <li><a href="outcomes.html">Outcomes</a>: correct, wrong, error and timeout counts per engine, federation and formulation, and the virtual best engine.</li>
 <li><a href="per-query.html">Per-query results</a>: execution time, HTTP calls and data received for every query, instance and engine, and the data as CSV files.</li>
-<li><a href="figures.html">Figures</a>: cases solved within a given execution time, number of calls, or amount of data.</li>
+<li><a href="figures.html">Figures</a>: queries answered correctly within a given execution time, number of calls, or amount of data.</li>
 <li><a href="strategies.html">Strategies</a>: the strategies of the engines, inferred from the requests they send, and what they cost the endpoint.</li>
 <li><a href="s6.html">Query S6</a>: LargeRDFBench S6 as written and as Value/Service queries.</li>
 <li><a href="setup.html">Setup</a>: the exact setup of the experiment behind these results: the machine, the data, the images and the version of every engine, the command of every component, and the commit of each step.</li>
 <li><a href="protocol.html">Protocol</a>: the endpoint, a run, and the measures.</li>
-<li><a href="../index.html">Explorer</a>: every case of every engine, interactively, with the failure messages and the queries.</li>
+<li><a href="../index.html">Explorer</a>: every query of every engine, interactively, with the failure messages and the queries.</li>
 </ul>
 <h2>Federations</h2>
 {federations_table(site.results)}
@@ -873,7 +873,7 @@ container on {cores(x_cpus)} other cores with {memory} of memory.</li>
 <li><strong>Execution time.</strong> The reported time of a run is its execution time: from the arrival of the engine's
 first request at the endpoint proxy to the last write of its answers. It leaves out the start-up of the engine's runtime
 and the exit of its process; the timeout applies to the whole process.</li>
-<li><strong>Repetitions.</strong> Every case is run {rep_text}, and is represented by its median run, a failed run
+<li><strong>Repetitions.</strong> Every engine runs every query {rep_text}, and each pair is represented by its median run, a failed run
 counting as infinitely slow.</li>
 <li><strong>Endpoint.</strong> Each federation is emulated by one QLever server in which each member is a named graph,
 behind a proxy that exposes one endpoint per member and logs every request. The server executes at most
@@ -907,10 +907,10 @@ def figures_page(site, data):
     forms = [(None, "iri"), ("jou", "var-jou"), ("uoj", "var-uoj")]  # None: the iri form (SIRI)
     values = {"time": lambda r: r["time"], "requests": lambda r: r["requests"], "bytes": lambda r: r["mb"] * 1e6}
     styles = {e: (color, dash) for e, _, color, dash in ENGINES}
-    body = ["""<p>Each curve shows, for one engine, the values of its correct cases in increasing order, per federation
-(rows) and formulation (columns, one case per query): the further right and the lower a curve, the more cases the engine
-solves and the less it spends. The dotted curve takes, for each case, the best value among the correct engines. Each case
-is the median run of its repetitions; times below 0.01\u202fs are drawn at 0.01\u202fs, calls from 1, data from 100 bytes.
+    body = ["""<p>Each curve shows, for one engine, the values of the queries it answers correctly, in increasing order, per
+federation (rows) and formulation (columns): the further right and the lower a curve, the more queries the engine
+answers correctly and the less it spends. The dotted curve takes, for each query, the best value among the correct
+engines. Each value is that of the median run of the repetitions; times below 0.01\u202fs are drawn at 0.01\u202fs, calls from 1, data from 100 bytes.
 The iri queries of LargeRDFBench are its queries as written.</p>"""]
     drawn = {}
     for name, title, axis, key, floor, dotted in measures:
@@ -939,7 +939,7 @@ The iri queries of LargeRDFBench are its queries as written.</p>"""]
                 ax.grid(True, which="major", color="#d9d9d6", linewidth=0.5)
                 ax.set_title(f"{FEDS[fed]}, {ftitle}", fontsize=9)
                 if i == 1:
-                    ax.set_xlabel("cases solved", fontsize=8)
+                    ax.set_xlabel("queries answered correctly", fontsize=8)
                 if j == 0:
                     ax.set_ylabel(axis, fontsize=8)
                 ax.tick_params(labelsize=7)
@@ -956,13 +956,13 @@ The iri queries of LargeRDFBench are its queries as written.</p>"""]
         fig.savefig(site.to / "figures" / f"{name}.svg", metadata={"Date": None})
         fig.savefig(site.to / "figures" / f"{name}.pdf", metadata={"CreationDate": None})
         plt.close(fig)
-        body.append(f'<h2 id="{name}">{title}</h2><figure class="plot"><img src="figures/{name}.svg" alt="Cactus plots: cases '
-                    f'solved correctly within a given {axis.split(" (")[0]}, per federation (LargeRDFBench, FedShop200) and '
+        body.append(f'<h2 id="{name}">{title}</h2><figure class="plot"><img src="figures/{name}.svg" alt="Cactus plots: queries '
+                    f'answered correctly within a given {axis.split(" (")[0]}, per federation (LargeRDFBench, FedShop200) and '
                     f'formulation (iri, var-jou, var-uoj), one curve per engine, and the {dotted}." '
                     f'width="1000"></figure><p><a href="figures/{name}.pdf">The figure as PDF</a>.</p>')
     body.append('<p>The numbers behind each curve are in the <a href="per-query.html">per-query tables</a> and their '
                 '<a href="per-query.html#data">CSV files</a>.</p>')
-    site.page("figures.html", "Cases solved within a given time, number of calls, or amount of data", "".join(body),
+    site.page("figures.html", "Queries answered correctly within a given time, number of calls, or amount of data", "".join(body),
               description="SERVAL: cactus plots of every engine per federation and formulation")
     return drawn
 
@@ -1067,7 +1067,7 @@ def strategies_page(site):
         + f'<div class="table-wrap"><table class="results"><thead>{whead}</thead><tbody>{wtrs}</tbody></table></div>')
     body = ("""<p>What each engine does, as the endpoint sees it. The proxy writes the full text of every request
 (<a href="protocol.html">protocol</a>); <code>scripts/infer_strategy.py</code> classifies the requests of each run against
-its query. The runs are the trace sample: the first run of every LargeRDFBench case and the run of instance a of every
+its query. The runs are the trace sample: the first run of every LargeRDFBench query and the run of instance a of every
 FedShop200 template (<code>results/traces/</code>).</p>"""
             + f'<h2>Strategies</h2>{strategies}<h2 id="work">Cost for the endpoint</h2>{cost}')
     site.page("strategies.html", "Strategies of the engines", body,
@@ -1291,7 +1291,7 @@ def main():
         check(f"{FEDS[fed]}: the median runs have exactly the {len(IDS)} engines of the site", engines == set(IDS),
               f"{sorted(engines)}")
         n = len({(q, f) for q, f, _ in data[fed]})
-        check(f"{FEDS[fed]}: every case ({n}) has every engine", len(data[fed]) == n * len(IDS), f"{len(data[fed])} rows")
+        check(f"{FEDS[fed]}: every query ({n}) has every engine", len(data[fed]) == n * len(IDS), f"{len(data[fed])} rows")
     shown = index_page(site, data)
     check("index: the engines table lists the engines of the site", sorted(shown) == sorted(IDS), f"{shown}")
     out = outcomes_page(site, data)
@@ -1302,11 +1302,11 @@ def main():
     for fed, gs in GROUPS.items():
         for title, slug, forms in gs:
             n = len(group_data(data[fed], forms))
-            check(f"data/{fed}-{slug}.csv: one row per case and engine ({n})", counts[f"{fed}-{slug}.csv"] == n)
+            check(f"data/{fed}-{slug}.csv: one row per query and engine ({n})", counts[f"{fed}-{slug}.csv"] == n)
     drawn = figures_page(site, data)
     wrong = [k for k, n in drawn.items() if k[0] == "cactus" and n != sum(
         1 for (q, f, e), r in data[k[1]].items() if f == k[2] and e == k[3] and r["outcome"] == "correct")]
-    check("figures: every curve has one point per correct case", not wrong, f"{wrong[:5]}")
+    check("figures: every curve has one point per query answered correctly", not wrong, f"{wrong[:5]}")
     engines, work_rows, per_engine = strategies_page(site)
     check("strategies: the engines of the site only", engines == set(IDS) and set(work_rows) <= set(LABEL.values()) | {
         n for n in (__import__("infer_strategy").NAMES.get(e) for e in IDS) if n}, f"{sorted(engines)}, {work_rows}")

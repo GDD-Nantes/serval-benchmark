@@ -14,7 +14,7 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   normatively), var-jou and var-uoj Value/Service queries (`SERVICE ?g` bound by `VALUES`). FedShop200: the exact
   source assignment computed by [FeDivers](https://hal.science/hal-05784639) [5, 6]; LargeRDFBench: its 32 queries as
   written by its authors, which are its iri queries, with their own source assignment. LargeRDFBench: 3 × 32
-  cases; FedShop200: 3 × 180 cases.
+  queries; FedShop200: 3 × 180 queries; 636 queries in all, each formulation counted as one query.
 - **Engines** (`engines/README.md`): [Apache Jena](https://jena.apache.org/) [8], [Eclipse RDF4J](https://rdf4j.org/)
   [9], [FedX](https://rdf4j.org/documentation/programming/federation/) [10] and the modified FedX of the FeDivers
   experiments [6], [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) [11],
@@ -26,9 +26,9 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   exact commands.
 - **Results** (`results/README.md`; the exact setup of the experiment: `results/SETUP.md`): the results of the paper, and an [interactive explorer](docs/index.html) of them
   (`docs/`; built by `scripts/explore.py`, which the summary step also runs on your own results): cactus plots for any
-  federation, formulation, measure, and set of engines, two engines compared case by case, and every case as a table or as bars; a click on a
-  case shows every engine on it with its answers, the reference answers, why the failed runs failed, the query, and the
-  command that replays the case (`scripts/rerun.py`). Open `docs/index.html` in a browser (no server needed).
+  federation, formulation, measure, and set of engines, two engines compared query by query, and every query as a table or as bars; a click on a
+  query shows every engine on it with its answers, the reference answers, why the failed runs failed, the query, and the
+  command that replays the query (`scripts/rerun.py`). Open `docs/index.html` in a browser (no server needed).
 - **Companion site** (`docs/site/`, built by `scripts/site.py` from `results/`; linked from the explorer): the outcome
   tables, the per-query and per-instance results with their CSV files, cactus plots of execution time, calls, and data
   received with the virtual best engine, the strategies of the engines inferred from their requests and what they cost
@@ -79,7 +79,7 @@ triples), FedShop200's files with their own graphs `http://www.vendorN.fr/`, `ht
     snakemake -c1 index
 
 **4. LargeRDFBench.** Start its endpoint (QLever and the SERVAL proxy; the start reads the index once and checks that
-the endpoint adds no delay and refuses no call), then compute the reference answers and run every engine on every case
+the endpoint adds no delay and refuses no call), then compute the reference answers and run every engine on every query
 in each repetition; each repetition is evaluated (`REPORT.md`, `results.csv`, `exec-times.csv`, and in `failures.csv`
 why each failed run failed) and its trace analysed (`trace-runs.csv`). Stop the endpoint at the end.
 
@@ -98,10 +98,10 @@ why each failed run failed) and its trace analysed (`trace-runs.csv`). Stop the 
 
     snakemake -c1 summary
 
-**Optional: replay a case.** One query in one formulation, run again by some engines as the campaign runs it, and
+**Optional: replay a query.** One query, run again by some engines as the campaign runs it, and
 printed next to the recorded runs, without writing to the results: the runs go to a temporary directory, through a
 second proxy on another port whose log stays there. The endpoint of the federation must be running, and no campaign
-(the explorer gives the command of each case):
+(the explorer gives the command of each query):
 
     python3 scripts/endpoint.py start largerdfbench
     python3 scripts/rerun.py largerdfbench jou S6 fedx hefquin
@@ -146,7 +146,7 @@ started). `snakemake -c1 -n largerdfbench` lists what remains to be done.
 
 ## Reference answers
 
-The reference answers of a case (`scripts/ground_truth.py`, rule `truth`) are those of its **flat version**: the query
+The reference answers of a query (`scripts/ground_truth.py`, rule `truth`) are those of its **flat version**: the query
 that the engine receives, with its source assignment removed, evaluated by the endpoint as if the federation were one
 dataset.
 
@@ -192,7 +192,7 @@ its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
 
 ## How a run is judged
 
-`scripts/evaluate.py` compares the answers of every run with the reference answers of its case:
+`scripts/evaluate.py` compares the answers of every run with the reference answers of its query:
 
 - **correct**: the same set of distinct solutions (the service variables `?__g…` ignored). Multiplicities are not
   compared, since the union of the members counts a triple once while a federated evaluation finds it at every member
@@ -205,7 +205,7 @@ its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
 
 ## How a run is made
 
-`scripts/run_engines.py` runs one engine at a time, each case once per repetition, with a timeout of 120 s. Before
+`scripts/run_engines.py` runs one engine at a time, each query once per repetition, with a timeout of 120 s. Before
 every run it waits until the endpoint is idle (no request of an earlier run in progress, queued at the proxy, or
 executed by QLever), restarting the endpoint once if it stays busy for 660 s, and clears the endpoint's cache. Each
 client engine runs in a fresh container. The proxy (`endpoint/serval_proxy.py`) sends at most 8 requests at once to

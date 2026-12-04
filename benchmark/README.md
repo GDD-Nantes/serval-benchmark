@@ -6,8 +6,8 @@ this repository. `serval-data/` (data, indexes, image archive) and `output/` (ru
 steps of the [main README](../README.md) and are not part of the repository; the settings below are those of
 [`config/config.yaml`](../config/config.yaml).
 
-Terms: a **case** is one query in one formulation; a **run** is the execution of a case by an engine; a **repetition**
-runs every engine on every case once.
+Terms: each formulation of a query counts as a **query** of its own (636 in all); a **run** is the execution of a query by
+an engine; a **repetition** runs every engine on every query once.
 
 ## 1. Federations and endpoint
 
@@ -44,7 +44,7 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
 | var-uoj | `uoj` | [`result-aware/`](../queries/largerdfbench/result-aware/) 32 | [`result-aware/`](../queries/fedshop200/result-aware/) 180 | the same; one `VALUES` row per combination of members |
 | (none) | – | [`base/`](../queries/largerdfbench/base/) 32 | [`base/`](../queries/fedshop200/base/) 180 | the benchmark's query, not run |
 
-- **Cases:** LargeRDFBench 3 × 32 = 96 (S1–S14, C1–C10, L1–L8), FedShop200 3 × 180 = 540 (18 templates × 10 instances
+- **Queries:** LargeRDFBench 3 × 32 = 96 (S1–S14, C1–C10, L1–L8), FedShop200 3 × 180 = 540 (18 templates × 10 instances
   `a`–`j`), 636 in all. LargeRDFBench's generated [`service-iri/`](../queries/largerdfbench/service-iri/) queries are
   its queries as written up to braces and blanks, and are not run (`queries/README.md`).
 - **Files:** one file per query, `<query>.rq` (base queries: `<query>.sparql`), members written as proxy endpoints.
@@ -52,7 +52,7 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
   `output/<federation>/r<k>/` as `queries/<query>-<code>.rq` (the text sent to the engines) and
   `queries-paths/<query>-<code>.rq` (the same, members addressed by path, for Comunica).
 - **Provenance and generation:** [`queries/README.md`](../queries/README.md). **Reference answers** (FedShop200: the flat
-  version of each case; LargeRDFBench: the query as written with `SERVICE` evaluated as `GRAPH`; both evaluated by the
+  version of each query; LargeRDFBench: the query as written with `SERVICE` evaluated as `GRAPH`; both evaluated by the
   endpoint): [main README](../README.md#reference-answers).
 - [`queries/largerdfbench/motivation/`](../queries/largerdfbench/motivation/) holds the motivating example of the paper
   (S6 with the source assignment of its authors), outside the workloads.
@@ -123,7 +123,7 @@ Node.js's heap for Comunica (`NODE_OPTIONS`). The campaign of 2026-11 had a cont
       -u $(id -u):$(id -g) -v $WORK:$WORK -w $WORK -e JAVA_TOOL_OPTIONS=-Xmx12g \
       -e NODE_OPTIONS=--max-old-space-size=12288 serval/engines:2026-12-01 timeout -k 10 120 bash -c "$COMMAND"
 
-where `$COMMAND` is, for the case `Q=queries/<query>-<code>.rq` and the answer file `R=runs/<query>-<code>-<engine>.json`:
+where `$COMMAND` is, for the query `Q=queries/<query>-<code>.rq` and the answer file `R=runs/<query>-<code>-<engine>.json`:
 
 | Engine | `$COMMAND` |
 |---|---|
@@ -172,7 +172,7 @@ after 120 s, and a status other than 200 is an error:
 ## 4. A run
 
 [`scripts/run_engines.py`](../scripts/run_engines.py) runs one engine at a time, in the order Jena, RDF4J, FedX,
-FedX (modified), HeFQUIN, Comunica, QLever (client), Virtuoso (client) for each case. Before every run:
+FedX (modified), HeFQUIN, Comunica, QLever (client), Virtuoso (client) for each query. Before every run:
 
 1. it waits until the endpoint is idle: no request in progress or queued at the proxy, and no query executed by QLever
    (`?cmd=serval-status` of the proxy). If the endpoint is still busy after 660 s (`endpoint.idle_max`), it restarts the
@@ -192,7 +192,7 @@ then pauses 1 s.
 
 | Measure | Definition | File, column |
 |---|---|---|
-| **Outcome** | **correct**: the distinct answers equal the reference answers of the case (details below); **wrong**: other answers; **error**: a non-zero exit code, or answers that cannot be parsed; **timeout**: exit code 124, or 137 after at least 120 s | `results.csv`, `outcome` |
+| **Outcome** | **correct**: the distinct answers equal the reference answers of the query (details below); **wrong**: other answers; **error**: a non-zero exit code, or answers that cannot be parsed; **timeout**: exit code 124, or 137 after at least 120 s | `results.csv`, `outcome` |
 | **Answers** | rows of the engine's SPARQL JSON results, duplicates included | `results.csv`, `answers` |
 | **Process time** | `t − s`: from the call of `docker run` (clients: `curl`) to its return. For the client engines, it includes the start of the container and of the runtime (JVM, Node.js), the loading of the engine, the planning, the execution, the writing of the answers, and the exit; for QLever and Virtuoso, already running, only the HTTP exchange | `results.csv`, `seconds`; `exec-times.csv`, `wall` |
 | **Execution time** | `answered − first`, where `first` is the earliest arrival at the proxy among the run's HTTP calls (the completion time of a log line minus its duration), and `answered` the last modification time of the answer file, both from `s`. It leaves out the start-up and the exit, which depend on the engine's runtime, not on how it executes `SERVICE` queries. Undefined for a run without requests or without answer file | `exec-times.csv`, `exec` (with `first`, `last`: completion of the last request, `answered`) |
@@ -208,7 +208,7 @@ The files are those of a repetition, `output/<federation>/r<k>/`, written by
 requests in its window are its own. These measures are checked end to end against a fake engine whose instants and
 transfers are known ([`tests/README.md`](../tests/README.md)).
 
-**Correct answers.** The reference answers of a FedShop200 case are those of its flat version, its `SERVICE` clauses and
+**Correct answers.** The reference answers of a FedShop200 query are those of its flat version, its `SERVICE` clauses and
 the `VALUES` clauses binding service variables removed, evaluated by the endpoint over the union of the members
 ([main README](../README.md#reference-answers)). The LargeRDFBench workloads are generated from the queries as written by
 its authors, whose source assignment can lose answers (C4: 4,117 of the flat query's): the reference answers of a
@@ -224,14 +224,14 @@ reference answers without `LIMIT`, number at most `n`, and either number `n` or 
 [`scripts/evaluate.py`](../scripts/evaluate.py). Why each failed run failed, from its standard error or from the
 difference of its answers: `failures.csv` ([`scripts/failures.py`](../scripts/failures.py)).
 
-### Per case
+### Per query
 
-A case has one run per repetition, three in both federations. Its measures are those of its **median run**
+An engine has one run of a query per repetition, three in both federations. Its result on the query is its **median run**
 ([`scripts/summarize.py`](../scripts/summarize.py), `combine`):
 
 - if more than half of its runs are correct, the correct runs are sorted by execution time and the run of rank
   ⌊n/2⌋ (from 0) is taken, n being the number of runs: a failed run counts as infinitely slow;
-- otherwise, the case takes the most frequent failure (ties: wrong, then error, then timeout), and among its runs the
+- otherwise, the engine's result on the query takes the most frequent failure (ties: wrong, then error, then timeout), and among its runs the
   one of median number of HTTP calls.
 
 The outcomes of all runs and the repetition of the median run are kept: [`results/summary/cases.csv`](../results/summary/cases.csv)
@@ -239,18 +239,18 @@ The outcomes of all runs and the repetition of the median run are kept: [`result
 
 ### Per engine and formulation
 
-Over the cases of a federation and a formulation ([`results/summary/outcomes.md`](../results/summary/outcomes.md), the
+Over the queries of a federation and a formulation ([`results/summary/outcomes.md`](../results/summary/outcomes.md), the
 explorer in [`docs/`](../docs/index.html)):
 
-- **correct, W, E, T:** the number of cases of each outcome;
-- **median and total execution time** of the correct cases;
-- **virtual best engine (VBE):** for each case, the smallest execution time among the engines that answer it
-  correctly; the VBE solves the cases that at least one engine solves;
-- **ratio to the VBE** ("median × best" in the explorer): the median, over the correct cases of an engine, of its
-  measure divided by that of the VBE; **best on:** the number of cases on which the engine's measure equals the VBE's;
-- **cactus plot:** the execution times of the correct cases of each engine, in increasing order (times below 0.01 s
+- **correct, W, E, T:** the number of queries of each outcome;
+- **median and total execution time** of the correct answers;
+- **virtual best engine (VBE):** for each query, the smallest execution time among the engines that answer it
+  correctly; the VBE answers correctly every query that at least one engine answers correctly;
+- **ratio to the VBE** ("median × best" in the explorer): the median, over the correct answers of an engine, of its
+  measure divided by that of the VBE; **best on:** the number of queries on which the engine's measure equals the VBE's;
+- **cactus plot:** the execution times of the correct answers of each engine, in increasing order (times below 0.01 s
   drawn at 0.01 s). The explorer draws the same for the process time, the HTTP calls (from 1), and the data received
-  (from 100 bytes), and shows the process time of a failed case.
+  (from 100 bytes), and shows the process time of a failed query.
 
 ### From the trace
 
@@ -258,7 +258,7 @@ The proxy's trace (`output/<federation>/endpoint/trace.jsonl`) has one record pe
 (epoch seconds), member, status, response bytes, wait for a slot (ms), and the full query text.
 [`scripts/trace_metrics.py`](../scripts/trace_metrics.py) assigns each request to the run during which it arrived and
 classifies it ([`scripts/infer_strategy.py`](../scripts/infer_strategy.py)): a **data** request; a **probe**, which is
-a `SELECT (COUNT(…) AS ?x)` query when the case has no aggregate, an `ASK` with no constant outside the query, or a
+a `SELECT (COUNT(…) AS ?x)` query when the query has no aggregate, an `ASK` with no constant outside the query, or a
 query ending in `LIMIT 1` with at most three variables and no constant of the query; a service **description**. A data
 request is **repeated** when the same text was sent to the same member earlier in the run. For each run
 (`trace-runs.csv`):

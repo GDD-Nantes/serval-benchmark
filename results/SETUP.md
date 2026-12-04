@@ -73,18 +73,18 @@ request was stopped by the endpoint while its engine was running. The proxy logs
   time of the request, since one run executes at a time.
 - **Long requests:** no FedShop200 request lasted more than 5 s at the endpoint. 139 LargeRDFBench requests lasted
   more than 120 s. 19 of them reached QLever's limit of 600 s and were stopped with status 429: `COUNT` probes of
-  HeFQUIN and requests of Comunica to LinkedTCGA-A, sent before their engine was stopped at its timeout. The next case
+  HeFQUIN and requests of Comunica to LinkedTCGA-A, sent before their engine was stopped at its timeout. The next query
   waited until the endpoint was idle (the longest wait: 486 s), so they did not overlap a measured run.
 - **Lines written on the full disk:** 10 lines of the logs (9 of LargeRDFBench, 2026-12-02 10:09–10:12 UTC, and 1 of
   FedShop200) are two lines run together. They belong to runs that were done again.
 
 ## A run (`scripts/run_engines.py`)
 
-- A run executes every case of one repetition with one engine; one run at a time, in the order Snakemake chose (it
+- A run executes every query of one repetition with one engine; one run at a time, in the order Snakemake chose (it
   interleaves the repetitions; the times of each run are in `runs/runs.csv` on the server). Three repetitions per
   federation. LargeRDFBench: the queries as written (its iri workload), var-jou and var-uoj, and the
   generated `service-iri` queries (below); FedShop200: iri, var-jou and var-uoj.
-- Before each case, the harness waits until the endpoint is idle (no request queued or in progress at the proxy, no
+- Before each query, the harness waits until the endpoint is idle (no request queued or in progress at the proxy, no
   query active in QLever), at most 660 s, then restarts the endpoint once: never needed (the longest wait was 486 s,
   `runs/idle-waits.txt`); it clears the caches of the endpoint, of the QLever client and of HeFQUIN.
 
@@ -149,7 +149,7 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   r3 FedX, the motivating example r3 QLever and Virtuoso and r2 FedX, and FedShop200 r1 FedX. The other runs are
   untouched. During the second part, QLever's Docker log (its standard output, which SERVAL does not read) was emptied
   every 30 min. Every engine has the same number of failures in the three repetitions of LargeRDFBench, and in those
-  of FedShop200 but for one case of Comunica (214, 214, 215) and one of QLever (360, 361, 361).
+  of FedShop200 but for one query with Comunica (214, 214, 215) and one with QLever (360, 361, 361).
 - **LargeRDFBench: the queries as written are its iri workload.** The campaign ran four forms of the
   LargeRDFBench queries: as written (`svc`), and the `service-iri` (`pure`), var-jou and var-uoj queries
   generated from them with the authors' source assignment. The `service-iri` queries are the queries as written up to

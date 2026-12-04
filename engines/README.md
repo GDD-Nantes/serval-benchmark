@@ -94,14 +94,14 @@ the same measures), and the evaluation, the summary, the explorer and the compan
 3. **Name it.** Add its name to `engines.list` in `config/config.yaml` (the order of the runs), its label, colour and
    line style to `ENGINES` in `scripts/explore.py` (the explorer and the companion site show the engines of that
    list), and its label to `NAMES` in `scripts/summarize.py` and `scripts/infer_strategy.py`.
-4. **Check it, then run it.** `python3 scripts/rerun.py FEDERATION FORM QUERY ENGINE -v` runs one case as the
+4. **Check it, then run it.** `python3 scripts/rerun.py FEDERATION FORM QUERY ENGINE -v` runs one query as the
    campaign would, without touching the results (`--keep` keeps its answers and the requests it sent). Then, with the
    endpoint of each federation started (README, steps 4 and 5):
 
        snakemake -c1 --forcerun evaluate largerdfbench
        snakemake -c1 --forcerun evaluate fedshop200
 
-   run the new engine on every case of every repetition, and only it (the runs of the other engines are kept:
+   run the new engine on every query of every repetition, and only it (the runs of the other engines are kept:
    `runs/<engine>.done`), then evaluate every repetition again, with every engine; without `--forcerun evaluate`,
    Snakemake would take the existing results as up to date. The reference answers and the working directories are not
    rebuilt (`config/config.yaml` is not an input of the working directories). With Snakemake 7.8 or later, add

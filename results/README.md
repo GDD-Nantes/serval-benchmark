@@ -14,7 +14,7 @@ The answers of the engines, the proxy logs, and the traces stay on the server; t
 | `largerdfbench/r1`, `r2`, `r3`, `fedshop200/r1`, `r2`, `r3` | `results.csv` (outcome, process time, answers, calls, bytes of every run), `exec-times.csv` (execution time: first request to last answer), `failures.csv` (why each failed run failed), `trace-runs.csv` (per run, from the proxy's trace), `REPORT.md` |
 | `largerdfbench/truth`, `fedshop200/truth` | `ground-truth.log` (the reference answers); FedShop200: `assignment.md` (the source assignments against the reference answers) |
 | `largerdfbench/motivation-r1`, `-r2`, `-r3`, `motivation-truth` | the motivating example: S6 with the source assignment of its authors as var-jou and var-uoj queries (`queries/largerdfbench/motivation/`) |
-| `summary` | the summary over the three repetitions (`scripts/summarize.py`): outcome tables, cases, traces, cactus plot |
+| `summary` | the summary over the three repetitions (`scripts/summarize.py`): outcome tables, the median run of every query and engine (`cases.csv`), traces, cactus plot |
 | `traces` | the strategies of the engines in the trace sample, inferred from their requests (`scripts/infer_strategy.py features`, 2026-12-04, campaign of 2026-12; `traces/README.md`) |
 | `data-stats` | per member of each federation: triples, subjects, predicates, objects, classes (`scripts/data_stats.py`; LargeRDFBench from its published table; `data-stats/README.md`) |
 

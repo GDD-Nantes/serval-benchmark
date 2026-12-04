@@ -1,10 +1,10 @@
 # SERVAL: Outcomes
 
-Per engine: correct cases (W wrong answers, E errors, T timeouts), median and total execution time (s) of the correct cases. LargeRDFBench: median run of the repetitions.
+Per engine: queries answered correctly (W wrong answers, E errors, T timeouts), median and total execution time (s) of the correct answers. Each formulation of a query counts as one query; an engine's result on a query is its median run.
 
 LargeRDFBench's queries as written (as-written) are its iri workload (config/config.yaml).
 
-## largerdfbench, as-written (32 cases, 3 repetitions)
+## largerdfbench, as-written (32 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | Virtuoso 7.2.17 (client) | 15 | 1 | 9 | 7 | 0.13 | 155 |
 | Virtual best engine | 30 | | | | 0.59 | 51 |
 
-## largerdfbench, gp-aware (32 cases, 3 repetitions)
+## largerdfbench, gp-aware (32 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | Virtuoso 7.2.17 (client) | 0 | 0 | 32 | 0 | nan | 0 |
 | Virtual best engine | 29 | | | | 0.64 | 98 |
 
-## largerdfbench, result-aware (32 cases, 3 repetitions)
+## largerdfbench, result-aware (32 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | Virtuoso 7.2.17 (client) | 0 | 0 | 32 | 0 | nan | 0 |
 | Virtual best engine | 29 | | | | 0.48 | 55 |
 
-## fedshop200, service-iri (180 cases, 3 repetitions)
+## fedshop200, service-iri (180 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
@@ -60,7 +60,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | Virtuoso 7.2.17 (client) | 150 | 1 | 19 | 10 | 0.24 | 192 |
 | Virtual best engine | 179 | | | | 0.13 | 60 |
 
-## fedshop200, gp-aware (180 cases, 3 repetitions)
+## fedshop200, gp-aware (180 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
@@ -74,7 +74,7 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 | Virtuoso 7.2.17 (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtual best engine | 179 | | | | 0.14 | 37 |
 
-## fedshop200, result-aware (180 cases, 3 repetitions)
+## fedshop200, result-aware (180 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|

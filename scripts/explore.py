@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Interactive explorer of the results (rule summary): a page that needs no server, with every case of every engine.
+"""Interactive explorer of the results (rule summary): a page that needs no server, with every query of every engine.
 
 For each federation, formulation, query, and engine: the median run of the repetitions (as summarize.py), its outcome,
 execution time, process time, HTTP calls, and data received, why a failed run failed (failures.csv, scripts/failures.py),
 and the query the engines received (queries/). The page draws cactus plots for any federation, formulation, measure,
-and set of engines, compares two engines case by case, and shows every case as a table or as bars (FedShop200 per
-template, the median over its instances, or per instance); a click on a case shows every engine on it with its number
-of answers, the number of reference answers, the failure messages, the query, and the command that replays the case
+and set of engines, compares two engines query by query, and shows every query as a table or as bars (FedShop200 per
+template, the median over its instances, or per instance); a click on a query shows every engine on it with its number
+of answers, the number of reference answers, the failure messages, the query, and the command that replays it
 (scripts/rerun.py). A view can be shared by its address (#fed=fs&form=jou&metric=calls).
 
 Writes TO/index.html, explore-data.js (the data), explore.js (sparql-format.js, which pretty-prints the queries, and the
-explorer), explore.css, and queries/<federation>-<form>.js (loaded when a case is opened). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the
+explorer), explore.css, and queries/<federation>-<form>.js (loaded when a query is opened). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the
 paper builds its explorer with them).
 
 The patched HeFQUIN (hefquin-patched), a local test build and not a released engine, is left out unless --all.
@@ -186,8 +186,8 @@ def data_script(data):
     return '<script src="explore-data.js"></script>'
 
 
-INTRO = """<p class="lead">Every case of the benchmark, with every engine: choose the federation and the formulation
-(or All, for every case at once), the measure, and the engines. Each case is the median run of its repetitions. Click a case (a point or a row) for the
+INTRO = """<p class="lead">Every query of the benchmark, with every engine: choose the federation and the formulation
+(or All, for every query at once; each formulation of a query counts as one query), the measure, and the engines. An engine's result on a query is the median run of its repetitions. Click a query (a point or a row) for the
 outcome of every engine, why the failed runs failed (the message of the engine, or how wrong answers differ from the
 reference answers), and the query.</p>"""
 
@@ -231,7 +231,7 @@ def page(data, title, site=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="SERVAL: cactus plots, comparisons, failures, and queries of every engine on every case">
+<meta name="description" content="SERVAL: cactus plots, comparisons, failures, and queries of every engine on every query">
 <link rel="stylesheet" href="explore.css">
 </head>
 <body class="serval-explore">
@@ -265,7 +265,7 @@ def main():
     found = write_assets(data, to)
     missing = [f"{k}/{f}: {n - m}" for (k, f), (n, m) in found.items() if m < n]
     (to / "index.html").write_text(page(data, a.title, a.site), encoding="utf-8")
-    print(f"{to}/index.html: {len(data['rows'])} engine-case pairs, {len(data['engines'])} engines, "
+    print(f"{to}/index.html: {len(data['rows'])} query-engine pairs, {len(data['engines'])} engines, "
           f"{sum(1 for r in data['rows'] if r[4] != 'c')} failed ({sum(1 for r in data['rows'] if r[10] >= 0)} with a message)"
           + (f"; queries missing: {', '.join(missing)}" if missing else "") + ("" if data["queries"] else "; no queries"))
 

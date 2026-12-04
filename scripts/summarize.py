@@ -6,11 +6,11 @@
                 runs and the repetition of the median run (rep); answers is the number of answers it returned; time is the
                 execution time (exec-times.csv: from the
                 engine's first request to its last answer), process the time of the engine's process (results.csv)
-  explore/      the interactive explorer of these cases (scripts/explore.py)
-  outcomes.md   per federation and workload: correct cases, wrong answers (W), errors (E) and timeouts (T) of each
-                engine, the median and total execution time of its correct cases, and the virtual best engine (the
-                fastest correct engine of each case)
-  cactus.pdf    per federation and workload, the execution times of each engine's correct cases in increasing order
+  explore/      the interactive explorer of these results (scripts/explore.py)
+  outcomes.md   per federation and workload: queries answered correctly, wrong answers (W), errors (E) and timeouts (T)
+                of each engine, the median and total execution time of its correct answers, and the virtual best engine
+                (the fastest correct engine of each query)
+  cactus.pdf    per federation and workload, the execution times of each engine's correct answers in increasing order
   traces.md     per engine and workload, what the engine cost the endpoint (scripts/trace_metrics.py summary)
 
 Usage: python3 scripts/summarize.py
@@ -70,8 +70,9 @@ def main():
     out.mkdir(exist_ok=True)
     engines = CONFIG["engines"]["list"]
     cases, lines = [], ["# SERVAL: Outcomes", "",
-                        "Per engine: correct cases (W wrong answers, E errors, T timeouts), median and total execution "
-                        "time (s) of the correct cases. LargeRDFBench: median run of the repetitions.", "",
+                        "Per engine: queries answered correctly (W wrong answers, E errors, T timeouts), median and total "
+                        "execution time (s) of the correct answers. Each formulation of a query counts as one query; an "
+                        "engine's result on a query is its median run.", "",
                         "LargeRDFBench's queries as written (as-written) are its iri workload "
                         "(config/config.yaml).", ""]
     for fed, f in CONFIG["federations"].items():
@@ -84,7 +85,7 @@ def main():
             form = FORMS[workload]
             rs = [r for r in rows if r["form"] == form]
             n = len({r["query"] for r in rs})
-            lines += [f"## {fed}, {workload} ({n} cases, {len(reps)} repetition{'s' if len(reps) > 1 else ''})", "",
+            lines += [f"## {fed}, {workload} ({n} queries, {len(reps)} repetition{'s' if len(reps) > 1 else ''})", "",
                       "| Engine | correct | W | E | T | median (s) | total (s) |", "|---|---|---|---|---|---|---|"]
             best = {}
             for e in engines:
@@ -128,7 +129,7 @@ def cactus(cases, engines, file):
                 ax.step(range(1, len(t) + 1), t, where="post", label=NAMES.get(e, e), linewidth=1.2)
         ax.set_yscale("log")
         ax.set_title(f"{fed}, {WORKLOAD_LABELS.get(workload, workload)}", fontsize=9)
-        ax.set_xlabel("cases solved", fontsize=8)
+        ax.set_xlabel("queries answered correctly", fontsize=8)
         ax.axhline(CONFIG["timeout"], color="gray", linewidth=0.5, linestyle="--")
     axes[0][0].set_ylabel("execution time (s)", fontsize=8)
     axes[0][-1].legend(fontsize=6, loc="lower right")

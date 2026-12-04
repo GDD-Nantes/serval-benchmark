@@ -1,6 +1,6 @@
 # Strategies of the engines, from their requests
 
-`scripts/infer_strategy.py features` over the trace sample: the first run (r1) of every LargeRDFBench case and the run of
+`scripts/infer_strategy.py features` over the trace sample: the first run (r1) of every LargeRDFBench query and the run of
 instance a of every FedShop200 template (r1), all engines, with each request in the proxy's trace classified against
 the query of its run (binding mechanism, probes, repeated requests, requests in flight, pushed-down modifiers).
 Computed on wan on 2026-12-04 from the full traces of the campaign of 2026-12; the traces themselves are not in the
