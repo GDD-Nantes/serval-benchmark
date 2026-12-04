@@ -199,6 +199,11 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   of the 196 members addressed by the queries has a blank node. LargeRDFBench: only SWDFood has some (9,380 triples
   with a blank node); C7, C8 and S6 have one clause on it, which binds a blank node in 0 of 77, 0 of 612 and 511 of
   3,187 of its solutions; none of the 140 `GRAPH` reference files holds a blank node.
+- **`REPORT.md` without the section "Ground Truth and Base Query" (2026-12-04).** It compared the flat version with
+  the base query, a check of the former reference that no query uses any more (every query has its `GRAPH`
+  reference); on LargeRDFBench it read "Not compared" for every query. Removed from `scripts/evaluate.py` and from
+  the nine reports (`fedshop200/rK`, `largerdfbench/rK`, `largerdfbench/motivation-rK`); the reports regenerated on
+  wan from `results.csv` with the new code are identical to them. Nothing else changes.
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

@@ -334,49 +334,6 @@ CORRECTNESS_TRUTH = ("- **Correctness (reference answers):** the answers of a ru
                      "Numeric literals are compared by value (`\"32\"` and `\"32.0\"` as `xsd:decimal` are the same answer).")
 
 
-def truth_check(queries):
-    """Report section comparing the ground truth of each case (the flat Value/Service query) with the
-    base query: equal sets of answers mean that the rewriting into a Value/Service query preserves
-    the query. The source assignment itself (the VALUES clauses) is not checked: if it missed a
-    source, every correct engine would differ from the ground truth on that query."""
-    if not any((WORK / "reference").glob("*.flat.json")) and not any((WORK / "reference").glob("*.graph.json")):
-        return []
-    same, multiplicity, different, missing = 0, [], [], []
-    for q in queries:
-        for f in ("uoj", "jou"):
-            ref = WORK / "reference"
-            base_file = HERE.parent / "queries" / FED / "base" / f"{q}.sparql"
-            if not base_file.exists():  # no base query: nothing to compare with
-                continue
-            text = base_file.read_text()
-            if re.search(r"\bLIMIT\s+\d+\s*$", text.strip(), re.I):
-                truth, base = reference_file(WORK, q, f, nolimit=True), ref / f"{q}-nolimit.json"
-            else:
-                truth, base = reference_file(WORK, q, f), ref / f"{q}.json"
-            if not truth.exists() or not base.exists():
-                missing.append(f"{q} {f}")
-                continue
-            t, b = rows(truth), rows(base)
-            if set(t) != set(b):
-                different.append(f"{q} {f} ({len(set(t))} distinct answers vs. {len(set(b))})")
-            else:
-                same += 1
-                if Counter(t) != Counter(b):
-                    multiplicity.append(f"{q} {f} ({len(t)} rows vs. {len(b)})")
-    out = ["## Ground Truth and Base Query", "",
-           "The ground truth of each query (the flat Value/Service query) is compared with the base query, both evaluated "
-           "over the union of the graphs. Equal sets of answers mean that the rewriting into a Value/Service query "
-           "preserves the query. The source assignment itself (the `VALUES` clauses) is not checked by the flat version: "
-           "had it missed a source, every correct engine would differ from the ground truth on that query.", "",
-           f"- Same distinct answers: {same} queries, of which {len(multiplicity)} with different multiplicities"
-           + (": " + ", ".join(multiplicity) if multiplicity else ".")]
-    if different:
-        out.append("- **Different distinct answers:** " + ", ".join(different))
-    if missing:
-        out.append("- Not compared (ground truth or answers without `LIMIT` not computed): " + ", ".join(missing))
-    return out + [""]
-
-
 FORMS = (("pure", "SERVICE-IRI"), ("jou", "Join-over-Union (JoU)"), ("uoj", "Union-over-Join (UoJ)"), ("svc", "As Written"))
 
 
@@ -424,7 +381,6 @@ def write_report(results):
         med = f"{times[len(times) // 2]:.1f}" if times else "–"
         out.append(f"| {NAMES[e]} | {c['correct']} | {c['wrong']} | {c['error']} | {c['timeout']} | {med} |")
     out += ["", f"Total runs: {len(results)} ({len(queries)} queries × {len(forms)} form{'s' * (len(forms) > 1)} × engines).", ""]
-    out += truth_check(queries)
     for f, label in forms:
         out += [f"## Per Query: {label}", "",
                 "Cell: outcome and time in seconds (✓ correct, ✗ wrong, E error, T timeout); the fastest correct engine is in bold.", "",
