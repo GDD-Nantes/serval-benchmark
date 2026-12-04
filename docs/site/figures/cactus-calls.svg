@@ -6549,103 +6549,103 @@ L 743.027968 218.344
   </g>
   <g id="legend_1">
    <g id="line2d_415">
-    <path d="M 165.757812 425.919531 
-L 172.757812 425.919531 
-L 172.757812 425.919531 
-L 179.757812 425.919531 
-L 179.757812 425.919531 
+    <path d="M 155.965469 425.919531 
+L 162.965469 425.919531 
+L 162.965469 425.919531 
+L 169.965469 425.919531 
+L 169.965469 425.919531 
 " style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #1b1b1b"/>
    </g>
    <g id="text_66">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="185.357812" y="428.369531" transform="rotate(-0 185.357812 428.369531)">fewest calls</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="175.565469" y="428.369531" transform="rotate(-0 175.565469 428.369531)">fewest calls</text>
    </g>
    <g id="line2d_416">
-    <path d="M 165.757812 436.194219 
-L 172.757812 436.194219 
-L 172.757812 436.194219 
-L 179.757812 436.194219 
-L 179.757812 436.194219 
+    <path d="M 155.965469 436.194219 
+L 162.965469 436.194219 
+L 162.965469 436.194219 
+L 169.965469 436.194219 
+L 169.965469 436.194219 
 " style="fill: none; stroke: #eda100; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_67">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="185.357812" y="438.644219" transform="rotate(-0 185.357812 438.644219)">Jena 6.3.0</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="175.565469" y="438.644219" transform="rotate(-0 175.565469 438.644219)">Jena 6.3.0</text>
    </g>
    <g id="line2d_417">
-    <path d="M 240.451094 425.919531 
-L 247.451094 425.919531 
-L 247.451094 425.919531 
-L 254.451094 425.919531 
-L 254.451094 425.919531 
+    <path d="M 230.65875 425.919531 
+L 237.65875 425.919531 
+L 237.65875 425.919531 
+L 244.65875 425.919531 
+L 244.65875 425.919531 
 " style="fill: none; stroke: #e87ba4; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_68">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="260.051094" y="428.369531" transform="rotate(-0 260.051094 428.369531)">RDF4J 6.1.0</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="250.25875" y="428.369531" transform="rotate(-0 250.25875 428.369531)">RDF4J 6.1.0</text>
    </g>
    <g id="line2d_418">
-    <path d="M 240.451094 436.194219 
-L 247.451094 436.194219 
-L 247.451094 436.194219 
-L 254.451094 436.194219 
-L 254.451094 436.194219 
+    <path d="M 230.65875 436.194219 
+L 237.65875 436.194219 
+L 237.65875 436.194219 
+L 244.65875 436.194219 
+L 244.65875 436.194219 
 " style="fill: none; stroke: #2a78d6; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_69">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="260.051094" y="438.644219" transform="rotate(-0 260.051094 438.644219)">FedX 6.1.0</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="250.25875" y="438.644219" transform="rotate(-0 250.25875 438.644219)">FedX 6.1.0</text>
    </g>
    <g id="line2d_419">
-    <path d="M 314.885156 425.919531 
-L 321.885156 425.919531 
-L 321.885156 425.919531 
-L 328.885156 425.919531 
-L 328.885156 425.919531 
+    <path d="M 305.092812 425.919531 
+L 312.092812 425.919531 
+L 312.092812 425.919531 
+L 319.092812 425.919531 
+L 319.092812 425.919531 
 " style="fill: none; stroke: #1baf7a; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_70">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="334.485156" y="428.369531" transform="rotate(-0 334.485156 428.369531)">HeFQUIN 0.0.14</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="324.692813" y="428.369531" transform="rotate(-0 324.692813 428.369531)">HeFQUIN 0.0.14</text>
    </g>
    <g id="line2d_420">
-    <path d="M 314.885156 436.194219 
-L 321.885156 436.194219 
-L 321.885156 436.194219 
-L 328.885156 436.194219 
-L 328.885156 436.194219 
+    <path d="M 305.092812 436.194219 
+L 312.092812 436.194219 
+L 312.092812 436.194219 
+L 319.092812 436.194219 
+L 319.092812 436.194219 
 " style="fill: none; stroke: #008300; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_71">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="334.485156" y="438.644219" transform="rotate(-0 334.485156 438.644219)">Comunica 5.5.1</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="324.692813" y="438.644219" transform="rotate(-0 324.692813 438.644219)">Comunica 5.5.1</text>
    </g>
    <g id="line2d_421">
-    <path d="M 404.507031 425.919531 
-L 411.507031 425.919531 
-L 411.507031 425.919531 
-L 418.507031 425.919531 
-L 418.507031 425.919531 
+    <path d="M 394.714687 425.919531 
+L 401.714687 425.919531 
+L 401.714687 425.919531 
+L 408.714687 425.919531 
+L 408.714687 425.919531 
 " style="fill: none; stroke: #eb6834; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_72">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="424.107031" y="428.369531" transform="rotate(-0 424.107031 428.369531)">FedX, modified</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="414.314687" y="428.369531" transform="rotate(-0 414.314687 428.369531)">FedX, modified</text>
    </g>
    <g id="line2d_422">
-    <path d="M 404.507031 436.194219 
-L 411.507031 436.194219 
-L 411.507031 436.194219 
-L 418.507031 436.194219 
-L 418.507031 436.194219 
+    <path d="M 394.714687 436.194219 
+L 401.714687 436.194219 
+L 401.714687 436.194219 
+L 408.714687 436.194219 
+L 408.714687 436.194219 
 " style="fill: none; stroke: #52514e; stroke-width: 1.3; stroke-linecap: square"/>
    </g>
    <g id="text_73">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="424.107031" y="438.644219" transform="rotate(-0 424.107031 438.644219)">QLever (client)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="414.314687" y="438.644219" transform="rotate(-0 414.314687 438.644219)">QLever 0.6.0 (client)</text>
    </g>
    <g id="line2d_423">
-    <path d="M 490.39375 425.919531 
-L 497.39375 425.919531 
-L 497.39375 425.919531 
-L 504.39375 425.919531 
-L 504.39375 425.919531 
+    <path d="M 500.186094 425.919531 
+L 507.186094 425.919531 
+L 507.186094 425.919531 
+L 514.186094 425.919531 
+L 514.186094 425.919531 
 " style="fill: none; stroke-dasharray: 9.1,3.9,2.6,3.9; stroke-dashoffset: 0; stroke: #52514e; stroke-width: 1.3"/>
    </g>
    <g id="text_74">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="509.99375" y="428.369531" transform="rotate(-0 509.99375 428.369531)">Virtuoso 7.2.17 (client)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="519.786094" y="428.369531" transform="rotate(-0 519.786094 428.369531)">Virtuoso 7.2.17 (client)</text>
    </g>
   </g>
  </g>

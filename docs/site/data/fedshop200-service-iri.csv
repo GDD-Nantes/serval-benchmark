@@ -5,7 +5,7 @@ FedShop200,iri,q01a,pure,fedx,"FedX 6.1.0",correct,0.158,7,0.002200,correct corr
 FedShop200,iri,q01a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.371,14,0.003200,correct correct correct
 FedShop200,iri,q01a,pure,comunica,"Comunica 5.5.1",correct,0.452,21,0.005700,correct correct correct
 FedShop200,iri,q01a,pure,fedx-modified,"FedX, modified",correct,0.144,7,0.002200,correct correct correct
-FedShop200,iri,q01a,pure,qlever,"QLever (client)",correct,0.394,7,0.004700,correct correct correct
+FedShop200,iri,q01a,pure,qlever,"QLever 0.6.0 (client)",correct,0.394,7,0.004700,correct correct correct
 FedShop200,iri,q01a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.355,7,0.006500,correct correct correct
 FedShop200,iri,q01b,pure,jena,"Jena 6.3.0",correct,0.528,9,0.006100,correct correct correct
 FedShop200,iri,q01b,pure,rdf4j,"RDF4J 6.1.0",correct,0.485,9,0.002800,correct correct correct
@@ -13,7 +13,7 @@ FedShop200,iri,q01b,pure,fedx,"FedX 6.1.0",correct,0.154,9,0.002800,correct corr
 FedShop200,iri,q01b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.401,18,0.004100,correct correct correct
 FedShop200,iri,q01b,pure,comunica,"Comunica 5.5.1",correct,0.548,27,0.007300,correct correct correct
 FedShop200,iri,q01b,pure,fedx-modified,"FedX, modified",correct,0.138,9,0.002800,correct correct correct
-FedShop200,iri,q01b,pure,qlever,"QLever (client)",correct,0.465,9,0.006100,correct correct correct
+FedShop200,iri,q01b,pure,qlever,"QLever 0.6.0 (client)",correct,0.465,9,0.006100,correct correct correct
 FedShop200,iri,q01b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.418,9,0.008400,correct correct correct
 FedShop200,iri,q01c,pure,jena,"Jena 6.3.0",correct,0.100,1,0.000700,correct correct correct
 FedShop200,iri,q01c,pure,rdf4j,"RDF4J 6.1.0",correct,0.092,1,0.000300,correct correct correct
@@ -21,7 +21,7 @@ FedShop200,iri,q01c,pure,fedx,"FedX 6.1.0",correct,0.091,1,0.000300,correct corr
 FedShop200,iri,q01c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.197,2,0.000500,correct correct correct
 FedShop200,iri,q01c,pure,comunica,"Comunica 5.5.1",correct,0.165,3,0.000700,correct correct correct
 FedShop200,iri,q01c,pure,fedx-modified,"FedX, modified",correct,0.081,1,0.000300,correct correct correct
-FedShop200,iri,q01c,pure,qlever,"QLever (client)",correct,0.044,1,0.000700,correct correct correct
+FedShop200,iri,q01c,pure,qlever,"QLever 0.6.0 (client)",correct,0.044,1,0.000700,correct correct correct
 FedShop200,iri,q01c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.044,1,0.000400,correct correct correct
 FedShop200,iri,q01d,pure,jena,"Jena 6.3.0",correct,0.483,8,0.005400,correct correct correct
 FedShop200,iri,q01d,pure,rdf4j,"RDF4J 6.1.0",correct,0.442,8,0.002500,correct correct correct
@@ -29,7 +29,7 @@ FedShop200,iri,q01d,pure,fedx,"FedX 6.1.0",correct,0.168,8,0.002500,correct corr
 FedShop200,iri,q01d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.404,16,0.003600,correct correct correct
 FedShop200,iri,q01d,pure,comunica,"Comunica 5.5.1",correct,0.485,24,0.006500,correct correct correct
 FedShop200,iri,q01d,pure,fedx-modified,"FedX, modified",correct,0.157,8,0.002500,correct correct correct
-FedShop200,iri,q01d,pure,qlever,"QLever (client)",correct,0.421,8,0.005400,correct correct correct
+FedShop200,iri,q01d,pure,qlever,"QLever 0.6.0 (client)",correct,0.421,8,0.005400,correct correct correct
 FedShop200,iri,q01d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.387,8,0.007400,correct correct correct
 FedShop200,iri,q01e,pure,jena,"Jena 6.3.0",correct,0.318,5,0.003400,correct correct correct
 FedShop200,iri,q01e,pure,rdf4j,"RDF4J 6.1.0",correct,0.291,5,0.001500,correct correct correct
@@ -37,7 +37,7 @@ FedShop200,iri,q01e,pure,fedx,"FedX 6.1.0",correct,0.152,5,0.001500,correct corr
 FedShop200,iri,q01e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.293,10,0.002300,correct correct correct
 FedShop200,iri,q01e,pure,comunica,"Comunica 5.5.1",correct,0.350,15,0.004100,correct correct correct
 FedShop200,iri,q01e,pure,fedx-modified,"FedX, modified",correct,0.130,5,0.001500,correct correct correct
-FedShop200,iri,q01e,pure,qlever,"QLever (client)",correct,0.254,5,0.003400,correct correct correct
+FedShop200,iri,q01e,pure,qlever,"QLever 0.6.0 (client)",correct,0.254,5,0.003400,correct correct correct
 FedShop200,iri,q01e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.240,5,0.004600,correct correct correct
 FedShop200,iri,q01f,pure,jena,"Jena 6.3.0",correct,0.208,3,0.002000,correct correct correct
 FedShop200,iri,q01f,pure,rdf4j,"RDF4J 6.1.0",correct,0.186,3,0.000900,correct correct correct
@@ -45,7 +45,7 @@ FedShop200,iri,q01f,pure,fedx,"FedX 6.1.0",correct,0.119,3,0.000900,correct corr
 FedShop200,iri,q01f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.265,6,0.001400,correct correct correct
 FedShop200,iri,q01f,pure,comunica,"Comunica 5.5.1",correct,0.272,9,0.002400,correct correct correct
 FedShop200,iri,q01f,pure,fedx-modified,"FedX, modified",correct,0.120,3,0.000900,correct correct correct
-FedShop200,iri,q01f,pure,qlever,"QLever (client)",correct,0.156,3,0.002000,correct correct correct
+FedShop200,iri,q01f,pure,qlever,"QLever 0.6.0 (client)",correct,0.156,3,0.002000,correct correct correct
 FedShop200,iri,q01f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.144,3,0.002800,correct correct correct
 FedShop200,iri,q01g,pure,jena,"Jena 6.3.0",correct,0.372,6,0.004100,correct correct correct
 FedShop200,iri,q01g,pure,rdf4j,"RDF4J 6.1.0",correct,0.344,6,0.001900,correct correct correct
@@ -53,7 +53,7 @@ FedShop200,iri,q01g,pure,fedx,"FedX 6.1.0",correct,0.143,6,0.001900,correct corr
 FedShop200,iri,q01g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.328,12,0.002700,correct correct correct
 FedShop200,iri,q01g,pure,comunica,"Comunica 5.5.1",correct,0.397,18,0.004900,correct correct correct
 FedShop200,iri,q01g,pure,fedx-modified,"FedX, modified",correct,0.134,6,0.001900,correct correct correct
-FedShop200,iri,q01g,pure,qlever,"QLever (client)",correct,0.313,6,0.004100,correct correct correct
+FedShop200,iri,q01g,pure,qlever,"QLever 0.6.0 (client)",correct,0.313,6,0.004100,correct correct correct
 FedShop200,iri,q01g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.285,6,0.005600,correct correct correct
 FedShop200,iri,q01h,pure,jena,"Jena 6.3.0",correct,0.319,5,0.003400,correct correct correct
 FedShop200,iri,q01h,pure,rdf4j,"RDF4J 6.1.0",correct,0.296,5,0.001600,correct correct correct
@@ -61,7 +61,7 @@ FedShop200,iri,q01h,pure,fedx,"FedX 6.1.0",correct,0.143,5,0.001600,correct corr
 FedShop200,iri,q01h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.284,10,0.002300,correct correct correct
 FedShop200,iri,q01h,pure,comunica,"Comunica 5.5.1",correct,0.349,15,0.004100,correct correct correct
 FedShop200,iri,q01h,pure,fedx-modified,"FedX, modified",correct,0.131,5,0.001600,correct correct correct
-FedShop200,iri,q01h,pure,qlever,"QLever (client)",correct,0.263,5,0.003400,correct correct correct
+FedShop200,iri,q01h,pure,qlever,"QLever 0.6.0 (client)",correct,0.263,5,0.003400,correct correct correct
 FedShop200,iri,q01h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.234,5,0.004700,correct correct correct
 FedShop200,iri,q01i,pure,jena,"Jena 6.3.0",correct,0.100,1,0.000700,correct correct correct
 FedShop200,iri,q01i,pure,rdf4j,"RDF4J 6.1.0",correct,0.091,1,0.000300,correct correct correct
@@ -69,7 +69,7 @@ FedShop200,iri,q01i,pure,fedx,"FedX 6.1.0",correct,0.096,1,0.000300,correct corr
 FedShop200,iri,q01i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.201,2,0.000400,correct correct correct
 FedShop200,iri,q01i,pure,comunica,"Comunica 5.5.1",correct,0.167,3,0.000700,correct correct correct
 FedShop200,iri,q01i,pure,fedx-modified,"FedX, modified",correct,0.081,1,0.000300,correct correct correct
-FedShop200,iri,q01i,pure,qlever,"QLever (client)",correct,0.046,1,0.000700,correct correct correct
+FedShop200,iri,q01i,pure,qlever,"QLever 0.6.0 (client)",correct,0.046,1,0.000700,correct correct correct
 FedShop200,iri,q01i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.045,1,0.000400,correct correct correct
 FedShop200,iri,q01j,pure,jena,"Jena 6.3.0",correct,0.425,7,0.004700,correct correct correct
 FedShop200,iri,q01j,pure,rdf4j,"RDF4J 6.1.0",correct,0.387,7,0.002200,correct correct correct
@@ -77,7 +77,7 @@ FedShop200,iri,q01j,pure,fedx,"FedX 6.1.0",correct,0.147,7,0.002200,correct corr
 FedShop200,iri,q01j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.347,14,0.003200,correct correct correct
 FedShop200,iri,q01j,pure,comunica,"Comunica 5.5.1",correct,0.429,21,0.005700,correct correct correct
 FedShop200,iri,q01j,pure,fedx-modified,"FedX, modified",correct,0.147,7,0.002200,correct correct correct
-FedShop200,iri,q01j,pure,qlever,"QLever (client)",correct,0.370,7,0.004700,correct correct correct
+FedShop200,iri,q01j,pure,qlever,"QLever 0.6.0 (client)",correct,0.370,7,0.004700,correct correct correct
 FedShop200,iri,q01j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.326,7,0.006500,correct correct correct
 FedShop200,iri,q02a,pure,jena,"Jena 6.3.0",correct,0.569,6,0.096300,correct correct correct
 FedShop200,iri,q02a,pure,rdf4j,"RDF4J 6.1.0",correct,0.474,6,0.008100,correct correct correct
@@ -85,7 +85,7 @@ FedShop200,iri,q02a,pure,fedx,"FedX 6.1.0",correct,0.200,6,0.008100,correct corr
 FedShop200,iri,q02a,pure,hefquin,"HeFQUIN 0.0.14",wrong,,12,0.033300,wrong wrong wrong
 FedShop200,iri,q02a,pure,comunica,"Comunica 5.5.1",correct,0.478,18,0.010300,correct correct correct
 FedShop200,iri,q02a,pure,fedx-modified,"FedX, modified",correct,0.173,6,0.008100,correct correct correct
-FedShop200,iri,q02a,pure,qlever,"QLever (client)",correct,0.469,6,0.096300,correct correct correct
+FedShop200,iri,q02a,pure,qlever,"QLever 0.6.0 (client)",correct,0.469,6,0.096300,correct correct correct
 FedShop200,iri,q02a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.512,6,0.117500,correct correct correct
 FedShop200,iri,q02b,pure,jena,"Jena 6.3.0",correct,0.545,6,0.070100,correct correct correct
 FedShop200,iri,q02b,pure,rdf4j,"RDF4J 6.1.0",correct,0.458,6,0.006100,correct correct correct
@@ -93,7 +93,7 @@ FedShop200,iri,q02b,pure,fedx,"FedX 6.1.0",correct,0.185,6,0.006100,correct corr
 FedShop200,iri,q02b,pure,hefquin,"HeFQUIN 0.0.14",wrong,,12,0.033300,wrong wrong wrong
 FedShop200,iri,q02b,pure,comunica,"Comunica 5.5.1",correct,0.478,18,0.008500,correct correct correct
 FedShop200,iri,q02b,pure,fedx-modified,"FedX, modified",correct,0.140,6,0.006100,correct correct correct
-FedShop200,iri,q02b,pure,qlever,"QLever (client)",correct,0.456,6,0.070100,correct correct correct
+FedShop200,iri,q02b,pure,qlever,"QLever 0.6.0 (client)",correct,0.456,6,0.070100,correct correct correct
 FedShop200,iri,q02b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.479,6,0.089200,correct correct correct
 FedShop200,iri,q02c,pure,jena,"Jena 6.3.0",correct,0.722,8,0.099700,correct correct correct
 FedShop200,iri,q02c,pure,rdf4j,"RDF4J 6.1.0",correct,0.590,8,0.008700,correct correct correct
@@ -101,7 +101,7 @@ FedShop200,iri,q02c,pure,fedx,"FedX 6.1.0",correct,0.208,8,0.008700,correct corr
 FedShop200,iri,q02c,pure,hefquin,"HeFQUIN 0.0.14",wrong,,16,0.044400,wrong wrong wrong
 FedShop200,iri,q02c,pure,comunica,"Comunica 5.5.1",correct,0.584,24,0.011800,correct correct correct
 FedShop200,iri,q02c,pure,fedx-modified,"FedX, modified",correct,0.203,8,0.008700,correct correct correct
-FedShop200,iri,q02c,pure,qlever,"QLever (client)",correct,0.621,8,0.099700,correct correct correct
+FedShop200,iri,q02c,pure,qlever,"QLever 0.6.0 (client)",correct,0.621,8,0.099700,correct correct correct
 FedShop200,iri,q02c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.649,8,0.125900,correct correct correct
 FedShop200,iri,q02d,pure,jena,"Jena 6.3.0",correct,0.142,1,0.011400,correct correct correct
 FedShop200,iri,q02d,pure,rdf4j,"RDF4J 6.1.0",correct,0.110,1,0.001000,correct correct correct
@@ -109,7 +109,7 @@ FedShop200,iri,q02d,pure,fedx,"FedX 6.1.0",correct,0.113,1,0.001000,correct corr
 FedShop200,iri,q02d,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.005600,wrong wrong wrong
 FedShop200,iri,q02d,pure,comunica,"Comunica 5.5.1",correct,0.247,3,0.001400,correct correct correct
 FedShop200,iri,q02d,pure,fedx-modified,"FedX, modified",correct,0.105,1,0.001000,correct correct correct
-FedShop200,iri,q02d,pure,qlever,"QLever (client)",correct,0.070,1,0.011400,correct correct correct
+FedShop200,iri,q02d,pure,qlever,"QLever 0.6.0 (client)",correct,0.070,1,0.011400,correct correct correct
 FedShop200,iri,q02d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.081,1,0.014600,correct correct correct
 FedShop200,iri,q02e,pure,jena,"Jena 6.3.0",correct,0.950,11,0.146600,correct correct correct
 FedShop200,iri,q02e,pure,rdf4j,"RDF4J 6.1.0",correct,0.785,11,0.012400,correct correct correct
@@ -117,7 +117,7 @@ FedShop200,iri,q02e,pure,fedx,"FedX 6.1.0",correct,0.249,11,0.012400,correct cor
 FedShop200,iri,q02e,pure,hefquin,"HeFQUIN 0.0.14",wrong,,22,0.061100,wrong wrong wrong
 FedShop200,iri,q02e,pure,comunica,"Comunica 5.5.1",correct,0.792,33,0.017100,correct correct correct
 FedShop200,iri,q02e,pure,fedx-modified,"FedX, modified",correct,0.200,11,0.012400,correct correct correct
-FedShop200,iri,q02e,pure,qlever,"QLever (client)",correct,0.881,11,0.146600,correct correct correct
+FedShop200,iri,q02e,pure,qlever,"QLever 0.6.0 (client)",correct,0.881,11,0.146600,correct correct correct
 FedShop200,iri,q02e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.904,11,0.179100,correct correct correct
 FedShop200,iri,q02f,pure,jena,"Jena 6.3.0",correct,0.317,3,0.041700,correct correct correct
 FedShop200,iri,q02f,pure,rdf4j,"RDF4J 6.1.0",correct,0.245,3,0.003600,correct correct correct
@@ -125,7 +125,7 @@ FedShop200,iri,q02f,pure,fedx,"FedX 6.1.0",correct,0.152,3,0.003600,correct corr
 FedShop200,iri,q02f,pure,hefquin,"HeFQUIN 0.0.14",wrong,,6,0.016700,wrong wrong wrong
 FedShop200,iri,q02f,pure,comunica,"Comunica 5.5.1",correct,0.339,9,0.004600,correct correct correct
 FedShop200,iri,q02f,pure,fedx-modified,"FedX, modified",correct,0.147,3,0.003600,correct correct correct
-FedShop200,iri,q02f,pure,qlever,"QLever (client)",correct,0.234,3,0.041700,correct correct correct
+FedShop200,iri,q02f,pure,qlever,"QLever 0.6.0 (client)",correct,0.234,3,0.041700,correct correct correct
 FedShop200,iri,q02f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.247,3,0.052100,correct correct correct
 FedShop200,iri,q02g,pure,jena,"Jena 6.3.0",correct,0.380,4,0.065300,correct correct correct
 FedShop200,iri,q02g,pure,rdf4j,"RDF4J 6.1.0",correct,0.300,4,0.005600,correct correct correct
@@ -133,7 +133,7 @@ FedShop200,iri,q02g,pure,fedx,"FedX 6.1.0",correct,0.167,4,0.005600,correct corr
 FedShop200,iri,q02g,pure,hefquin,"HeFQUIN 0.0.14",wrong,,8,0.022200,wrong wrong wrong
 FedShop200,iri,q02g,pure,comunica,"Comunica 5.5.1",correct,0.387,12,0.007000,correct correct correct
 FedShop200,iri,q02g,pure,fedx-modified,"FedX, modified",correct,0.150,4,0.005600,correct correct correct
-FedShop200,iri,q02g,pure,qlever,"QLever (client)",correct,0.300,4,0.065300,correct correct correct
+FedShop200,iri,q02g,pure,qlever,"QLever 0.6.0 (client)",correct,0.300,4,0.065300,correct correct correct
 FedShop200,iri,q02g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.318,4,0.082400,correct correct correct
 FedShop200,iri,q02h,pure,jena,"Jena 6.3.0",correct,0.471,5,0.065500,correct correct correct
 FedShop200,iri,q02h,pure,rdf4j,"RDF4J 6.1.0",correct,0.377,5,0.005800,correct correct correct
@@ -141,7 +141,7 @@ FedShop200,iri,q02h,pure,fedx,"FedX 6.1.0",correct,0.178,5,0.005800,correct corr
 FedShop200,iri,q02h,pure,hefquin,"HeFQUIN 0.0.14",wrong,,10,0.027800,wrong wrong wrong
 FedShop200,iri,q02h,pure,comunica,"Comunica 5.5.1",correct,0.434,15,0.007700,correct correct correct
 FedShop200,iri,q02h,pure,fedx-modified,"FedX, modified",correct,0.173,5,0.005800,correct correct correct
-FedShop200,iri,q02h,pure,qlever,"QLever (client)",correct,0.390,5,0.065500,correct correct correct
+FedShop200,iri,q02h,pure,qlever,"QLever 0.6.0 (client)",correct,0.390,5,0.065500,correct correct correct
 FedShop200,iri,q02h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.403,5,0.081900,correct correct correct
 FedShop200,iri,q02i,pure,jena,"Jena 6.3.0",correct,0.865,10,0.112800,correct correct correct
 FedShop200,iri,q02i,pure,rdf4j,"RDF4J 6.1.0",correct,0.686,10,0.010300,correct correct correct
@@ -149,7 +149,7 @@ FedShop200,iri,q02i,pure,fedx,"FedX 6.1.0",correct,0.221,10,0.010300,correct cor
 FedShop200,iri,q02i,pure,hefquin,"HeFQUIN 0.0.14",wrong,,20,0.055500,wrong wrong wrong
 FedShop200,iri,q02i,pure,comunica,"Comunica 5.5.1",correct,0.724,30,0.014100,correct correct correct
 FedShop200,iri,q02i,pure,fedx-modified,"FedX, modified",correct,0.213,10,0.010300,correct correct correct
-FedShop200,iri,q02i,pure,qlever,"QLever (client)",correct,0.760,10,0.112800,correct correct correct
+FedShop200,iri,q02i,pure,qlever,"QLever 0.6.0 (client)",correct,0.760,10,0.112800,correct correct correct
 FedShop200,iri,q02i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.796,10,0.142100,correct correct correct
 FedShop200,iri,q02j,pure,jena,"Jena 6.3.0",correct,0.236,2,0.018500,correct correct correct
 FedShop200,iri,q02j,pure,rdf4j,"RDF4J 6.1.0",correct,0.169,2,0.001700,correct correct correct
@@ -157,7 +157,7 @@ FedShop200,iri,q02j,pure,fedx,"FedX 6.1.0",correct,0.137,2,0.001700,correct corr
 FedShop200,iri,q02j,pure,hefquin,"HeFQUIN 0.0.14",wrong,,4,0.011100,wrong wrong wrong
 FedShop200,iri,q02j,pure,comunica,"Comunica 5.5.1",correct,0.295,6,0.002500,correct correct correct
 FedShop200,iri,q02j,pure,fedx-modified,"FedX, modified",correct,0.131,2,0.001700,correct correct correct
-FedShop200,iri,q02j,pure,qlever,"QLever (client)",correct,0.153,2,0.018500,correct correct correct
+FedShop200,iri,q02j,pure,qlever,"QLever 0.6.0 (client)",correct,0.153,2,0.018500,correct correct correct
 FedShop200,iri,q02j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.164,2,0.023700,correct correct correct
 FedShop200,iri,q03a,pure,jena,"Jena 6.3.0",correct,0.290,4,0.003200,correct correct correct
 FedShop200,iri,q03a,pure,rdf4j,"RDF4J 6.1.0",correct,0.252,4,0.001500,correct correct correct
@@ -165,7 +165,7 @@ FedShop200,iri,q03a,pure,fedx,"FedX 6.1.0",correct,0.134,4,0.001500,correct corr
 FedShop200,iri,q03a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.305,8,0.004100,correct correct correct
 FedShop200,iri,q03a,pure,comunica,"Comunica 5.5.1",correct,0.328,12,0.003400,correct correct correct
 FedShop200,iri,q03a,pure,fedx-modified,"FedX, modified",correct,0.135,4,0.001500,correct correct correct
-FedShop200,iri,q03a,pure,qlever,"QLever (client)",correct,0.222,4,0.003200,correct correct correct
+FedShop200,iri,q03a,pure,qlever,"QLever 0.6.0 (client)",correct,0.222,4,0.003200,correct correct correct
 FedShop200,iri,q03a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.487,4,0.004500,correct correct correct
 FedShop200,iri,q03b,pure,jena,"Jena 6.3.0",correct,0.591,10,0.008000,correct correct correct
 FedShop200,iri,q03b,pure,rdf4j,"RDF4J 6.1.0",correct,0.493,10,0.003600,correct correct correct
@@ -173,7 +173,7 @@ FedShop200,iri,q03b,pure,fedx,"FedX 6.1.0",correct,0.164,10,0.003600,correct cor
 FedShop200,iri,q03b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.417,20,0.010200,correct correct correct
 FedShop200,iri,q03b,pure,comunica,"Comunica 5.5.1",correct,0.628,30,0.008500,correct correct correct
 FedShop200,iri,q03b,pure,fedx-modified,"FedX, modified",correct,0.130,10,0.003600,correct correct correct
-FedShop200,iri,q03b,pure,qlever,"QLever (client)",correct,0.522,10,0.008000,correct correct correct
+FedShop200,iri,q03b,pure,qlever,"QLever 0.6.0 (client)",correct,0.522,10,0.008000,correct correct correct
 FedShop200,iri,q03b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.144,10,0.011300,correct correct correct
 FedShop200,iri,q03c,pure,jena,"Jena 6.3.0",correct,0.380,6,0.004800,correct correct correct
 FedShop200,iri,q03c,pure,rdf4j,"RDF4J 6.1.0",correct,0.322,6,0.002200,correct correct correct
@@ -181,7 +181,7 @@ FedShop200,iri,q03c,pure,fedx,"FedX 6.1.0",correct,0.156,6,0.002200,correct corr
 FedShop200,iri,q03c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.313,12,0.006100,correct correct correct
 FedShop200,iri,q03c,pure,comunica,"Comunica 5.5.1",correct,0.431,18,0.005200,correct correct correct
 FedShop200,iri,q03c,pure,fedx-modified,"FedX, modified",correct,0.139,6,0.002200,correct correct correct
-FedShop200,iri,q03c,pure,qlever,"QLever (client)",correct,0.319,6,0.004800,correct correct correct
+FedShop200,iri,q03c,pure,qlever,"QLever 0.6.0 (client)",correct,0.319,6,0.004800,correct correct correct
 FedShop200,iri,q03c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.647,6,0.006800,correct correct correct
 FedShop200,iri,q03d,pure,jena,"Jena 6.3.0",correct,0.491,8,0.006400,correct correct correct
 FedShop200,iri,q03d,pure,rdf4j,"RDF4J 6.1.0",correct,0.405,8,0.002900,correct correct correct
@@ -189,7 +189,7 @@ FedShop200,iri,q03d,pure,fedx,"FedX 6.1.0",correct,0.164,8,0.002900,correct corr
 FedShop200,iri,q03d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.366,16,0.008100,correct correct correct
 FedShop200,iri,q03d,pure,comunica,"Comunica 5.5.1",correct,0.501,24,0.006800,correct correct correct
 FedShop200,iri,q03d,pure,fedx-modified,"FedX, modified",correct,0.155,8,0.002900,correct correct correct
-FedShop200,iri,q03d,pure,qlever,"QLever (client)",correct,0.423,8,0.006400,correct correct correct
+FedShop200,iri,q03d,pure,qlever,"QLever 0.6.0 (client)",correct,0.423,8,0.006400,correct correct correct
 FedShop200,iri,q03d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.872,8,0.009000,correct correct correct
 FedShop200,iri,q03e,pure,jena,"Jena 6.3.0",correct,0.399,6,0.004800,correct correct correct
 FedShop200,iri,q03e,pure,rdf4j,"RDF4J 6.1.0",correct,0.329,6,0.002200,correct correct correct
@@ -197,7 +197,7 @@ FedShop200,iri,q03e,pure,fedx,"FedX 6.1.0",correct,0.128,6,0.002200,correct corr
 FedShop200,iri,q03e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.347,12,0.006100,correct correct correct
 FedShop200,iri,q03e,pure,comunica,"Comunica 5.5.1",correct,0.448,18,0.005200,correct correct correct
 FedShop200,iri,q03e,pure,fedx-modified,"FedX, modified",correct,0.151,6,0.002200,correct correct correct
-FedShop200,iri,q03e,pure,qlever,"QLever (client)",correct,0.327,6,0.004800,correct correct correct
+FedShop200,iri,q03e,pure,qlever,"QLever 0.6.0 (client)",correct,0.327,6,0.004800,correct correct correct
 FedShop200,iri,q03e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.690,6,0.006800,correct correct correct
 FedShop200,iri,q03f,pure,jena,"Jena 6.3.0",correct,0.344,5,0.004000,correct correct correct
 FedShop200,iri,q03f,pure,rdf4j,"RDF4J 6.1.0",correct,0.295,5,0.001900,correct correct correct
@@ -205,7 +205,7 @@ FedShop200,iri,q03f,pure,fedx,"FedX 6.1.0",correct,0.149,5,0.001900,correct corr
 FedShop200,iri,q03f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.328,10,0.005100,correct correct correct
 FedShop200,iri,q03f,pure,comunica,"Comunica 5.5.1",correct,0.406,15,0.004300,correct correct correct
 FedShop200,iri,q03f,pure,fedx-modified,"FedX, modified",correct,0.132,5,0.001900,correct correct correct
-FedShop200,iri,q03f,pure,qlever,"QLever (client)",correct,0.274,5,0.004000,correct correct correct
+FedShop200,iri,q03f,pure,qlever,"QLever 0.6.0 (client)",correct,0.274,5,0.004000,correct correct correct
 FedShop200,iri,q03f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.571,5,0.005700,correct correct correct
 FedShop200,iri,q03g,pure,jena,"Jena 6.3.0",correct,0.291,4,0.003200,correct correct correct
 FedShop200,iri,q03g,pure,rdf4j,"RDF4J 6.1.0",correct,0.244,4,0.001500,correct correct correct
@@ -213,7 +213,7 @@ FedShop200,iri,q03g,pure,fedx,"FedX 6.1.0",correct,0.135,4,0.001500,correct corr
 FedShop200,iri,q03g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.308,8,0.004100,correct correct correct
 FedShop200,iri,q03g,pure,comunica,"Comunica 5.5.1",correct,0.332,12,0.003400,correct correct correct
 FedShop200,iri,q03g,pure,fedx-modified,"FedX, modified",correct,0.130,4,0.001500,correct correct correct
-FedShop200,iri,q03g,pure,qlever,"QLever (client)",correct,0.223,4,0.003200,correct correct correct
+FedShop200,iri,q03g,pure,qlever,"QLever 0.6.0 (client)",correct,0.223,4,0.003200,correct correct correct
 FedShop200,iri,q03g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.459,4,0.004500,correct correct correct
 FedShop200,iri,q03h,pure,jena,"Jena 6.3.0",correct,0.742,13,0.010500,correct correct correct
 FedShop200,iri,q03h,pure,rdf4j,"RDF4J 6.1.0",correct,0.622,13,0.004900,correct correct correct
@@ -221,7 +221,7 @@ FedShop200,iri,q03h,pure,fedx,"FedX 6.1.0",correct,0.187,13,0.004900,correct cor
 FedShop200,iri,q03h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.496,26,0.013300,correct correct correct
 FedShop200,iri,q03h,pure,comunica,"Comunica 5.5.1",correct,0.745,39,0.011200,correct correct correct
 FedShop200,iri,q03h,pure,fedx-modified,"FedX, modified",correct,0.135,13,0.004900,correct correct correct
-FedShop200,iri,q03h,pure,qlever,"QLever (client)",correct,0.683,13,0.010500,correct correct correct
+FedShop200,iri,q03h,pure,qlever,"QLever 0.6.0 (client)",correct,0.683,13,0.010500,correct correct correct
 FedShop200,iri,q03h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.468,13,0.014800,correct correct correct
 FedShop200,iri,q03i,pure,jena,"Jena 6.3.0",correct,0.401,6,0.004800,correct correct correct
 FedShop200,iri,q03i,pure,rdf4j,"RDF4J 6.1.0",correct,0.323,6,0.002200,correct correct correct
@@ -229,7 +229,7 @@ FedShop200,iri,q03i,pure,fedx,"FedX 6.1.0",correct,0.157,6,0.002200,correct corr
 FedShop200,iri,q03i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.321,12,0.006100,correct correct correct
 FedShop200,iri,q03i,pure,comunica,"Comunica 5.5.1",correct,0.424,18,0.005100,correct correct correct
 FedShop200,iri,q03i,pure,fedx-modified,"FedX, modified",correct,0.145,6,0.002200,correct correct correct
-FedShop200,iri,q03i,pure,qlever,"QLever (client)",correct,0.331,6,0.004800,correct correct correct
+FedShop200,iri,q03i,pure,qlever,"QLever 0.6.0 (client)",correct,0.331,6,0.004800,correct correct correct
 FedShop200,iri,q03i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.679,6,0.006800,correct correct correct
 FedShop200,iri,q03j,pure,jena,"Jena 6.3.0",correct,0.833,14,0.011200,correct correct correct
 FedShop200,iri,q03j,pure,rdf4j,"RDF4J 6.1.0",correct,0.686,14,0.005100,correct correct correct
@@ -237,7 +237,7 @@ FedShop200,iri,q03j,pure,fedx,"FedX 6.1.0",correct,0.170,14,0.005100,correct cor
 FedShop200,iri,q03j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.533,28,0.014300,correct correct correct
 FedShop200,iri,q03j,pure,comunica,"Comunica 5.5.1",correct,0.801,42,0.012000,correct correct correct
 FedShop200,iri,q03j,pure,fedx-modified,"FedX, modified",correct,0.161,14,0.005100,correct correct correct
-FedShop200,iri,q03j,pure,qlever,"QLever (client)",correct,0.773,14,0.011200,correct correct correct
+FedShop200,iri,q03j,pure,qlever,"QLever 0.6.0 (client)",correct,0.773,14,0.011200,correct correct correct
 FedShop200,iri,q03j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.576,14,0.015800,correct correct correct
 FedShop200,iri,q04a,pure,jena,"Jena 6.3.0",correct,1.562,14,0.011200,correct correct correct
 FedShop200,iri,q04a,pure,rdf4j,"RDF4J 6.1.0",correct,1.453,14,0.005300,correct correct correct
@@ -245,7 +245,7 @@ FedShop200,iri,q04a,pure,fedx,"FedX 6.1.0",correct,0.268,14,0.005300,correct cor
 FedShop200,iri,q04a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.739,21,0.007300,correct correct correct
 FedShop200,iri,q04a,pure,comunica,"Comunica 5.5.1",correct,0.667,21,0.006500,correct correct correct
 FedShop200,iri,q04a,pure,fedx-modified,"FedX, modified",correct,0.259,14,0.005300,correct correct correct
-FedShop200,iri,q04a,pure,qlever,"QLever (client)",correct,1.534,14,0.011200,correct correct correct
+FedShop200,iri,q04a,pure,qlever,"QLever 0.6.0 (client)",correct,1.534,14,0.011200,correct correct correct
 FedShop200,iri,q04a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.422,14,0.015400,correct correct correct
 FedShop200,iri,q04b,pure,jena,"Jena 6.3.0",correct,1.335,12,0.009400,correct correct correct
 FedShop200,iri,q04b,pure,rdf4j,"RDF4J 6.1.0",correct,1.237,12,0.004400,correct correct correct
@@ -253,7 +253,7 @@ FedShop200,iri,q04b,pure,fedx,"FedX 6.1.0",correct,0.249,12,0.004400,correct cor
 FedShop200,iri,q04b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.686,18,0.006000,correct correct correct
 FedShop200,iri,q04b,pure,comunica,"Comunica 5.5.1",correct,0.607,18,0.005500,correct correct correct
 FedShop200,iri,q04b,pure,fedx-modified,"FedX, modified",correct,0.237,12,0.004400,correct correct correct
-FedShop200,iri,q04b,pure,qlever,"QLever (client)",correct,1.277,12,0.009400,correct correct correct
+FedShop200,iri,q04b,pure,qlever,"QLever 0.6.0 (client)",correct,1.277,12,0.009400,correct correct correct
 FedShop200,iri,q04b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.177,12,0.013000,correct correct correct
 FedShop200,iri,q04c,pure,jena,"Jena 6.3.0",correct,2.332,22,0.017100,correct correct correct
 FedShop200,iri,q04c,pure,rdf4j,"RDF4J 6.1.0",correct,2.182,22,0.008000,correct correct correct
@@ -261,7 +261,7 @@ FedShop200,iri,q04c,pure,fedx,"FedX 6.1.0",correct,0.359,22,0.008000,correct cor
 FedShop200,iri,q04c,pure,hefquin,"HeFQUIN 0.0.14",correct,1.041,33,0.011000,correct correct correct
 FedShop200,iri,q04c,pure,comunica,"Comunica 5.5.1",correct,1.075,33,0.010000,correct correct correct
 FedShop200,iri,q04c,pure,fedx-modified,"FedX, modified",correct,0.376,22,0.008000,correct correct correct
-FedShop200,iri,q04c,pure,qlever,"QLever (client)",correct,2.370,22,0.017100,correct correct correct
+FedShop200,iri,q04c,pure,qlever,"QLever 0.6.0 (client)",correct,2.370,22,0.017100,correct correct correct
 FedShop200,iri,q04c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.127,22,0.023800,correct correct correct
 FedShop200,iri,q04d,pure,jena,"Jena 6.3.0",correct,0.272,2,0.001600,correct correct correct
 FedShop200,iri,q04d,pure,rdf4j,"RDF4J 6.1.0",correct,0.247,2,0.000700,correct correct correct
@@ -269,7 +269,7 @@ FedShop200,iri,q04d,pure,fedx,"FedX 6.1.0",correct,0.181,2,0.000700,correct corr
 FedShop200,iri,q04d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.465,3,0.001000,correct correct correct
 FedShop200,iri,q04d,pure,comunica,"Comunica 5.5.1",correct,0.383,3,0.000700,correct correct correct
 FedShop200,iri,q04d,pure,fedx-modified,"FedX, modified",correct,0.160,2,0.000700,correct correct correct
-FedShop200,iri,q04d,pure,qlever,"QLever (client)",correct,0.207,2,0.001600,correct correct correct
+FedShop200,iri,q04d,pure,qlever,"QLever 0.6.0 (client)",correct,0.207,2,0.001600,correct correct correct
 FedShop200,iri,q04d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.198,2,0.001600,correct correct correct
 FedShop200,iri,q04e,pure,jena,"Jena 6.3.0",correct,1.314,12,0.009000,correct correct correct
 FedShop200,iri,q04e,pure,rdf4j,"RDF4J 6.1.0",correct,1.239,12,0.004100,correct correct correct
@@ -277,7 +277,7 @@ FedShop200,iri,q04e,pure,fedx,"FedX 6.1.0",correct,0.243,12,0.004100,correct cor
 FedShop200,iri,q04e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.678,18,0.005700,correct correct correct
 FedShop200,iri,q04e,pure,comunica,"Comunica 5.5.1",correct,0.630,18,0.005400,correct correct correct
 FedShop200,iri,q04e,pure,fedx-modified,"FedX, modified",correct,0.245,12,0.004100,correct correct correct
-FedShop200,iri,q04e,pure,qlever,"QLever (client)",correct,1.295,12,0.009000,correct correct correct
+FedShop200,iri,q04e,pure,qlever,"QLever 0.6.0 (client)",correct,1.295,12,0.009000,correct correct correct
 FedShop200,iri,q04e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.196,12,0.012500,correct correct correct
 FedShop200,iri,q04f,pure,jena,"Jena 6.3.0",correct,1.950,18,0.014200,correct correct correct
 FedShop200,iri,q04f,pure,rdf4j,"RDF4J 6.1.0",correct,1.851,18,0.006700,correct correct correct
@@ -285,7 +285,7 @@ FedShop200,iri,q04f,pure,fedx,"FedX 6.1.0",correct,0.345,18,0.006700,correct cor
 FedShop200,iri,q04f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.935,35,0.010200,correct correct correct
 FedShop200,iri,q04f,pure,comunica,"Comunica 5.5.1",correct,1.116,51,0.014900,correct correct correct
 FedShop200,iri,q04f,pure,fedx-modified,"FedX, modified",correct,0.359,18,0.006700,correct correct correct
-FedShop200,iri,q04f,pure,qlever,"QLever (client)",correct,1.930,18,0.014200,correct correct correct
+FedShop200,iri,q04f,pure,qlever,"QLever 0.6.0 (client)",correct,1.930,18,0.014200,correct correct correct
 FedShop200,iri,q04f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.808,18,0.019600,correct correct correct
 FedShop200,iri,q04g,pure,jena,"Jena 6.3.0",correct,1.730,16,0.012700,correct correct correct
 FedShop200,iri,q04g,pure,rdf4j,"RDF4J 6.1.0",correct,1.622,16,0.005900,correct correct correct
@@ -293,7 +293,7 @@ FedShop200,iri,q04g,pure,fedx,"FedX 6.1.0",correct,0.272,16,0.005900,correct cor
 FedShop200,iri,q04g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.763,24,0.008200,correct correct correct
 FedShop200,iri,q04g,pure,comunica,"Comunica 5.5.1",correct,0.701,24,0.007400,correct correct correct
 FedShop200,iri,q04g,pure,fedx-modified,"FedX, modified",correct,0.281,16,0.005900,correct correct correct
-FedShop200,iri,q04g,pure,qlever,"QLever (client)",correct,1.688,16,0.012700,correct correct correct
+FedShop200,iri,q04g,pure,qlever,"QLever 0.6.0 (client)",correct,1.688,16,0.012700,correct correct correct
 FedShop200,iri,q04g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.579,16,0.017500,correct correct correct
 FedShop200,iri,q04h,pure,jena,"Jena 6.3.0",correct,1.922,18,0.014400,correct correct correct
 FedShop200,iri,q04h,pure,rdf4j,"RDF4J 6.1.0",correct,1.795,18,0.006700,correct correct correct
@@ -301,7 +301,7 @@ FedShop200,iri,q04h,pure,fedx,"FedX 6.1.0",correct,0.340,18,0.006700,correct cor
 FedShop200,iri,q04h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.993,27,0.009400,correct correct correct
 FedShop200,iri,q04h,pure,comunica,"Comunica 5.5.1",correct,0.954,27,0.008400,correct correct correct
 FedShop200,iri,q04h,pure,fedx-modified,"FedX, modified",correct,0.335,18,0.006700,correct correct correct
-FedShop200,iri,q04h,pure,qlever,"QLever (client)",correct,1.841,18,0.014400,correct correct correct
+FedShop200,iri,q04h,pure,qlever,"QLever 0.6.0 (client)",correct,1.841,18,0.014400,correct correct correct
 FedShop200,iri,q04h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.731,18,0.019700,correct correct correct
 FedShop200,iri,q04i,pure,jena,"Jena 6.3.0",correct,1.727,16,0.012200,correct correct correct
 FedShop200,iri,q04i,pure,rdf4j,"RDF4J 6.1.0",correct,1.592,16,0.005700,correct correct correct
@@ -309,7 +309,7 @@ FedShop200,iri,q04i,pure,fedx,"FedX 6.1.0",correct,0.291,16,0.005700,correct cor
 FedShop200,iri,q04i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.764,24,0.007800,correct correct correct
 FedShop200,iri,q04i,pure,comunica,"Comunica 5.5.1",correct,0.700,24,0.007200,correct correct correct
 FedShop200,iri,q04i,pure,fedx-modified,"FedX, modified",correct,0.263,16,0.005700,correct correct correct
-FedShop200,iri,q04i,pure,qlever,"QLever (client)",correct,1.668,16,0.012200,correct correct correct
+FedShop200,iri,q04i,pure,qlever,"QLever 0.6.0 (client)",correct,1.668,16,0.012200,correct correct correct
 FedShop200,iri,q04i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.542,16,0.017000,correct correct correct
 FedShop200,iri,q04j,pure,jena,"Jena 6.3.0",correct,0.897,8,0.006000,correct correct correct
 FedShop200,iri,q04j,pure,rdf4j,"RDF4J 6.1.0",correct,0.862,8,0.002800,correct correct correct
@@ -317,7 +317,7 @@ FedShop200,iri,q04j,pure,fedx,"FedX 6.1.0",correct,0.221,8,0.002800,correct corr
 FedShop200,iri,q04j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.613,12,0.003800,correct correct correct
 FedShop200,iri,q04j,pure,comunica,"Comunica 5.5.1",correct,0.526,12,0.003600,correct correct correct
 FedShop200,iri,q04j,pure,fedx-modified,"FedX, modified",correct,0.185,8,0.002800,correct correct correct
-FedShop200,iri,q04j,pure,qlever,"QLever (client)",correct,0.851,8,0.006000,correct correct correct
+FedShop200,iri,q04j,pure,qlever,"QLever 0.6.0 (client)",correct,0.851,8,0.006000,correct correct correct
 FedShop200,iri,q04j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.803,8,0.008400,correct correct correct
 FedShop200,iri,q05a,pure,jena,"Jena 6.3.0",timeout,,7373,32.729600,timeout timeout timeout
 FedShop200,iri,q05a,pure,rdf4j,"RDF4J 6.1.0",correct,19.267,900,0.348400,correct correct correct
@@ -325,7 +325,7 @@ FedShop200,iri,q05a,pure,fedx,"FedX 6.1.0",correct,3.418,819,0.306900,correct co
 FedShop200,iri,q05a,pure,hefquin,"HeFQUIN 0.0.14",wrong,,48,0.177000,wrong wrong wrong
 FedShop200,iri,q05a,pure,comunica,"Comunica 5.5.1",correct,4.346,946,0.300200,correct correct correct
 FedShop200,iri,q05a,pure,fedx-modified,"FedX, modified",correct,3.501,819,0.306900,correct correct correct
-FedShop200,iri,q05a,pure,qlever,"QLever (client)",correct,26.077,19,278.000200,correct correct correct
+FedShop200,iri,q05a,pure,qlever,"QLever 0.6.0 (client)",correct,26.077,19,278.000200,correct correct correct
 FedShop200,iri,q05a,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,4085,38.809400,timeout timeout timeout
 FedShop200,iri,q05b,pure,jena,"Jena 6.3.0",timeout,,8343,35.390100,timeout timeout timeout
 FedShop200,iri,q05b,pure,rdf4j,"RDF4J 6.1.0",correct,16.099,740,0.272800,correct correct correct
@@ -333,7 +333,7 @@ FedShop200,iri,q05b,pure,fedx,"FedX 6.1.0",correct,2.839,668,0.238200,correct co
 FedShop200,iri,q05b,pure,hefquin,"HeFQUIN 0.0.14",wrong,,115,0.441800,wrong wrong wrong
 FedShop200,iri,q05b,pure,comunica,"Comunica 5.5.1",correct,5.803,1080,0.284500,correct correct correct
 FedShop200,iri,q05b,pure,fedx-modified,"FedX, modified",correct,2.943,668,0.238200,correct correct correct
-FedShop200,iri,q05b,pure,qlever,"QLever (client)",timeout,,39,1037.950600,correct timeout timeout
+FedShop200,iri,q05b,pure,qlever,"QLever 0.6.0 (client)",timeout,,39,1037.950600,correct timeout timeout
 FedShop200,iri,q05b,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,4709,41.963200,timeout timeout timeout
 FedShop200,iri,q05c,pure,jena,"Jena 6.3.0",timeout,,8350,32.688900,timeout timeout timeout
 FedShop200,iri,q05c,pure,rdf4j,"RDF4J 6.1.0",correct,5.126,250,0.083500,correct correct correct
@@ -341,7 +341,7 @@ FedShop200,iri,q05c,pure,fedx,"FedX 6.1.0",correct,1.035,230,0.067200,correct co
 FedShop200,iri,q05c,pure,hefquin,"HeFQUIN 0.0.14",wrong,,25,0.057800,wrong wrong wrong
 FedShop200,iri,q05c,pure,comunica,"Comunica 5.5.1",correct,1.501,294,0.077600,correct correct correct
 FedShop200,iri,q05c,pure,fedx-modified,"FedX, modified",correct,1.029,230,0.067200,correct correct correct
-FedShop200,iri,q05c,pure,qlever,"QLever (client)",correct,6.839,10,75.741100,correct correct correct
+FedShop200,iri,q05c,pure,qlever,"QLever 0.6.0 (client)",correct,6.839,10,75.741100,correct correct correct
 FedShop200,iri,q05c,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,4806,38.756400,timeout timeout timeout
 FedShop200,iri,q05d,pure,jena,"Jena 6.3.0",timeout,,7206,35.199100,timeout timeout timeout
 FedShop200,iri,q05d,pure,rdf4j,"RDF4J 6.1.0",correct,2.825,120,0.046200,correct correct correct
@@ -349,7 +349,7 @@ FedShop200,iri,q05d,pure,fedx,"FedX 6.1.0",correct,0.596,110,0.041400,correct co
 FedShop200,iri,q05d,pure,hefquin,"HeFQUIN 0.0.14",wrong,,22,0.093100,wrong wrong wrong
 FedShop200,iri,q05d,pure,comunica,"Comunica 5.5.1",correct,1.205,180,0.049400,correct correct correct
 FedShop200,iri,q05d,pure,fedx-modified,"FedX, modified",correct,0.596,110,0.041400,correct correct correct
-FedShop200,iri,q05d,pure,qlever,"QLever (client)",correct,15.903,8,181.522600,correct correct correct
+FedShop200,iri,q05d,pure,qlever,"QLever 0.6.0 (client)",correct,15.903,8,181.522600,correct correct correct
 FedShop200,iri,q05d,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,3901,41.743300,timeout timeout timeout
 FedShop200,iri,q05e,pure,jena,"Jena 6.3.0",timeout,,7602,36.557400,timeout timeout timeout
 FedShop200,iri,q05e,pure,rdf4j,"RDF4J 6.1.0",correct,8.474,400,0.129500,correct correct correct
@@ -357,7 +357,7 @@ FedShop200,iri,q05e,pure,fedx,"FedX 6.1.0",correct,1.588,365,0.112800,correct co
 FedShop200,iri,q05e,pure,hefquin,"HeFQUIN 0.0.14",wrong,,34,0.085400,wrong wrong wrong
 FedShop200,iri,q05e,pure,comunica,"Comunica 5.5.1",correct,2.336,463,0.117700,correct correct correct
 FedShop200,iri,q05e,pure,fedx-modified,"FedX, modified",correct,1.586,365,0.112800,correct correct correct
-FedShop200,iri,q05e,pure,qlever,"QLever (client)",correct,17.620,13,193.730000,correct correct correct
+FedShop200,iri,q05e,pure,qlever,"QLever 0.6.0 (client)",correct,17.620,13,193.730000,correct correct correct
 FedShop200,iri,q05e,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,3534,43.185000,timeout timeout timeout
 FedShop200,iri,q05f,pure,jena,"Jena 6.3.0",timeout,,7390,36.512500,timeout timeout timeout
 FedShop200,iri,q05f,pure,rdf4j,"RDF4J 6.1.0",correct,22.268,1080,0.342300,correct correct correct
@@ -365,7 +365,7 @@ FedShop200,iri,q05f,pure,fedx,"FedX 6.1.0",correct,4.010,981,0.294400,correct co
 FedShop200,iri,q05f,pure,hefquin,"HeFQUIN 0.0.14",wrong,,54,0.122800,wrong wrong wrong
 FedShop200,iri,q05f,pure,comunica,"Comunica 5.5.1",correct,5.068,1131,0.288500,correct correct correct
 FedShop200,iri,q05f,pure,fedx-modified,"FedX, modified",correct,4.028,981,0.294400,correct correct correct
-FedShop200,iri,q05f,pure,qlever,"QLever (client)",correct,31.528,21,339.803600,correct correct correct
+FedShop200,iri,q05f,pure,qlever,"QLever 0.6.0 (client)",correct,31.528,21,339.803600,correct correct correct
 FedShop200,iri,q05f,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,3712,43.230900,timeout timeout timeout
 FedShop200,iri,q05g,pure,jena,"Jena 6.3.0",timeout,,7530,43.979600,timeout timeout timeout
 FedShop200,iri,q05g,pure,rdf4j,"RDF4J 6.1.0",correct,9.769,450,0.179600,correct correct correct
@@ -373,7 +373,7 @@ FedShop200,iri,q05g,pure,fedx,"FedX 6.1.0",correct,1.764,408,0.159600,correct co
 FedShop200,iri,q05g,pure,hefquin,"HeFQUIN 0.0.14",wrong,,51,0.234600,wrong wrong wrong
 FedShop200,iri,q05g,pure,comunica,"Comunica 5.5.1",correct,3.034,579,0.172800,correct correct correct
 FedShop200,iri,q05g,pure,fedx-modified,"FedX, modified",correct,1.839,408,0.159600,correct correct correct
-FedShop200,iri,q05g,pure,qlever,"QLever (client)",correct,39.078,18,420.095300,correct correct correct
+FedShop200,iri,q05g,pure,qlever,"QLever 0.6.0 (client)",correct,39.078,18,420.095300,correct correct correct
 FedShop200,iri,q05g,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,1303,51.488100,timeout timeout timeout
 FedShop200,iri,q05h,pure,jena,"Jena 6.3.0",timeout,,7295,42.890700,timeout timeout timeout
 FedShop200,iri,q05h,pure,rdf4j,"RDF4J 6.1.0",correct,19.848,980,0.331700,correct correct correct
@@ -381,7 +381,7 @@ FedShop200,iri,q05h,pure,fedx,"FedX 6.1.0",correct,3.663,889,0.289100,correct co
 FedShop200,iri,q05h,pure,hefquin,"HeFQUIN 0.0.14",wrong,,56,0.171900,wrong wrong wrong
 FedShop200,iri,q05h,pure,comunica,"Comunica 5.5.1",correct,4.892,1061,0.286900,correct correct correct
 FedShop200,iri,q05h,pure,fedx-modified,"FedX, modified",correct,3.695,889,0.289100,correct correct correct
-FedShop200,iri,q05h,pure,qlever,"QLever (client)",correct,41.922,21,445.542000,correct correct correct
+FedShop200,iri,q05h,pure,qlever,"QLever 0.6.0 (client)",correct,41.922,21,445.542000,correct correct correct
 FedShop200,iri,q05h,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,1654,50.315000,timeout timeout timeout
 FedShop200,iri,q05i,pure,jena,"Jena 6.3.0",timeout,,7595,7.749800,timeout timeout timeout
 FedShop200,iri,q05i,pure,rdf4j,"RDF4J 6.1.0",correct,6.612,300,0.119000,correct correct correct
@@ -389,7 +389,7 @@ FedShop200,iri,q05i,pure,fedx,"FedX 6.1.0",correct,1.271,273,0.105900,correct co
 FedShop200,iri,q05i,pure,hefquin,"HeFQUIN 0.0.14",wrong,,36,0.159800,wrong wrong wrong
 FedShop200,iri,q05i,pure,comunica,"Comunica 5.5.1",correct,2.179,389,0.115400,correct correct correct
 FedShop200,iri,q05i,pure,fedx-modified,"FedX, modified",correct,1.284,273,0.105900,correct correct correct
-FedShop200,iri,q05i,pure,qlever,"QLever (client)",correct,24.798,13,273.195200,correct correct correct
+FedShop200,iri,q05i,pure,qlever,"QLever 0.6.0 (client)",correct,24.798,13,273.195200,correct correct correct
 FedShop200,iri,q05i,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,9974,10.476900,timeout timeout timeout
 FedShop200,iri,q05j,pure,jena,"Jena 6.3.0",timeout,,7091,42.022500,timeout timeout timeout
 FedShop200,iri,q05j,pure,rdf4j,"RDF4J 6.1.0",correct,2.336,109,0.038100,correct correct correct
@@ -397,7 +397,7 @@ FedShop200,iri,q05j,pure,fedx,"FedX 6.1.0",correct,0.591,109,0.037600,correct co
 FedShop200,iri,q05j,pure,hefquin,"HeFQUIN 0.0.14",wrong,,38,0.147200,wrong wrong wrong
 FedShop200,iri,q05j,pure,comunica,"Comunica 5.5.1",timeout,,15997,22.824400,timeout timeout timeout
 FedShop200,iri,q05j,pure,fedx-modified,"FedX, modified",correct,0.551,109,0.037600,correct correct correct
-FedShop200,iri,q05j,pure,qlever,"QLever (client)",correct,25.199,13,270.103500,correct correct correct
+FedShop200,iri,q05j,pure,qlever,"QLever 0.6.0 (client)",correct,25.199,13,270.103500,correct correct correct
 FedShop200,iri,q05j,pure,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,1879,49.387900,timeout timeout timeout
 FedShop200,iri,q06a,pure,jena,"Jena 6.3.0",correct,0.892,33,0.008900,correct correct correct
 FedShop200,iri,q06a,pure,rdf4j,"RDF4J 6.1.0",correct,0.913,33,0.007000,correct correct correct
@@ -405,7 +405,7 @@ FedShop200,iri,q06a,pure,fedx,"FedX 6.1.0",correct,0.232,33,0.007000,correct cor
 FedShop200,iri,q06a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.744,66,0.016000,correct correct correct
 FedShop200,iri,q06a,pure,comunica,"Comunica 5.5.1",correct,2.390,99,0.023000,correct correct correct
 FedShop200,iri,q06a,pure,fedx-modified,"FedX, modified",correct,0.181,33,0.007000,correct correct correct
-FedShop200,iri,q06a,pure,qlever,"QLever (client)",correct,0.959,33,0.008900,correct correct correct
+FedShop200,iri,q06a,pure,qlever,"QLever 0.6.0 (client)",correct,0.959,33,0.008900,correct correct correct
 FedShop200,iri,q06a,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06b,pure,jena,"Jena 6.3.0",correct,0.417,14,0.003600,correct correct correct
 FedShop200,iri,q06b,pure,rdf4j,"RDF4J 6.1.0",correct,0.400,14,0.003000,correct correct correct
@@ -413,7 +413,7 @@ FedShop200,iri,q06b,pure,fedx,"FedX 6.1.0",correct,0.164,14,0.003000,correct cor
 FedShop200,iri,q06b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.436,28,0.006600,correct correct correct
 FedShop200,iri,q06b,pure,comunica,"Comunica 5.5.1",correct,1.190,42,0.009800,correct correct correct
 FedShop200,iri,q06b,pure,fedx-modified,"FedX, modified",correct,0.117,14,0.003000,correct correct correct
-FedShop200,iri,q06b,pure,qlever,"QLever (client)",correct,0.360,14,0.003600,correct correct correct
+FedShop200,iri,q06b,pure,qlever,"QLever 0.6.0 (client)",correct,0.360,14,0.003600,correct correct correct
 FedShop200,iri,q06b,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06c,pure,jena,"Jena 6.3.0",correct,0.365,12,0.003100,correct correct correct
 FedShop200,iri,q06c,pure,rdf4j,"RDF4J 6.1.0",correct,0.352,12,0.002500,correct correct correct
@@ -421,7 +421,7 @@ FedShop200,iri,q06c,pure,fedx,"FedX 6.1.0",correct,0.117,12,0.002500,correct cor
 FedShop200,iri,q06c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.375,24,0.005700,correct correct correct
 FedShop200,iri,q06c,pure,comunica,"Comunica 5.5.1",correct,1.006,36,0.008400,correct correct correct
 FedShop200,iri,q06c,pure,fedx-modified,"FedX, modified",correct,0.090,12,0.002500,correct correct correct
-FedShop200,iri,q06c,pure,qlever,"QLever (client)",correct,0.322,12,0.003100,correct correct correct
+FedShop200,iri,q06c,pure,qlever,"QLever 0.6.0 (client)",correct,0.322,12,0.003100,correct correct correct
 FedShop200,iri,q06c,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06d,pure,jena,"Jena 6.3.0",correct,0.901,33,0.008900,correct correct correct
 FedShop200,iri,q06d,pure,rdf4j,"RDF4J 6.1.0",correct,0.826,33,0.007000,correct correct correct
@@ -429,7 +429,7 @@ FedShop200,iri,q06d,pure,fedx,"FedX 6.1.0",correct,0.231,33,0.007000,correct cor
 FedShop200,iri,q06d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.735,66,0.016000,correct correct correct
 FedShop200,iri,q06d,pure,comunica,"Comunica 5.5.1",correct,2.442,99,0.023000,correct correct correct
 FedShop200,iri,q06d,pure,fedx-modified,"FedX, modified",correct,0.177,33,0.007000,correct correct correct
-FedShop200,iri,q06d,pure,qlever,"QLever (client)",correct,0.867,33,0.008900,correct correct correct
+FedShop200,iri,q06d,pure,qlever,"QLever 0.6.0 (client)",correct,0.867,33,0.008900,correct correct correct
 FedShop200,iri,q06d,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06e,pure,jena,"Jena 6.3.0",correct,0.973,34,0.009300,correct correct correct
 FedShop200,iri,q06e,pure,rdf4j,"RDF4J 6.1.0",correct,0.892,34,0.007300,correct correct correct
@@ -437,7 +437,7 @@ FedShop200,iri,q06e,pure,fedx,"FedX 6.1.0",correct,0.238,34,0.007300,correct cor
 FedShop200,iri,q06e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.807,68,0.016600,correct correct correct
 FedShop200,iri,q06e,pure,comunica,"Comunica 5.5.1",correct,2.518,102,0.023800,correct correct correct
 FedShop200,iri,q06e,pure,fedx-modified,"FedX, modified",correct,0.190,34,0.007300,correct correct correct
-FedShop200,iri,q06e,pure,qlever,"QLever (client)",correct,0.939,34,0.009300,correct correct correct
+FedShop200,iri,q06e,pure,qlever,"QLever 0.6.0 (client)",correct,0.939,34,0.009300,correct correct correct
 FedShop200,iri,q06e,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06f,pure,jena,"Jena 6.3.0",correct,0.248,7,0.001700,correct correct correct
 FedShop200,iri,q06f,pure,rdf4j,"RDF4J 6.1.0",correct,0.215,7,0.001400,correct correct correct
@@ -445,7 +445,7 @@ FedShop200,iri,q06f,pure,fedx,"FedX 6.1.0",correct,0.143,7,0.001400,correct corr
 FedShop200,iri,q06f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.289,14,0.003200,correct correct correct
 FedShop200,iri,q06f,pure,comunica,"Comunica 5.5.1",correct,0.657,21,0.004900,correct correct correct
 FedShop200,iri,q06f,pure,fedx-modified,"FedX, modified",correct,0.074,7,0.001400,correct correct correct
-FedShop200,iri,q06f,pure,qlever,"QLever (client)",correct,0.186,7,0.001700,correct correct correct
+FedShop200,iri,q06f,pure,qlever,"QLever 0.6.0 (client)",correct,0.186,7,0.001700,correct correct correct
 FedShop200,iri,q06f,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06g,pure,jena,"Jena 6.3.0",correct,0.989,34,0.009300,correct correct correct
 FedShop200,iri,q06g,pure,rdf4j,"RDF4J 6.1.0",correct,0.902,34,0.007300,correct correct correct
@@ -453,7 +453,7 @@ FedShop200,iri,q06g,pure,fedx,"FedX 6.1.0",correct,0.248,34,0.007300,correct cor
 FedShop200,iri,q06g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.785,68,0.016600,correct correct correct
 FedShop200,iri,q06g,pure,comunica,"Comunica 5.5.1",correct,2.503,102,0.023800,correct correct correct
 FedShop200,iri,q06g,pure,fedx-modified,"FedX, modified",correct,0.181,34,0.007300,correct correct correct
-FedShop200,iri,q06g,pure,qlever,"QLever (client)",correct,0.922,34,0.009300,correct correct correct
+FedShop200,iri,q06g,pure,qlever,"QLever 0.6.0 (client)",correct,0.922,34,0.009300,correct correct correct
 FedShop200,iri,q06g,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06h,pure,jena,"Jena 6.3.0",correct,0.419,14,0.003600,correct correct correct
 FedShop200,iri,q06h,pure,rdf4j,"RDF4J 6.1.0",correct,0.403,14,0.003000,correct correct correct
@@ -461,7 +461,7 @@ FedShop200,iri,q06h,pure,fedx,"FedX 6.1.0",correct,0.155,14,0.003000,correct cor
 FedShop200,iri,q06h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.409,28,0.006600,correct correct correct
 FedShop200,iri,q06h,pure,comunica,"Comunica 5.5.1",correct,1.198,42,0.009800,correct correct correct
 FedShop200,iri,q06h,pure,fedx-modified,"FedX, modified",correct,0.103,14,0.003000,correct correct correct
-FedShop200,iri,q06h,pure,qlever,"QLever (client)",correct,0.370,14,0.003600,correct correct correct
+FedShop200,iri,q06h,pure,qlever,"QLever 0.6.0 (client)",correct,0.370,14,0.003600,correct correct correct
 FedShop200,iri,q06h,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06i,pure,jena,"Jena 6.3.0",correct,0.422,14,0.003600,correct correct correct
 FedShop200,iri,q06i,pure,rdf4j,"RDF4J 6.1.0",correct,0.402,14,0.003000,correct correct correct
@@ -469,7 +469,7 @@ FedShop200,iri,q06i,pure,fedx,"FedX 6.1.0",correct,0.165,14,0.003000,correct cor
 FedShop200,iri,q06i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.410,28,0.006600,correct correct correct
 FedShop200,iri,q06i,pure,comunica,"Comunica 5.5.1",correct,1.178,42,0.009800,correct correct correct
 FedShop200,iri,q06i,pure,fedx-modified,"FedX, modified",correct,0.106,14,0.003000,correct correct correct
-FedShop200,iri,q06i,pure,qlever,"QLever (client)",correct,0.371,14,0.003600,correct correct correct
+FedShop200,iri,q06i,pure,qlever,"QLever 0.6.0 (client)",correct,0.371,14,0.003600,correct correct correct
 FedShop200,iri,q06i,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q06j,pure,jena,"Jena 6.3.0",correct,0.316,9,0.002200,correct correct correct
 FedShop200,iri,q06j,pure,rdf4j,"RDF4J 6.1.0",correct,0.289,9,0.001900,correct correct correct
@@ -477,7 +477,7 @@ FedShop200,iri,q06j,pure,fedx,"FedX 6.1.0",correct,0.134,9,0.001900,correct corr
 FedShop200,iri,q06j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.353,18,0.004200,correct correct correct
 FedShop200,iri,q06j,pure,comunica,"Comunica 5.5.1",correct,0.778,27,0.006300,correct correct correct
 FedShop200,iri,q06j,pure,fedx-modified,"FedX, modified",correct,0.109,9,0.001900,correct correct correct
-FedShop200,iri,q06j,pure,qlever,"QLever (client)",correct,0.248,9,0.002200,correct correct correct
+FedShop200,iri,q06j,pure,qlever,"QLever 0.6.0 (client)",correct,0.248,9,0.002200,correct correct correct
 FedShop200,iri,q06j,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,q07a,pure,jena,"Jena 6.3.0",correct,2.046,81,0.052200,correct correct correct
 FedShop200,iri,q07a,pure,rdf4j,"RDF4J 6.1.0",correct,1.623,81,0.027000,correct correct correct
@@ -485,7 +485,7 @@ FedShop200,iri,q07a,pure,fedx,"FedX 6.1.0",correct,0.542,81,0.027000,correct cor
 FedShop200,iri,q07a,pure,hefquin,"HeFQUIN 0.0.14",error,,17,0.003700,error error error
 FedShop200,iri,q07a,pure,comunica,"Comunica 5.5.1",correct,0.596,43,0.010300,correct correct correct
 FedShop200,iri,q07a,pure,fedx-modified,"FedX, modified",correct,0.510,81,0.027000,correct correct correct
-FedShop200,iri,q07a,pure,qlever,"QLever (client)",correct,0.531,17,0.008300,correct correct correct
+FedShop200,iri,q07a,pure,qlever,"QLever 0.6.0 (client)",correct,0.531,17,0.008300,correct correct correct
 FedShop200,iri,q07a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.111,81,0.075200,correct correct correct
 FedShop200,iri,q07b,pure,jena,"Jena 6.3.0",correct,0.853,30,0.019500,correct correct correct
 FedShop200,iri,q07b,pure,rdf4j,"RDF4J 6.1.0",correct,0.691,30,0.010200,correct correct correct
@@ -493,7 +493,7 @@ FedShop200,iri,q07b,pure,fedx,"FedX 6.1.0",correct,0.310,30,0.010200,correct cor
 FedShop200,iri,q07b,pure,hefquin,"HeFQUIN 0.0.14",error,,10,0.002200,error error error
 FedShop200,iri,q07b,pure,comunica,"Comunica 5.5.1",correct,0.402,25,0.006100,correct correct correct
 FedShop200,iri,q07b,pure,fedx-modified,"FedX, modified",correct,0.306,30,0.010200,correct correct correct
-FedShop200,iri,q07b,pure,qlever,"QLever (client)",correct,0.308,10,0.005200,correct correct correct
+FedShop200,iri,q07b,pure,qlever,"QLever 0.6.0 (client)",correct,0.308,10,0.005200,correct correct correct
 FedShop200,iri,q07b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.711,30,0.028100,correct correct correct
 FedShop200,iri,q07c,pure,jena,"Jena 6.3.0",correct,1.653,63,0.040200,correct correct correct
 FedShop200,iri,q07c,pure,rdf4j,"RDF4J 6.1.0",correct,1.372,63,0.021000,correct correct correct
@@ -501,7 +501,7 @@ FedShop200,iri,q07c,pure,fedx,"FedX 6.1.0",correct,0.475,63,0.021000,correct cor
 FedShop200,iri,q07c,pure,hefquin,"HeFQUIN 0.0.14",error,,15,0.003300,error error error
 FedShop200,iri,q07c,pure,comunica,"Comunica 5.5.1",correct,0.546,39,0.009400,correct correct correct
 FedShop200,iri,q07c,pure,fedx-modified,"FedX, modified",correct,0.552,63,0.021000,correct correct correct
-FedShop200,iri,q07c,pure,qlever,"QLever (client)",correct,0.491,15,0.007000,correct correct correct
+FedShop200,iri,q07c,pure,qlever,"QLever 0.6.0 (client)",correct,0.491,15,0.007000,correct correct correct
 FedShop200,iri,q07c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.486,63,0.058000,correct correct correct
 FedShop200,iri,q07d,pure,jena,"Jena 6.3.0",correct,2.014,77,0.050500,correct correct correct
 FedShop200,iri,q07d,pure,rdf4j,"RDF4J 6.1.0",correct,1.656,77,0.026100,correct correct correct
@@ -509,7 +509,7 @@ FedShop200,iri,q07d,pure,fedx,"FedX 6.1.0",correct,0.575,77,0.026100,correct cor
 FedShop200,iri,q07d,pure,hefquin,"HeFQUIN 0.0.14",error,,17,0.003700,error error error
 FedShop200,iri,q07d,pure,comunica,"Comunica 5.5.1",correct,0.717,45,0.010800,correct correct correct
 FedShop200,iri,q07d,pure,fedx-modified,"FedX, modified",correct,0.532,77,0.026100,correct correct correct
-FedShop200,iri,q07d,pure,qlever,"QLever (client)",correct,0.593,17,0.007700,correct correct correct
+FedShop200,iri,q07d,pure,qlever,"QLever 0.6.0 (client)",correct,0.593,17,0.007700,correct correct correct
 FedShop200,iri,q07d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.722,77,0.072600,correct correct correct
 FedShop200,iri,q07e,pure,jena,"Jena 6.3.0",correct,0.378,12,0.007000,correct correct correct
 FedShop200,iri,q07e,pure,rdf4j,"RDF4J 6.1.0",correct,0.311,12,0.004000,correct correct correct
@@ -517,7 +517,7 @@ FedShop200,iri,q07e,pure,fedx,"FedX 6.1.0",correct,0.205,12,0.004000,correct cor
 FedShop200,iri,q07e,pure,hefquin,"HeFQUIN 0.0.14",error,,6,0.001300,error error error
 FedShop200,iri,q07e,pure,comunica,"Comunica 5.5.1",correct,0.301,15,0.003600,correct correct correct
 FedShop200,iri,q07e,pure,fedx-modified,"FedX, modified",correct,0.189,12,0.004000,correct correct correct
-FedShop200,iri,q07e,pure,qlever,"QLever (client)",correct,0.182,6,0.003000,correct correct correct
+FedShop200,iri,q07e,pure,qlever,"QLever 0.6.0 (client)",correct,0.182,6,0.003000,correct correct correct
 FedShop200,iri,q07e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.257,12,0.010200,correct correct correct
 FedShop200,iri,q07f,pure,jena,"Jena 6.3.0",correct,1.249,49,0.030300,correct correct correct
 FedShop200,iri,q07f,pure,rdf4j,"RDF4J 6.1.0",correct,1.042,49,0.016400,correct correct correct
@@ -525,7 +525,7 @@ FedShop200,iri,q07f,pure,fedx,"FedX 6.1.0",correct,0.430,49,0.016400,correct cor
 FedShop200,iri,q07f,pure,hefquin,"HeFQUIN 0.0.14",error,,13,0.002800,error error error
 FedShop200,iri,q07f,pure,comunica,"Comunica 5.5.1",correct,0.502,33,0.007900,correct correct correct
 FedShop200,iri,q07f,pure,fedx-modified,"FedX, modified",correct,0.391,49,0.016400,correct correct correct
-FedShop200,iri,q07f,pure,qlever,"QLever (client)",correct,0.414,13,0.006200,correct correct correct
+FedShop200,iri,q07f,pure,qlever,"QLever 0.6.0 (client)",correct,0.414,13,0.006200,correct correct correct
 FedShop200,iri,q07f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.034,49,0.043900,correct correct correct
 FedShop200,iri,q07g,pure,jena,"Jena 6.3.0",correct,1.833,72,0.047400,correct correct correct
 FedShop200,iri,q07g,pure,rdf4j,"RDF4J 6.1.0",correct,1.568,72,0.024600,correct correct correct
@@ -533,7 +533,7 @@ FedShop200,iri,q07g,pure,fedx,"FedX 6.1.0",correct,0.537,72,0.024600,correct cor
 FedShop200,iri,q07g,pure,hefquin,"HeFQUIN 0.0.14",error,,16,0.003500,error error error
 FedShop200,iri,q07g,pure,comunica,"Comunica 5.5.1",correct,0.577,41,0.009900,correct correct correct
 FedShop200,iri,q07g,pure,fedx-modified,"FedX, modified",correct,0.475,72,0.024600,correct correct correct
-FedShop200,iri,q07g,pure,qlever,"QLever (client)",correct,0.529,16,0.007800,correct correct correct
+FedShop200,iri,q07g,pure,qlever,"QLever 0.6.0 (client)",correct,0.529,16,0.007800,correct correct correct
 FedShop200,iri,q07g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.576,72,0.067900,correct correct correct
 FedShop200,iri,q07h,pure,jena,"Jena 6.3.0",correct,1.108,42,0.026000,correct correct correct
 FedShop200,iri,q07h,pure,rdf4j,"RDF4J 6.1.0",correct,0.913,42,0.013600,correct correct correct
@@ -541,7 +541,7 @@ FedShop200,iri,q07h,pure,fedx,"FedX 6.1.0",correct,0.364,42,0.013600,correct cor
 FedShop200,iri,q07h,pure,hefquin,"HeFQUIN 0.0.14",error,,12,0.002600,error error error
 FedShop200,iri,q07h,pure,comunica,"Comunica 5.5.1",correct,0.452,30,0.007100,correct correct correct
 FedShop200,iri,q07h,pure,fedx-modified,"FedX, modified",correct,0.391,42,0.013600,correct correct correct
-FedShop200,iri,q07h,pure,qlever,"QLever (client)",correct,0.363,12,0.005900,correct correct correct
+FedShop200,iri,q07h,pure,qlever,"QLever 0.6.0 (client)",correct,0.363,12,0.005900,correct correct correct
 FedShop200,iri,q07h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.902,42,0.037700,correct correct correct
 FedShop200,iri,q07i,pure,jena,"Jena 6.3.0",wrong,,56,0.039500,wrong wrong wrong
 FedShop200,iri,q07i,pure,rdf4j,"RDF4J 6.1.0",wrong,,56,0.019900,wrong wrong wrong
@@ -549,7 +549,7 @@ FedShop200,iri,q07i,pure,fedx,"FedX 6.1.0",wrong,,56,0.019900,wrong wrong wrong
 FedShop200,iri,q07i,pure,hefquin,"HeFQUIN 0.0.14",error,,14,0.003000,error error error
 FedShop200,iri,q07i,pure,comunica,"Comunica 5.5.1",wrong,,36,0.008900,wrong wrong wrong
 FedShop200,iri,q07i,pure,fedx-modified,"FedX, modified",wrong,,56,0.019900,wrong wrong wrong
-FedShop200,iri,q07i,pure,qlever,"QLever (client)",wrong,,14,0.007600,wrong wrong wrong
+FedShop200,iri,q07i,pure,qlever,"QLever 0.6.0 (client)",wrong,,14,0.007600,wrong wrong wrong
 FedShop200,iri,q07i,pure,virtuoso,"Virtuoso 7.2.17 (client)",wrong,,56,0.056400,wrong wrong wrong
 FedShop200,iri,q07j,pure,jena,"Jena 6.3.0",correct,2.442,100,0.071700,correct correct correct
 FedShop200,iri,q07j,pure,rdf4j,"RDF4J 6.1.0",correct,2.061,100,0.035100,correct correct correct
@@ -557,7 +557,7 @@ FedShop200,iri,q07j,pure,fedx,"FedX 6.1.0",correct,0.667,100,0.035100,correct co
 FedShop200,iri,q07j,pure,hefquin,"HeFQUIN 0.0.14",error,,19,0.004100,error error error
 FedShop200,iri,q07j,pure,comunica,"Comunica 5.5.1",correct,0.634,48,0.011700,correct correct correct
 FedShop200,iri,q07j,pure,fedx-modified,"FedX, modified",correct,0.599,100,0.035100,correct correct correct
-FedShop200,iri,q07j,pure,qlever,"QLever (client)",correct,0.599,19,0.010100,correct correct correct
+FedShop200,iri,q07j,pure,qlever,"QLever 0.6.0 (client)",correct,0.599,19,0.010100,correct correct correct
 FedShop200,iri,q07j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.298,100,0.102100,correct correct correct
 FedShop200,iri,q08a,pure,jena,"Jena 6.3.0",correct,0.094,1,0.001300,correct correct correct
 FedShop200,iri,q08a,pure,rdf4j,"RDF4J 6.1.0",correct,0.087,1,0.000600,correct correct correct
@@ -565,7 +565,7 @@ FedShop200,iri,q08a,pure,fedx,"FedX 6.1.0",correct,0.080,1,0.000600,correct corr
 FedShop200,iri,q08a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.188,2,0.001500,correct correct correct
 FedShop200,iri,q08a,pure,comunica,"Comunica 5.5.1",correct,0.230,3,0.001000,correct correct correct
 FedShop200,iri,q08a,pure,fedx-modified,"FedX, modified",correct,0.074,1,0.000600,correct correct correct
-FedShop200,iri,q08a,pure,qlever,"QLever (client)",correct,0.040,1,0.001300,correct correct correct
+FedShop200,iri,q08a,pure,qlever,"QLever 0.6.0 (client)",correct,0.040,1,0.001300,correct correct correct
 FedShop200,iri,q08a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.039,1,0.001500,correct correct correct
 FedShop200,iri,q08b,pure,jena,"Jena 6.3.0",correct,0.097,1,0.002200,correct correct correct
 FedShop200,iri,q08b,pure,rdf4j,"RDF4J 6.1.0",correct,0.085,1,0.001100,correct correct correct
@@ -573,7 +573,7 @@ FedShop200,iri,q08b,pure,fedx,"FedX 6.1.0",correct,0.083,1,0.001100,correct corr
 FedShop200,iri,q08b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.194,2,0.002400,correct correct correct
 FedShop200,iri,q08b,pure,comunica,"Comunica 5.5.1",correct,0.216,3,0.001500,correct correct correct
 FedShop200,iri,q08b,pure,fedx-modified,"FedX, modified",correct,0.073,1,0.001100,correct correct correct
-FedShop200,iri,q08b,pure,qlever,"QLever (client)",correct,0.042,1,0.002200,correct correct correct
+FedShop200,iri,q08b,pure,qlever,"QLever 0.6.0 (client)",correct,0.042,1,0.002200,correct correct correct
 FedShop200,iri,q08b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.041,1,0.002500,correct correct correct
 FedShop200,iri,q08c,pure,jena,"Jena 6.3.0",correct,0.093,1,0.001400,correct correct correct
 FedShop200,iri,q08c,pure,rdf4j,"RDF4J 6.1.0",correct,0.085,1,0.000600,correct correct correct
@@ -581,7 +581,7 @@ FedShop200,iri,q08c,pure,fedx,"FedX 6.1.0",correct,0.084,1,0.000600,correct corr
 FedShop200,iri,q08c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.189,2,0.001600,correct correct correct
 FedShop200,iri,q08c,pure,comunica,"Comunica 5.5.1",correct,0.185,3,0.001000,correct correct correct
 FedShop200,iri,q08c,pure,fedx-modified,"FedX, modified",correct,0.074,1,0.000600,correct correct correct
-FedShop200,iri,q08c,pure,qlever,"QLever (client)",correct,0.036,1,0.001400,correct correct correct
+FedShop200,iri,q08c,pure,qlever,"QLever 0.6.0 (client)",correct,0.036,1,0.001400,correct correct correct
 FedShop200,iri,q08c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.038,1,0.001600,correct correct correct
 FedShop200,iri,q08d,pure,jena,"Jena 6.3.0",correct,0.143,2,0.003000,correct correct correct
 FedShop200,iri,q08d,pure,rdf4j,"RDF4J 6.1.0",correct,0.111,2,0.001500,correct correct correct
@@ -589,7 +589,7 @@ FedShop200,iri,q08d,pure,fedx,"FedX 6.1.0",correct,0.101,2,0.001500,correct corr
 FedShop200,iri,q08d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.244,4,0.003400,correct correct correct
 FedShop200,iri,q08d,pure,comunica,"Comunica 5.5.1",correct,0.255,6,0.002400,correct correct correct
 FedShop200,iri,q08d,pure,fedx-modified,"FedX, modified",correct,0.092,2,0.001500,correct correct correct
-FedShop200,iri,q08d,pure,qlever,"QLever (client)",correct,0.083,2,0.003000,correct correct correct
+FedShop200,iri,q08d,pure,qlever,"QLever 0.6.0 (client)",correct,0.083,2,0.003000,correct correct correct
 FedShop200,iri,q08d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.084,2,0.004000,correct correct correct
 FedShop200,iri,q08e,pure,jena,"Jena 6.3.0",correct,0.096,1,0.001600,correct correct correct
 FedShop200,iri,q08e,pure,rdf4j,"RDF4J 6.1.0",correct,0.084,1,0.000800,correct correct correct
@@ -597,7 +597,7 @@ FedShop200,iri,q08e,pure,fedx,"FedX 6.1.0",correct,0.080,1,0.000800,correct corr
 FedShop200,iri,q08e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.203,2,0.001800,correct correct correct
 FedShop200,iri,q08e,pure,comunica,"Comunica 5.5.1",correct,0.228,3,0.001200,correct correct correct
 FedShop200,iri,q08e,pure,fedx-modified,"FedX, modified",correct,0.073,1,0.000800,correct correct correct
-FedShop200,iri,q08e,pure,qlever,"QLever (client)",correct,0.040,1,0.001600,correct correct correct
+FedShop200,iri,q08e,pure,qlever,"QLever 0.6.0 (client)",correct,0.040,1,0.001600,correct correct correct
 FedShop200,iri,q08e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.040,1,0.001900,correct correct correct
 FedShop200,iri,q08f,pure,jena,"Jena 6.3.0",correct,0.232,4,0.007100,correct correct correct
 FedShop200,iri,q08f,pure,rdf4j,"RDF4J 6.1.0",correct,0.195,4,0.003700,correct correct correct
@@ -605,7 +605,7 @@ FedShop200,iri,q08f,pure,fedx,"FedX 6.1.0",correct,0.137,4,0.003700,correct corr
 FedShop200,iri,q08f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.252,8,0.008000,correct correct correct
 FedShop200,iri,q08f,pure,comunica,"Comunica 5.5.1",correct,0.383,12,0.005600,correct correct correct
 FedShop200,iri,q08f,pure,fedx-modified,"FedX, modified",correct,0.120,4,0.003700,correct correct correct
-FedShop200,iri,q08f,pure,qlever,"QLever (client)",correct,0.169,4,0.007100,correct correct correct
+FedShop200,iri,q08f,pure,qlever,"QLever 0.6.0 (client)",correct,0.169,4,0.007100,correct correct correct
 FedShop200,iri,q08f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.166,4,0.009300,correct correct correct
 FedShop200,iri,q08g,pure,jena,"Jena 6.3.0",correct,0.235,4,0.006300,correct correct correct
 FedShop200,iri,q08g,pure,rdf4j,"RDF4J 6.1.0",correct,0.194,4,0.003000,correct correct correct
@@ -613,7 +613,7 @@ FedShop200,iri,q08g,pure,fedx,"FedX 6.1.0",correct,0.133,4,0.003000,correct corr
 FedShop200,iri,q08g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.281,8,0.007100,correct correct correct
 FedShop200,iri,q08g,pure,comunica,"Comunica 5.5.1",correct,0.373,12,0.004900,correct correct correct
 FedShop200,iri,q08g,pure,fedx-modified,"FedX, modified",correct,0.112,4,0.003000,correct correct correct
-FedShop200,iri,q08g,pure,qlever,"QLever (client)",correct,0.171,4,0.006300,correct correct correct
+FedShop200,iri,q08g,pure,qlever,"QLever 0.6.0 (client)",correct,0.171,4,0.006300,correct correct correct
 FedShop200,iri,q08g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.164,4,0.008200,correct correct correct
 FedShop200,iri,q08h,pure,jena,"Jena 6.3.0",correct,0.197,3,0.005600,correct correct correct
 FedShop200,iri,q08h,pure,rdf4j,"RDF4J 6.1.0",correct,0.154,3,0.002800,correct correct correct
@@ -621,7 +621,7 @@ FedShop200,iri,q08h,pure,fedx,"FedX 6.1.0",correct,0.119,3,0.002800,correct corr
 FedShop200,iri,q08h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.260,6,0.006200,correct correct correct
 FedShop200,iri,q08h,pure,comunica,"Comunica 5.5.1",correct,0.317,9,0.004200,correct correct correct
 FedShop200,iri,q08h,pure,fedx-modified,"FedX, modified",correct,0.112,3,0.002800,correct correct correct
-FedShop200,iri,q08h,pure,qlever,"QLever (client)",correct,0.126,3,0.005600,correct correct correct
+FedShop200,iri,q08h,pure,qlever,"QLever 0.6.0 (client)",correct,0.126,3,0.005600,correct correct correct
 FedShop200,iri,q08h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.125,3,0.007300,correct correct correct
 FedShop200,iri,q08i,pure,jena,"Jena 6.3.0",correct,0.149,2,0.002900,correct correct correct
 FedShop200,iri,q08i,pure,rdf4j,"RDF4J 6.1.0",correct,0.115,2,0.001400,correct correct correct
@@ -629,7 +629,7 @@ FedShop200,iri,q08i,pure,fedx,"FedX 6.1.0",correct,0.101,2,0.001400,correct corr
 FedShop200,iri,q08i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.238,4,0.003300,correct correct correct
 FedShop200,iri,q08i,pure,comunica,"Comunica 5.5.1",correct,0.287,6,0.002400,correct correct correct
 FedShop200,iri,q08i,pure,fedx-modified,"FedX, modified",correct,0.091,2,0.001400,correct correct correct
-FedShop200,iri,q08i,pure,qlever,"QLever (client)",correct,0.080,2,0.002900,correct correct correct
+FedShop200,iri,q08i,pure,qlever,"QLever 0.6.0 (client)",correct,0.080,2,0.002900,correct correct correct
 FedShop200,iri,q08i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.079,2,0.003800,correct correct correct
 FedShop200,iri,q08j,pure,jena,"Jena 6.3.0",correct,0.092,1,0.001500,correct correct correct
 FedShop200,iri,q08j,pure,rdf4j,"RDF4J 6.1.0",correct,0.083,1,0.000800,correct correct correct
@@ -637,7 +637,7 @@ FedShop200,iri,q08j,pure,fedx,"FedX 6.1.0",correct,0.084,1,0.000800,correct corr
 FedShop200,iri,q08j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.197,2,0.001700,correct correct correct
 FedShop200,iri,q08j,pure,comunica,"Comunica 5.5.1",correct,0.223,3,0.001200,correct correct correct
 FedShop200,iri,q08j,pure,fedx-modified,"FedX, modified",correct,0.076,1,0.000800,correct correct correct
-FedShop200,iri,q08j,pure,qlever,"QLever (client)",correct,0.041,1,0.001500,correct correct correct
+FedShop200,iri,q08j,pure,qlever,"QLever 0.6.0 (client)",correct,0.041,1,0.001500,correct correct correct
 FedShop200,iri,q08j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.039,1,0.001700,correct correct correct
 FedShop200,iri,q09a,pure,jena,"Jena 6.3.0",correct,0.067,1,0.000200,correct correct correct
 FedShop200,iri,q09a,pure,rdf4j,"RDF4J 6.1.0",correct,0.049,1,0.000200,correct correct correct
@@ -645,7 +645,7 @@ FedShop200,iri,q09a,pure,fedx,"FedX 6.1.0",correct,0.048,1,0.000200,correct corr
 FedShop200,iri,q09a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.110,2,0.000400,correct correct correct
 FedShop200,iri,q09a,pure,comunica,"Comunica 5.5.1",correct,0.092,3,0.000700,correct correct correct
 FedShop200,iri,q09a,pure,fedx-modified,"FedX, modified",correct,0.038,1,0.000200,correct correct correct
-FedShop200,iri,q09a,pure,qlever,"QLever (client)",correct,0.000,1,0.000200,correct correct correct
+FedShop200,iri,q09a,pure,qlever,"QLever 0.6.0 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09b,pure,jena,"Jena 6.3.0",correct,0.066,1,0.000200,correct correct correct
 FedShop200,iri,q09b,pure,rdf4j,"RDF4J 6.1.0",correct,0.048,1,0.000200,correct correct correct
@@ -653,7 +653,7 @@ FedShop200,iri,q09b,pure,fedx,"FedX 6.1.0",correct,0.048,1,0.000200,correct corr
 FedShop200,iri,q09b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.109,2,0.000400,correct correct correct
 FedShop200,iri,q09b,pure,comunica,"Comunica 5.5.1",correct,0.089,3,0.000700,correct correct correct
 FedShop200,iri,q09b,pure,fedx-modified,"FedX, modified",correct,0.037,1,0.000200,correct correct correct
-FedShop200,iri,q09b,pure,qlever,"QLever (client)",correct,0.000,1,0.000200,correct correct correct
+FedShop200,iri,q09b,pure,qlever,"QLever 0.6.0 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09c,pure,jena,"Jena 6.3.0",correct,0.067,1,0.000200,correct correct correct
 FedShop200,iri,q09c,pure,rdf4j,"RDF4J 6.1.0",correct,0.049,1,0.000200,correct correct correct
@@ -661,7 +661,7 @@ FedShop200,iri,q09c,pure,fedx,"FedX 6.1.0",correct,0.044,1,0.000200,correct corr
 FedShop200,iri,q09c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.110,2,0.000400,correct correct correct
 FedShop200,iri,q09c,pure,comunica,"Comunica 5.5.1",correct,0.092,3,0.000700,correct correct correct
 FedShop200,iri,q09c,pure,fedx-modified,"FedX, modified",correct,0.037,1,0.000200,correct correct correct
-FedShop200,iri,q09c,pure,qlever,"QLever (client)",correct,-0.000,1,0.000200,correct correct correct
+FedShop200,iri,q09c,pure,qlever,"QLever 0.6.0 (client)",correct,-0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.001,1,0.000200,correct correct correct
 FedShop200,iri,q09d,pure,jena,"Jena 6.3.0",correct,0.070,1,0.000200,correct correct correct
 FedShop200,iri,q09d,pure,rdf4j,"RDF4J 6.1.0",correct,0.048,1,0.000200,correct correct correct
@@ -669,7 +669,7 @@ FedShop200,iri,q09d,pure,fedx,"FedX 6.1.0",correct,0.050,1,0.000200,correct corr
 FedShop200,iri,q09d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.110,2,0.000400,correct correct correct
 FedShop200,iri,q09d,pure,comunica,"Comunica 5.5.1",correct,0.086,3,0.000700,correct correct correct
 FedShop200,iri,q09d,pure,fedx-modified,"FedX, modified",correct,0.039,1,0.000200,correct correct correct
-FedShop200,iri,q09d,pure,qlever,"QLever (client)",correct,0.002,1,0.000200,correct correct correct
+FedShop200,iri,q09d,pure,qlever,"QLever 0.6.0 (client)",correct,0.002,1,0.000200,correct correct correct
 FedShop200,iri,q09d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.001,1,0.000200,correct correct correct
 FedShop200,iri,q09e,pure,jena,"Jena 6.3.0",correct,0.070,1,0.000200,correct correct correct
 FedShop200,iri,q09e,pure,rdf4j,"RDF4J 6.1.0",correct,0.047,1,0.000200,correct correct correct
@@ -677,7 +677,7 @@ FedShop200,iri,q09e,pure,fedx,"FedX 6.1.0",correct,0.049,1,0.000200,correct corr
 FedShop200,iri,q09e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.110,2,0.000400,correct correct correct
 FedShop200,iri,q09e,pure,comunica,"Comunica 5.5.1",correct,0.083,3,0.000700,correct correct correct
 FedShop200,iri,q09e,pure,fedx-modified,"FedX, modified",correct,0.035,1,0.000200,correct correct correct
-FedShop200,iri,q09e,pure,qlever,"QLever (client)",correct,0.002,1,0.000200,correct correct correct
+FedShop200,iri,q09e,pure,qlever,"QLever 0.6.0 (client)",correct,0.002,1,0.000200,correct correct correct
 FedShop200,iri,q09e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09f,pure,jena,"Jena 6.3.0",correct,0.065,1,0.000200,correct correct correct
 FedShop200,iri,q09f,pure,rdf4j,"RDF4J 6.1.0",correct,0.046,1,0.000200,correct correct correct
@@ -685,7 +685,7 @@ FedShop200,iri,q09f,pure,fedx,"FedX 6.1.0",correct,0.048,1,0.000200,correct corr
 FedShop200,iri,q09f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.106,2,0.000400,correct correct correct
 FedShop200,iri,q09f,pure,comunica,"Comunica 5.5.1",correct,0.092,3,0.000700,correct correct correct
 FedShop200,iri,q09f,pure,fedx-modified,"FedX, modified",correct,0.037,1,0.000200,correct correct correct
-FedShop200,iri,q09f,pure,qlever,"QLever (client)",correct,0.000,1,0.000200,correct correct correct
+FedShop200,iri,q09f,pure,qlever,"QLever 0.6.0 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.001,1,0.000200,correct correct correct
 FedShop200,iri,q09g,pure,jena,"Jena 6.3.0",correct,0.064,1,0.000200,correct correct correct
 FedShop200,iri,q09g,pure,rdf4j,"RDF4J 6.1.0",correct,0.045,1,0.000200,correct correct correct
@@ -693,7 +693,7 @@ FedShop200,iri,q09g,pure,fedx,"FedX 6.1.0",correct,0.048,1,0.000200,correct corr
 FedShop200,iri,q09g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.107,2,0.000400,correct correct correct
 FedShop200,iri,q09g,pure,comunica,"Comunica 5.5.1",correct,0.092,3,0.000700,correct correct correct
 FedShop200,iri,q09g,pure,fedx-modified,"FedX, modified",correct,0.037,1,0.000200,correct correct correct
-FedShop200,iri,q09g,pure,qlever,"QLever (client)",correct,0.002,1,0.000200,correct correct correct
+FedShop200,iri,q09g,pure,qlever,"QLever 0.6.0 (client)",correct,0.002,1,0.000200,correct correct correct
 FedShop200,iri,q09g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,-0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09h,pure,jena,"Jena 6.3.0",correct,0.065,1,0.000200,correct correct correct
 FedShop200,iri,q09h,pure,rdf4j,"RDF4J 6.1.0",correct,0.051,1,0.000200,correct correct correct
@@ -701,7 +701,7 @@ FedShop200,iri,q09h,pure,fedx,"FedX 6.1.0",correct,0.047,1,0.000200,correct corr
 FedShop200,iri,q09h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.114,2,0.000400,correct correct correct
 FedShop200,iri,q09h,pure,comunica,"Comunica 5.5.1",correct,0.094,3,0.000700,correct correct correct
 FedShop200,iri,q09h,pure,fedx-modified,"FedX, modified",correct,0.036,1,0.000200,correct correct correct
-FedShop200,iri,q09h,pure,qlever,"QLever (client)",correct,0.000,1,0.000200,correct correct correct
+FedShop200,iri,q09h,pure,qlever,"QLever 0.6.0 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09i,pure,jena,"Jena 6.3.0",correct,0.068,1,0.000200,correct correct correct
 FedShop200,iri,q09i,pure,rdf4j,"RDF4J 6.1.0",correct,0.047,1,0.000200,correct correct correct
@@ -709,7 +709,7 @@ FedShop200,iri,q09i,pure,fedx,"FedX 6.1.0",correct,0.049,1,0.000200,correct corr
 FedShop200,iri,q09i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.104,2,0.000400,correct correct correct
 FedShop200,iri,q09i,pure,comunica,"Comunica 5.5.1",correct,0.094,3,0.000700,correct correct correct
 FedShop200,iri,q09i,pure,fedx-modified,"FedX, modified",correct,0.037,1,0.000200,correct correct correct
-FedShop200,iri,q09i,pure,qlever,"QLever (client)",correct,0.000,1,0.000200,correct correct correct
+FedShop200,iri,q09i,pure,qlever,"QLever 0.6.0 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q09j,pure,jena,"Jena 6.3.0",correct,0.065,1,0.000200,correct correct correct
 FedShop200,iri,q09j,pure,rdf4j,"RDF4J 6.1.0",correct,0.048,1,0.000200,correct correct correct
@@ -717,7 +717,7 @@ FedShop200,iri,q09j,pure,fedx,"FedX 6.1.0",correct,0.048,1,0.000200,correct corr
 FedShop200,iri,q09j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.110,2,0.000400,correct correct correct
 FedShop200,iri,q09j,pure,comunica,"Comunica 5.5.1",correct,0.091,3,0.000700,correct correct correct
 FedShop200,iri,q09j,pure,fedx-modified,"FedX, modified",correct,0.037,1,0.000200,correct correct correct
-FedShop200,iri,q09j,pure,qlever,"QLever (client)",correct,0.001,1,0.000200,correct correct correct
+FedShop200,iri,q09j,pure,qlever,"QLever 0.6.0 (client)",correct,0.001,1,0.000200,correct correct correct
 FedShop200,iri,q09j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.000,1,0.000200,correct correct correct
 FedShop200,iri,q10a,pure,jena,"Jena 6.3.0",correct,0.094,1,0.000700,correct correct correct
 FedShop200,iri,q10a,pure,rdf4j,"RDF4J 6.1.0",correct,0.093,1,0.000300,correct correct correct
@@ -725,7 +725,7 @@ FedShop200,iri,q10a,pure,fedx,"FedX 6.1.0",correct,0.088,1,0.000300,correct corr
 FedShop200,iri,q10a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.194,2,0.000500,correct correct correct
 FedShop200,iri,q10a,pure,comunica,"Comunica 5.5.1",correct,0.153,3,0.000700,correct correct correct
 FedShop200,iri,q10a,pure,fedx-modified,"FedX, modified",correct,0.080,1,0.000300,correct correct correct
-FedShop200,iri,q10a,pure,qlever,"QLever (client)",correct,0.041,1,0.000700,correct correct correct
+FedShop200,iri,q10a,pure,qlever,"QLever 0.6.0 (client)",correct,0.041,1,0.000700,correct correct correct
 FedShop200,iri,q10a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.038,1,0.000400,correct correct correct
 FedShop200,iri,q10b,pure,jena,"Jena 6.3.0",correct,0.092,1,0.000700,correct correct correct
 FedShop200,iri,q10b,pure,rdf4j,"RDF4J 6.1.0",correct,0.088,1,0.000300,correct correct correct
@@ -733,7 +733,7 @@ FedShop200,iri,q10b,pure,fedx,"FedX 6.1.0",correct,0.089,1,0.000300,correct corr
 FedShop200,iri,q10b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.196,2,0.000500,correct correct correct
 FedShop200,iri,q10b,pure,comunica,"Comunica 5.5.1",correct,0.163,3,0.000700,correct correct correct
 FedShop200,iri,q10b,pure,fedx-modified,"FedX, modified",correct,0.075,1,0.000300,correct correct correct
-FedShop200,iri,q10b,pure,qlever,"QLever (client)",correct,0.043,1,0.000700,correct correct correct
+FedShop200,iri,q10b,pure,qlever,"QLever 0.6.0 (client)",correct,0.043,1,0.000700,correct correct correct
 FedShop200,iri,q10b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.036,1,0.000400,correct correct correct
 FedShop200,iri,q10c,pure,jena,"Jena 6.3.0",correct,0.092,1,0.000700,correct correct correct
 FedShop200,iri,q10c,pure,rdf4j,"RDF4J 6.1.0",correct,0.090,1,0.000300,correct correct correct
@@ -741,7 +741,7 @@ FedShop200,iri,q10c,pure,fedx,"FedX 6.1.0",correct,0.087,1,0.000300,correct corr
 FedShop200,iri,q10c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.188,2,0.000500,correct correct correct
 FedShop200,iri,q10c,pure,comunica,"Comunica 5.5.1",correct,0.151,3,0.000700,correct correct correct
 FedShop200,iri,q10c,pure,fedx-modified,"FedX, modified",correct,0.078,1,0.000300,correct correct correct
-FedShop200,iri,q10c,pure,qlever,"QLever (client)",correct,0.037,1,0.000700,correct correct correct
+FedShop200,iri,q10c,pure,qlever,"QLever 0.6.0 (client)",correct,0.037,1,0.000700,correct correct correct
 FedShop200,iri,q10c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.035,1,0.000400,correct correct correct
 FedShop200,iri,q10d,pure,jena,"Jena 6.3.0",correct,0.093,1,0.000700,correct correct correct
 FedShop200,iri,q10d,pure,rdf4j,"RDF4J 6.1.0",correct,0.089,1,0.000300,correct correct correct
@@ -749,7 +749,7 @@ FedShop200,iri,q10d,pure,fedx,"FedX 6.1.0",correct,0.090,1,0.000300,correct corr
 FedShop200,iri,q10d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.198,2,0.000500,correct correct correct
 FedShop200,iri,q10d,pure,comunica,"Comunica 5.5.1",correct,0.159,3,0.000700,correct correct correct
 FedShop200,iri,q10d,pure,fedx-modified,"FedX, modified",correct,0.076,1,0.000300,correct correct correct
-FedShop200,iri,q10d,pure,qlever,"QLever (client)",correct,0.040,1,0.000700,correct correct correct
+FedShop200,iri,q10d,pure,qlever,"QLever 0.6.0 (client)",correct,0.040,1,0.000700,correct correct correct
 FedShop200,iri,q10d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.034,1,0.000400,correct correct correct
 FedShop200,iri,q10e,pure,jena,"Jena 6.3.0",correct,0.144,2,0.001400,correct correct correct
 FedShop200,iri,q10e,pure,rdf4j,"RDF4J 6.1.0",correct,0.119,2,0.000700,correct correct correct
@@ -757,7 +757,7 @@ FedShop200,iri,q10e,pure,fedx,"FedX 6.1.0",correct,0.113,2,0.000700,correct corr
 FedShop200,iri,q10e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.222,4,0.001000,correct correct correct
 FedShop200,iri,q10e,pure,comunica,"Comunica 5.5.1",correct,0.208,6,0.001600,correct correct correct
 FedShop200,iri,q10e,pure,fedx-modified,"FedX, modified",correct,0.096,2,0.000700,correct correct correct
-FedShop200,iri,q10e,pure,qlever,"QLever (client)",correct,0.085,2,0.001400,correct correct correct
+FedShop200,iri,q10e,pure,qlever,"QLever 0.6.0 (client)",correct,0.085,2,0.001400,correct correct correct
 FedShop200,iri,q10e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.076,2,0.001900,correct correct correct
 FedShop200,iri,q10f,pure,jena,"Jena 6.3.0",correct,0.092,1,0.000700,correct correct correct
 FedShop200,iri,q10f,pure,rdf4j,"RDF4J 6.1.0",correct,0.088,1,0.000300,correct correct correct
@@ -765,7 +765,7 @@ FedShop200,iri,q10f,pure,fedx,"FedX 6.1.0",correct,0.091,1,0.000300,correct corr
 FedShop200,iri,q10f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.192,2,0.000500,correct correct correct
 FedShop200,iri,q10f,pure,comunica,"Comunica 5.5.1",correct,0.155,3,0.000700,correct correct correct
 FedShop200,iri,q10f,pure,fedx-modified,"FedX, modified",correct,0.080,1,0.000300,correct correct correct
-FedShop200,iri,q10f,pure,qlever,"QLever (client)",correct,0.040,1,0.000700,correct correct correct
+FedShop200,iri,q10f,pure,qlever,"QLever 0.6.0 (client)",correct,0.040,1,0.000700,correct correct correct
 FedShop200,iri,q10f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.036,1,0.000400,correct correct correct
 FedShop200,iri,q10g,pure,jena,"Jena 6.3.0",correct,0.087,1,0.000700,correct correct correct
 FedShop200,iri,q10g,pure,rdf4j,"RDF4J 6.1.0",correct,0.092,1,0.000300,correct correct correct
@@ -773,7 +773,7 @@ FedShop200,iri,q10g,pure,fedx,"FedX 6.1.0",correct,0.090,1,0.000300,correct corr
 FedShop200,iri,q10g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.191,2,0.000500,correct correct correct
 FedShop200,iri,q10g,pure,comunica,"Comunica 5.5.1",correct,0.158,3,0.000700,correct correct correct
 FedShop200,iri,q10g,pure,fedx-modified,"FedX, modified",correct,0.078,1,0.000300,correct correct correct
-FedShop200,iri,q10g,pure,qlever,"QLever (client)",correct,0.042,1,0.000700,correct correct correct
+FedShop200,iri,q10g,pure,qlever,"QLever 0.6.0 (client)",correct,0.042,1,0.000700,correct correct correct
 FedShop200,iri,q10g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.034,1,0.000400,correct correct correct
 FedShop200,iri,q10h,pure,jena,"Jena 6.3.0",correct,0.093,1,0.000700,correct correct correct
 FedShop200,iri,q10h,pure,rdf4j,"RDF4J 6.1.0",correct,0.087,1,0.000300,correct correct correct
@@ -781,7 +781,7 @@ FedShop200,iri,q10h,pure,fedx,"FedX 6.1.0",correct,0.086,1,0.000300,correct corr
 FedShop200,iri,q10h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.199,2,0.000500,correct correct correct
 FedShop200,iri,q10h,pure,comunica,"Comunica 5.5.1",correct,0.151,3,0.000700,correct correct correct
 FedShop200,iri,q10h,pure,fedx-modified,"FedX, modified",correct,0.078,1,0.000300,correct correct correct
-FedShop200,iri,q10h,pure,qlever,"QLever (client)",correct,0.042,1,0.000700,correct correct correct
+FedShop200,iri,q10h,pure,qlever,"QLever 0.6.0 (client)",correct,0.042,1,0.000700,correct correct correct
 FedShop200,iri,q10h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.033,1,0.000400,correct correct correct
 FedShop200,iri,q10i,pure,jena,"Jena 6.3.0",correct,0.095,1,0.000700,correct correct correct
 FedShop200,iri,q10i,pure,rdf4j,"RDF4J 6.1.0",correct,0.090,1,0.000300,correct correct correct
@@ -789,7 +789,7 @@ FedShop200,iri,q10i,pure,fedx,"FedX 6.1.0",correct,0.089,1,0.000300,correct corr
 FedShop200,iri,q10i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.190,2,0.000500,correct correct correct
 FedShop200,iri,q10i,pure,comunica,"Comunica 5.5.1",correct,0.151,3,0.000700,correct correct correct
 FedShop200,iri,q10i,pure,fedx-modified,"FedX, modified",correct,0.075,1,0.000300,correct correct correct
-FedShop200,iri,q10i,pure,qlever,"QLever (client)",correct,0.037,1,0.000700,correct correct correct
+FedShop200,iri,q10i,pure,qlever,"QLever 0.6.0 (client)",correct,0.037,1,0.000700,correct correct correct
 FedShop200,iri,q10i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.034,1,0.000400,correct correct correct
 FedShop200,iri,q10j,pure,jena,"Jena 6.3.0",correct,0.094,1,0.000700,correct correct correct
 FedShop200,iri,q10j,pure,rdf4j,"RDF4J 6.1.0",correct,0.086,1,0.000300,correct correct correct
@@ -797,7 +797,7 @@ FedShop200,iri,q10j,pure,fedx,"FedX 6.1.0",correct,0.090,1,0.000300,correct corr
 FedShop200,iri,q10j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.190,2,0.000500,correct correct correct
 FedShop200,iri,q10j,pure,comunica,"Comunica 5.5.1",correct,0.146,3,0.000700,correct correct correct
 FedShop200,iri,q10j,pure,fedx-modified,"FedX, modified",correct,0.077,1,0.000300,correct correct correct
-FedShop200,iri,q10j,pure,qlever,"QLever (client)",correct,0.036,1,0.000700,correct correct correct
+FedShop200,iri,q10j,pure,qlever,"QLever 0.6.0 (client)",correct,0.036,1,0.000700,correct correct correct
 FedShop200,iri,q10j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.035,1,0.000400,correct correct correct
 FedShop200,iri,q11a,pure,jena,"Jena 6.3.0",correct,0.061,1,0.002000,correct correct correct
 FedShop200,iri,q11a,pure,rdf4j,"RDF4J 6.1.0",correct,0.048,1,0.000500,correct correct correct
@@ -805,7 +805,7 @@ FedShop200,iri,q11a,pure,fedx,"FedX 6.1.0",correct,0.051,1,0.000500,correct corr
 FedShop200,iri,q11a,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11a,pure,comunica,"Comunica 5.5.1",correct,0.102,3,0.001000,correct correct correct
 FedShop200,iri,q11a,pure,fedx-modified,"FedX, modified",correct,0.042,1,0.000500,correct correct correct
-FedShop200,iri,q11a,pure,qlever,"QLever (client)",correct,0.008,1,0.002000,correct correct correct
+FedShop200,iri,q11a,pure,qlever,"QLever 0.6.0 (client)",correct,0.008,1,0.002000,correct correct correct
 FedShop200,iri,q11a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.006,1,0.002500,correct correct correct
 FedShop200,iri,q11b,pure,jena,"Jena 6.3.0",correct,0.067,1,0.001900,correct correct correct
 FedShop200,iri,q11b,pure,rdf4j,"RDF4J 6.1.0",correct,0.053,1,0.000500,correct correct correct
@@ -813,7 +813,7 @@ FedShop200,iri,q11b,pure,fedx,"FedX 6.1.0",correct,0.052,1,0.000500,correct corr
 FedShop200,iri,q11b,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11b,pure,comunica,"Comunica 5.5.1",correct,0.105,3,0.001000,correct correct correct
 FedShop200,iri,q11b,pure,fedx-modified,"FedX, modified",correct,0.041,1,0.000500,correct correct correct
-FedShop200,iri,q11b,pure,qlever,"QLever (client)",correct,0.005,1,0.001900,correct correct correct
+FedShop200,iri,q11b,pure,qlever,"QLever 0.6.0 (client)",correct,0.005,1,0.001900,correct correct correct
 FedShop200,iri,q11b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.005,1,0.002500,correct correct correct
 FedShop200,iri,q11c,pure,jena,"Jena 6.3.0",correct,0.065,1,0.001900,correct correct correct
 FedShop200,iri,q11c,pure,rdf4j,"RDF4J 6.1.0",correct,0.054,1,0.000500,correct correct correct
@@ -821,7 +821,7 @@ FedShop200,iri,q11c,pure,fedx,"FedX 6.1.0",correct,0.053,1,0.000500,correct corr
 FedShop200,iri,q11c,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11c,pure,comunica,"Comunica 5.5.1",correct,0.098,3,0.001000,correct correct correct
 FedShop200,iri,q11c,pure,fedx-modified,"FedX, modified",correct,0.041,1,0.000500,correct correct correct
-FedShop200,iri,q11c,pure,qlever,"QLever (client)",correct,0.007,1,0.001900,correct correct correct
+FedShop200,iri,q11c,pure,qlever,"QLever 0.6.0 (client)",correct,0.007,1,0.001900,correct correct correct
 FedShop200,iri,q11c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.003,1,0.002500,correct correct correct
 FedShop200,iri,q11d,pure,jena,"Jena 6.3.0",correct,0.061,1,0.001900,correct correct correct
 FedShop200,iri,q11d,pure,rdf4j,"RDF4J 6.1.0",correct,0.053,1,0.000500,correct correct correct
@@ -829,7 +829,7 @@ FedShop200,iri,q11d,pure,fedx,"FedX 6.1.0",correct,0.054,1,0.000500,correct corr
 FedShop200,iri,q11d,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11d,pure,comunica,"Comunica 5.5.1",correct,0.105,3,0.001000,correct correct correct
 FedShop200,iri,q11d,pure,fedx-modified,"FedX, modified",correct,0.042,1,0.000500,correct correct correct
-FedShop200,iri,q11d,pure,qlever,"QLever (client)",correct,0.007,1,0.001900,correct correct correct
+FedShop200,iri,q11d,pure,qlever,"QLever 0.6.0 (client)",correct,0.007,1,0.001900,correct correct correct
 FedShop200,iri,q11d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.004,1,0.002400,correct correct correct
 FedShop200,iri,q11e,pure,jena,"Jena 6.3.0",correct,0.062,1,0.002000,correct correct correct
 FedShop200,iri,q11e,pure,rdf4j,"RDF4J 6.1.0",correct,0.053,1,0.000500,correct correct correct
@@ -837,7 +837,7 @@ FedShop200,iri,q11e,pure,fedx,"FedX 6.1.0",correct,0.052,1,0.000500,correct corr
 FedShop200,iri,q11e,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11e,pure,comunica,"Comunica 5.5.1",correct,0.101,3,0.001000,correct correct correct
 FedShop200,iri,q11e,pure,fedx-modified,"FedX, modified",correct,0.041,1,0.000500,correct correct correct
-FedShop200,iri,q11e,pure,qlever,"QLever (client)",correct,0.006,1,0.002000,correct correct correct
+FedShop200,iri,q11e,pure,qlever,"QLever 0.6.0 (client)",correct,0.006,1,0.002000,correct correct correct
 FedShop200,iri,q11e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.004,1,0.002500,correct correct correct
 FedShop200,iri,q11f,pure,jena,"Jena 6.3.0",correct,0.061,1,0.002000,correct correct correct
 FedShop200,iri,q11f,pure,rdf4j,"RDF4J 6.1.0",correct,0.051,1,0.000500,correct correct correct
@@ -845,7 +845,7 @@ FedShop200,iri,q11f,pure,fedx,"FedX 6.1.0",correct,0.055,1,0.000500,correct corr
 FedShop200,iri,q11f,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11f,pure,comunica,"Comunica 5.5.1",correct,0.098,3,0.001000,correct correct correct
 FedShop200,iri,q11f,pure,fedx-modified,"FedX, modified",correct,0.039,1,0.000500,correct correct correct
-FedShop200,iri,q11f,pure,qlever,"QLever (client)",correct,0.007,1,0.002000,correct correct correct
+FedShop200,iri,q11f,pure,qlever,"QLever 0.6.0 (client)",correct,0.007,1,0.002000,correct correct correct
 FedShop200,iri,q11f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.005,1,0.002500,correct correct correct
 FedShop200,iri,q11g,pure,jena,"Jena 6.3.0",correct,0.070,1,0.001900,correct correct correct
 FedShop200,iri,q11g,pure,rdf4j,"RDF4J 6.1.0",correct,0.052,1,0.000500,correct correct correct
@@ -853,7 +853,7 @@ FedShop200,iri,q11g,pure,fedx,"FedX 6.1.0",correct,0.051,1,0.000500,correct corr
 FedShop200,iri,q11g,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11g,pure,comunica,"Comunica 5.5.1",correct,0.101,3,0.001000,correct correct correct
 FedShop200,iri,q11g,pure,fedx-modified,"FedX, modified",correct,0.039,1,0.000500,correct correct correct
-FedShop200,iri,q11g,pure,qlever,"QLever (client)",correct,0.008,1,0.001900,correct correct correct
+FedShop200,iri,q11g,pure,qlever,"QLever 0.6.0 (client)",correct,0.008,1,0.001900,correct correct correct
 FedShop200,iri,q11g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.006,1,0.002500,correct correct correct
 FedShop200,iri,q11h,pure,jena,"Jena 6.3.0",correct,0.065,1,0.001900,correct correct correct
 FedShop200,iri,q11h,pure,rdf4j,"RDF4J 6.1.0",correct,0.055,1,0.000500,correct correct correct
@@ -861,7 +861,7 @@ FedShop200,iri,q11h,pure,fedx,"FedX 6.1.0",correct,0.054,1,0.000500,correct corr
 FedShop200,iri,q11h,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11h,pure,comunica,"Comunica 5.5.1",correct,0.107,3,0.001000,correct correct correct
 FedShop200,iri,q11h,pure,fedx-modified,"FedX, modified",correct,0.041,1,0.000500,correct correct correct
-FedShop200,iri,q11h,pure,qlever,"QLever (client)",correct,0.006,1,0.001900,correct correct correct
+FedShop200,iri,q11h,pure,qlever,"QLever 0.6.0 (client)",correct,0.006,1,0.001900,correct correct correct
 FedShop200,iri,q11h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.006,1,0.002500,correct correct correct
 FedShop200,iri,q11i,pure,jena,"Jena 6.3.0",correct,0.062,1,0.002000,correct correct correct
 FedShop200,iri,q11i,pure,rdf4j,"RDF4J 6.1.0",correct,0.053,1,0.000500,correct correct correct
@@ -869,7 +869,7 @@ FedShop200,iri,q11i,pure,fedx,"FedX 6.1.0",correct,0.053,1,0.000500,correct corr
 FedShop200,iri,q11i,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11i,pure,comunica,"Comunica 5.5.1",correct,0.102,3,0.001000,correct correct correct
 FedShop200,iri,q11i,pure,fedx-modified,"FedX, modified",correct,0.041,1,0.000500,correct correct correct
-FedShop200,iri,q11i,pure,qlever,"QLever (client)",correct,0.005,1,0.002000,correct correct correct
+FedShop200,iri,q11i,pure,qlever,"QLever 0.6.0 (client)",correct,0.005,1,0.002000,correct correct correct
 FedShop200,iri,q11i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.004,1,0.002500,correct correct correct
 FedShop200,iri,q11j,pure,jena,"Jena 6.3.0",correct,0.065,1,0.002000,correct correct correct
 FedShop200,iri,q11j,pure,rdf4j,"RDF4J 6.1.0",correct,0.054,1,0.000500,correct correct correct
@@ -877,7 +877,7 @@ FedShop200,iri,q11j,pure,fedx,"FedX 6.1.0",correct,0.050,1,0.000500,correct corr
 FedShop200,iri,q11j,pure,hefquin,"HeFQUIN 0.0.14",wrong,,2,0.001400,wrong wrong wrong
 FedShop200,iri,q11j,pure,comunica,"Comunica 5.5.1",correct,0.100,3,0.001000,correct correct correct
 FedShop200,iri,q11j,pure,fedx-modified,"FedX, modified",correct,0.044,1,0.000500,correct correct correct
-FedShop200,iri,q11j,pure,qlever,"QLever (client)",correct,0.006,1,0.002000,correct correct correct
+FedShop200,iri,q11j,pure,qlever,"QLever 0.6.0 (client)",correct,0.006,1,0.002000,correct correct correct
 FedShop200,iri,q11j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.005,1,0.002500,correct correct correct
 FedShop200,iri,q12a,pure,jena,"Jena 6.3.0",correct,0.072,1,0.001000,correct correct correct
 FedShop200,iri,q12a,pure,rdf4j,"RDF4J 6.1.0",correct,0.065,1,0.000500,correct correct correct
@@ -885,7 +885,7 @@ FedShop200,iri,q12a,pure,fedx,"FedX 6.1.0",correct,0.078,1,0.000500,correct corr
 FedShop200,iri,q12a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.162,2,0.001200,correct correct correct
 FedShop200,iri,q12a,pure,comunica,"Comunica 5.5.1",correct,0.135,3,0.001000,correct correct correct
 FedShop200,iri,q12a,pure,fedx-modified,"FedX, modified",correct,0.061,1,0.000500,correct correct correct
-FedShop200,iri,q12a,pure,qlever,"QLever (client)",correct,0.021,1,0.001000,correct correct correct
+FedShop200,iri,q12a,pure,qlever,"QLever 0.6.0 (client)",correct,0.021,1,0.001000,correct correct correct
 FedShop200,iri,q12a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.016,1,0.001400,correct correct correct
 FedShop200,iri,q12b,pure,jena,"Jena 6.3.0",correct,0.074,1,0.001100,correct correct correct
 FedShop200,iri,q12b,pure,rdf4j,"RDF4J 6.1.0",correct,0.063,1,0.000500,correct correct correct
@@ -893,7 +893,7 @@ FedShop200,iri,q12b,pure,fedx,"FedX 6.1.0",correct,0.073,1,0.000500,correct corr
 FedShop200,iri,q12b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.159,2,0.001300,correct correct correct
 FedShop200,iri,q12b,pure,comunica,"Comunica 5.5.1",correct,0.132,3,0.001000,correct correct correct
 FedShop200,iri,q12b,pure,fedx-modified,"FedX, modified",correct,0.062,1,0.000500,correct correct correct
-FedShop200,iri,q12b,pure,qlever,"QLever (client)",correct,0.017,1,0.001100,correct correct correct
+FedShop200,iri,q12b,pure,qlever,"QLever 0.6.0 (client)",correct,0.017,1,0.001100,correct correct correct
 FedShop200,iri,q12b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.018,1,0.001500,correct correct correct
 FedShop200,iri,q12c,pure,jena,"Jena 6.3.0",correct,0.075,1,0.001100,correct correct correct
 FedShop200,iri,q12c,pure,rdf4j,"RDF4J 6.1.0",correct,0.059,1,0.000500,correct correct correct
@@ -901,7 +901,7 @@ FedShop200,iri,q12c,pure,fedx,"FedX 6.1.0",correct,0.077,1,0.000500,correct corr
 FedShop200,iri,q12c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.156,2,0.001300,correct correct correct
 FedShop200,iri,q12c,pure,comunica,"Comunica 5.5.1",correct,0.135,3,0.001000,correct correct correct
 FedShop200,iri,q12c,pure,fedx-modified,"FedX, modified",correct,0.057,1,0.000500,correct correct correct
-FedShop200,iri,q12c,pure,qlever,"QLever (client)",correct,0.017,1,0.001100,correct correct correct
+FedShop200,iri,q12c,pure,qlever,"QLever 0.6.0 (client)",correct,0.017,1,0.001100,correct correct correct
 FedShop200,iri,q12c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.018,1,0.001500,correct correct correct
 FedShop200,iri,q12d,pure,jena,"Jena 6.3.0",correct,0.073,1,0.001100,correct correct correct
 FedShop200,iri,q12d,pure,rdf4j,"RDF4J 6.1.0",correct,0.065,1,0.000500,correct correct correct
@@ -909,7 +909,7 @@ FedShop200,iri,q12d,pure,fedx,"FedX 6.1.0",correct,0.077,1,0.000500,correct corr
 FedShop200,iri,q12d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.168,2,0.001300,correct correct correct
 FedShop200,iri,q12d,pure,comunica,"Comunica 5.5.1",correct,0.134,3,0.001000,correct correct correct
 FedShop200,iri,q12d,pure,fedx-modified,"FedX, modified",correct,0.061,1,0.000500,correct correct correct
-FedShop200,iri,q12d,pure,qlever,"QLever (client)",correct,0.021,1,0.001100,correct correct correct
+FedShop200,iri,q12d,pure,qlever,"QLever 0.6.0 (client)",correct,0.021,1,0.001100,correct correct correct
 FedShop200,iri,q12d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.016,1,0.001500,correct correct correct
 FedShop200,iri,q12e,pure,jena,"Jena 6.3.0",correct,0.075,1,0.001100,correct correct correct
 FedShop200,iri,q12e,pure,rdf4j,"RDF4J 6.1.0",correct,0.063,1,0.000500,correct correct correct
@@ -917,7 +917,7 @@ FedShop200,iri,q12e,pure,fedx,"FedX 6.1.0",correct,0.075,1,0.000500,correct corr
 FedShop200,iri,q12e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.159,2,0.001300,correct correct correct
 FedShop200,iri,q12e,pure,comunica,"Comunica 5.5.1",correct,0.134,3,0.001000,correct correct correct
 FedShop200,iri,q12e,pure,fedx-modified,"FedX, modified",correct,0.062,1,0.000500,correct correct correct
-FedShop200,iri,q12e,pure,qlever,"QLever (client)",correct,0.018,1,0.001100,correct correct correct
+FedShop200,iri,q12e,pure,qlever,"QLever 0.6.0 (client)",correct,0.018,1,0.001100,correct correct correct
 FedShop200,iri,q12e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.015,1,0.001500,correct correct correct
 FedShop200,iri,q12f,pure,jena,"Jena 6.3.0",correct,0.071,1,0.001100,correct correct correct
 FedShop200,iri,q12f,pure,rdf4j,"RDF4J 6.1.0",correct,0.060,1,0.000500,correct correct correct
@@ -925,7 +925,7 @@ FedShop200,iri,q12f,pure,fedx,"FedX 6.1.0",correct,0.076,1,0.000500,correct corr
 FedShop200,iri,q12f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.162,2,0.001300,correct correct correct
 FedShop200,iri,q12f,pure,comunica,"Comunica 5.5.1",correct,0.130,3,0.001000,correct correct correct
 FedShop200,iri,q12f,pure,fedx-modified,"FedX, modified",correct,0.062,1,0.000500,correct correct correct
-FedShop200,iri,q12f,pure,qlever,"QLever (client)",correct,0.020,1,0.001100,correct correct correct
+FedShop200,iri,q12f,pure,qlever,"QLever 0.6.0 (client)",correct,0.020,1,0.001100,correct correct correct
 FedShop200,iri,q12f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.018,1,0.001500,correct correct correct
 FedShop200,iri,q12g,pure,jena,"Jena 6.3.0",correct,0.073,1,0.001100,correct correct correct
 FedShop200,iri,q12g,pure,rdf4j,"RDF4J 6.1.0",correct,0.062,1,0.000500,correct correct correct
@@ -933,7 +933,7 @@ FedShop200,iri,q12g,pure,fedx,"FedX 6.1.0",correct,0.073,1,0.000500,correct corr
 FedShop200,iri,q12g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.161,2,0.001300,correct correct correct
 FedShop200,iri,q12g,pure,comunica,"Comunica 5.5.1",correct,0.132,3,0.001000,correct correct correct
 FedShop200,iri,q12g,pure,fedx-modified,"FedX, modified",correct,0.061,1,0.000500,correct correct correct
-FedShop200,iri,q12g,pure,qlever,"QLever (client)",correct,0.019,1,0.001100,correct correct correct
+FedShop200,iri,q12g,pure,qlever,"QLever 0.6.0 (client)",correct,0.019,1,0.001100,correct correct correct
 FedShop200,iri,q12g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.016,1,0.001500,correct correct correct
 FedShop200,iri,q12h,pure,jena,"Jena 6.3.0",correct,0.075,1,0.001100,correct correct correct
 FedShop200,iri,q12h,pure,rdf4j,"RDF4J 6.1.0",correct,0.065,1,0.000500,correct correct correct
@@ -941,7 +941,7 @@ FedShop200,iri,q12h,pure,fedx,"FedX 6.1.0",correct,0.076,1,0.000500,correct corr
 FedShop200,iri,q12h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.160,2,0.001300,correct correct correct
 FedShop200,iri,q12h,pure,comunica,"Comunica 5.5.1",correct,0.143,3,0.001000,correct correct correct
 FedShop200,iri,q12h,pure,fedx-modified,"FedX, modified",correct,0.061,1,0.000500,correct correct correct
-FedShop200,iri,q12h,pure,qlever,"QLever (client)",correct,0.018,1,0.001100,correct correct correct
+FedShop200,iri,q12h,pure,qlever,"QLever 0.6.0 (client)",correct,0.018,1,0.001100,correct correct correct
 FedShop200,iri,q12h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.018,1,0.001500,correct correct correct
 FedShop200,iri,q12i,pure,jena,"Jena 6.3.0",correct,0.072,1,0.001100,correct correct correct
 FedShop200,iri,q12i,pure,rdf4j,"RDF4J 6.1.0",correct,0.065,1,0.000500,correct correct correct
@@ -949,7 +949,7 @@ FedShop200,iri,q12i,pure,fedx,"FedX 6.1.0",correct,0.072,1,0.000500,correct corr
 FedShop200,iri,q12i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.164,2,0.001300,correct correct correct
 FedShop200,iri,q12i,pure,comunica,"Comunica 5.5.1",correct,0.136,3,0.001000,correct correct correct
 FedShop200,iri,q12i,pure,fedx-modified,"FedX, modified",correct,0.060,1,0.000500,correct correct correct
-FedShop200,iri,q12i,pure,qlever,"QLever (client)",correct,0.016,1,0.001100,correct correct correct
+FedShop200,iri,q12i,pure,qlever,"QLever 0.6.0 (client)",correct,0.016,1,0.001100,correct correct correct
 FedShop200,iri,q12i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.016,1,0.001500,correct correct correct
 FedShop200,iri,q12j,pure,jena,"Jena 6.3.0",correct,0.076,1,0.001100,correct correct correct
 FedShop200,iri,q12j,pure,rdf4j,"RDF4J 6.1.0",correct,0.066,1,0.000500,correct correct correct
@@ -957,7 +957,7 @@ FedShop200,iri,q12j,pure,fedx,"FedX 6.1.0",correct,0.078,1,0.000500,correct corr
 FedShop200,iri,q12j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.161,2,0.001300,correct correct correct
 FedShop200,iri,q12j,pure,comunica,"Comunica 5.5.1",correct,0.130,3,0.001000,correct correct correct
 FedShop200,iri,q12j,pure,fedx-modified,"FedX, modified",correct,0.059,1,0.000500,correct correct correct
-FedShop200,iri,q12j,pure,qlever,"QLever (client)",correct,0.016,1,0.001100,correct correct correct
+FedShop200,iri,q12j,pure,qlever,"QLever 0.6.0 (client)",correct,0.016,1,0.001100,correct correct correct
 FedShop200,iri,q12j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.015,1,0.001500,correct correct correct
 FedShop200,iri,qe13a,pure,jena,"Jena 6.3.0",correct,0.124,3,0.001100,correct correct correct
 FedShop200,iri,qe13a,pure,rdf4j,"RDF4J 6.1.0",correct,0.113,3,0.000800,correct correct correct
@@ -965,7 +965,7 @@ FedShop200,iri,qe13a,pure,fedx,"FedX 6.1.0",correct,0.106,3,0.000800,correct cor
 FedShop200,iri,qe13a,pure,hefquin,"HeFQUIN 0.0.14",correct,0.242,6,0.002000,correct correct correct
 FedShop200,iri,qe13a,pure,comunica,"Comunica 5.5.1",correct,0.247,13,0.002800,correct correct correct
 FedShop200,iri,qe13a,pure,fedx-modified,"FedX, modified",correct,0.102,3,0.000800,correct correct correct
-FedShop200,iri,qe13a,pure,qlever,"QLever (client)",correct,0.257,3,1.160600,correct correct correct
+FedShop200,iri,qe13a,pure,qlever,"QLever 0.6.0 (client)",correct,0.257,3,1.160600,correct correct correct
 FedShop200,iri,qe13a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.031,4,0.002100,correct correct correct
 FedShop200,iri,qe13b,pure,jena,"Jena 6.3.0",correct,0.916,72,0.043300,correct correct correct
 FedShop200,iri,qe13b,pure,rdf4j,"RDF4J 6.1.0",correct,0.790,72,0.020100,correct correct correct
@@ -973,7 +973,7 @@ FedShop200,iri,qe13b,pure,fedx,"FedX 6.1.0",correct,0.269,72,0.020100,correct co
 FedShop200,iri,qe13b,pure,hefquin,"HeFQUIN 0.0.14",correct,2.065,144,0.076400,correct correct correct
 FedShop200,iri,qe13b,pure,comunica,"Comunica 5.5.1",correct,2.659,289,0.066100,correct correct correct
 FedShop200,iri,qe13b,pure,fedx-modified,"FedX, modified",correct,0.261,72,0.020100,correct correct correct
-FedShop200,iri,qe13b,pure,qlever,"QLever (client)",correct,5.585,72,28.218400,correct correct correct
+FedShop200,iri,qe13b,pure,qlever,"QLever 0.6.0 (client)",correct,5.585,72,28.218400,correct correct correct
 FedShop200,iri,qe13b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.138,142,0.097700,correct correct correct
 FedShop200,iri,qe13c,pure,jena,"Jena 6.3.0",correct,0.795,61,0.036100,correct correct correct
 FedShop200,iri,qe13c,pure,rdf4j,"RDF4J 6.1.0",correct,0.681,61,0.017000,correct correct correct
@@ -981,7 +981,7 @@ FedShop200,iri,qe13c,pure,fedx,"FedX 6.1.0",correct,0.231,61,0.017000,correct co
 FedShop200,iri,qe13c,pure,hefquin,"HeFQUIN 0.0.14",correct,1.732,122,0.063400,correct correct correct
 FedShop200,iri,qe13c,pure,comunica,"Comunica 5.5.1",correct,2.240,245,0.055900,correct correct correct
 FedShop200,iri,qe13c,pure,fedx-modified,"FedX, modified",correct,0.220,61,0.017000,correct correct correct
-FedShop200,iri,qe13c,pure,qlever,"QLever (client)",correct,4.483,61,23.856200,correct correct correct
+FedShop200,iri,qe13c,pure,qlever,"QLever 0.6.0 (client)",correct,4.483,61,23.856200,correct correct correct
 FedShop200,iri,qe13c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.918,120,0.081700,correct correct correct
 FedShop200,iri,qe13d,pure,jena,"Jena 6.3.0",correct,1.396,119,0.071300,correct correct correct
 FedShop200,iri,qe13d,pure,rdf4j,"RDF4J 6.1.0",correct,1.191,119,0.033200,correct correct correct
@@ -989,7 +989,7 @@ FedShop200,iri,qe13d,pure,fedx,"FedX 6.1.0",correct,0.348,119,0.033200,correct c
 FedShop200,iri,qe13d,pure,hefquin,"HeFQUIN 0.0.14",correct,1.717,120,0.063000,correct correct correct
 FedShop200,iri,qe13d,pure,comunica,"Comunica 5.5.1",correct,2.173,240,0.054700,correct correct correct
 FedShop200,iri,qe13d,pure,fedx-modified,"FedX, modified",correct,0.362,119,0.033200,correct correct correct
-FedShop200,iri,qe13d,pure,qlever,"QLever (client)",correct,4.377,60,23.364500,correct correct correct
+FedShop200,iri,qe13d,pure,qlever,"QLever 0.6.0 (client)",correct,4.377,60,23.364500,correct correct correct
 FedShop200,iri,qe13d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.396,177,0.148800,correct correct correct
 FedShop200,iri,qe13e,pure,jena,"Jena 6.3.0",correct,0.137,4,0.001500,correct correct correct
 FedShop200,iri,qe13e,pure,rdf4j,"RDF4J 6.1.0",correct,0.123,4,0.001100,correct correct correct
@@ -997,7 +997,7 @@ FedShop200,iri,qe13e,pure,fedx,"FedX 6.1.0",correct,0.108,4,0.001100,correct cor
 FedShop200,iri,qe13e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.248,8,0.002800,correct correct correct
 FedShop200,iri,qe13e,pure,comunica,"Comunica 5.5.1",correct,0.262,17,0.003700,correct correct correct
 FedShop200,iri,qe13e,pure,fedx-modified,"FedX, modified",correct,0.104,4,0.001100,correct correct correct
-FedShop200,iri,qe13e,pure,qlever,"QLever (client)",correct,0.248,4,1.061500,correct correct correct
+FedShop200,iri,qe13e,pure,qlever,"QLever 0.6.0 (client)",correct,0.248,4,1.061500,correct correct correct
 FedShop200,iri,qe13e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.044,6,0.003200,correct correct correct
 FedShop200,iri,qe13f,pure,jena,"Jena 6.3.0",correct,0.172,7,0.003300,correct correct correct
 FedShop200,iri,qe13f,pure,rdf4j,"RDF4J 6.1.0",correct,0.163,7,0.001900,correct correct correct
@@ -1005,7 +1005,7 @@ FedShop200,iri,qe13f,pure,fedx,"FedX 6.1.0",correct,0.125,7,0.001900,correct cor
 FedShop200,iri,qe13f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.256,8,0.003400,correct correct correct
 FedShop200,iri,qe13f,pure,comunica,"Comunica 5.5.1",correct,0.247,16,0.003400,correct correct correct
 FedShop200,iri,qe13f,pure,fedx-modified,"FedX, modified",correct,0.102,7,0.001900,correct correct correct
-FedShop200,iri,qe13f,pure,qlever,"QLever (client)",correct,0.284,4,1.241200,correct correct correct
+FedShop200,iri,qe13f,pure,qlever,"QLever 0.6.0 (client)",correct,0.284,4,1.241200,correct correct correct
 FedShop200,iri,qe13f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.075,9,0.006400,correct correct correct
 FedShop200,iri,qe13g,pure,jena,"Jena 6.3.0",correct,0.125,3,0.001100,correct correct correct
 FedShop200,iri,qe13g,pure,rdf4j,"RDF4J 6.1.0",correct,0.116,3,0.000800,correct correct correct
@@ -1013,7 +1013,7 @@ FedShop200,iri,qe13g,pure,fedx,"FedX 6.1.0",correct,0.112,3,0.000800,correct cor
 FedShop200,iri,qe13g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.229,6,0.002000,correct correct correct
 FedShop200,iri,qe13g,pure,comunica,"Comunica 5.5.1",correct,0.239,13,0.002800,correct correct correct
 FedShop200,iri,qe13g,pure,fedx-modified,"FedX, modified",correct,0.102,3,0.000800,correct correct correct
-FedShop200,iri,qe13g,pure,qlever,"QLever (client)",correct,0.206,3,0.894700,correct correct correct
+FedShop200,iri,qe13g,pure,qlever,"QLever 0.6.0 (client)",correct,0.206,3,0.894700,correct correct correct
 FedShop200,iri,qe13g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.030,4,0.002100,correct correct correct
 FedShop200,iri,qe13h,pure,jena,"Jena 6.3.0",correct,1.478,125,0.080000,correct correct correct
 FedShop200,iri,qe13h,pure,rdf4j,"RDF4J 6.1.0",correct,1.300,125,0.035400,correct correct correct
@@ -1021,7 +1021,7 @@ FedShop200,iri,qe13h,pure,fedx,"FedX 6.1.0",correct,0.375,125,0.035400,correct c
 FedShop200,iri,qe13h,pure,hefquin,"HeFQUIN 0.0.14",correct,1.616,126,0.070200,correct correct correct
 FedShop200,iri,qe13h,pure,comunica,"Comunica 5.5.1",correct,2.386,252,0.057600,correct correct correct
 FedShop200,iri,qe13h,pure,fedx-modified,"FedX, modified",correct,0.377,125,0.035400,correct correct correct
-FedShop200,iri,qe13h,pure,qlever,"QLever (client)",correct,4.716,63,24.944300,correct correct correct
+FedShop200,iri,qe13h,pure,qlever,"QLever 0.6.0 (client)",correct,4.716,63,24.944300,correct correct correct
 FedShop200,iri,qe13h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.476,186,0.163000,correct correct correct
 FedShop200,iri,qe13i,pure,jena,"Jena 6.3.0",correct,0.112,2,0.000800,correct correct correct
 FedShop200,iri,qe13i,pure,rdf4j,"RDF4J 6.1.0",correct,0.108,2,0.000500,correct correct correct
@@ -1029,7 +1029,7 @@ FedShop200,iri,qe13i,pure,fedx,"FedX 6.1.0",correct,0.108,2,0.000500,correct cor
 FedShop200,iri,qe13i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.229,4,0.001300,correct correct correct
 FedShop200,iri,qe13i,pure,comunica,"Comunica 5.5.1",correct,0.196,9,0.002000,correct correct correct
 FedShop200,iri,qe13i,pure,fedx-modified,"FedX, modified",correct,0.086,2,0.000500,correct correct correct
-FedShop200,iri,qe13i,pure,qlever,"QLever (client)",correct,0.046,2,0.215000,correct correct correct
+FedShop200,iri,qe13i,pure,qlever,"QLever 0.6.0 (client)",correct,0.046,2,0.215000,correct correct correct
 FedShop200,iri,qe13i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.013,2,0.001000,correct correct correct
 FedShop200,iri,qe13j,pure,jena,"Jena 6.3.0",correct,0.154,5,0.002600,correct correct correct
 FedShop200,iri,qe13j,pure,rdf4j,"RDF4J 6.1.0",correct,0.141,5,0.001400,correct correct correct
@@ -1037,7 +1037,7 @@ FedShop200,iri,qe13j,pure,fedx,"FedX 6.1.0",correct,0.106,5,0.001400,correct cor
 FedShop200,iri,qe13j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.246,6,0.002700,correct correct correct
 FedShop200,iri,qe13j,pure,comunica,"Comunica 5.5.1",correct,0.199,12,0.002500,correct correct correct
 FedShop200,iri,qe13j,pure,fedx-modified,"FedX, modified",correct,0.090,5,0.001400,correct correct correct
-FedShop200,iri,qe13j,pure,qlever,"QLever (client)",correct,0.217,3,0.931400,correct correct correct
+FedShop200,iri,qe13j,pure,qlever,"QLever 0.6.0 (client)",correct,0.217,3,0.931400,correct correct correct
 FedShop200,iri,qe13j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.048,6,0.004500,correct correct correct
 FedShop200,iri,qe14a,pure,jena,"Jena 6.3.0",correct,0.812,62,0.038500,correct correct correct
 FedShop200,iri,qe14a,pure,rdf4j,"RDF4J 6.1.0",correct,0.691,62,0.016800,correct correct correct
@@ -1045,7 +1045,7 @@ FedShop200,iri,qe14a,pure,fedx,"FedX 6.1.0",correct,0.240,62,0.016800,correct co
 FedShop200,iri,qe14a,pure,hefquin,"HeFQUIN 0.0.14",correct,1.802,124,0.068200,correct correct correct
 FedShop200,iri,qe14a,pure,comunica,"Comunica 5.5.1",correct,2.331,249,0.056400,correct correct correct
 FedShop200,iri,qe14a,pure,fedx-modified,"FedX, modified",correct,0.231,62,0.016800,correct correct correct
-FedShop200,iri,qe14a,pure,qlever,"QLever (client)",correct,4.469,62,23.523800,correct correct correct
+FedShop200,iri,qe14a,pure,qlever,"QLever 0.6.0 (client)",correct,4.469,62,23.523800,correct correct correct
 FedShop200,iri,qe14a,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001500,error error error
 FedShop200,iri,qe14b,pure,jena,"Jena 6.3.0",correct,0.173,7,0.003200,correct correct correct
 FedShop200,iri,qe14b,pure,rdf4j,"RDF4J 6.1.0",correct,0.150,7,0.001900,correct correct correct
@@ -1053,7 +1053,7 @@ FedShop200,iri,qe14b,pure,fedx,"FedX 6.1.0",correct,0.111,7,0.001900,correct cor
 FedShop200,iri,qe14b,pure,hefquin,"HeFQUIN 0.0.14",correct,0.251,8,0.003300,correct correct correct
 FedShop200,iri,qe14b,pure,comunica,"Comunica 5.5.1",correct,0.233,16,0.003400,correct correct correct
 FedShop200,iri,qe14b,pure,fedx-modified,"FedX, modified",correct,0.094,7,0.001900,correct correct correct
-FedShop200,iri,qe14b,pure,qlever,"QLever (client)",correct,0.280,4,1.204900,correct correct correct
+FedShop200,iri,qe14b,pure,qlever,"QLever 0.6.0 (client)",correct,0.280,4,1.204900,correct correct correct
 FedShop200,iri,qe14b,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001800,error error error
 FedShop200,iri,qe14c,pure,jena,"Jena 6.3.0",correct,0.138,4,0.003400,correct correct correct
 FedShop200,iri,qe14c,pure,rdf4j,"RDF4J 6.1.0",correct,0.088,2,0.000700,correct correct correct
@@ -1061,7 +1061,7 @@ FedShop200,iri,qe14c,pure,fedx,"FedX 6.1.0",correct,0.129,4,0.000500,correct cor
 FedShop200,iri,qe14c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.199,3,0.002100,correct correct correct
 FedShop200,iri,qe14c,pure,comunica,"Comunica 5.5.1",correct,0.141,3,0.000800,correct correct correct
 FedShop200,iri,qe14c,pure,fedx-modified,"FedX, modified",correct,0.104,4,0.000500,correct correct correct
-FedShop200,iri,qe14c,pure,qlever,"QLever (client)",correct,0.048,2,0.224800,correct correct correct
+FedShop200,iri,qe14c,pure,qlever,"QLever 0.6.0 (client)",correct,0.048,2,0.224800,correct correct correct
 FedShop200,iri,qe14c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.036,4,0.003600,correct correct correct
 FedShop200,iri,qe14d,pure,jena,"Jena 6.3.0",correct,0.157,5,0.002500,correct correct correct
 FedShop200,iri,qe14d,pure,rdf4j,"RDF4J 6.1.0",correct,0.121,5,0.001400,correct correct correct
@@ -1069,7 +1069,7 @@ FedShop200,iri,qe14d,pure,fedx,"FedX 6.1.0",correct,0.106,5,0.001400,correct cor
 FedShop200,iri,qe14d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.244,6,0.002600,correct correct correct
 FedShop200,iri,qe14d,pure,comunica,"Comunica 5.5.1",correct,0.202,12,0.002500,correct correct correct
 FedShop200,iri,qe14d,pure,fedx-modified,"FedX, modified",correct,0.090,5,0.001400,correct correct correct
-FedShop200,iri,qe14d,pure,qlever,"QLever (client)",correct,0.203,3,0.868800,correct correct correct
+FedShop200,iri,qe14d,pure,qlever,"QLever 0.6.0 (client)",correct,0.203,3,0.868800,correct correct correct
 FedShop200,iri,qe14d,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001800,error error error
 FedShop200,iri,qe14e,pure,jena,"Jena 6.3.0",correct,0.151,5,0.001800,correct correct correct
 FedShop200,iri,qe14e,pure,rdf4j,"RDF4J 6.1.0",correct,0.121,5,0.001300,correct correct correct
@@ -1077,7 +1077,7 @@ FedShop200,iri,qe14e,pure,fedx,"FedX 6.1.0",correct,0.112,5,0.001300,correct cor
 FedShop200,iri,qe14e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.270,10,0.003400,correct correct correct
 FedShop200,iri,qe14e,pure,comunica,"Comunica 5.5.1",correct,0.316,21,0.004600,correct correct correct
 FedShop200,iri,qe14e,pure,fedx-modified,"FedX, modified",correct,0.098,5,0.001300,correct correct correct
-FedShop200,iri,qe14e,pure,qlever,"QLever (client)",correct,0.314,5,1.306900,correct correct correct
+FedShop200,iri,qe14e,pure,qlever,"QLever 0.6.0 (client)",correct,0.314,5,1.306900,correct correct correct
 FedShop200,iri,qe14e,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001500,error error error
 FedShop200,iri,qe14f,pure,jena,"Jena 6.3.0",correct,0.122,3,0.001100,correct correct correct
 FedShop200,iri,qe14f,pure,rdf4j,"RDF4J 6.1.0",correct,0.085,3,0.000800,correct correct correct
@@ -1085,7 +1085,7 @@ FedShop200,iri,qe14f,pure,fedx,"FedX 6.1.0",correct,0.095,3,0.000800,correct cor
 FedShop200,iri,qe14f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.245,6,0.002000,correct correct correct
 FedShop200,iri,qe14f,pure,comunica,"Comunica 5.5.1",correct,0.234,13,0.002800,correct correct correct
 FedShop200,iri,qe14f,pure,fedx-modified,"FedX, modified",correct,0.087,3,0.000800,correct correct correct
-FedShop200,iri,qe14f,pure,qlever,"QLever (client)",correct,0.191,3,0.813800,correct correct correct
+FedShop200,iri,qe14f,pure,qlever,"QLever 0.6.0 (client)",correct,0.191,3,0.813800,correct correct correct
 FedShop200,iri,qe14f,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001500,error error error
 FedShop200,iri,qe14g,pure,jena,"Jena 6.3.0",correct,0.146,4,0.001400,correct correct correct
 FedShop200,iri,qe14g,pure,rdf4j,"RDF4J 6.1.0",correct,0.103,4,0.001000,correct correct correct
@@ -1093,7 +1093,7 @@ FedShop200,iri,qe14g,pure,fedx,"FedX 6.1.0",correct,0.105,4,0.001000,correct cor
 FedShop200,iri,qe14g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.266,8,0.002700,correct correct correct
 FedShop200,iri,qe14g,pure,comunica,"Comunica 5.5.1",correct,0.265,17,0.003700,correct correct correct
 FedShop200,iri,qe14g,pure,fedx-modified,"FedX, modified",correct,0.086,4,0.001000,correct correct correct
-FedShop200,iri,qe14g,pure,qlever,"QLever (client)",correct,0.278,4,1.144500,correct correct correct
+FedShop200,iri,qe14g,pure,qlever,"QLever 0.6.0 (client)",correct,0.278,4,1.144500,correct correct correct
 FedShop200,iri,qe14g,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001500,error error error
 FedShop200,iri,qe14h,pure,jena,"Jena 6.3.0",correct,0.106,2,0.000700,correct correct correct
 FedShop200,iri,qe14h,pure,rdf4j,"RDF4J 6.1.0",correct,0.080,2,0.000500,correct correct correct
@@ -1101,7 +1101,7 @@ FedShop200,iri,qe14h,pure,fedx,"FedX 6.1.0",correct,0.095,2,0.000500,correct cor
 FedShop200,iri,qe14h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.217,4,0.001300,correct correct correct
 FedShop200,iri,qe14h,pure,comunica,"Comunica 5.5.1",correct,0.207,9,0.002000,correct correct correct
 FedShop200,iri,qe14h,pure,fedx-modified,"FedX, modified",correct,0.072,2,0.000500,correct correct correct
-FedShop200,iri,qe14h,pure,qlever,"QLever (client)",correct,0.047,2,0.224300,correct correct correct
+FedShop200,iri,qe14h,pure,qlever,"QLever 0.6.0 (client)",correct,0.047,2,0.224300,correct correct correct
 FedShop200,iri,qe14h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.015,2,0.000900,correct correct correct
 FedShop200,iri,qe14i,pure,jena,"Jena 6.3.0",correct,0.113,2,0.000700,correct correct correct
 FedShop200,iri,qe14i,pure,rdf4j,"RDF4J 6.1.0",correct,0.084,2,0.000500,correct correct correct
@@ -1109,7 +1109,7 @@ FedShop200,iri,qe14i,pure,fedx,"FedX 6.1.0",correct,0.094,2,0.000500,correct cor
 FedShop200,iri,qe14i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.227,4,0.001300,correct correct correct
 FedShop200,iri,qe14i,pure,comunica,"Comunica 5.5.1",correct,0.196,9,0.002000,correct correct correct
 FedShop200,iri,qe14i,pure,fedx-modified,"FedX, modified",correct,0.076,2,0.000500,correct correct correct
-FedShop200,iri,qe14i,pure,qlever,"QLever (client)",correct,0.078,2,0.486300,correct correct correct
+FedShop200,iri,qe14i,pure,qlever,"QLever 0.6.0 (client)",correct,0.078,2,0.486300,correct correct correct
 FedShop200,iri,qe14i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.018,2,0.000900,correct correct correct
 FedShop200,iri,qe14j,pure,jena,"Jena 6.3.0",correct,0.138,4,0.001400,correct correct correct
 FedShop200,iri,qe14j,pure,rdf4j,"RDF4J 6.1.0",correct,0.103,4,0.001000,correct correct correct
@@ -1117,7 +1117,7 @@ FedShop200,iri,qe14j,pure,fedx,"FedX 6.1.0",correct,0.098,4,0.001000,correct cor
 FedShop200,iri,qe14j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.242,8,0.002700,correct correct correct
 FedShop200,iri,qe14j,pure,comunica,"Comunica 5.5.1",correct,0.272,17,0.003700,correct correct correct
 FedShop200,iri,qe14j,pure,fedx-modified,"FedX, modified",correct,0.090,4,0.001000,correct correct correct
-FedShop200,iri,qe14j,pure,qlever,"QLever (client)",correct,0.334,4,1.470000,correct correct correct
+FedShop200,iri,qe14j,pure,qlever,"QLever 0.6.0 (client)",correct,0.334,4,1.470000,correct correct correct
 FedShop200,iri,qe14j,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,2,0.001500,error error error
 FedShop200,iri,qe15a,pure,jena,"Jena 6.3.0",correct,0.126,6,0.007800,correct correct correct
 FedShop200,iri,qe15a,pure,rdf4j,"RDF4J 6.1.0",correct,0.934,105,0.031300,correct correct correct
@@ -1125,7 +1125,7 @@ FedShop200,iri,qe15a,pure,fedx,"FedX 6.1.0",correct,0.207,67,0.018100,correct co
 FedShop200,iri,qe15a,pure,hefquin,"HeFQUIN 0.0.14",correct,3.295,243,0.105700,correct correct correct
 FedShop200,iri,qe15a,pure,comunica,"Comunica 5.5.1",correct,74.615,278,1.723800,correct correct timeout
 FedShop200,iri,qe15a,pure,fedx-modified,"FedX, modified",correct,0.148,71,0.019400,correct correct correct
-FedShop200,iri,qe15a,pure,qlever,"QLever (client)",correct,16.016,92,93.879100,correct correct correct
+FedShop200,iri,qe15a,pure,qlever,"QLever 0.6.0 (client)",correct,16.016,92,93.879100,correct correct correct
 FedShop200,iri,qe15a,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,qe15b,pure,jena,"Jena 6.3.0",correct,0.160,9,0.012300,correct correct correct
 FedShop200,iri,qe15b,pure,rdf4j,"RDF4J 6.1.0",correct,0.843,95,0.029400,correct correct correct
@@ -1133,7 +1133,7 @@ FedShop200,iri,qe15b,pure,fedx,"FedX 6.1.0",correct,0.228,74,0.020700,correct co
 FedShop200,iri,qe15b,pure,hefquin,"HeFQUIN 0.0.14",correct,3.929,284,0.138500,correct correct correct
 FedShop200,iri,qe15b,pure,comunica,"Comunica 5.5.1",timeout,,332,2.139300,timeout timeout timeout
 FedShop200,iri,qe15b,pure,fedx-modified,"FedX, modified",correct,0.176,108,0.029200,correct correct correct
-FedShop200,iri,qe15b,pure,qlever,"QLever (client)",correct,18.667,110,105.736600,correct correct correct
+FedShop200,iri,qe15b,pure,qlever,"QLever 0.6.0 (client)",correct,18.667,110,105.736600,correct correct correct
 FedShop200,iri,qe15b,pure,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,iri,qe15c,pure,jena,"Jena 6.3.0",correct,0.137,7,0.003400,correct correct correct
 FedShop200,iri,qe15c,pure,rdf4j,"RDF4J 6.1.0",correct,0.187,11,0.002900,correct correct correct
@@ -1141,7 +1141,7 @@ FedShop200,iri,qe15c,pure,fedx,"FedX 6.1.0",correct,0.128,7,0.001900,correct cor
 FedShop200,iri,qe15c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.305,9,0.082300,correct correct correct
 FedShop200,iri,qe15c,pure,comunica,"Comunica 5.5.1",correct,31.576,14,0.070900,correct correct correct
 FedShop200,iri,qe15c,pure,fedx-modified,"FedX, modified",correct,0.115,7,0.001900,correct correct correct
-FedShop200,iri,qe15c,pure,qlever,"QLever (client)",correct,0.225,4,0.895500,correct correct correct
+FedShop200,iri,qe15c,pure,qlever,"QLever 0.6.0 (client)",correct,0.225,4,0.895500,correct correct correct
 FedShop200,iri,qe15c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.068,8,0.005500,correct correct correct
 FedShop200,iri,qe15d,pure,jena,"Jena 6.3.0",correct,0.143,7,0.002600,correct correct correct
 FedShop200,iri,qe15d,pure,rdf4j,"RDF4J 6.1.0",correct,0.150,7,0.001800,correct correct correct
@@ -1149,7 +1149,7 @@ FedShop200,iri,qe15d,pure,fedx,"FedX 6.1.0",correct,0.124,5,0.001300,correct cor
 FedShop200,iri,qe15d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.328,11,0.246400,correct correct correct
 FedShop200,iri,qe15d,pure,comunica,"Comunica 5.5.1",correct,32.673,18,0.077400,correct correct correct
 FedShop200,iri,qe15d,pure,fedx-modified,"FedX, modified",correct,0.113,5,0.001300,correct correct correct
-FedShop200,iri,qe15d,pure,qlever,"QLever (client)",correct,0.275,5,1.098200,correct correct correct
+FedShop200,iri,qe15d,pure,qlever,"QLever 0.6.0 (client)",correct,0.275,5,1.098200,correct correct correct
 FedShop200,iri,qe15d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.069,9,0.004800,correct correct correct
 FedShop200,iri,qe15e,pure,jena,"Jena 6.3.0",correct,0.136,7,0.002600,correct correct correct
 FedShop200,iri,qe15e,pure,rdf4j,"RDF4J 6.1.0",correct,0.158,7,0.001800,correct correct correct
@@ -1157,7 +1157,7 @@ FedShop200,iri,qe15e,pure,fedx,"FedX 6.1.0",correct,0.129,5,0.001300,correct cor
 FedShop200,iri,qe15e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.316,11,0.200400,correct correct correct
 FedShop200,iri,qe15e,pure,comunica,"Comunica 5.5.1",correct,49.234,18,0.083100,correct correct correct
 FedShop200,iri,qe15e,pure,fedx-modified,"FedX, modified",correct,0.110,5,0.001300,correct correct correct
-FedShop200,iri,qe15e,pure,qlever,"QLever (client)",correct,0.280,5,1.136700,correct correct correct
+FedShop200,iri,qe15e,pure,qlever,"QLever 0.6.0 (client)",correct,0.280,5,1.136700,correct correct correct
 FedShop200,iri,qe15e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.069,9,0.004800,correct correct correct
 FedShop200,iri,qe15f,pure,jena,"Jena 6.3.0",correct,0.156,9,0.003400,correct correct correct
 FedShop200,iri,qe15f,pure,rdf4j,"RDF4J 6.1.0",correct,0.160,9,0.002300,correct correct correct
@@ -1165,7 +1165,7 @@ FedShop200,iri,qe15f,pure,fedx,"FedX 6.1.0",correct,0.132,9,0.002300,correct cor
 FedShop200,iri,qe15f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.383,15,0.468600,correct correct correct
 FedShop200,iri,qe15f,pure,comunica,"Comunica 5.5.1",correct,14.669,20,0.110700,correct correct correct
 FedShop200,iri,qe15f,pure,fedx-modified,"FedX, modified",correct,0.119,9,0.002300,correct correct correct
-FedShop200,iri,qe15f,pure,qlever,"QLever (client)",correct,0.626,6,4.273000,correct correct correct
+FedShop200,iri,qe15f,pure,qlever,"QLever 0.6.0 (client)",correct,0.626,6,4.273000,correct correct correct
 FedShop200,iri,qe15f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.134,18,0.009600,correct correct correct
 FedShop200,iri,qe15g,pure,jena,"Jena 6.3.0",correct,0.199,13,0.006100,correct correct correct
 FedShop200,iri,qe15g,pure,rdf4j,"RDF4J 6.1.0",correct,0.334,29,0.007600,correct correct correct
@@ -1173,7 +1173,7 @@ FedShop200,iri,qe15g,pure,fedx,"FedX 6.1.0",correct,0.159,29,0.007400,correct co
 FedShop200,iri,qe15g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.400,18,0.006400,correct correct correct
 FedShop200,iri,qe15g,pure,comunica,"Comunica 5.5.1",correct,43.285,22,0.149500,correct correct correct
 FedShop200,iri,qe15g,pure,fedx-modified,"FedX, modified",correct,0.143,29,0.007400,correct correct correct
-FedShop200,iri,qe15g,pure,qlever,"QLever (client)",correct,0.896,7,6.502000,correct correct correct
+FedShop200,iri,qe15g,pure,qlever,"QLever 0.6.0 (client)",correct,0.896,7,6.502000,correct correct correct
 FedShop200,iri,qe15g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.250,32,0.022700,correct correct correct
 FedShop200,iri,qe15h,pure,jena,"Jena 6.3.0",correct,0.142,7,0.002600,correct correct correct
 FedShop200,iri,qe15h,pure,rdf4j,"RDF4J 6.1.0",correct,0.146,7,0.001800,correct correct correct
@@ -1181,7 +1181,7 @@ FedShop200,iri,qe15h,pure,fedx,"FedX 6.1.0",correct,0.132,7,0.001800,correct cor
 FedShop200,iri,qe15h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.355,12,0.003900,correct correct correct
 FedShop200,iri,qe15h,pure,comunica,"Comunica 5.5.1",correct,6.701,17,0.079500,correct correct correct
 FedShop200,iri,qe15h,pure,fedx-modified,"FedX, modified",correct,0.118,7,0.001800,correct correct correct
-FedShop200,iri,qe15h,pure,qlever,"QLever (client)",correct,0.515,5,3.600500,correct correct correct
+FedShop200,iri,qe15h,pure,qlever,"QLever 0.6.0 (client)",correct,0.515,5,3.600500,correct correct correct
 FedShop200,iri,qe15h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.093,12,0.006400,correct correct correct
 FedShop200,iri,qe15i,pure,jena,"Jena 6.3.0",correct,0.102,4,0.001500,correct correct correct
 FedShop200,iri,qe15i,pure,rdf4j,"RDF4J 6.1.0",correct,0.122,4,0.001000,correct correct correct
@@ -1189,7 +1189,7 @@ FedShop200,iri,qe15i,pure,fedx,"FedX 6.1.0",correct,0.117,4,0.001000,correct cor
 FedShop200,iri,qe15i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.333,10,0.003200,correct correct correct
 FedShop200,iri,qe15i,pure,comunica,"Comunica 5.5.1",timeout,,17,0.061300,timeout timeout timeout
 FedShop200,iri,qe15i,pure,fedx-modified,"FedX, modified",correct,0.110,4,0.001000,correct correct correct
-FedShop200,iri,qe15i,pure,qlever,"QLever (client)",correct,0.420,4,3.408400,correct correct correct
+FedShop200,iri,qe15i,pure,qlever,"QLever 0.6.0 (client)",correct,0.420,4,3.408400,correct correct correct
 FedShop200,iri,qe15i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.045,6,0.003200,correct correct correct
 FedShop200,iri,qe15j,pure,jena,"Jena 6.3.0",correct,0.105,4,0.001500,correct correct correct
 FedShop200,iri,qe15j,pure,rdf4j,"RDF4J 6.1.0",correct,0.121,4,0.001000,correct correct correct
@@ -1197,7 +1197,7 @@ FedShop200,iri,qe15j,pure,fedx,"FedX 6.1.0",correct,0.110,4,0.001000,correct cor
 FedShop200,iri,qe15j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.312,10,0.003200,correct correct correct
 FedShop200,iri,qe15j,pure,comunica,"Comunica 5.5.1",timeout,,17,0.039300,timeout timeout timeout
 FedShop200,iri,qe15j,pure,fedx-modified,"FedX, modified",correct,0.112,4,0.001000,correct correct correct
-FedShop200,iri,qe15j,pure,qlever,"QLever (client)",correct,0.300,4,2.271700,correct correct correct
+FedShop200,iri,qe15j,pure,qlever,"QLever 0.6.0 (client)",correct,0.300,4,2.271700,correct correct correct
 FedShop200,iri,qe15j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.047,6,0.003200,correct correct correct
 FedShop200,iri,qe16a,pure,jena,"Jena 6.3.0",correct,11.182,780,0.131900,correct correct correct
 FedShop200,iri,qe16a,pure,rdf4j,"RDF4J 6.1.0",correct,0.112,4,0.002000,correct correct correct
@@ -1205,7 +1205,7 @@ FedShop200,iri,qe16a,pure,fedx,"FedX 6.1.0",correct,2.415,980,0.183000,correct c
 FedShop200,iri,qe16a,pure,hefquin,"HeFQUIN 0.0.14",correct,2.776,200,0.348800,correct correct correct
 FedShop200,iri,qe16a,pure,comunica,"Comunica 5.5.1",timeout,,301,8.512900,timeout timeout timeout
 FedShop200,iri,qe16a,pure,fedx-modified,"FedX, modified",correct,5.097,1882,0.327000,correct correct correct
-FedShop200,iri,qe16a,pure,qlever,"QLever (client)",correct,35.389,100,181.629600,correct correct correct
+FedShop200,iri,qe16a,pure,qlever,"QLever 0.6.0 (client)",correct,35.389,100,181.629600,correct correct correct
 FedShop200,iri,qe16a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.270,20,0.018400,correct correct correct
 FedShop200,iri,qe16b,pure,jena,"Jena 6.3.0",correct,0.196,6,0.020000,correct correct correct
 FedShop200,iri,qe16b,pure,rdf4j,"RDF4J 6.1.0",correct,1.351,95,0.041100,correct correct correct
@@ -1213,7 +1213,7 @@ FedShop200,iri,qe16b,pure,fedx,"FedX 6.1.0",correct,1.583,609,0.104000,correct c
 FedShop200,iri,qe16b,pure,hefquin,"HeFQUIN 0.0.14",correct,2.193,186,0.339800,correct correct correct
 FedShop200,iri,qe16b,pure,comunica,"Comunica 5.5.1",timeout,,280,8.108900,timeout timeout timeout
 FedShop200,iri,qe16b,pure,fedx-modified,"FedX, modified",correct,0.367,420,0.072100,correct correct correct
-FedShop200,iri,qe16b,pure,qlever,"QLever (client)",correct,34.309,93,172.924000,correct correct correct
+FedShop200,iri,qe16b,pure,qlever,"QLever 0.6.0 (client)",correct,34.309,93,172.924000,correct correct correct
 FedShop200,iri,qe16b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.509,120,0.093000,correct correct correct
 FedShop200,iri,qe16c,pure,jena,"Jena 6.3.0",correct,0.192,6,0.012600,correct correct correct
 FedShop200,iri,qe16c,pure,rdf4j,"RDF4J 6.1.0",correct,1.267,90,0.038700,correct correct correct
@@ -1221,7 +1221,7 @@ FedShop200,iri,qe16c,pure,fedx,"FedX 6.1.0",correct,1.760,705,0.135700,correct c
 FedShop200,iri,qe16c,pure,hefquin,"HeFQUIN 0.0.14",correct,2.360,178,0.278300,correct correct correct
 FedShop200,iri,qe16c,pure,comunica,"Comunica 5.5.1",timeout,,269,7.884500,timeout timeout timeout
 FedShop200,iri,qe16c,pure,fedx-modified,"FedX, modified",correct,0.245,143,0.026900,correct correct correct
-FedShop200,iri,qe16c,pure,qlever,"QLever (client)",correct,31.487,89,168.537300,correct correct correct
+FedShop200,iri,qe16c,pure,qlever,"QLever 0.6.0 (client)",correct,31.487,89,168.537300,correct correct correct
 FedShop200,iri,qe16c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.562,45,0.040700,correct correct correct
 FedShop200,iri,qe16d,pure,jena,"Jena 6.3.0",correct,0.190,6,0.013300,correct correct correct
 FedShop200,iri,qe16d,pure,rdf4j,"RDF4J 6.1.0",correct,1.269,90,0.038800,correct correct correct
@@ -1229,7 +1229,7 @@ FedShop200,iri,qe16d,pure,fedx,"FedX 6.1.0",correct,2.226,881,0.164900,correct c
 FedShop200,iri,qe16d,pure,hefquin,"HeFQUIN 0.0.14",correct,2.416,178,0.286100,correct correct correct
 FedShop200,iri,qe16d,pure,comunica,"Comunica 5.5.1",timeout,,268,7.892100,timeout timeout timeout
 FedShop200,iri,qe16d,pure,fedx-modified,"FedX, modified",correct,2.349,881,0.164900,correct correct correct
-FedShop200,iri,qe16d,pure,qlever,"QLever (client)",correct,32.667,89,168.538000,correct correct correct
+FedShop200,iri,qe16d,pure,qlever,"QLever 0.6.0 (client)",correct,32.667,89,168.538000,correct correct correct
 FedShop200,iri,qe16d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.552,44,0.040500,correct correct correct
 FedShop200,iri,qe16e,pure,jena,"Jena 6.3.0",correct,0.196,6,0.012300,correct correct correct
 FedShop200,iri,qe16e,pure,rdf4j,"RDF4J 6.1.0",correct,1.287,92,0.039400,correct correct correct
@@ -1237,7 +1237,7 @@ FedShop200,iri,qe16e,pure,fedx,"FedX 6.1.0",correct,0.674,236,0.050000,correct c
 FedShop200,iri,qe16e,pure,hefquin,"HeFQUIN 0.0.14",correct,2.386,182,0.286300,correct correct correct
 FedShop200,iri,qe16e,pure,comunica,"Comunica 5.5.1",timeout,,274,8.037800,timeout timeout timeout
 FedShop200,iri,qe16e,pure,fedx-modified,"FedX, modified",correct,1.708,631,0.126800,correct correct correct
-FedShop200,iri,qe16e,pure,qlever,"QLever (client)",correct,33.365,91,171.663500,correct correct correct
+FedShop200,iri,qe16e,pure,qlever,"QLever 0.6.0 (client)",correct,33.365,91,171.663500,correct correct correct
 FedShop200,iri,qe16e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.406,32,0.031100,correct correct correct
 FedShop200,iri,qe16f,pure,jena,"Jena 6.3.0",correct,0.196,6,0.010900,correct correct correct
 FedShop200,iri,qe16f,pure,rdf4j,"RDF4J 6.1.0",correct,1.241,90,0.038500,correct correct correct
@@ -1245,7 +1245,7 @@ FedShop200,iri,qe16f,pure,fedx,"FedX 6.1.0",correct,0.158,36,0.007600,correct co
 FedShop200,iri,qe16f,pure,hefquin,"HeFQUIN 0.0.14",correct,2.110,178,0.266900,correct correct correct
 FedShop200,iri,qe16f,pure,comunica,"Comunica 5.5.1",timeout,,268,7.885600,timeout timeout timeout
 FedShop200,iri,qe16f,pure,fedx-modified,"FedX, modified",correct,0.755,265,0.065600,correct correct correct
-FedShop200,iri,qe16f,pure,qlever,"QLever (client)",correct,31.465,89,168.535600,correct correct correct
+FedShop200,iri,qe16f,pure,qlever,"QLever 0.6.0 (client)",correct,31.465,89,168.535600,correct correct correct
 FedShop200,iri,qe16f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.255,20,0.022800,correct correct correct
 FedShop200,iri,qe16g,pure,jena,"Jena 6.3.0",correct,2.895,184,0.036900,correct correct correct
 FedShop200,iri,qe16g,pure,rdf4j,"RDF4J 6.1.0",correct,2.138,155,0.026500,correct correct correct
@@ -1253,7 +1253,7 @@ FedShop200,iri,qe16g,pure,fedx,"FedX 6.1.0",correct,0.604,214,0.036800,correct c
 FedShop200,iri,qe16g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.584,42,0.024800,correct correct correct
 FedShop200,iri,qe16g,pure,comunica,"Comunica 5.5.1",timeout,,65,1.890400,timeout timeout timeout
 FedShop200,iri,qe16g,pure,fedx-modified,"FedX, modified",correct,0.693,241,0.041100,correct correct correct
-FedShop200,iri,qe16g,pure,qlever,"QLever (client)",correct,5.421,21,40.367700,correct correct correct
+FedShop200,iri,qe16g,pure,qlever,"QLever 0.6.0 (client)",correct,5.421,21,40.367700,correct correct correct
 FedShop200,iri,qe16g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.445,117,0.083300,correct correct correct
 FedShop200,iri,qe16h,pure,jena,"Jena 6.3.0",correct,1.543,93,0.026000,correct correct correct
 FedShop200,iri,qe16h,pure,rdf4j,"RDF4J 6.1.0",correct,1.356,97,0.018000,correct correct correct
@@ -1261,7 +1261,7 @@ FedShop200,iri,qe16h,pure,fedx,"FedX 6.1.0",correct,0.947,352,0.058200,correct c
 FedShop200,iri,qe16h,pure,hefquin,"HeFQUIN 0.0.14",correct,1.123,66,0.045100,correct correct correct
 FedShop200,iri,qe16h,pure,comunica,"Comunica 5.5.1",timeout,,101,2.871100,timeout timeout timeout
 FedShop200,iri,qe16h,pure,fedx-modified,"FedX, modified",correct,1.868,705,0.115800,correct correct correct
-FedShop200,iri,qe16h,pure,qlever,"QLever (client)",correct,8.714,33,61.033100,correct correct correct
+FedShop200,iri,qe16h,pure,qlever,"QLever 0.6.0 (client)",correct,8.714,33,61.033100,correct correct correct
 FedShop200,iri,qe16h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.564,207,0.146300,correct correct correct
 FedShop200,iri,qe16i,pure,jena,"Jena 6.3.0",correct,4.242,272,0.053700,correct correct correct
 FedShop200,iri,qe16i,pure,rdf4j,"RDF4J 6.1.0",correct,3.654,270,0.045500,correct correct correct
@@ -1269,7 +1269,7 @@ FedShop200,iri,qe16i,pure,fedx,"FedX 6.1.0",correct,0.773,282,0.046500,correct c
 FedShop200,iri,qe16i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.640,42,0.031900,correct correct correct
 FedShop200,iri,qe16i,pure,comunica,"Comunica 5.5.1",timeout,,65,1.836000,timeout timeout timeout
 FedShop200,iri,qe16i,pure,fedx-modified,"FedX, modified",correct,1.215,441,0.073000,correct correct correct
-FedShop200,iri,qe16i,pure,qlever,"QLever (client)",correct,5.190,21,38.774400,correct correct correct
+FedShop200,iri,qe16i,pure,qlever,"QLever 0.6.0 (client)",correct,5.190,21,38.774400,correct correct correct
 FedShop200,iri,qe16i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.525,207,0.146700,correct correct correct
 FedShop200,iri,qe16j,pure,jena,"Jena 6.3.0",correct,0.446,22,0.007000,correct correct correct
 FedShop200,iri,qe16j,pure,rdf4j,"RDF4J 6.1.0",correct,0.379,21,0.004700,correct correct correct
@@ -1277,7 +1277,7 @@ FedShop200,iri,qe16j,pure,fedx,"FedX 6.1.0",correct,0.162,22,0.004600,correct co
 FedShop200,iri,qe16j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.348,16,0.007600,correct correct correct
 FedShop200,iri,qe16j,pure,comunica,"Comunica 5.5.1",timeout,,26,0.637700,timeout timeout timeout
 FedShop200,iri,qe16j,pure,fedx-modified,"FedX, modified",correct,0.138,22,0.004600,correct correct correct
-FedShop200,iri,qe16j,pure,qlever,"QLever (client)",correct,1.714,8,13.240300,correct correct correct
+FedShop200,iri,qe16j,pure,qlever,"QLever 0.6.0 (client)",correct,1.714,8,13.240300,correct correct correct
 FedShop200,iri,qe16j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.349,28,0.019800,correct correct correct
 FedShop200,iri,qe17a,pure,jena,"Jena 6.3.0",correct,17.458,1726,0.369000,correct correct correct
 FedShop200,iri,qe17a,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,0.637100,timeout timeout timeout
@@ -1285,7 +1285,7 @@ FedShop200,iri,qe17a,pure,fedx,"FedX 6.1.0",correct,3.340,1726,0.279000,correct 
 FedShop200,iri,qe17a,pure,hefquin,"HeFQUIN 0.0.14",correct,2.319,153,0.097100,correct correct correct
 FedShop200,iri,qe17a,pure,comunica,"Comunica 5.5.1",correct,4.635,230,1.950800,correct correct correct
 FedShop200,iri,qe17a,pure,fedx-modified,"FedX, modified",correct,3.711,1726,0.279000,correct correct correct
-FedShop200,iri,qe17a,pure,qlever,"QLever (client)",correct,6.147,76,30.160100,correct correct correct
+FedShop200,iri,qe17a,pure,qlever,"QLever 0.6.0 (client)",correct,6.147,76,30.160100,correct correct correct
 FedShop200,iri,qe17a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,15.744,1800,2.279900,correct correct correct
 FedShop200,iri,qe17b,pure,jena,"Jena 6.3.0",correct,5.060,477,0.167200,correct correct correct
 FedShop200,iri,qe17b,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,0.622300,timeout timeout timeout
@@ -1293,7 +1293,7 @@ FedShop200,iri,qe17b,pure,fedx,"FedX 6.1.0",correct,1.122,477,0.094600,correct c
 FedShop200,iri,qe17b,pure,hefquin,"HeFQUIN 0.0.14",correct,2.052,139,0.078400,correct correct correct
 FedShop200,iri,qe17b,pure,comunica,"Comunica 5.5.1",correct,4.467,209,1.815900,correct correct correct
 FedShop200,iri,qe17b,pure,fedx-modified,"FedX, modified",correct,1.116,477,0.094600,correct correct correct
-FedShop200,iri,qe17b,pure,qlever,"QLever (client)",correct,5.229,69,26.820900,correct correct correct
+FedShop200,iri,qe17b,pure,qlever,"QLever 0.6.0 (client)",correct,5.229,69,26.820900,correct correct correct
 FedShop200,iri,qe17b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,5.308,544,1.030500,correct correct correct
 FedShop200,iri,qe17c,pure,jena,"Jena 6.3.0",correct,3.896,356,0.086300,correct correct correct
 FedShop200,iri,qe17c,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,0.646600,timeout timeout timeout
@@ -1301,7 +1301,7 @@ FedShop200,iri,qe17c,pure,fedx,"FedX 6.1.0",correct,0.842,356,0.059200,correct c
 FedShop200,iri,qe17c,pure,hefquin,"HeFQUIN 0.0.14",correct,1.958,145,0.079300,correct correct correct
 FedShop200,iri,qe17c,pure,comunica,"Comunica 5.5.1",correct,4.251,218,1.767600,correct correct correct
 FedShop200,iri,qe17c,pure,fedx-modified,"FedX, modified",correct,0.899,356,0.059200,correct correct correct
-FedShop200,iri,qe17c,pure,qlever,"QLever (client)",correct,5.570,72,28.226500,correct correct correct
+FedShop200,iri,qe17c,pure,qlever,"QLever 0.6.0 (client)",correct,5.570,72,28.226500,correct correct correct
 FedShop200,iri,qe17c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,4.303,426,0.853900,correct correct correct
 FedShop200,iri,qe17d,pure,jena,"Jena 6.3.0",correct,3.134,291,0.100500,correct correct correct
 FedShop200,iri,qe17d,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,0.677900,timeout timeout timeout
@@ -1309,7 +1309,7 @@ FedShop200,iri,qe17d,pure,fedx,"FedX 6.1.0",correct,0.747,291,0.057000,correct c
 FedShop200,iri,qe17d,pure,hefquin,"HeFQUIN 0.0.14",correct,1.734,119,0.066400,correct correct correct
 FedShop200,iri,qe17d,pure,comunica,"Comunica 5.5.1",correct,3.600,179,1.454800,correct correct correct
 FedShop200,iri,qe17d,pure,fedx-modified,"FedX, modified",correct,0.725,291,0.057000,correct correct correct
-FedShop200,iri,qe17d,pure,qlever,"QLever (client)",correct,4.349,59,23.157700,correct correct correct
+FedShop200,iri,qe17d,pure,qlever,"QLever 0.6.0 (client)",correct,4.349,59,23.157700,correct correct correct
 FedShop200,iri,qe17d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,3.490,348,0.734200,correct correct correct
 FedShop200,iri,qe17e,pure,jena,"Jena 6.3.0",correct,2.563,233,0.067800,correct correct correct
 FedShop200,iri,qe17e,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,0.632500,timeout timeout timeout
@@ -1317,7 +1317,7 @@ FedShop200,iri,qe17e,pure,fedx,"FedX 6.1.0",correct,0.577,233,0.041000,correct c
 FedShop200,iri,qe17e,pure,hefquin,"HeFQUIN 0.0.14",correct,1.772,119,0.069800,correct correct correct
 FedShop200,iri,qe17e,pure,comunica,"Comunica 5.5.1",correct,3.493,179,1.509300,correct correct correct
 FedShop200,iri,qe17e,pure,fedx-modified,"FedX, modified",correct,0.607,233,0.041000,correct correct correct
-FedShop200,iri,qe17e,pure,qlever,"QLever (client)",correct,4.309,59,23.194000,correct correct correct
+FedShop200,iri,qe17e,pure,qlever,"QLever 0.6.0 (client)",correct,4.309,59,23.194000,correct correct correct
 FedShop200,iri,qe17e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,3.068,290,0.649600,correct correct correct
 FedShop200,iri,qe17f,pure,jena,"Jena 6.3.0",correct,1.834,166,0.044900,correct correct correct
 FedShop200,iri,qe17f,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,0.608400,timeout timeout timeout
@@ -1325,7 +1325,7 @@ FedShop200,iri,qe17f,pure,fedx,"FedX 6.1.0",correct,0.459,166,0.027800,correct c
 FedShop200,iri,qe17f,pure,hefquin,"HeFQUIN 0.0.14",correct,1.238,69,0.038800,correct correct correct
 FedShop200,iri,qe17f,pure,comunica,"Comunica 5.5.1",correct,2.352,104,0.911100,correct correct correct
 FedShop200,iri,qe17f,pure,fedx-modified,"FedX, modified",correct,0.474,166,0.027800,correct correct correct
-FedShop200,iri,qe17f,pure,qlever,"QLever (client)",correct,2.207,34,12.876900,correct correct correct
+FedShop200,iri,qe17f,pure,qlever,"QLever 0.6.0 (client)",correct,2.207,34,12.876900,correct correct correct
 FedShop200,iri,qe17f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.018,198,0.398400,correct correct correct
 FedShop200,iri,qe17g,pure,jena,"Jena 6.3.0",correct,0.569,43,0.015900,correct correct correct
 FedShop200,iri,qe17g,pure,rdf4j,"RDF4J 6.1.0",timeout,,6873,1.231700,timeout timeout timeout
@@ -1333,7 +1333,7 @@ FedShop200,iri,qe17g,pure,fedx,"FedX 6.1.0",correct,0.205,43,0.007200,correct co
 FedShop200,iri,qe17g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.411,17,0.009200,correct correct correct
 FedShop200,iri,qe17g,pure,comunica,"Comunica 5.5.1",correct,6.179,951,0.314300,correct correct correct
 FedShop200,iri,qe17g,pure,fedx-modified,"FedX, modified",correct,0.197,43,0.007200,correct correct correct
-FedShop200,iri,qe17g,pure,qlever,"QLever (client)",correct,0.623,8,2.617300,correct correct correct
+FedShop200,iri,qe17g,pure,qlever,"QLever 0.6.0 (client)",correct,0.623,8,2.617300,correct correct correct
 FedShop200,iri,qe17g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.485,49,0.088500,correct correct correct
 FedShop200,iri,qe17h,pure,jena,"Jena 6.3.0",correct,0.138,5,0.007600,correct correct correct
 FedShop200,iri,qe17h,pure,rdf4j,"RDF4J 6.1.0",correct,58.780,4404,0.781900,correct correct correct
@@ -1341,7 +1341,7 @@ FedShop200,iri,qe17h,pure,fedx,"FedX 6.1.0",correct,0.122,5,0.001400,correct cor
 FedShop200,iri,qe17h,pure,hefquin,"HeFQUIN 0.0.14",correct,0.327,11,0.004000,correct correct correct
 FedShop200,iri,qe17h,pure,comunica,"Comunica 5.5.1",correct,3.643,566,0.186400,correct correct correct
 FedShop200,iri,qe17h,pure,fedx-modified,"FedX, modified",correct,0.116,5,0.001400,correct correct correct
-FedShop200,iri,qe17h,pure,qlever,"QLever (client)",correct,0.371,5,1.555200,correct correct correct
+FedShop200,iri,qe17h,pure,qlever,"QLever 0.6.0 (client)",correct,0.371,5,1.555200,correct correct correct
 FedShop200,iri,qe17h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.112,8,0.032100,correct correct correct
 FedShop200,iri,qe17i,pure,jena,"Jena 6.3.0",correct,0.494,36,0.015200,correct correct correct
 FedShop200,iri,qe17i,pure,rdf4j,"RDF4J 6.1.0",correct,77.612,5642,1.002600,correct correct correct
@@ -1349,7 +1349,7 @@ FedShop200,iri,qe17i,pure,fedx,"FedX 6.1.0",correct,0.215,36,0.006000,correct co
 FedShop200,iri,qe17i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.376,13,0.008300,correct correct correct
 FedShop200,iri,qe17i,pure,comunica,"Comunica 5.5.1",correct,4.786,725,0.247200,correct correct correct
 FedShop200,iri,qe17i,pure,fedx-modified,"FedX, modified",correct,0.189,36,0.006000,correct correct correct
-FedShop200,iri,qe17i,pure,qlever,"QLever (client)",correct,0.478,6,1.993000,correct correct correct
+FedShop200,iri,qe17i,pure,qlever,"QLever 0.6.0 (client)",correct,0.478,6,1.993000,correct correct correct
 FedShop200,iri,qe17i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.396,40,0.067900,correct correct correct
 FedShop200,iri,qe17j,pure,jena,"Jena 6.3.0",correct,1.276,111,0.028000,correct correct correct
 FedShop200,iri,qe17j,pure,rdf4j,"RDF4J 6.1.0",timeout,,8973,1.655700,timeout timeout timeout
@@ -1357,7 +1357,7 @@ FedShop200,iri,qe17j,pure,fedx,"FedX 6.1.0",correct,0.335,111,0.016900,correct c
 FedShop200,iri,qe17j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.482,23,0.014200,correct correct correct
 FedShop200,iri,qe17j,pure,comunica,"Comunica 5.5.1",correct,0.896,35,0.351600,correct correct correct
 FedShop200,iri,qe17j,pure,fedx-modified,"FedX, modified",correct,0.353,111,0.016900,correct correct correct
-FedShop200,iri,qe17j,pure,qlever,"QLever (client)",correct,0.675,11,4.192600,correct correct correct
+FedShop200,iri,qe17j,pure,qlever,"QLever 0.6.0 (client)",correct,0.675,11,4.192600,correct correct correct
 FedShop200,iri,qe17j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.086,120,0.172600,correct correct correct
 FedShop200,iri,qe18a,pure,jena,"Jena 6.3.0",correct,53.838,6781,1.000000,correct correct correct
 FedShop200,iri,qe18a,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,1.738200,timeout timeout timeout
@@ -1365,7 +1365,7 @@ FedShop200,iri,qe18a,pure,fedx,"FedX 6.1.0",correct,10.696,6781,0.993900,correct
 FedShop200,iri,qe18a,pure,hefquin,"HeFQUIN 0.0.14",correct,4.854,303,0.210300,correct correct correct
 FedShop200,iri,qe18a,pure,comunica,"Comunica 5.5.1",timeout,,67278,12.550700,timeout timeout timeout
 FedShop200,iri,qe18a,pure,fedx-modified,"FedX, modified",correct,11.599,6781,0.993900,correct correct correct
-FedShop200,iri,qe18a,pure,qlever,"QLever (client)",correct,13.714,61,82.668600,correct correct correct
+FedShop200,iri,qe18a,pure,qlever,"QLever 0.6.0 (client)",correct,13.714,61,82.668600,correct correct correct
 FedShop200,iri,qe18a,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,47.279,6840,6.887700,correct correct correct
 FedShop200,iri,qe18b,pure,jena,"Jena 6.3.0",correct,20.717,2471,2.629300,correct correct correct
 FedShop200,iri,qe18b,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,1.473000,timeout timeout timeout
@@ -1373,7 +1373,7 @@ FedShop200,iri,qe18b,pure,fedx,"FedX 6.1.0",correct,4.080,2471,0.643100,correct 
 FedShop200,iri,qe18b,pure,hefquin,"HeFQUIN 0.0.14",correct,2.931,193,0.247400,correct correct correct
 FedShop200,iri,qe18b,pure,comunica,"Comunica 5.5.1",timeout,,65563,14.212600,timeout timeout timeout
 FedShop200,iri,qe18b,pure,fedx-modified,"FedX, modified",correct,5.001,2471,0.643100,correct correct correct
-FedShop200,iri,qe18b,pure,qlever,"QLever (client)",correct,25.054,96,123.323100,correct correct correct
+FedShop200,iri,qe18b,pure,qlever,"QLever 0.6.0 (client)",correct,25.054,96,123.323100,correct correct correct
 FedShop200,iri,qe18b,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,23.721,2565,5.896300,correct correct correct
 FedShop200,iri,qe18c,pure,jena,"Jena 6.3.0",correct,0.917,92,0.027300,correct correct correct
 FedShop200,iri,qe18c,pure,rdf4j,"RDF4J 6.1.0",timeout,,12878,2.606000,timeout timeout timeout
@@ -1381,7 +1381,7 @@ FedShop200,iri,qe18c,pure,fedx,"FedX 6.1.0",correct,0.288,92,0.014600,correct co
 FedShop200,iri,qe18c,pure,hefquin,"HeFQUIN 0.0.14",correct,0.409,17,0.014300,correct correct correct
 FedShop200,iri,qe18c,pure,comunica,"Comunica 5.5.1",timeout,,28,0.916500,timeout timeout timeout
 FedShop200,iri,qe18c,pure,fedx-modified,"FedX, modified",correct,0.267,92,0.014600,correct correct correct
-FedShop200,iri,qe18c,pure,qlever,"QLever (client)",correct,1.345,8,10.719200,correct correct correct
+FedShop200,iri,qe18c,pure,qlever,"QLever 0.6.0 (client)",correct,1.345,8,10.719200,correct correct correct
 FedShop200,iri,qe18c,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.824,98,0.137200,correct correct correct
 FedShop200,iri,qe18d,pure,jena,"Jena 6.3.0",correct,1.887,205,0.043500,correct correct correct
 FedShop200,iri,qe18d,pure,rdf4j,"RDF4J 6.1.0",timeout,,11820,3.026300,timeout timeout timeout
@@ -1389,7 +1389,7 @@ FedShop200,iri,qe18d,pure,fedx,"FedX 6.1.0",correct,0.470,205,0.031800,correct c
 FedShop200,iri,qe18d,pure,hefquin,"HeFQUIN 0.0.14",correct,0.615,37,0.020900,correct correct correct
 FedShop200,iri,qe18d,pure,comunica,"Comunica 5.5.1",timeout,,20452,2.677400,timeout timeout timeout
 FedShop200,iri,qe18d,pure,fedx-modified,"FedX, modified",correct,0.457,205,0.031800,correct correct correct
-FedShop200,iri,qe18d,pure,qlever,"QLever (client)",correct,2.891,18,22.396400,correct correct correct
+FedShop200,iri,qe18d,pure,qlever,"QLever 0.6.0 (client)",correct,2.891,18,22.396400,correct correct correct
 FedShop200,iri,qe18d,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.859,221,0.316200,correct correct correct
 FedShop200,iri,qe18e,pure,jena,"Jena 6.3.0",correct,3.681,415,0.078400,correct correct correct
 FedShop200,iri,qe18e,pure,rdf4j,"RDF4J 6.1.0",timeout,,11867,3.367200,timeout timeout timeout
@@ -1397,7 +1397,7 @@ FedShop200,iri,qe18e,pure,fedx,"FedX 6.1.0",correct,0.838,415,0.063800,correct c
 FedShop200,iri,qe18e,pure,hefquin,"HeFQUIN 0.0.14",correct,0.956,49,0.033500,correct correct correct
 FedShop200,iri,qe18e,pure,comunica,"Comunica 5.5.1",timeout,,20719,2.991800,timeout timeout timeout
 FedShop200,iri,qe18e,pure,fedx-modified,"FedX, modified",correct,0.858,415,0.063800,correct correct correct
-FedShop200,iri,qe18e,pure,qlever,"QLever (client)",correct,3.908,24,28.941600,correct correct correct
+FedShop200,iri,qe18e,pure,qlever,"QLever 0.6.0 (client)",correct,3.908,24,28.941600,correct correct correct
 FedShop200,iri,qe18e,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,3.500,437,0.562200,correct correct correct
 FedShop200,iri,qe18f,pure,jena,"Jena 6.3.0",correct,1.468,151,0.038400,correct correct correct
 FedShop200,iri,qe18f,pure,rdf4j,"RDF4J 6.1.0",timeout,,11854,2.616000,timeout timeout timeout
@@ -1405,7 +1405,7 @@ FedShop200,iri,qe18f,pure,fedx,"FedX 6.1.0",correct,0.399,151,0.024100,correct c
 FedShop200,iri,qe18f,pure,hefquin,"HeFQUIN 0.0.14",correct,0.454,23,0.020100,correct correct correct
 FedShop200,iri,qe18f,pure,comunica,"Comunica 5.5.1",timeout,,37,1.227200,timeout timeout timeout
 FedShop200,iri,qe18f,pure,fedx-modified,"FedX, modified",correct,0.394,151,0.024100,correct correct correct
-FedShop200,iri,qe18f,pure,qlever,"QLever (client)",correct,1.747,11,14.164700,correct correct correct
+FedShop200,iri,qe18f,pure,qlever,"QLever 0.6.0 (client)",correct,1.747,11,14.164700,correct correct correct
 FedShop200,iri,qe18f,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.323,160,0.216700,correct correct correct
 FedShop200,iri,qe18g,pure,jena,"Jena 6.3.0",correct,2.968,343,0.066400,correct correct correct
 FedShop200,iri,qe18g,pure,rdf4j,"RDF4J 6.1.0",timeout,,12151,3.235100,timeout timeout timeout
@@ -1413,7 +1413,7 @@ FedShop200,iri,qe18g,pure,fedx,"FedX 6.1.0",correct,0.688,343,0.052100,correct c
 FedShop200,iri,qe18g,pure,hefquin,"HeFQUIN 0.0.14",correct,0.661,41,0.027700,correct correct correct
 FedShop200,iri,qe18g,pure,comunica,"Comunica 5.5.1",timeout,,20395,2.798100,timeout timeout timeout
 FedShop200,iri,qe18g,pure,fedx-modified,"FedX, modified",correct,0.734,343,0.052100,correct correct correct
-FedShop200,iri,qe18g,pure,qlever,"QLever (client)",correct,3.312,20,25.438800,correct correct correct
+FedShop200,iri,qe18g,pure,qlever,"QLever 0.6.0 (client)",correct,3.312,20,25.438800,correct correct correct
 FedShop200,iri,qe18g,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.855,361,0.462500,correct correct correct
 FedShop200,iri,qe18h,pure,jena,"Jena 6.3.0",correct,9.049,1045,0.172700,correct correct correct
 FedShop200,iri,qe18h,pure,rdf4j,"RDF4J 6.1.0",timeout,,25,1.825000,timeout timeout timeout
@@ -1421,7 +1421,7 @@ FedShop200,iri,qe18h,pure,fedx,"FedX 6.1.0",correct,1.797,1045,0.154900,correct 
 FedShop200,iri,qe18h,pure,hefquin,"HeFQUIN 0.0.14",correct,1.063,61,0.050800,correct correct correct
 FedShop200,iri,qe18h,pure,comunica,"Comunica 5.5.1",timeout,,20060,3.577400,timeout timeout timeout
 FedShop200,iri,qe18h,pure,fedx-modified,"FedX, modified",correct,2.012,1045,0.154900,correct correct correct
-FedShop200,iri,qe18h,pure,qlever,"QLever (client)",correct,5.752,30,42.794600,correct correct correct
+FedShop200,iri,qe18h,pure,qlever,"QLever 0.6.0 (client)",correct,5.752,30,42.794600,correct correct correct
 FedShop200,iri,qe18h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,8.029,1073,1.200500,correct correct correct
 FedShop200,iri,qe18i,pure,jena,"Jena 6.3.0",correct,2.605,286,0.056300,correct correct correct
 FedShop200,iri,qe18i,pure,rdf4j,"RDF4J 6.1.0",timeout,,12227,3.296300,timeout timeout timeout
@@ -1429,7 +1429,7 @@ FedShop200,iri,qe18i,pure,fedx,"FedX 6.1.0",correct,0.593,286,0.043500,correct c
 FedShop200,iri,qe18i,pure,hefquin,"HeFQUIN 0.0.14",correct,0.766,41,0.024500,correct correct correct
 FedShop200,iri,qe18i,pure,comunica,"Comunica 5.5.1",timeout,,20856,2.848900,timeout timeout timeout
 FedShop200,iri,qe18i,pure,fedx-modified,"FedX, modified",correct,0.671,286,0.043500,correct correct correct
-FedShop200,iri,qe18i,pure,qlever,"QLever (client)",correct,3.456,20,26.397600,correct correct correct
+FedShop200,iri,qe18i,pure,qlever,"QLever 0.6.0 (client)",correct,3.456,20,26.397600,correct correct correct
 FedShop200,iri,qe18i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,2.434,304,0.407500,correct correct correct
 FedShop200,iri,qe18j,pure,jena,"Jena 6.3.0",correct,5.448,617,0.110400,correct correct correct
 FedShop200,iri,qe18j,pure,rdf4j,"RDF4J 6.1.0",timeout,,12169,3.566300,timeout timeout timeout
@@ -1437,5 +1437,5 @@ FedShop200,iri,qe18j,pure,fedx,"FedX 6.1.0",correct,1.106,617,0.092800,correct c
 FedShop200,iri,qe18j,pure,hefquin,"HeFQUIN 0.0.14",correct,0.828,47,0.039500,correct correct correct
 FedShop200,iri,qe18j,pure,comunica,"Comunica 5.5.1",timeout,,20096,3.059500,timeout timeout timeout
 FedShop200,iri,qe18j,pure,fedx-modified,"FedX, modified",correct,1.249,617,0.092800,correct correct correct
-FedShop200,iri,qe18j,pure,qlever,"QLever (client)",correct,4.270,23,31.916400,correct correct correct
+FedShop200,iri,qe18j,pure,qlever,"QLever 0.6.0 (client)",correct,4.270,23,31.916400,correct correct correct
 FedShop200,iri,qe18j,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,4.880,638,0.746000,correct correct correct

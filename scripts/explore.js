@@ -18,6 +18,14 @@
     return msg || "no message (exit code " + r[12] + ")";
   }
   var FORM_ORDER = ["svc", "pure", "jou", "uoj"];
+  // The Formulation switch (2026-12-04): one iri for both federations, i.e. LargeRDFBench's queries as written (svc) and
+  // FedShop200's iri queries (pure), then var-jou and var-uoj. A case keeps its own form (its queries, its dialog).
+  var SWITCH = {svc: "iri", pure: "iri", jou: "jou", uoj: "uoj"};
+  var SWITCH_ORDER = ["iri", "jou", "uoj"];
+  var SWITCH_LABELS = {iri: "iri", jou: "var-jou", uoj: "var-uoj"};
+  var SWITCH_TITLES = {iri: "Constant SERVICE IRIs. LargeRDFBench: the queries as written by its authors",
+                       jou: "A variable endpoint bound by VALUES, join over union",
+                       uoj: "A variable endpoint bound by VALUES, union over join"};
 
   function fmtTime(v) { return (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("en")) + " s"; }
   function fmtCount(v) { return Math.round(v).toLocaleString("en"); }
@@ -45,14 +53,14 @@
   formsOf.forEach(function (f) { f.sort(function (a, b) { return FORM_ORDER.indexOf(a) - FORM_ORDER.indexOf(b); }); });
 
   // State, kept in the address so that a view can be shared
-  var S = {fed: 0, form: "pure", metric: "time", on: ENG.map(function () { return true; }), a: index("fedx"),
+  var S = {fed: 0, form: "iri", metric: "time", on: ENG.map(function () { return true; }), a: index("fedx"),
            b: index("jena"), sort: "query", filter: "", view: "table", group: "template"};
   var FED_KEYS = ["lrb", "fs"];
   function readHash() {
     location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
       var p = kv.split("="), k = p[0], v = decodeURIComponent(p[1] || "");
       if (k === "fed" && (FED_KEYS.indexOf(v) >= 0 || v === "all")) { S.fed = FED_KEYS.indexOf(v); }
-      if (k === "form" && (FORM_ORDER.indexOf(v) >= 0 || v === "all")) { S.form = v; }
+      if (k === "form" && (SWITCH[v] || v === "iri" || v === "all")) { S.form = SWITCH[v] || v; }  // svc, pure: iri
       if (k === "metric" && METRICS[v]) { S.metric = v; }
       if (k === "off") { v.split(",").forEach(function (id) { var i = index(id); if (ENG[i].id === id) { S.on[i] = false; } }); }
       if (k === "a" && v) { S.a = index(v); }
@@ -73,15 +81,18 @@
   // The cases shown: those of a federation (or all, S.fed -1) and a formulation (or all, S.form "all"). A case is
   // named by its query, followed, under "All", by its federation (LRB, FS) and its formulation: e.g. q05a · FS · var-jou
   var FED_SHORT = FED_KEYS.map(function (k) { return k.toUpperCase(); });
-  function formsAt(fed) { return fed < 0 ? FORM_ORDER.filter(function (f) { return formsOf.some(function (x) { return x.indexOf(f) >= 0; }); }) : formsOf[fed]; }
+  function formsAt(fed) {  // the values of the Formulation switch that a federation (or all, -1) has
+    var forms = fed < 0 ? formsOf : [formsOf[fed]];
+    return SWITCH_ORDER.filter(function (s) { return forms.some(function (x) { return x.some(function (f) { return SWITCH[f] === s; }); }); });
+  }
   function scope() {
-    return (S.form === "all" ? "all formulations" : D.forms[S.form]) + ", " + (S.fed < 0 ? "all federations" : FEDS[S.fed]);
+    return (S.form === "all" ? "all formulations" : SWITCH_LABELS[S.form]) + ", " + (S.fed < 0 ? "all federations" : FEDS[S.fed]);
   }
   function selection() {
     var groups = {}, by = {}, meta = {};
     D.rows.forEach(function (r) {
-      if ((S.fed < 0 || r[0] === S.fed) && (S.form === "all" || r[1] === S.form)) {
-        var suffix = (S.fed < 0 ? " \u00b7 " + FED_SHORT[r[0]] : "") + (S.form === "all" ? " \u00b7 " + D.forms[r[1]] : "");
+      if ((S.fed < 0 || r[0] === S.fed) && (S.form === "all" || SWITCH[r[1]] === S.form)) {
+        var suffix = (S.fed < 0 ? " \u00b7 " + FED_SHORT[r[0]] : "") + (S.form === "all" ? " \u00b7 " + SWITCH_LABELS[SWITCH[r[1]]] : "");
         var id = r[2] + suffix, g = r[0] + " " + r[1];
         if (!by[id]) { by[id] = []; meta[id] = {fed: r[0], form: r[1], q: r[2], suffix: suffix}; (groups[g] = groups[g] || []).push(id); }
         by[id][r[3]] = r;
@@ -163,14 +174,14 @@
 
   // Controls: one row above the views
   readHash();
-  // a formulation that the federation does not have (LargeRDFBench: its iri queries are those as written, svc)
+  // a formulation that the federation does not have
   if (S.form !== "all" && formsAt(S.fed).indexOf(S.form) < 0) { S.form = formsAt(S.fed)[0]; }
   var controls = el("div", {"class": "controls"});
   function seg(name, options, get, set) {
     var fs = el("fieldset", {}, [el("legend", {text: name})]);
     var box = el("div", {"class": "seg"});
     var buttons = options.map(function (o) {
-      var b = el("button", {type: "button", text: o[1]});
+      var b = el("button", o[2] ? {type: "button", text: o[1], title: o[2]} : {type: "button", text: o[1]});
       b.addEventListener("click", function () { set(o[0]); render(); });
       box.appendChild(b);
       return {value: o[0], button: b};
@@ -186,7 +197,8 @@
   var segs = [
     seg("Federation", FEDS.map(function (f, i) { return [i, f]; }).concat([[-1, "All"]]), function () { return S.fed; },
         function (v) { S.fed = v; if (S.form !== "all" && formsAt(v).indexOf(S.form) < 0) { S.form = formsAt(v)[0]; } }),
-    seg("Formulation", FORM_ORDER.map(function (f) { return [f, D.forms[f]]; }).concat([["all", "All"]]), function () { return S.form; },
+    seg("Formulation", SWITCH_ORDER.map(function (s) { return [s, SWITCH_LABELS[s], SWITCH_TITLES[s]]; }).concat([["all", "All"]]),
+        function () { return S.form; },
         function (v) { S.form = v; }),
     seg("Measure", Object.keys(METRICS).map(function (k) { return [k, METRICS[k].label]; }), function () { return S.metric; },
         function (v) { S.metric = v; })
@@ -701,7 +713,7 @@
     if (S.sort === "spread") { list.sort(function (a, b) { return b.spread - a.spread; }); }
     return {list: list, grouped: grouped};
   }
-  function formNote() { return S.form === "all" ? "" : " (" + D.forms[S.form] + ")"; }  // under "All", the name has it
+  function formNote() { return S.form === "all" ? "" : " (" + SWITCH_LABELS[S.form] + ")"; }  // under "All", the name has it
   function cellTitle(it, i, c, grouped) {
     var m = METRICS[S.metric];
     if (!grouped && c.row) {
