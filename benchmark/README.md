@@ -130,7 +130,7 @@ where `$COMMAND` is, for the query `Q=queries/<query>-<code>.rq` and the answer 
 | Jena 6.3.0 | `java -cp '/opt/serval/jena/lib/*' arq.query --results=json --query $Q > $R` |
 | RDF4J 6.1.0 | `java -cp '/opt/serval/rdf4j/lib/*:/opt/serval/runners/build' Rdf4jRun rdf4j $Q $R runs/members.txt` |
 | FedX 6.1.0 | `java -Dtimeout=120 -cp '/opt/serval/rdf4j/lib/*:/opt/serval/runners/build' Rdf4jRun fedx $Q $R runs/members.txt` |
-| FedX, modified | `java -jar /opt/serval/fedx-custom/custom-fedx.jar --json --timeout 120000 --block-size 30 --union-workers 1000 --join-workers 1000 --lj-workers 1000 -o $R -f $Q --fm=<member> …` (one `--fm` per line of `runs/members.txt`) |
+| FeDivers-exec | `java -jar /opt/serval/fedx-custom/custom-fedx.jar --json --timeout 120000 --block-size 30 --union-workers 1000 --join-workers 1000 --lj-workers 1000 -o $R -f $Q --fm=<member> …` (one `--fm` per line of `runs/members.txt`) |
 | HeFQUIN 0.0.14 | `/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin --query $Q --federationDescription runs/federation.ttl --results=JSON > $R` |
 | Comunica 5.5.1 | `node /opt/serval/comunica/engines/query-sparql/bin/query.js -f queries-paths/<query>-<code>.rq --serviceAllowVariableTargets -t application/sparql-results+json > $R` |
 
@@ -172,7 +172,7 @@ after 120 s, and a status other than 200 is an error:
 ## 4. A run
 
 [`scripts/run_engines.py`](../scripts/run_engines.py) runs one engine at a time, in the order Jena, RDF4J, FedX,
-FedX (modified), HeFQUIN, Comunica, QLever (client), Virtuoso (client) for each query. Before every run:
+FeDivers-exec, HeFQUIN, Comunica, QLever (client), Virtuoso (client) for each query. Before every run:
 
 1. it waits until the endpoint is idle: no request in progress or queued at the proxy, and no query executed by QLever
    (`?cmd=serval-status` of the proxy). If the endpoint is still busy after 660 s (`endpoint.idle_max`), it restarts the
@@ -198,7 +198,7 @@ then pauses 1 s.
 | **Execution time** | `answered − first`, where `first` is the earliest arrival at the proxy among the run's HTTP calls (the completion time of a log line minus its duration), and `answered` the last modification time of the answer file, both from `s`. It leaves out the start-up and the exit, which depend on the engine's runtime, not on how it executes `SERVICE` queries. Undefined for a run without requests or without answer file | `exec-times.csv`, `exec` (with `first`, `last`: completion of the last request, `answered`) |
 | **HTTP calls** | the requests logged by the proxy whose completion lies in `[s, t + 1 s]`, except `?cmd=clear-cache`: data requests, probes, service descriptions (`GET` without query), and failed requests alike | `results.csv`, `requests` |
 | **Failed calls** | those of the HTTP calls with a status other than 200 | `results.csv`, `non200` |
-| **Data received** | the sum of the response body sizes of the HTTP calls (bytes the proxy sent to the engine, headers excluded), in MB (10⁶ bytes). The body is in the result format and the content encoding that the engine negotiates with the endpoint: deflate-compressed for RDF4J, FedX, the modified FedX, and Comunica, XML for Virtuoso, JSON otherwise ([`engines/defaults/README.md`](../engines/defaults/README.md#requests-to-the-endpoint-result-format-and-compression)) | `results.csv`, `mb` |
+| **Data received** | the sum of the response body sizes of the HTTP calls (bytes the proxy sent to the engine, headers excluded), in MB (10⁶ bytes). The body is in the result format and the content encoding that the engine negotiates with the endpoint: deflate-compressed for RDF4J, FedX, FeDivers-exec, and Comunica, XML for Virtuoso, JSON otherwise ([`engines/defaults/README.md`](../engines/defaults/README.md#requests-to-the-endpoint-result-format-and-compression)) | `results.csv`, `mb` |
 | **Data sent** | the sum, over the HTTP calls, of the length of the request target plus the request body, in MB | `results.csv`, `req_mb` |
 
 The files are those of a repetition, `output/<federation>/r<k>/`, written by

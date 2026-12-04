@@ -42,7 +42,7 @@ There is no image of our own for the endpoint: it runs the QLever image as publi
 | FedX | 6.1.0 (RDF4J) | the members declared |
 | HeFQUIN | 0.0.14 | latest release |
 | Comunica | 5.5.1 | latest release; the members addressed by path (`engines/README.md`) |
-| FedX, modified | `custom-fedx.jar` of the FeDivers experiments, SHA-256 `cdddca5c3372f2f12bd5c2d84bf823388f7a53704de70688f0a02d8d2bc61b8a` | an adapted engine, without release |
+| FeDivers-exec | `custom-fedx.jar` of the FeDivers experiments (a modified FedX), SHA-256 `cdddca5c3372f2f12bd5c2d84bf823388f7a53704de70688f0a02d8d2bc61b8a` | an adapted engine, without release |
 | QLever (client) | v0.6.0 | a server without data (an index of one triple) |
 | Virtuoso (client) | 7.2.17 | a server without data (an empty database) |
 
@@ -68,7 +68,7 @@ request was stopped by the endpoint while its engine was running. The proxy logs
 - **Statuses:** 200, 400, 429 and 500 only (no 499, 502 or 503). The proxy queues the requests beyond 8 instead of
   refusing them.
 - **400:** 48 on LargeRDFBench, all during the Virtuoso runs; 417 on FedShop200.
-- **500:** 270, all on LargeRDFBench. 246 came from FedX and the modified FedX (LinkedTCGA-M, DBPedia-Subset; about 41
+- **500:** 270, all on LargeRDFBench. 246 came from FedX and FeDivers-exec (LinkedTCGA-M, DBPedia-Subset; about 41
   per run), 12 from HeFQUIN (LinkedTCGA-A) and 12 from Comunica (LinkedTCGA-M); the engines are told apart by the
   time of the request, since one run executes at a time.
 - **Long requests:** no FedShop200 request lasted more than 5 s at the endpoint. 139 LargeRDFBench requests lasted
@@ -105,7 +105,7 @@ with CMD, for the query file Q, the answer file A, the member list M and the HeF
 | FedX | `java -Dtimeout=120 -cp '/opt/serval/rdf4j/lib/*:/opt/serval/runners/build' Rdf4jRun fedx Q A M` |
 | HeFQUIN | `/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin --query Q --federationDescription F --results=JSON > A` |
 | Comunica | `node /opt/serval/comunica/engines/query-sparql/bin/query.js -f Q --serviceAllowVariableTargets -t application/sparql-results+json > A` (Q addresses the members by path, `/<member>/sparql`) |
-| FedX, modified | `java -jar /opt/serval/fedx-custom/custom-fedx.jar --json --timeout 120000 --block-size 30 --union-workers 1000 --join-workers 1000 --lj-workers 1000 -o A -f Q --fm=MEMBER …` |
+| FeDivers-exec | `java -jar /opt/serval/fedx-custom/custom-fedx.jar --json --timeout 120000 --block-size 30 --union-workers 1000 --join-workers 1000 --lj-workers 1000 -o A -f Q --fm=MEMBER …` |
 
 - The QLever and Virtuoso clients run as servers on cores 8–15 with 16 GB (`engines/clients.py`): QLever with
   `-p 7051 -m "12 GB" -c "0 B" -s 600s -j 8 --set-runtime-parameter disable-caching=true` on an index of one triple;

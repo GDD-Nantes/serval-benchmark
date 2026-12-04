@@ -3,7 +3,7 @@
   hefquin/config/      the configuration files in HeFQUIN's jar, and the names its classes refer to
   comunica/            config-default.json of query-sparql and the files of config-query-sparql that it imports
   fedx/FedXConfig-defaults.txt   every getter of a new FedXConfig (RDF4J 5.3.2)
-  fedx-modified/help.txt         the options and defaults of the modified FedX
+  fedx-modified/help.txt         the options and defaults of FeDivers-exec (the modified FedX)
   requests.jsonl       the HTTP requests that each engine sends to a SPARQL endpoint for one SERVICE clause, captured by
                        a dummy endpoint on localhost:PORT that answers empty results in the format asked for; it does
                        not touch the SERVAL endpoint, its logs, or the results

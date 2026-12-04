@@ -334,7 +334,7 @@ GROUPS = {"svc": "iri", "pure": "iri", "jou": "Value/Service", "uoj": "Value/Ser
 
 
 NAMES = {"jena": "Jena", "rdf4j": "RDF4J", "fedx": "FedX", "fedx-nomembers": "FedX, no members",
-         "fedx-modified": "FedX, modified", "hefquin": "HeFQUIN",
+         "fedx-modified": "FeDivers-exec", "hefquin": "HeFQUIN",
          "hefquin-patched": "HeFQUIN, patched", "comunica-dev": "Comunica (dev.)", "comunica-paths": "Comunica (dev.)", "comunica": "Comunica",
          "qlever": "QLever (client)", "virtuoso": "Virtuoso (client)"}
 ORDER = list(NAMES)

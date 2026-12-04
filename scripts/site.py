@@ -863,8 +863,8 @@ answers, one row per combination.</dd>
 <h2>Engines</h2>
 {engines_html}
 <p>QLever and Virtuoso run as clients of the endpoint: SPARQL servers without data, which execute the
-<span class="kw">SERVICE</span> clauses of the queries they receive. The modified FedX is an adapted engine, reported next
-to the original.</p>
+<span class="kw">SERVICE</span> clauses of the queries they receive. FeDivers-exec, the modified FedX of the FeDivers experiments, is an
+adapted engine, reported next to the original.</p>
 <h2 id="setting">Setting</h2>
 <ul>
 <li><strong>Runs.</strong> Every engine runs every query in every formulation, in its default configuration, one engine

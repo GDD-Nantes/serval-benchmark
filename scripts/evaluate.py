@@ -66,7 +66,7 @@ DATA = os.environ.get("DATA_DESCRIPTION") or {"fedshop200": "local QLever index 
                          "QLever, which merges numeric literals of equal value)"}[FED]
 # the engines evaluated
 ENGINES = os.environ.get("ENGINES", "fedx fedx-modified hefquin jena rdf4j comunica").split()
-NAMES = {"jena": "Jena 6.3.0", "rdf4j": "RDF4J 6.1.0", "fedx": "FedX 6.1.0", "fedx-modified": "FedX (modified)",
+NAMES = {"jena": "Jena 6.3.0", "rdf4j": "RDF4J 6.1.0", "fedx": "FedX 6.1.0", "fedx-modified": "FeDivers-exec",
          "hefquin": "HeFQUIN 0.0.14", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
          "qlever": "QLever v0.6.0", "virtuoso": "Virtuoso 7.2.17"}
 
@@ -283,7 +283,7 @@ def truth_check(queries):
     """Report section comparing the ground truth of each case (the flat Value/Service query) with the
     base query: equal sets of answers mean that the rewriting into a Value/Service query preserves
     the query. The source assignment itself (the VALUES clauses) is not checked: if it missed a
-    source, every correct engine would differ from the ground truth on that case."""
+    source, every correct engine would differ from the ground truth on that query."""
     if not any((WORK / "reference").glob("*.flat.json")) and not any((WORK / "reference").glob("*.graph.json")):
         return []
     same, multiplicity, different, missing = 0, [], [], []
@@ -309,11 +309,11 @@ def truth_check(queries):
                 if Counter(t) != Counter(b):
                     multiplicity.append(f"{q} {f} ({len(t)} rows vs. {len(b)})")
     out = ["## Ground Truth and Base Query", "",
-           "The ground truth of each case (the flat Value/Service query) is compared with the base query, both evaluated "
+           "The ground truth of each query (the flat Value/Service query) is compared with the base query, both evaluated "
            "over the union of the graphs. Equal sets of answers mean that the rewriting into a Value/Service query "
            "preserves the query. The source assignment itself (the `VALUES` clauses) is not checked by the flat version: "
-           "had it missed a source, every correct engine would differ from the ground truth on that case.", "",
-           f"- Same distinct answers: {same} cases, of which {len(multiplicity)} with different multiplicities"
+           "had it missed a source, every correct engine would differ from the ground truth on that query.", "",
+           f"- Same distinct answers: {same} queries, of which {len(multiplicity)} with different multiplicities"
            + (": " + ", ".join(multiplicity) if multiplicity else ".")]
     if different:
         out.append("- **Different distinct answers:** " + ", ".join(different))
@@ -411,12 +411,12 @@ def write_report(results):
     vbe = [min((r for r in results if (r["query"], r["form"]) == k and r["outcome"] == "correct"),
                key=lambda r: r["seconds"], default=None) for k in sorted(keys)]
     solved = [v for v in vbe if v]
-    out += ["", f"- **Virtual best engine** (per query and form): solves {len(solved)} of {len(keys)} cases; "
+    out += ["", f"- **Virtual best engine** (per query and form): answers correctly {len(solved)} of {len(keys)} queries; "
             f"total time {sum(v['seconds'] for v in solved):.1f} s.",
-            "- **Single engines:** cases solved correctly, with the total time on those cases:"]
+            "- **Single engines:** queries answered correctly, with the total time on those queries:"]
     for e in ENGINES:
         rs = [r for r in results if r["engine"] == e and r["outcome"] == "correct"]
-        out.append(f"  - {NAMES[e]}: {len(rs)} cases, {sum(r['seconds'] for r in rs):.1f} s")
+        out.append(f"  - {NAMES[e]}: {len(rs)} queries, {sum(r['seconds'] for r in rs):.1f} s")
     out += ["", "## Requests and Transferred Data (correct runs only)", "",
             "| Engine | median requests | max requests | median KB | max KB |", "|---|---|---|---|---|"]
     for e in ENGINES:

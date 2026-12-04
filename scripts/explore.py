@@ -48,7 +48,7 @@ QUERY_DIRS = {code: name for name, code in FORMS.items()}  # svc -> as-written, 
 ENGINES = [("jena", "Jena 6.3.0", "#eda100", ""), ("rdf4j", "RDF4J 6.1.0", "#e87ba4", ""),
            ("fedx", "FedX 6.1.0", "#2a78d6", ""), ("hefquin", "HeFQUIN 0.0.14", "#1baf7a", ""),
            ("comunica-dev", "Comunica (dev.)", "#008300", ""), ("comunica", "Comunica 5.5.1", "#008300", ""),
-           ("fedx-modified", "FedX, modified", "#eb6834", ""),
+           ("fedx-modified", "FeDivers-exec", "#eb6834", ""),
            ("hefquin-patched", "HeFQUIN, patched", "#1baf7a", "5 3"), ("qlever", "QLever 0.6.0 (client)", "#52514e", ""),
            ("virtuoso", "Virtuoso 7.2.17 (client)", "#52514e", "7 3 2 3")]
 # Engines run by the benchmark that are not released engines: a local test build (HeFQUIN with a few defects fixed),

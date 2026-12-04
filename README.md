@@ -16,8 +16,8 @@ federations served by a single SPARQL endpoint behind a tracing proxy, and check
   written by its authors, which are its iri queries, with their own source assignment. LargeRDFBench: 3 × 32
   queries; FedShop200: 3 × 180 queries; 636 queries in all, each formulation counted as one query.
 - **Engines** (`engines/README.md`): [Apache Jena](https://jena.apache.org/) [8], [Eclipse RDF4J](https://rdf4j.org/)
-  [9], [FedX](https://rdf4j.org/documentation/programming/federation/) [10] and the modified FedX of the FeDivers
-  experiments [6], [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) [11],
+  [9], [FedX](https://rdf4j.org/documentation/programming/federation/) [10] and FeDivers-exec, the modified FedX of the
+  FeDivers experiments [6], [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) [11],
   [Comunica](https://comunica.dev/) [12], and QLever [4] and [Virtuoso](https://github.com/openlink/virtuoso-opensource)
   [13] used as clients.
 - **Measures:** outcome of every run (correct, wrong answers, error, timeout), execution time (from the engine's first
