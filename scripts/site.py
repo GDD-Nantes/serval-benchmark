@@ -64,10 +64,11 @@ TIMEOUT = CONFIG["timeout"]
 # what no file of the site may contain: an engine that is not released, a private IPv4 address, a local home path
 FORBIDDEN = re.compile(r"patched|\b10\.\d+\.\d+\.\d+\b|\b172\.(1[6-9]|2\d|3[01])\.\d+\.\d+\b|\b192\.168\.\d+\.\d+\b|"
                        r"/(Users|home)/", re.I)
-# GLiCID's web proxy, in front of the pages served from wan, answers 403 for an HTML page that names a Java class in full,
-# such as java.lang.IllegalArgumentException (tested 2026-12-04; the class name alone passes): the pages write the dot
-# after "java" as a character reference, which a browser displays the same
-JAVA_CLASS = re.compile(r"\b(javax?)\.(?=[a-z]+\.[A-Za-z])")
+# GLiCID's web proxy, in front of the pages served from wan, answers 403 for an HTML page that names some Java classes in
+# full, such as java.lang.IllegalArgumentException or org.xml.sax.SAXParseException (tested 2026-12-04; the class name
+# alone passes): the pages write the dots between the package names of a qualified class name as character references,
+# which a browser displays the same
+JAVA_CLASS = re.compile(r"\b([a-z][a-z0-9_]*)\.(?=(?:[a-z][a-z0-9_]*\.)+[A-Z])")
 CHECKS = []
 WRITTEN = []
 
@@ -1268,7 +1269,8 @@ def check_files(to):
     check("no file of the site names an engine that is not released, a private address, or a local path", not hits,
           "; ".join(hits[:10]))
     java = sorted(p.name for p in to.rglob("*.html") if JAVA_CLASS.search(p.read_text(encoding="utf-8")))
-    check("no page names a Java class in full (GLiCID's web proxy rejects such a page)", not java, ", ".join(java))
+    check("no page names a qualified Java class in full (GLiCID's web proxy rejects such a page)", not java,
+          ", ".join(java))
 
 
 def main():
