@@ -120,9 +120,9 @@ with CMD, for the query file Q, the answer file A, the member list M and the HeF
 Outcome, requests and bytes (`scripts/evaluate.py`), execution time (`scripts/exec_times.py`, from the engine's first
 request to its last write of the answers), reasons of failures (`scripts/failures.py`), trace metrics
 (`scripts/trace_metrics.py`), median run of the three repetitions (`scripts/summarize.py`). Reference answers
-(`scripts/ground_truth.py`): for LargeRDFBench, each query as written with `SERVICE` evaluated as `GRAPH`, sent to
-QLever directly with a limit of 1 h, compared as bags (`reference: graph`); for FedShop200, the flat version of each
-query, evaluated by the endpoint. Their definitions: `benchmark/README.md`. Their tests: `tests/README.md`.
+(`scripts/ground_truth.py`): each iri query (LargeRDFBench: as written; FedShop200: SERVICE-IRI) with `SERVICE`
+evaluated as `GRAPH`, sent to QLever directly with a limit of 1 h (`reference: graph`); for FedShop200 since 2026-12-04,
+when its runs were judged again (below), until then the flat version of each query. Their definitions: `benchmark/README.md`. Their tests: `tests/README.md`.
 
 ## What ran, when, and at which commit
 
@@ -161,11 +161,18 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   blank nodes Jena and Virtuoso substitute into their requests to GeoNames and NYT (`queries/README.md`). The reference
   answers of LargeRDFBench are those of the queries as written, with `SERVICE` evaluated as `GRAPH`, so they follow
   that assignment.
-- **FedShop200 q07i: the reference answers are not those of the query.** In the queries that FeDivers published for
-  q07, the `OPTIONAL` part on the offers is inside the `SERVICE` clause of each member. On q07i, the query with
-  `SERVICE` evaluated as `GRAPH` has 14 distinct answers, the flat reference 7 (`truth/assignment.md`: 7 answers more,
-  none missing); every engine that answers q07i returns 56 rows with these 14 distinct answers, and is judged wrong.
-  The 179 other FedShop200 queries have the same distinct answers either way.
+- **FedShop200 judged again against the `GRAPH` references (2026-12-04).** In the queries that FeDivers published for
+  q07, the `OPTIONAL` part on the offers is inside the `SERVICE` clause of each member. On q07i, the query with `SERVICE`
+  evaluated as `GRAPH` has 14 distinct answers, the flat version 7 (`truth/assignment.md`: 7 answers more, none
+  missing): the reviews of the product at the rating sites, without the offer that only Vendor0 holds. Every engine
+  that answered q07i returned these 14 answers and was judged wrong against the flat reference. FedShop200 has no blank
+  node, so the `GRAPH` version is the semantics of the query: like LargeRDFBench, FedShop200 now takes it as reference
+  (`config/config.yaml`). The references were computed again (`truth/ground-truth.log`: the 180 iri queries as
+  `GRAPH`, copied for the other formulations; the 780 flat references, identical to those of the campaign) and the three
+  repetitions judged again with `scripts/evaluate.py`, `exec_times.py`, `failures.py` and `trace_metrics.py runs`,
+  without running any engine again. In each repetition, 17 runs change, all on q07i, from wrong to correct (iri 7,
+  var-jou 5, var-uoj 5); no other outcome and no measure changes. The 179 other FedShop200 queries have the same distinct
+  answers either way.
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

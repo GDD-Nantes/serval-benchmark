@@ -1087,20 +1087,20 @@ FedShop200,Value/Service,q07h,uoj,comunica,"Comunica 5.5.1",correct,1.576,126,0.
 FedShop200,Value/Service,q07h,uoj,fedx-modified,"FeDivers-exec",correct,0.423,42,0.013600,correct correct correct
 FedShop200,Value/Service,q07h,uoj,qlever,"QLever 0.6.0 (client)",error,,0,0.000000,error error error
 FedShop200,Value/Service,q07h,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
-FedShop200,Value/Service,q07i,jou,jena,"Jena 6.3.0",wrong,,56,0.039500,wrong wrong wrong
-FedShop200,Value/Service,q07i,jou,rdf4j,"RDF4J 6.1.0",wrong,,56,0.019900,wrong wrong wrong
-FedShop200,Value/Service,q07i,jou,fedx,"FedX 6.1.0",wrong,,56,0.019900,wrong wrong wrong
+FedShop200,Value/Service,q07i,jou,jena,"Jena 6.3.0",correct,1.436,56,0.039500,correct correct correct
+FedShop200,Value/Service,q07i,jou,rdf4j,"RDF4J 6.1.0",correct,1.191,56,0.019900,correct correct correct
+FedShop200,Value/Service,q07i,jou,fedx,"FedX 6.1.0",correct,1.199,56,0.019900,correct correct correct
 FedShop200,Value/Service,q07i,jou,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-FedShop200,Value/Service,q07i,jou,comunica,"Comunica 5.5.1",wrong,,42,0.011100,wrong wrong wrong
-FedShop200,Value/Service,q07i,jou,fedx-modified,"FeDivers-exec",wrong,,56,0.019900,wrong wrong wrong
+FedShop200,Value/Service,q07i,jou,comunica,"Comunica 5.5.1",correct,0.768,42,0.011100,correct correct correct
+FedShop200,Value/Service,q07i,jou,fedx-modified,"FeDivers-exec",correct,0.482,56,0.019900,correct correct correct
 FedShop200,Value/Service,q07i,jou,qlever,"QLever 0.6.0 (client)",error,,0,0.000000,error error error
 FedShop200,Value/Service,q07i,jou,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
-FedShop200,Value/Service,q07i,uoj,jena,"Jena 6.3.0",wrong,,56,0.039500,wrong wrong wrong
-FedShop200,Value/Service,q07i,uoj,rdf4j,"RDF4J 6.1.0",wrong,,56,0.019900,wrong wrong wrong
-FedShop200,Value/Service,q07i,uoj,fedx,"FedX 6.1.0",wrong,,56,0.019900,wrong wrong wrong
+FedShop200,Value/Service,q07i,uoj,jena,"Jena 6.3.0",correct,1.453,56,0.039500,correct correct correct
+FedShop200,Value/Service,q07i,uoj,rdf4j,"RDF4J 6.1.0",correct,1.210,56,0.019900,correct correct correct
+FedShop200,Value/Service,q07i,uoj,fedx,"FedX 6.1.0",correct,1.216,56,0.019900,correct correct correct
 FedShop200,Value/Service,q07i,uoj,hefquin,"HeFQUIN 0.0.14",error,,0,0.000000,error error error
-FedShop200,Value/Service,q07i,uoj,comunica,"Comunica 5.5.1",wrong,,168,0.047300,wrong wrong wrong
-FedShop200,Value/Service,q07i,uoj,fedx-modified,"FeDivers-exec",wrong,,56,0.019900,wrong wrong wrong
+FedShop200,Value/Service,q07i,uoj,comunica,"Comunica 5.5.1",correct,2.038,168,0.047300,correct correct correct
+FedShop200,Value/Service,q07i,uoj,fedx-modified,"FeDivers-exec",correct,0.452,56,0.019900,correct correct correct
 FedShop200,Value/Service,q07i,uoj,qlever,"QLever 0.6.0 (client)",error,,0,0.000000,error error error
 FedShop200,Value/Service,q07i,uoj,virtuoso,"Virtuoso 7.2.17 (client)",error,,0,0.000000,error error error
 FedShop200,Value/Service,q07j,jou,jena,"Jena 6.3.0",correct,2.474,100,0.071700,correct correct correct

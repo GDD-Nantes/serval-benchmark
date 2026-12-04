@@ -90,9 +90,6 @@ q06i,jou,comunica,error,1,RDF joining failed: none of the configured actors were
 q06i,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
 q06j,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
 q06j,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
-q07i,jou,comunica,wrong,0,WARN: The endpoint http://localhost:7003/ratingsite60/sparql failed to provide a binding for rating1. undefined,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,pure,comunica,wrong,0,WARN: The endpoint http://localhost:7003/ratingsite53/sparql failed to provide a binding for rating1. undefined,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,uoj,comunica,wrong,0,WARN: The endpoint http://localhost:7003/ratingsite53/sparql failed to provide a binding for rating1. undefined,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
 q08a,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
 q08a,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
 q08b,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
@@ -354,7 +351,6 @@ q07g,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently
 q07h,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 q07h,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 q07i,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
-q07i,pure,qlever,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
 q07i,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 q07j,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 q07j,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
@@ -735,7 +731,6 @@ q07g,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable t
 q07h,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1562431130 in OPTION () clause, try to rephrase the query",
 q07h,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1562431130 in OPTION () clause, try to rephrase the query",
 q07i,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1562431130 in OPTION () clause, try to rephrase the query",
-q07i,pure,virtuoso,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
 q07i,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1562431130 in OPTION () clause, try to rephrase the query",
 q07j,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1562431130 in OPTION () clause, try to rephrase the query",
 q07j,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1562431130 in OPTION () clause, try to rephrase the query",
@@ -1028,9 +1023,6 @@ q06i,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound
 q06i,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
 q06j,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
 q06j,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
-q07i,jou,rdf4j,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,pure,rdf4j,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,uoj,rdf4j,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
 q09a,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
 q09a,uoj,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
 q09b,jou,rdf4j,error,1,QueryEvaluationException: SERVICE variables must be bound at evaluation time.,
@@ -1169,12 +1161,6 @@ q05i,uoj,jena,timeout,124,,stopped by the timeout
 q05j,jou,jena,timeout,124,,stopped by the timeout
 q05j,pure,jena,timeout,124,,stopped by the timeout
 q05j,uoj,jena,timeout,124,,stopped by the timeout
-q07i,jou,jena,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,pure,jena,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,uoj,jena,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,jou,fedx-modified,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,pure,fedx-modified,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,uoj,fedx-modified,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
 qe15b,uoj,fedx-modified,timeout,124,,stopped by the timeout
 q02a,jou,hefquin,error,0,"Cannot invoke ""org.apache.jena.sparql.expr.ExprTransform.transform(org.apache.jena.sparql.expr.ExprVar)"" because ""exprTransform"" is null",
 q02a,pure,hefquin,wrong,0,Exception 1: Performing the remote execution of a query at the SPARQL endpoint with service URI http://localhost:7003/?default-graph-uri=http://www.ratingsite9.fr/ caused an exception (type: org.apache.jena.sparql.engine.http.QueryExceptionHTTP) with the following message: Bad Request,0 rows returned (0 distinct); the reference has 9 distinct rows; 9 reference rows are missing
@@ -1417,9 +1403,6 @@ qe18g,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena m
 qe18h,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
 qe18i,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
 qe18j,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1562431130) as service node,
-q07i,jou,fedx,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,pure,fedx,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
-q07i,uoj,fedx,wrong,0,,56 rows returned (14 distinct); the reference has 7 distinct rows; 7 returned rows are not reference answers
 qe15a,uoj,fedx,timeout,124,,stopped by the timeout
 qe15b,uoj,fedx,timeout,124,,stopped by the timeout
 qe16a,jou,fedx,timeout,124,,stopped by the timeout

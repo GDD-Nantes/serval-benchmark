@@ -543,14 +543,14 @@ FedShop200,iri,q07h,pure,comunica,"Comunica 5.5.1",correct,0.452,30,0.007100,cor
 FedShop200,iri,q07h,pure,fedx-modified,"FeDivers-exec",correct,0.391,42,0.013600,correct correct correct
 FedShop200,iri,q07h,pure,qlever,"QLever 0.6.0 (client)",correct,0.363,12,0.005900,correct correct correct
 FedShop200,iri,q07h,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.902,42,0.037700,correct correct correct
-FedShop200,iri,q07i,pure,jena,"Jena 6.3.0",wrong,,56,0.039500,wrong wrong wrong
-FedShop200,iri,q07i,pure,rdf4j,"RDF4J 6.1.0",wrong,,56,0.019900,wrong wrong wrong
-FedShop200,iri,q07i,pure,fedx,"FedX 6.1.0",wrong,,56,0.019900,wrong wrong wrong
+FedShop200,iri,q07i,pure,jena,"Jena 6.3.0",correct,1.429,56,0.039500,correct correct correct
+FedShop200,iri,q07i,pure,rdf4j,"RDF4J 6.1.0",correct,1.165,56,0.019900,correct correct correct
+FedShop200,iri,q07i,pure,fedx,"FedX 6.1.0",correct,0.453,56,0.019900,correct correct correct
 FedShop200,iri,q07i,pure,hefquin,"HeFQUIN 0.0.14",error,,14,0.003000,error error error
-FedShop200,iri,q07i,pure,comunica,"Comunica 5.5.1",wrong,,36,0.008900,wrong wrong wrong
-FedShop200,iri,q07i,pure,fedx-modified,"FeDivers-exec",wrong,,56,0.019900,wrong wrong wrong
-FedShop200,iri,q07i,pure,qlever,"QLever 0.6.0 (client)",wrong,,14,0.007600,wrong wrong wrong
-FedShop200,iri,q07i,pure,virtuoso,"Virtuoso 7.2.17 (client)",wrong,,56,0.056400,wrong wrong wrong
+FedShop200,iri,q07i,pure,comunica,"Comunica 5.5.1",correct,0.555,36,0.008900,correct correct correct
+FedShop200,iri,q07i,pure,fedx-modified,"FeDivers-exec",correct,0.421,56,0.019900,correct correct correct
+FedShop200,iri,q07i,pure,qlever,"QLever 0.6.0 (client)",correct,0.469,14,0.007600,correct correct correct
+FedShop200,iri,q07i,pure,virtuoso,"Virtuoso 7.2.17 (client)",correct,1.165,56,0.056400,correct correct correct
 FedShop200,iri,q07j,pure,jena,"Jena 6.3.0",correct,2.442,100,0.071700,correct correct correct
 FedShop200,iri,q07j,pure,rdf4j,"RDF4J 6.1.0",correct,2.061,100,0.035100,correct correct correct
 FedShop200,iri,q07j,pure,fedx,"FedX 6.1.0",correct,0.667,100,0.035100,correct correct correct

@@ -30,14 +30,19 @@ experiments of the paper. Evaluated as such, the repeated branches can exhaust Q
 with duplicates. Where both were computed (2026-11-13), the answers without LIMIT are the same:
 LargeRDFBench 27 of 27 files, FedShop200 every file without LIMIT.
 
-LargeRDFBench (federations.largerdfbench.reference: graph, since 2026-12-01): its four forms are generated from the
-queries as written by the authors (queries/README.md), whose source assignment can lose answers (C4), so the reference
-answers are those of that assignment: the query as written with every SERVICE evaluated as GRAPH on its member
-(as_graph), as bags, written to reference/<q>-svc.graph.json (and .graph-nolimit.json) and copied for the other three
-forms, which have the same answers (scripts/check_lrb_formulations.py). These queries go to the backend directly (not
-through the proxy, whose log is the campaign's), with the time limit federations.largerdfbench.reference_timeout:
-QLever's timeout parameter, with its access token (L5 takes 46 min). A query without a form as written (the motivation
-queries) keeps its flat reference.
+A federation with reference: graph (config.yaml; LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04) takes as
+reference answers those of the query itself: its iri form with every SERVICE evaluated as GRAPH on its member
+(as_graph), as bags, written to reference/<q>-<form>.graph.json (and .graph-nolimit.json) and copied for the other
+forms, which have the same answers. The iri form is the query as written (svc) where there is one (LargeRDFBench, whose
+other forms are generated from it, scripts/check_lrb_formulations.py), otherwise the SERVICE-IRI query (pure). Each
+endpoint of the proxy serves one graph, so SERVICE as GRAPH has the semantics of SERVICE unless two SERVICE clauses
+join on a blank node, whose scope is the response of one endpoint: FedShop200 has no blank node, and in LargeRDFBench
+only SWDFood has some, which no query joins with another clause on the same member. The flat references are computed
+as well: they check the source assignment (scripts/check_assignment.py), since an assignment can lose answers
+(LargeRDFBench C4) or place an OPTIONAL inside SERVICE (FedShop200 q07i), and evaluate.py takes the GRAPH reference
+where there is one. The GRAPH queries go to the backend directly (not through the proxy, whose log is the campaign's),
+with the time limit federations.<fed>.reference_timeout: QLever's timeout parameter, with its access token (L5 takes
+46 min). A query without an iri form (the motivation queries) keeps its flat reference.
 
 Usage: [WORK=dir] [FED=federation] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
   FED  default: the name of WORK's parent directory (OUTPUT/<federation>/truth)
@@ -294,22 +299,26 @@ def copy_reference(source, target, kinds=("flat", "flat-nolimit")):
 
 
 def graph_references(files, url, seconds):
-    """The GRAPH references of the queries that have a form as written; returns the files they cover."""
+    """The GRAPH references: of each query's iri form (svc if the query has one, otherwise pure), copied for its other
+    forms; returns the files they cover."""
     done = []
-    for svc in [qf for qf in files if qf.stem.endswith("-svc")]:
-        q = svc.stem[:-4]
-        query = as_graph(svc.read_text())
-        out = [save(WORK / "reference" / f"{q}-svc.graph.json", query, url, seconds)]
+    stems = {qf.stem for qf in files}
+    iri = [qf for qf in files if qf.stem.endswith("-svc")] + \
+          [qf for qf in files if qf.stem.endswith("-pure") and qf.stem[:-5] + "-svc" not in stems]
+    for src in iri:
+        q, form = src.stem.rsplit("-", 1)
+        query = as_graph(src.read_text())
+        out = [save(WORK / "reference" / f"{q}-{form}.graph.json", query, url, seconds)]
         if LIMIT.search(query.strip()):
-            out.append("without LIMIT " + save(WORK / "reference" / f"{q}-svc.graph-nolimit.json",
+            out.append("without LIMIT " + save(WORK / "reference" / f"{q}-{form}.graph-nolimit.json",
                                                 LIMIT.sub("", query.strip()), url, seconds))
-        print(svc.stem, "(SERVICE as GRAPH)", "; ".join(out), flush=True)
-        done.append(svc)
-        for f in ("pure", "jou", "uoj"):
-            other = svc.with_name(f"{q}-{f}.rq")
-            if other.exists():
-                copy_reference(svc.stem, other.stem, ("graph", "graph-nolimit"))
-                print(other.stem, "answers of", svc.stem, flush=True)
+        print(src.stem, "(SERVICE as GRAPH)", "; ".join(out), flush=True)
+        done.append(src)
+        for f in ("svc", "pure", "jou", "uoj"):
+            other = src.with_name(f"{q}-{f}.rq")
+            if f != form and other.exists():
+                copy_reference(src.stem, other.stem, ("graph", "graph-nolimit"))
+                print(other.stem, "answers of", src.stem, flush=True)
                 done.append(other)
     return done
 
@@ -318,9 +327,8 @@ def main():
     (WORK / "reference").mkdir(parents=True, exist_ok=True)
     files = sorted((WORK / "queries").glob("*.rq"))
     graph = graph_settings()
-    if graph:
-        covered = graph_references(files, *graph)
-        files = [qf for qf in files if qf not in covered]
+    if graph:  # the GRAPH references; the flat ones below check the source assignment
+        graph_references(files, *graph)
     unfolded = [qf for qf in files if qf.stem.endswith("-pure") and qf.with_name(qf.stem[:-5] + "-jou.rq").exists()]
     for qf in files:
         if qf in unfolded:

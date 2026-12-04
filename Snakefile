@@ -82,7 +82,7 @@ rule workdir:
 
 rule truth:
     """Reference answers, evaluated by the endpoint (scripts/ground_truth.py): the flat version of every query, or for a
-    federation with reference: graph (LargeRDFBench), the query as written with SERVICE evaluated as GRAPH."""
+    federation with reference: graph (both since 2026-12-04), its iri form with SERVICE evaluated as GRAPH as well."""
     input: OUT + "/{fed}/truth/queries.done"
     output: touch(OUT + "/{fed}/truth/reference/truth.done")
     log: OUT + "/{fed}/truth/ground-truth.log"

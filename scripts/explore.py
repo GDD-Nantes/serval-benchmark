@@ -129,19 +129,22 @@ def build(output, exclude=()):
 
 
 def reference(output, fed):
-    """{"<query>-<form>": [reference rows, rows without LIMIT or -1]} from OUTPUT/<federation>/truth/ground-truth.log."""
+    """{"<query>-<form>": [reference rows, rows without LIMIT or -1]} from OUTPUT/<federation>/truth/ground-truth.log:
+    the GRAPH references ("<q>-<form> (SERVICE as GRAPH) N rows", scripts/ground_truth.py) where there are some, the
+    flat versions ("<q>-<form> N rows") otherwise; "<a> answers of <b>" copies the answers of b."""
     log = Path(output) / fed / "truth" / "ground-truth.log"
-    out, same = {}, {}
+    graph, flat, gsame, fsame = {}, {}, {}, {}
     if log.exists():
         for line in log.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"(\S+) (\d+) rows(?:; without LIMIT (\d+) rows)?", line)
+            m = re.match(r"(\S+) (\(SERVICE as GRAPH\) )?(\d+) rows(?:; without LIMIT (\d+) rows)?", line)
             if m:
-                out[m.group(1)] = [int(m.group(2)), int(m.group(3)) if m.group(3) else -1]
-            m = re.match(r"(\S+) answers of (\S+)$", line)  # e.g. q01a-pure: the flat version of q01a-jou
+                (graph if m.group(2) else flat)[m.group(1)] = [int(m.group(3)), int(m.group(4)) if m.group(4) else -1]
+            m = re.match(r"(\S+) answers of (\S+)$", line)  # e.g. q01a-jou: the answers of q01a-pure
             if m:
-                same[m.group(1)] = m.group(2)
-    out.update({k: out[v] for k, v in same.items() if v in out})
-    return out
+                (gsame if m.group(2) in graph else fsame)[m.group(1)] = m.group(2)
+    graph.update({k: graph[v] for k, v in gsame.items()})
+    flat.update({k: flat[v] for k, v in fsame.items() if v in flat})
+    return {**flat, **graph}
 
 
 def write_assets(data, to, queries=ROOT / "queries"):

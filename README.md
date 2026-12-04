@@ -146,9 +146,21 @@ started). `snakemake -c1 -n largerdfbench` lists what remains to be done.
 
 ## Reference answers
 
-The reference answers of a query (`scripts/ground_truth.py`, rule `truth`) are those of its **flat version**: the query
-that the engine receives, with its source assignment removed, evaluated by the endpoint as if the federation were one
-dataset.
+The reference answers of a query (`scripts/ground_truth.py`, rule `truth`) are those of the query itself: its **iri
+query with every `SERVICE <member>` evaluated as `GRAPH <graph of the member>`**, as bags (`reference: graph` in
+`config/config.yaml`; LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04). Each endpoint of the proxy serves one
+graph, so this is the semantics of `SERVICE`, unless two `SERVICE` clauses join on a blank node, whose scope is the
+response of one endpoint: FedShop200 has no blank node, and in LargeRDFBench only SWDFood has some, with no query having
+two clauses on it. The iri query is the query as written for LargeRDFBench and the SERVICE-IRI query for FedShop200; it is
+sent to QLever directly with a time limit of 1 h (`reference_timeout`), written as `<query>-<form>.graph.json` (and
+`.graph-nolimit.json`), and copied for the other formulations, which have the same answers. The reference contains no
+`SERVICE` clause with a variable, so correctness does not depend on how an engine reads `SERVICE` with a variable
+endpoint, which the SPARQL 1.1 recommendation leaves informative [7]. The engines are compared on sets of distinct
+answers.
+
+The **flat version** of every query is computed as well, as a check of the source assignment: the query that the engine
+receives, with its source assignment removed, evaluated by the endpoint as if the federation were one dataset (until
+2026-12-04, the reference of FedShop200).
 
 1. Every `SERVICE <member> { P }` and every `SERVICE ?g { P }` is replaced by its group `{ P }`, and every `VALUES`
    clause that binds a service variable (`?__g…`) is removed. Groups left bare are then flattened where this keeps the
@@ -159,35 +171,26 @@ dataset.
    it (600 s; LargeRDFBench C5), the answers of an engine are checked for inclusion in those of the base query on the
    endpoint instead.
 
-The results are in `output/<federation>/truth/reference/`: `<query>-<form>.flat.json`, and `.flat-nolimit.json` (or
-`.flat-nolimit.invalid`). The flat version is the same for every formulation of a query: they encode one source
-assignment, and the flat version contains no `SERVICE` clause, so correctness does not depend on how an engine reads
-`SERVICE` with a variable endpoint, which the SPARQL 1.1 recommendation leaves informative [7].
-
-**LargeRDFBench (since 2026-12-01): the query as written, with `SERVICE` as `GRAPH`.** Its workloads are generated
-from the queries as written by its authors (`queries/README.md`), whose source assignment is not exact: on C4 it loses
-4,117 of the flat query's answers. The reference answers of a LargeRDFBench query are therefore those of that assignment:
-the query as written with every `SERVICE <member>` evaluated as `GRAPH <graph of the member>`, as bags, sent to QLever
-directly with a time limit of 1 h (`federations.largerdfbench.reference`, `reference_timeout`). They are written as
-`<query>-svc.graph.json` (and `.graph-nolimit.json`) and copied for the three other forms, which have the same answers
-(checked on QLever and Virtuoso by `scripts/check_lrb_formulations.py`). `GRAPH` and `SERVICE` agree unless two `SERVICE`
-clauses can join on a blank node; only SWDFood has blank nodes, and no query has two clauses on it. The engines are
-still compared on sets of distinct answers.
+The flat references are in `output/<federation>/truth/reference/` too: `<query>-<form>.flat.json`, and
+`.flat-nolimit.json` (or `.flat-nolimit.invalid`); `scripts/evaluate.py` takes the `GRAPH` reference where there is one.
+The LargeRDFBench formulations, generated from the queries as written, have the same answers (checked on QLever and
+Virtuoso by `scripts/check_lrb_formulations.py`).
 
 An iri query is unfolded from the var-jou query, so its flat version only repeats the flat var-jou query as
 `UNION` branches, once per member. Its reference files are copies of the var-jou ones. Evaluated as such, the repeated
 branches exhaust QLever's memory on some FedShop200 queries, and with `LIMIT` they fill the `LIMIT` with duplicates.
 
-**The assignment loses no answer.** With an exact source assignment, a correct federated evaluation returns exactly the
-reference answers. `scripts/check_assignment.py` checks this: each iri query and each LargeRDFBench query as
-written, with its `SERVICE` clauses replaced by `GRAPH` clauses on the same members, must have the same answers as the
-flat version (without `LIMIT`). Run it with the endpoint started, before or after the runs:
+**What the assignment changes.** With an exact source assignment, the query has the answers of its flat version.
+`scripts/check_assignment.py` compares them: each iri query and each LargeRDFBench query as written, with its `SERVICE`
+clauses replaced by `GRAPH` clauses on the same members, against the flat version (without `LIMIT`; written as
+`<query>-<form>.graph-check.json`). Run it with the endpoint started, before or after the runs:
 
     snakemake -c1 output/largerdfbench/truth/assignment.md
 
-In the campaign of the paper (2026-12), 179 of the 180 FedShop200 iri queries passed. On q07i, whose `OPTIONAL`
-part is inside the `SERVICE` clause of each member, the query with `SERVICE` as `GRAPH` has 7 more distinct answers than
-the flat version (`results/fedshop200/truth/assignment.md`, `results/SETUP.md`). The assignment of the LargeRDFBench authors loses 4,117 of the 74,936 answers of C4 without `LIMIT`, which
+In the campaign of the paper (2026-12), 179 of the 180 FedShop200 iri queries have the answers of their flat version.
+On q07i, whose `OPTIONAL` part on the offers is inside the `SERVICE` clause of each member, the query has 7 more distinct
+answers than the flat version: the reviews of the product at the rating sites, without the offer that only a vendor
+holds (`results/fedshop200/truth/assignment.md`, `results/SETUP.md`); the reference answers are those of the query. The assignment of the LargeRDFBench authors loses 4,117 of the 74,936 answers of C4 without `LIMIT`, which
 its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
 
 ## How a run is judged

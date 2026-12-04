@@ -882,8 +882,9 @@ counting as infinitely slow.</li>
 behind a proxy that exposes one endpoint per member and logs every request. The server executes at most
 {CONFIG["endpoint"]["cap"]} queries at once, the proxy queues the others, and the result cache is disabled. Before each
 run, the harness waits until the endpoint is idle (<a href="protocol.html">protocol</a>).</li>
-<li><strong>Correctness.</strong> The reference answers of a query are those of its flat version, without
-<span class="kw">SERVICE</span> clauses, over the union of the members. Answers are compared as sets; duplicates are
+<li><strong>Correctness.</strong> The reference answers of a query are those of its iri query with every
+<span class="kw">SERVICE</span> clause evaluated as <span class="kw">GRAPH</span> on its member (neither federation has
+blank nodes that two <span class="kw">SERVICE</span> clauses could join on). Answers are compared as sets; duplicates are
 wrong only when the query is <span class="kw">SELECT DISTINCT</span>; numbers are compared by value; for a query with
 <span class="kw">LIMIT</span>, any answer of the right size included in the answers without
 <span class="kw">LIMIT</span> is accepted.</li>

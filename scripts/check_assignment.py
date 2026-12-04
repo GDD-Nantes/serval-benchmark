@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Check that the source assignment of the queries loses no answer (rule check_assignment).
+"""Compare the source assignment of the queries with their flat version (rule check_assignment).
 
-The reference answers of a query are those of its flat version, without SERVICE, over the union of the members
-(scripts/ground_truth.py). A source assignment that misses a member holding answers would make every correct engine
-differ from them. This script evaluates each query with its SERVICE clauses replaced by GRAPH clauses on the same
-members, which has exactly the answers of those SERVICE clauses, and compares them with the reference answers as sets
-(without LIMIT when the query has one, since ties make the prefix arbitrary). Two forms carry the assignment with
+The flat version of a query, without SERVICE, over the union of the members (scripts/ground_truth.py), has the answers
+of an exact source assignment. This script evaluates each query with its SERVICE clauses replaced by GRAPH clauses on
+the same members, which has exactly the answers of those SERVICE clauses (no federation has a blank node that two
+clauses join on), and compares them with the flat version as sets (without LIMIT when the query has one, since ties
+make the prefix arbitrary): a member missing from the assignment loses answers, an OPTIONAL or a FILTER inside SERVICE
+can add some. Since 2026-12-01 (LargeRDFBench) and 2026-12-04 (FedShop200), the reference answers are those of the
+queries as GRAPH (scripts/ground_truth.py), and this script reports how they differ from the flat version. Two forms carry the assignment with
 constant endpoints and are checked:
   svc   LargeRDFBench as written: the assignment of its authors;
   pure  the SERVICE-IRI queries: the exact assignment of FeDivers, the same as the GP-aware queries they are unfolded
@@ -13,7 +15,9 @@ constant endpoints and are checked:
 The queries are sent to the backend directly (QLever or Virtuoso, not through the proxy). Run it with the federation's endpoint started, and not
 while engines run.
 
-Writes output/<fed>/truth/reference/<q>-<form>.graph.json and output/<fed>/truth/assignment.md.
+Writes output/<fed>/truth/reference/<q>-<form>.graph-check.json (the answers as GRAPH, without LIMIT; a name that
+evaluate.py does not read: until 2026-12-04 they were written as <q>-<form>.graph.json, the name of the GRAPH
+references with LIMIT of scripts/ground_truth.py) and output/<fed>/truth/assignment.md.
 Usage: python3 scripts/check_assignment.py FEDERATION
 """
 import argparse
@@ -47,7 +51,7 @@ def main():
     a = p.parse_args()
     url = backend_url(a.federation)
     work = path("output") / a.federation / "truth"
-    lines = [f"# Source assignment of {a.federation}: SERVICE as GRAPH against the reference answers", ""]
+    lines = [f"# Source assignment of {a.federation}: SERVICE as GRAPH against the flat version", ""]
     for form, label in (("svc", "as written"), ("pure", "SERVICE-IRI")):
         files = sorted((work / "queries").glob(f"*-{form}.rq"))
         if not files:
@@ -60,14 +64,14 @@ def main():
             truth = work / "reference" / f"{q}-{form}.flat{'-nolimit' if limited else ''}.json"
             try:
                 data = sparql(url, LIMIT.sub("", graph.rstrip()) if limited else graph)
-                (work / "reference" / f"{q}-{form}.graph.json").write_bytes(data)
+                (work / "reference" / f"{q}-{form}.graph-check.json").write_bytes(data)
                 got = answers(data)
                 ref = answers(truth.read_bytes())
             except Exception as error:  # noqa: BLE001 - timeout, rejected query, no reference without LIMIT
                 lines.append(f"- {q}: not compared ({str(error)[:120]})")
                 continue
             verdict = "same answers" if got == ref else f"DIFFERENT: {len(ref - got)} missing, {len(got - ref)} extra"
-            lines.append(f"- {q}: {verdict} ({len(got)} distinct answers as GRAPH, {len(ref)} in the reference answers"
+            lines.append(f"- {q}: {verdict} ({len(got)} distinct answers as GRAPH, {len(ref)} in the flat version"
                          f"{', without LIMIT' if limited else ''})")
             print(lines[-1], flush=True)
         lines.append("")

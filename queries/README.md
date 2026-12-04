@@ -44,10 +44,10 @@ them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
   "added missing q07s", `jou_id` only), with the same two changes. Their decomposition puts the offer part, an `OPTIONAL`
   with its date `FILTER`, inside the `SERVICE` clause of the product part, whose members are the 8 rating sites and the
   vendor. The var-uoj queries are written by `scripts/generate_queries.py` (`result_aware_optional`), as FeDivers
-  writes `OPTIONAL` parts; the iri queries are unfolded as for the others. *To check on the endpoint* (Pascal
-  Molli's decision of 2026-12-01, before the FedShop200 runs of the campaign of 2026-12): the offer `OPTIONAL` evaluated
-  at each member gives the rows of the product without offer at the rating sites, which the flat version does not give
-  when an offer passes the `FILTER` (q07i).
+  writes `OPTIONAL` parts; the iri queries are unfolded as for the others. Checked on the endpoint (2026-12-04):
+  the offer `OPTIONAL` evaluated at each member gives the rows of the product without offer at the rating sites, which
+  the flat version does not give when an offer passes the `FILTER`, on q07i only (7 answers more). The reference
+  answers are those of the queries with `SERVICE` evaluated as `GRAPH` (`README.md`, Reference answers).
 - **FedShop200 q07 of the campaign of 2026-11, var-jou queries:** a separate, unpublished run of the FeDivers generator by the authors of
   FeDivers (2026-05-19) for the 10 instances of q07, with ASK-based source selection (`sources/fedshop200-q07/README.md`): each `SERVICE` clause lists the members where an `ASK` query on its basic graph pattern succeeds,
   without the `FILTER` of its group. Kept as received in `sources/fedshop200-q07/` (with the metadata of the

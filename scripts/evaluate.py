@@ -4,10 +4,12 @@ timeout; ENGINES: the engines evaluated) and write REPORT.md and results.csv the
 evaluate).
 
 Outcome of a run (engine as it is, timeout T):
-  correct   the distinct answers equal those of the ground truth: the flat version of the query the engine received
-            (no SERVICE, no VALUES binding a service variable, no GRAPH), evaluated centrally over the union of the
-            graphs (scripts/ground_truth.py, reference/<q>-<form>.flat.json). Multiplicities are not compared, since
-            the union counts a triple once even when several members hold it, but duplicates are wrong under a
+  correct   the distinct answers equal those of the ground truth (scripts/ground_truth.py): the iri form of the query
+            with SERVICE evaluated as GRAPH on its members (reference/<q>-<form>.graph.json; LargeRDFBench since
+            2026-12-01, FedShop200 since 2026-12-04), or, where there is none, the flat version of the query the
+            engine received (no SERVICE, no VALUES binding a service variable, no GRAPH), evaluated centrally over the
+            union of the graphs (reference/<q>-<form>.flat.json; the campaign of 2026-11). Multiplicities are not
+            compared, since the union counts a triple once even when several members hold it, but duplicates are wrong under a
             DISTINCT of the query received. Numeric literals are compared by value ("32" and "32.0" as xsd:decimal are
             the same answer: Virtuoso rewrites the lexical form of the decimals it receives); the order of the answers
             is never compared. For a query with LIMIT, the answers must be included in the ground truth without LIMIT
@@ -176,8 +178,9 @@ def outcome(q, f, e, rc, seconds):
 
 def reference_file(work, q, f, nolimit=False):
     """The reference answers of query q in form f (scripts/ground_truth.py): reference/<q>-<f>.graph.json, the query
-    with SERVICE evaluated as GRAPH (LargeRDFBench since 2026-12-01), else reference/<q>-<f>.flat.json, its flat
-    version (FedShop200, and the campaign of 2026-11); -nolimit: the same without the final LIMIT."""
+    with SERVICE evaluated as GRAPH (LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04), else
+    reference/<q>-<f>.flat.json, its flat version (the campaign of 2026-11); -nolimit: the same without the final
+    LIMIT."""
     kind = "-nolimit" if nolimit else ""
     graph = Path(work) / "reference" / f"{q}-{f}.graph{kind}.json"
     return graph if graph.exists() else Path(work) / "reference" / f"{q}-{f}.flat{kind}.json"

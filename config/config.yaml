@@ -73,6 +73,11 @@ federations:
     check_graph: http://www.vendor3.fr/
     repetitions: 3
     workloads: [service-iri, gp-aware, result-aware]
+    # reference answers (scripts/ground_truth.py): the iri queries with SERVICE evaluated as GRAPH, as bags, since
+    # 2026-12-04 (FedShop200 has no blank node, so this is the semantics of the queries; their flat version, the
+    # reference until then, differs on q07i, whose offer OPTIONAL FeDivers places inside SERVICE); 1 h per query
+    reference: graph
+    reference_timeout: 3600
 
 # Description of the setting, copied into every REPORT.md
 setting: >-

@@ -50,41 +50,41 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.3.0 | 169 | 1 | 0 | 10 | 0.23 | 221 |
-| RDF4J 6.1.0 | 161 | 1 | 0 | 18 | 0.24 | 318 |
-| FedX 6.1.0 | 179 | 1 | 0 | 0 | 0.15 | 83 |
-| FeDivers-exec | 179 | 1 | 0 | 0 | 0.13 | 87 |
+| Jena 6.3.0 | 170 | 0 | 0 | 10 | 0.24 | 223 |
+| RDF4J 6.1.0 | 162 | 0 | 0 | 18 | 0.25 | 320 |
+| FedX 6.1.0 | 180 | 0 | 0 | 0 | 0.15 | 83 |
+| FeDivers-exec | 180 | 0 | 0 | 0 | 0.13 | 87 |
 | HeFQUIN 0.0.14 | 140 | 30 | 10 | 0 | 0.33 | 92 |
-| Comunica 5.5.1 | 155 | 1 | 0 | 24 | 0.39 | 386 |
-| QLever 0.6.0 (client) | 178 | 1 | 0 | 1 | 0.33 | 646 |
-| Virtuoso 7.2.17 (client) | 150 | 1 | 19 | 10 | 0.24 | 192 |
-| Virtual best engine | 179 | | | | 0.13 | 60 |
+| Comunica 5.5.1 | 156 | 0 | 0 | 24 | 0.39 | 386 |
+| QLever 0.6.0 (client) | 179 | 0 | 0 | 1 | 0.33 | 646 |
+| Virtuoso 7.2.17 (client) | 151 | 0 | 19 | 10 | 0.25 | 193 |
+| Virtual best engine | 180 | | | | 0.13 | 61 |
 
 ## fedshop200, gp-aware (180 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.3.0 | 169 | 1 | 0 | 10 | 0.32 | 216 |
-| RDF4J 6.1.0 | 129 | 1 | 40 | 10 | 0.32 | 199 |
-| FedX 6.1.0 | 164 | 1 | 0 | 15 | 0.26 | 404 |
-| FeDivers-exec | 179 | 1 | 0 | 0 | 0.14 | 39 |
+| Jena 6.3.0 | 170 | 0 | 0 | 10 | 0.32 | 217 |
+| RDF4J 6.1.0 | 130 | 0 | 40 | 10 | 0.33 | 200 |
+| FedX 6.1.0 | 165 | 0 | 0 | 15 | 0.26 | 405 |
+| FeDivers-exec | 180 | 0 | 0 | 0 | 0.14 | 40 |
 | HeFQUIN 0.0.14 | 50 | 0 | 130 | 0 | 0.21 | 12 |
-| Comunica 5.5.1 | 119 | 1 | 60 | 0 | 0.63 | 589 |
+| Comunica 5.5.1 | 120 | 0 | 60 | 0 | 0.64 | 590 |
 | QLever 0.6.0 (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 180 | 0 | nan | 0 |
-| Virtual best engine | 179 | | | | 0.14 | 37 |
+| Virtual best engine | 180 | | | | 0.14 | 37 |
 
 ## fedshop200, result-aware (180 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.3.0 | 169 | 1 | 0 | 10 | 0.33 | 234 |
-| RDF4J 6.1.0 | 79 | 1 | 100 | 0 | 0.30 | 76 |
-| FedX 6.1.0 | 164 | 1 | 0 | 15 | 0.24 | 383 |
-| FeDivers-exec | 178 | 1 | 0 | 1 | 0.14 | 374 |
+| Jena 6.3.0 | 170 | 0 | 0 | 10 | 0.33 | 235 |
+| RDF4J 6.1.0 | 80 | 0 | 100 | 0 | 0.31 | 78 |
+| FedX 6.1.0 | 165 | 0 | 0 | 15 | 0.24 | 384 |
+| FeDivers-exec | 179 | 0 | 0 | 1 | 0.14 | 375 |
 | HeFQUIN 0.0.14 | 109 | 10 | 61 | 0 | 0.32 | 75 |
-| Comunica 5.5.1 | 49 | 1 | 130 | 0 | 0.13 | 28 |
+| Comunica 5.5.1 | 50 | 0 | 130 | 0 | 0.13 | 30 |
 | QLever 0.6.0 (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 180 | 0 | nan | 0 |
-| Virtual best engine | 179 | | | | 0.14 | 57 |
+| Virtual best engine | 180 | | | | 0.14 | 58 |
 

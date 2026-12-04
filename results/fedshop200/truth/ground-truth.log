@@ -1,3 +1,543 @@
+q01a-pure (SERVICE as GRAPH) 7 rows; without LIMIT 7 rows
+q01a-jou answers of q01a-pure
+q01a-uoj answers of q01a-pure
+q01b-pure (SERVICE as GRAPH) 9 rows; without LIMIT 9 rows
+q01b-jou answers of q01b-pure
+q01b-uoj answers of q01b-pure
+q01c-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q01c-jou answers of q01c-pure
+q01c-uoj answers of q01c-pure
+q01d-pure (SERVICE as GRAPH) 8 rows; without LIMIT 8 rows
+q01d-jou answers of q01d-pure
+q01d-uoj answers of q01d-pure
+q01e-pure (SERVICE as GRAPH) 5 rows; without LIMIT 5 rows
+q01e-jou answers of q01e-pure
+q01e-uoj answers of q01e-pure
+q01f-pure (SERVICE as GRAPH) 3 rows; without LIMIT 3 rows
+q01f-jou answers of q01f-pure
+q01f-uoj answers of q01f-pure
+q01g-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+q01g-jou answers of q01g-pure
+q01g-uoj answers of q01g-pure
+q01h-pure (SERVICE as GRAPH) 5 rows; without LIMIT 5 rows
+q01h-jou answers of q01h-pure
+q01h-uoj answers of q01h-pure
+q01i-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q01i-jou answers of q01i-pure
+q01i-uoj answers of q01i-pure
+q01j-pure (SERVICE as GRAPH) 7 rows; without LIMIT 7 rows
+q01j-jou answers of q01j-pure
+q01j-uoj answers of q01j-pure
+q02a-pure (SERVICE as GRAPH) 54 rows
+q02a-jou answers of q02a-pure
+q02a-uoj answers of q02a-pure
+q02b-pure (SERVICE as GRAPH) 54 rows
+q02b-jou answers of q02b-pure
+q02b-uoj answers of q02b-pure
+q02c-pure (SERVICE as GRAPH) 72 rows
+q02c-jou answers of q02c-pure
+q02c-uoj answers of q02c-pure
+q02d-pure (SERVICE as GRAPH) 9 rows
+q02d-jou answers of q02d-pure
+q02d-uoj answers of q02d-pure
+q02e-pure (SERVICE as GRAPH) 99 rows
+q02e-jou answers of q02e-pure
+q02e-uoj answers of q02e-pure
+q02f-pure (SERVICE as GRAPH) 27 rows
+q02f-jou answers of q02f-pure
+q02f-uoj answers of q02f-pure
+q02g-pure (SERVICE as GRAPH) 36 rows
+q02g-jou answers of q02g-pure
+q02g-uoj answers of q02g-pure
+q02h-pure (SERVICE as GRAPH) 45 rows
+q02h-jou answers of q02h-pure
+q02h-uoj answers of q02h-pure
+q02i-pure (SERVICE as GRAPH) 90 rows
+q02i-jou answers of q02i-pure
+q02i-uoj answers of q02i-pure
+q02j-pure (SERVICE as GRAPH) 18 rows
+q02j-jou answers of q02j-pure
+q02j-uoj answers of q02j-pure
+q03a-pure (SERVICE as GRAPH) 4 rows; without LIMIT 4 rows
+q03a-jou answers of q03a-pure
+q03a-uoj answers of q03a-pure
+q03b-pure (SERVICE as GRAPH) 10 rows; without LIMIT 10 rows
+q03b-jou answers of q03b-pure
+q03b-uoj answers of q03b-pure
+q03c-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+q03c-jou answers of q03c-pure
+q03c-uoj answers of q03c-pure
+q03d-pure (SERVICE as GRAPH) 8 rows; without LIMIT 8 rows
+q03d-jou answers of q03d-pure
+q03d-uoj answers of q03d-pure
+q03e-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+q03e-jou answers of q03e-pure
+q03e-uoj answers of q03e-pure
+q03f-pure (SERVICE as GRAPH) 5 rows; without LIMIT 5 rows
+q03f-jou answers of q03f-pure
+q03f-uoj answers of q03f-pure
+q03g-pure (SERVICE as GRAPH) 4 rows; without LIMIT 4 rows
+q03g-jou answers of q03g-pure
+q03g-uoj answers of q03g-pure
+q03h-pure (SERVICE as GRAPH) 10 rows; without LIMIT 13 rows
+q03h-jou answers of q03h-pure
+q03h-uoj answers of q03h-pure
+q03i-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+q03i-jou answers of q03i-pure
+q03i-uoj answers of q03i-pure
+q03j-pure (SERVICE as GRAPH) 10 rows; without LIMIT 14 rows
+q03j-jou answers of q03j-pure
+q03j-uoj answers of q03j-pure
+q04a-pure (SERVICE as GRAPH) 7 rows; without LIMIT 7 rows
+q04a-jou answers of q04a-pure
+q04a-uoj answers of q04a-pure
+q04b-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+q04b-jou answers of q04b-pure
+q04b-uoj answers of q04b-pure
+q04c-pure (SERVICE as GRAPH) 10 rows; without LIMIT 11 rows
+q04c-jou answers of q04c-pure
+q04c-uoj answers of q04c-pure
+q04d-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q04d-jou answers of q04d-pure
+q04d-uoj answers of q04d-pure
+q04e-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+q04e-jou answers of q04e-pure
+q04e-uoj answers of q04e-pure
+q04f-pure (SERVICE as GRAPH) 10 rows; without LIMIT 18 rows
+q04f-jou answers of q04f-pure
+q04f-uoj answers of q04f-pure
+q04g-pure (SERVICE as GRAPH) 8 rows; without LIMIT 8 rows
+q04g-jou answers of q04g-pure
+q04g-uoj answers of q04g-pure
+q04h-pure (SERVICE as GRAPH) 9 rows; without LIMIT 9 rows
+q04h-jou answers of q04h-pure
+q04h-uoj answers of q04h-pure
+q04i-pure (SERVICE as GRAPH) 8 rows; without LIMIT 8 rows
+q04i-jou answers of q04i-pure
+q04i-uoj answers of q04i-pure
+q04j-pure (SERVICE as GRAPH) 4 rows; without LIMIT 4 rows
+q04j-jou answers of q04j-pure
+q04j-uoj answers of q04j-pure
+q05a-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+q05a-jou answers of q05a-pure
+q05a-uoj answers of q05a-pure
+q05b-pure (SERVICE as GRAPH) 5 rows; without LIMIT 7 rows
+q05b-jou answers of q05b-pure
+q05b-uoj answers of q05b-pure
+q05c-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q05c-jou answers of q05c-pure
+q05c-uoj answers of q05c-pure
+q05d-pure (SERVICE as GRAPH) 3 rows; without LIMIT 3 rows
+q05d-jou answers of q05d-pure
+q05d-uoj answers of q05d-pure
+q05e-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q05e-jou answers of q05e-pure
+q05e-uoj answers of q05e-pure
+q05f-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+q05f-jou answers of q05f-pure
+q05f-uoj answers of q05f-pure
+q05g-pure (SERVICE as GRAPH) 5 rows; without LIMIT 5 rows
+q05g-jou answers of q05g-pure
+q05g-uoj answers of q05g-pure
+q05h-pure (SERVICE as GRAPH) 5 rows; without LIMIT 7 rows
+q05h-jou answers of q05h-pure
+q05h-uoj answers of q05h-pure
+q05i-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+q05i-jou answers of q05i-pure
+q05i-uoj answers of q05i-pure
+q05j-pure (SERVICE as GRAPH) 3 rows; without LIMIT 3 rows
+q05j-jou answers of q05j-pure
+q05j-uoj answers of q05j-pure
+q06a-pure (SERVICE as GRAPH) 39 rows
+q06a-jou answers of q06a-pure
+q06a-uoj answers of q06a-pure
+q06b-pure (SERVICE as GRAPH) 15 rows
+q06b-jou answers of q06b-pure
+q06b-uoj answers of q06b-pure
+q06c-pure (SERVICE as GRAPH) 13 rows
+q06c-jou answers of q06c-pure
+q06c-uoj answers of q06c-pure
+q06d-pure (SERVICE as GRAPH) 39 rows
+q06d-jou answers of q06d-pure
+q06d-uoj answers of q06d-pure
+q06e-pure (SERVICE as GRAPH) 41 rows
+q06e-jou answers of q06e-pure
+q06e-uoj answers of q06e-pure
+q06f-pure (SERVICE as GRAPH) 7 rows
+q06f-jou answers of q06f-pure
+q06f-uoj answers of q06f-pure
+q06g-pure (SERVICE as GRAPH) 41 rows
+q06g-jou answers of q06g-pure
+q06g-uoj answers of q06g-pure
+q06h-pure (SERVICE as GRAPH) 15 rows
+q06h-jou answers of q06h-pure
+q06h-uoj answers of q06h-pure
+q06i-pure (SERVICE as GRAPH) 15 rows
+q06i-jou answers of q06i-pure
+q06i-uoj answers of q06i-pure
+q06j-pure (SERVICE as GRAPH) 9 rows
+q06j-jou answers of q06j-pure
+q06j-uoj answers of q06j-pure
+q07a-pure (SERVICE as GRAPH) 72 rows
+q07a-jou answers of q07a-pure
+q07a-uoj answers of q07a-pure
+q07b-pure (SERVICE as GRAPH) 25 rows
+q07b-jou answers of q07b-pure
+q07b-uoj answers of q07b-pure
+q07c-pure (SERVICE as GRAPH) 54 rows
+q07c-jou answers of q07c-pure
+q07c-uoj answers of q07c-pure
+q07d-pure (SERVICE as GRAPH) 66 rows
+q07d-jou answers of q07d-pure
+q07d-uoj answers of q07d-pure
+q07e-pure (SERVICE as GRAPH) 9 rows
+q07e-jou answers of q07e-pure
+q07e-uoj answers of q07e-pure
+q07f-pure (SERVICE as GRAPH) 42 rows
+q07f-jou answers of q07f-pure
+q07f-uoj answers of q07f-pure
+q07g-pure (SERVICE as GRAPH) 63 rows
+q07g-jou answers of q07g-pure
+q07g-uoj answers of q07g-pure
+q07h-pure (SERVICE as GRAPH) 36 rows
+q07h-jou answers of q07h-pure
+q07h-uoj answers of q07h-pure
+q07i-pure (SERVICE as GRAPH) 56 rows
+q07i-jou answers of q07i-pure
+q07i-uoj answers of q07i-pure
+q07j-pure (SERVICE as GRAPH) 110 rows
+q07j-jou answers of q07j-pure
+q07j-uoj answers of q07j-pure
+q08a-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q08a-jou answers of q08a-pure
+q08a-uoj answers of q08a-pure
+q08b-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q08b-jou answers of q08b-pure
+q08b-uoj answers of q08b-pure
+q08c-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q08c-jou answers of q08c-pure
+q08c-uoj answers of q08c-pure
+q08d-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+q08d-jou answers of q08d-pure
+q08d-uoj answers of q08d-pure
+q08e-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q08e-jou answers of q08e-pure
+q08e-uoj answers of q08e-pure
+q08f-pure (SERVICE as GRAPH) 4 rows; without LIMIT 4 rows
+q08f-jou answers of q08f-pure
+q08f-uoj answers of q08f-pure
+q08g-pure (SERVICE as GRAPH) 4 rows; without LIMIT 4 rows
+q08g-jou answers of q08g-pure
+q08g-uoj answers of q08g-pure
+q08h-pure (SERVICE as GRAPH) 3 rows; without LIMIT 3 rows
+q08h-jou answers of q08h-pure
+q08h-uoj answers of q08h-pure
+q08i-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+q08i-jou answers of q08i-pure
+q08i-uoj answers of q08i-pure
+q08j-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q08j-jou answers of q08j-pure
+q08j-uoj answers of q08j-pure
+q09a-pure (SERVICE as GRAPH) 1 rows
+q09a-jou answers of q09a-pure
+q09a-uoj answers of q09a-pure
+q09b-pure (SERVICE as GRAPH) 1 rows
+q09b-jou answers of q09b-pure
+q09b-uoj answers of q09b-pure
+q09c-pure (SERVICE as GRAPH) 1 rows
+q09c-jou answers of q09c-pure
+q09c-uoj answers of q09c-pure
+q09d-pure (SERVICE as GRAPH) 1 rows
+q09d-jou answers of q09d-pure
+q09d-uoj answers of q09d-pure
+q09e-pure (SERVICE as GRAPH) 1 rows
+q09e-jou answers of q09e-pure
+q09e-uoj answers of q09e-pure
+q09f-pure (SERVICE as GRAPH) 1 rows
+q09f-jou answers of q09f-pure
+q09f-uoj answers of q09f-pure
+q09g-pure (SERVICE as GRAPH) 1 rows
+q09g-jou answers of q09g-pure
+q09g-uoj answers of q09g-pure
+q09h-pure (SERVICE as GRAPH) 1 rows
+q09h-jou answers of q09h-pure
+q09h-uoj answers of q09h-pure
+q09i-pure (SERVICE as GRAPH) 1 rows
+q09i-jou answers of q09i-pure
+q09i-uoj answers of q09i-pure
+q09j-pure (SERVICE as GRAPH) 1 rows
+q09j-jou answers of q09j-pure
+q09j-uoj answers of q09j-pure
+q10a-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10a-jou answers of q10a-pure
+q10a-uoj answers of q10a-pure
+q10b-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10b-jou answers of q10b-pure
+q10b-uoj answers of q10b-pure
+q10c-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10c-jou answers of q10c-pure
+q10c-uoj answers of q10c-pure
+q10d-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10d-jou answers of q10d-pure
+q10d-uoj answers of q10d-pure
+q10e-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+q10e-jou answers of q10e-pure
+q10e-uoj answers of q10e-pure
+q10f-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10f-jou answers of q10f-pure
+q10f-uoj answers of q10f-pure
+q10g-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10g-jou answers of q10g-pure
+q10g-uoj answers of q10g-pure
+q10h-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10h-jou answers of q10h-pure
+q10h-uoj answers of q10h-pure
+q10i-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10i-jou answers of q10i-pure
+q10i-uoj answers of q10i-pure
+q10j-pure (SERVICE as GRAPH) 1 rows; without LIMIT 1 rows
+q10j-jou answers of q10j-pure
+q10j-uoj answers of q10j-pure
+q11a-pure (SERVICE as GRAPH) 9 rows
+q11a-jou answers of q11a-pure
+q11a-uoj answers of q11a-pure
+q11b-pure (SERVICE as GRAPH) 9 rows
+q11b-jou answers of q11b-pure
+q11b-uoj answers of q11b-pure
+q11c-pure (SERVICE as GRAPH) 9 rows
+q11c-jou answers of q11c-pure
+q11c-uoj answers of q11c-pure
+q11d-pure (SERVICE as GRAPH) 9 rows
+q11d-jou answers of q11d-pure
+q11d-uoj answers of q11d-pure
+q11e-pure (SERVICE as GRAPH) 9 rows
+q11e-jou answers of q11e-pure
+q11e-uoj answers of q11e-pure
+q11f-pure (SERVICE as GRAPH) 9 rows
+q11f-jou answers of q11f-pure
+q11f-uoj answers of q11f-pure
+q11g-pure (SERVICE as GRAPH) 9 rows
+q11g-jou answers of q11g-pure
+q11g-uoj answers of q11g-pure
+q11h-pure (SERVICE as GRAPH) 9 rows
+q11h-jou answers of q11h-pure
+q11h-uoj answers of q11h-pure
+q11i-pure (SERVICE as GRAPH) 9 rows
+q11i-jou answers of q11i-pure
+q11i-uoj answers of q11i-pure
+q11j-pure (SERVICE as GRAPH) 9 rows
+q11j-jou answers of q11j-pure
+q11j-uoj answers of q11j-pure
+q12a-pure (SERVICE as GRAPH) 1 rows
+q12a-jou answers of q12a-pure
+q12a-uoj answers of q12a-pure
+q12b-pure (SERVICE as GRAPH) 1 rows
+q12b-jou answers of q12b-pure
+q12b-uoj answers of q12b-pure
+q12c-pure (SERVICE as GRAPH) 1 rows
+q12c-jou answers of q12c-pure
+q12c-uoj answers of q12c-pure
+q12d-pure (SERVICE as GRAPH) 1 rows
+q12d-jou answers of q12d-pure
+q12d-uoj answers of q12d-pure
+q12e-pure (SERVICE as GRAPH) 1 rows
+q12e-jou answers of q12e-pure
+q12e-uoj answers of q12e-pure
+q12f-pure (SERVICE as GRAPH) 1 rows
+q12f-jou answers of q12f-pure
+q12f-uoj answers of q12f-pure
+q12g-pure (SERVICE as GRAPH) 1 rows
+q12g-jou answers of q12g-pure
+q12g-uoj answers of q12g-pure
+q12h-pure (SERVICE as GRAPH) 1 rows
+q12h-jou answers of q12h-pure
+q12h-uoj answers of q12h-pure
+q12i-pure (SERVICE as GRAPH) 1 rows
+q12i-jou answers of q12i-pure
+q12i-uoj answers of q12i-pure
+q12j-pure (SERVICE as GRAPH) 1 rows
+q12j-jou answers of q12j-pure
+q12j-uoj answers of q12j-pure
+qe13a-pure (SERVICE as GRAPH) 2 rows
+qe13a-jou answers of qe13a-pure
+qe13a-uoj answers of qe13a-pure
+qe13b-pure (SERVICE as GRAPH) 135 rows
+qe13b-jou answers of qe13b-pure
+qe13b-uoj answers of qe13b-pure
+qe13c-pure (SERVICE as GRAPH) 96 rows
+qe13c-jou answers of qe13c-pure
+qe13c-uoj answers of qe13c-pure
+qe13d-pure (SERVICE as GRAPH) 120 rows
+qe13d-jou answers of qe13d-pure
+qe13d-uoj answers of qe13d-pure
+qe13e-pure (SERVICE as GRAPH) 3 rows
+qe13e-jou answers of qe13e-pure
+qe13e-uoj answers of qe13e-pure
+qe13f-pure (SERVICE as GRAPH) 4 rows
+qe13f-jou answers of qe13f-pure
+qe13f-uoj answers of qe13f-pure
+qe13g-pure (SERVICE as GRAPH) 2 rows
+qe13g-jou answers of qe13g-pure
+qe13g-uoj answers of qe13g-pure
+qe13h-pure (SERVICE as GRAPH) 118 rows
+qe13h-jou answers of qe13h-pure
+qe13h-uoj answers of qe13h-pure
+qe13i-pure (SERVICE as GRAPH) 1 rows
+qe13i-jou answers of qe13i-pure
+qe13i-uoj answers of qe13i-pure
+qe13j-pure (SERVICE as GRAPH) 2 rows
+qe13j-jou answers of qe13j-pure
+qe13j-uoj answers of qe13j-pure
+qe14a-pure (SERVICE as GRAPH) 98 rows
+qe14a-jou answers of qe14a-pure
+qe14a-uoj answers of qe14a-pure
+qe14b-pure (SERVICE as GRAPH) 5 rows
+qe14b-jou answers of qe14b-pure
+qe14b-uoj answers of qe14b-pure
+qe14c-pure (SERVICE as GRAPH) 3 rows
+qe14c-jou answers of qe14c-pure
+qe14c-uoj answers of qe14c-pure
+qe14d-pure (SERVICE as GRAPH) 3 rows
+qe14d-jou answers of qe14d-pure
+qe14d-uoj answers of qe14d-pure
+qe14e-pure (SERVICE as GRAPH) 4 rows
+qe14e-jou answers of qe14e-pure
+qe14e-uoj answers of qe14e-pure
+qe14f-pure (SERVICE as GRAPH) 2 rows
+qe14f-jou answers of qe14f-pure
+qe14f-uoj answers of qe14f-pure
+qe14g-pure (SERVICE as GRAPH) 3 rows
+qe14g-jou answers of qe14g-pure
+qe14g-uoj answers of qe14g-pure
+qe14h-pure (SERVICE as GRAPH) 1 rows
+qe14h-jou answers of qe14h-pure
+qe14h-uoj answers of qe14h-pure
+qe14i-pure (SERVICE as GRAPH) 1 rows
+qe14i-jou answers of qe14i-pure
+qe14i-uoj answers of qe14i-pure
+qe14j-pure (SERVICE as GRAPH) 3 rows
+qe14j-jou answers of qe14j-pure
+qe14j-uoj answers of qe14j-pure
+qe15a-pure (SERVICE as GRAPH) 10 rows; without LIMIT 3605 rows
+qe15a-jou answers of qe15a-pure
+qe15a-uoj answers of qe15a-pure
+qe15b-pure (SERVICE as GRAPH) 10 rows; without LIMIT 8908 rows
+qe15b-jou answers of qe15b-pure
+qe15b-uoj answers of qe15b-pure
+qe15c-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+qe15c-jou answers of qe15c-pure
+qe15c-uoj answers of qe15c-pure
+qe15d-pure (SERVICE as GRAPH) 3 rows; without LIMIT 3 rows
+qe15d-jou answers of qe15d-pure
+qe15d-uoj answers of qe15d-pure
+qe15e-pure (SERVICE as GRAPH) 3 rows; without LIMIT 3 rows
+qe15e-jou answers of qe15e-pure
+qe15e-uoj answers of qe15e-pure
+qe15f-pure (SERVICE as GRAPH) 6 rows; without LIMIT 6 rows
+qe15f-jou answers of qe15f-pure
+qe15f-uoj answers of qe15f-pure
+qe15g-pure (SERVICE as GRAPH) 8 rows; without LIMIT 8 rows
+qe15g-jou answers of qe15g-pure
+qe15g-uoj answers of qe15g-pure
+qe15h-pure (SERVICE as GRAPH) 4 rows; without LIMIT 4 rows
+qe15h-jou answers of qe15h-pure
+qe15h-uoj answers of qe15h-pure
+qe15i-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+qe15i-jou answers of qe15i-pure
+qe15i-uoj answers of qe15i-pure
+qe15j-pure (SERVICE as GRAPH) 2 rows; without LIMIT 2 rows
+qe15j-jou answers of qe15j-pure
+qe15j-uoj answers of qe15j-pure
+qe16a-pure (SERVICE as GRAPH) 10 rows; without LIMIT 538 rows
+qe16a-jou answers of qe16a-pure
+qe16a-uoj answers of qe16a-pure
+qe16b-pure (SERVICE as GRAPH) 10 rows; without LIMIT 284 rows
+qe16b-jou answers of qe16b-pure
+qe16b-uoj answers of qe16b-pure
+qe16c-pure (SERVICE as GRAPH) 10 rows; without LIMIT 255 rows
+qe16c-jou answers of qe16c-pure
+qe16c-uoj answers of qe16c-pure
+qe16d-pure (SERVICE as GRAPH) 10 rows; without LIMIT 255 rows
+qe16d-jou answers of qe16d-pure
+qe16d-uoj answers of qe16d-pure
+qe16e-pure (SERVICE as GRAPH) 10 rows; without LIMIT 260 rows
+qe16e-jou answers of qe16e-pure
+qe16e-uoj answers of qe16e-pure
+qe16f-pure (SERVICE as GRAPH) 10 rows; without LIMIT 243 rows
+qe16f-jou answers of qe16f-pure
+qe16f-uoj answers of qe16f-pure
+qe16g-pure (SERVICE as GRAPH) 10 rows; without LIMIT 21 rows
+qe16g-jou answers of qe16g-pure
+qe16g-uoj answers of qe16g-pure
+qe16h-pure (SERVICE as GRAPH) 10 rows; without LIMIT 41 rows
+qe16h-jou answers of qe16h-pure
+qe16h-uoj answers of qe16h-pure
+qe16i-pure (SERVICE as GRAPH) 10 rows; without LIMIT 23 rows
+qe16i-jou answers of qe16i-pure
+qe16i-uoj answers of qe16i-pure
+qe16j-pure (SERVICE as GRAPH) 7 rows; without LIMIT 7 rows
+qe16j-jou answers of qe16j-pure
+qe16j-uoj answers of qe16j-pure
+qe17a-pure (SERVICE as GRAPH) 352 rows
+qe17a-jou answers of qe17a-pure
+qe17a-uoj answers of qe17a-pure
+qe17b-pure (SERVICE as GRAPH) 309 rows
+qe17b-jou answers of qe17b-pure
+qe17b-uoj answers of qe17b-pure
+qe17c-pure (SERVICE as GRAPH) 135 rows
+qe17c-jou answers of qe17c-pure
+qe17c-uoj answers of qe17c-pure
+qe17d-pure (SERVICE as GRAPH) 121 rows
+qe17d-jou answers of qe17d-pure
+qe17d-uoj answers of qe17d-pure
+qe17e-pure (SERVICE as GRAPH) 93 rows
+qe17e-jou answers of qe17e-pure
+qe17e-uoj answers of qe17e-pure
+qe17f-pure (SERVICE as GRAPH) 36 rows
+qe17f-jou answers of qe17f-pure
+qe17f-uoj answers of qe17f-pure
+qe17g-pure (SERVICE as GRAPH) 7 rows
+qe17g-jou answers of qe17g-pure
+qe17g-uoj answers of qe17g-pure
+qe17h-pure (SERVICE as GRAPH) 4 rows
+qe17h-jou answers of qe17h-pure
+qe17h-uoj answers of qe17h-pure
+qe17i-pure (SERVICE as GRAPH) 5 rows
+qe17i-jou answers of qe17i-pure
+qe17i-uoj answers of qe17i-pure
+qe17j-pure (SERVICE as GRAPH) 10 rows
+qe17j-jou answers of qe17j-pure
+qe17j-uoj answers of qe17j-pure
+qe18a-pure (SERVICE as GRAPH) 110 rows
+qe18a-jou answers of qe18a-pure
+qe18a-uoj answers of qe18a-pure
+qe18b-pure (SERVICE as GRAPH) 6729 rows
+qe18b-jou answers of qe18b-pure
+qe18b-uoj answers of qe18b-pure
+qe18c-pure (SERVICE as GRAPH) 7 rows
+qe18c-jou answers of qe18c-pure
+qe18c-uoj answers of qe18c-pure
+qe18d-pure (SERVICE as GRAPH) 18 rows
+qe18d-jou answers of qe18d-pure
+qe18d-uoj answers of qe18d-pure
+qe18e-pure (SERVICE as GRAPH) 29 rows
+qe18e-jou answers of qe18e-pure
+qe18e-uoj answers of qe18e-pure
+qe18f-pure (SERVICE as GRAPH) 12 rows
+qe18f-jou answers of qe18f-pure
+qe18f-uoj answers of qe18f-pure
+qe18g-pure (SERVICE as GRAPH) 21 rows
+qe18g-jou answers of qe18g-pure
+qe18g-uoj answers of qe18g-pure
+qe18h-pure (SERVICE as GRAPH) 36 rows
+qe18h-jou answers of qe18h-pure
+qe18h-uoj answers of qe18h-pure
+qe18i-pure (SERVICE as GRAPH) 20 rows
+qe18i-jou answers of qe18i-pure
+qe18i-uoj answers of qe18i-pure
+qe18j-pure (SERVICE as GRAPH) 25 rows
+qe18j-jou answers of qe18j-pure
+qe18j-uoj answers of qe18j-pure
 q01a-jou 7 rows; without LIMIT 7 rows
 q01a-uoj 7 rows; without LIMIT 7 rows
 q01b-jou 9 rows; without LIMIT 9 rows
