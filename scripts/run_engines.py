@@ -32,6 +32,9 @@ import virtuoso  # noqa: E402
 # the engines inside the image (engines/Dockerfile)
 J6, R, RUNNERS = "/opt/serval/jena/lib", "/opt/serval/rdf4j/lib", "/opt/serval/runners/build"
 H = "/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin"
+# HeFQUIN-serval, HeFQUIN at a commit of main (engines/hefquin-serval): HEFQUIN_HOME set, since the image sets it to
+# 0.0.14, and bin/hefquin takes the jar of HEFQUIN_HOME when it is set
+HS = "/opt/serval/hefquin-serval"
 CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"  # the development version of the campaign of 2026-11
 CREL = "/opt/serval/comunica/engines/query-sparql/bin/query.js"  # the release (engines/Dockerfile)
 FEDX_MOD = "/opt/serval/fedx-custom/custom-fedx.jar"
@@ -48,6 +51,8 @@ def command(engine, query, result, timeout, members, fdesc):
         return f"java -Dtimeout={timeout} -cp '{R}/*:{RUNNERS}' Rdf4jRun fedx {query} {result} {members}"
     if engine == "hefquin":
         return f"{H} --query {query} --federationDescription {fdesc} --results=JSON > {result}"
+    if engine == "hefquin-serval":
+        return f"HEFQUIN_HOME={HS} {HS}/bin/hefquin --query {query} --federationDescription {fdesc} --results=JSON > {result}"
     if engine in ("comunica", "comunica-dev"):
         js = CREL if engine == "comunica" else CDEV
         return f"node {js} -f {query} --serviceAllowVariableTargets -t application/sparql-results+json > {result}"

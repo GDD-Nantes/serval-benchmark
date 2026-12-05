@@ -12,6 +12,7 @@ of the FeDivers experiments, which has no release. The campaign of 2026-11 used 
 | `fedx` | [FedX](https://rdf4j.org/documentation/programming/federation/) 6.1.0 (RDF4J; 2026-11: 5.3.2), the members declared | `Rdf4jRun fedx` |
 | `fedx-modified` | FeDivers-exec, the modified FedX of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) (`jars/custom-fedx.jar`): bound joins as `VALUES` blocks of 30, parallel union and join workers | its command line |
 | `hefquin` | [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) 0.0.14 (release) | `bin/hefquin`, a federation description of the members |
+| `hefquin-serval` | HeFQUIN-serval, branch `hefquin-serval` only: HeFQUIN's development version, `main` at commit [`eefe6c0`](https://github.com/LiUSemWeb/HeFQUIN/commit/eefe6c03188e8497699adc6a2e999ca800bee944) of 2026-12-05 (not a release) | `bin/hefquin` with `HEFQUIN_HOME` set, as `hefquin` |
 | `comunica` | [Comunica](https://comunica.dev/) 5.5.1 (the git tag `v5.5.1` of the release), with `--serviceAllowVariableTargets`; members addressed by path, since its HTTP client drops the query string of endpoint IRIs. 2026-11: engine `comunica-dev`, the development version (`master`, commit [`9b43a2c`](https://github.com/comunica/comunica/commit/9b43a2c) of 2026-10-26, which fixed `SERVICE` with a variable endpoint before any release had the fix; 5.5.1 contains that commit) | `query-sparql` |
 | `qlever` | [QLever](https://github.com/ad-freiburg/qlever) [v0.6.0](https://github.com/ad-freiburg/qlever/releases/tag/v0.6.0) (2026-11: git `a96c6ce`), a server without data used as a client | HTTP, port 7051 (`engines/clients.py`) |
 | `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.17) 7.2.17 (2026-11: 7.2.7), a server without data used as a client | HTTP, port 7031 (`engines/clients.py`) |
@@ -37,6 +38,17 @@ of the FeDivers experiments, which has no release. The campaign of 2026-11 used 
   2026-11-22, that image has the same files, byte for byte, except for products of Comunica's build that SERVAL does not
   run (`results/engine-image-check.md`). `python3 engines/compare_images.py IMAGE_A IMAGE_B` repeats this comparison.
   `build.py` refuses to replace an existing image or archive: build under another tag (`--tag`) to compare.
+- `serval/engines:2026-12-05-hefquin-serval` (branch `hefquin-serval`): `serval/engines:2026-12-01` plus
+  HeFQUIN-serval in `/opt/serval/hefquin-serval` (`engines/hefquin-serval/Dockerfile`). HeFQUIN has no release after
+  0.0.14 (2026-10-22). Its `main` at `eefe6c0` is 115 commits ahead, with fixes for `VALUES`-`SERVICE` combinations in
+  `UNION` branches and subqueries (#799, #801, #803), for Jena-renamed variables (#798, #804), and for projections lost
+  in bind joins (#792). The image derives from the engine image, so every other engine is unchanged by construction. Its
+  build stage fetches the commit, checks it, and compiles it with Maven 3.9.9 and the image's JDK, with Maven
+  Central's checksums checked; tests and Javadoc are skipped. It lays out the result as HeFQUIN's release script does:
+  `bin/`, and the shaded jar of `hefquin-cli` in `libs/`. Build it with `python3 engines/build.py --context
+  engines/hefquin-serval --tag serval/engines:2026-12-05-hefquin-serval --archive
+  serval-data/images/serval-engines-2026-12-05-hefquin-serval.tar.gz`. Without `--context`, `build.py` would build
+  `engines/Dockerfile` under this tag.
 - QLever v0.6.0 (`adfreiburg/qlever@sha256:3a777f06…`, Docker tag `commit-6c5861a652`): the endpoint and the QLever client (2026-11: git `a96c6ce`, `sha256:cdb1516d…`).
 - Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`, tag `7.2.17-r25-g6eb68b6-ubuntu`; 2026-11: `7.2.7`): the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP
   port 7031, the limits of the Virtuoso endpoint of FeDivers).

@@ -335,7 +335,7 @@ GROUP_ORDER = ["iri", "Value/Service"]  # rows of an engine: iri first
 
 
 NAMES = {"jena": "Jena", "rdf4j": "RDF4J", "fedx": "FedX", "fedx-nomembers": "FedX, no members",
-         "fedx-modified": "FeDivers-exec", "hefquin": "HeFQUIN",
+         "fedx-modified": "FeDivers-exec", "hefquin": "HeFQUIN", "hefquin-serval": "HeFQUIN-serval",
          "hefquin-patched": "HeFQUIN, patched", "comunica-dev": "Comunica (dev.)", "comunica-paths": "Comunica (dev.)", "comunica": "Comunica",
          "qlever": "QLever (client)", "virtuoso": "Virtuoso (client)"}
 ORDER = list(NAMES)

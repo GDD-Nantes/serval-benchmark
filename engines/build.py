@@ -12,7 +12,10 @@ The image of the experiments, serval/engines:2026-11-12, was built from local co
 new build with it, build under another tag and run engines/compare_images.py (engines/README.md). The script refuses to
 replace an existing image or archive unless --force is given.
 
-Usage: python3 engines/build.py [--tag TAG] [--archive PATH | --no-save] [--build-arg K=V ...] [--force]
+An image derived from the engine image is built from its own directory (--context): engines/hefquin-serval, the
+engine image plus HeFQUIN-serval (branch hefquin-serval).
+
+Usage: python3 engines/build.py [--context DIR] [--tag TAG] [--archive PATH | --no-save] [--build-arg K=V ...] [--force]
 """
 import argparse
 import subprocess
@@ -25,6 +28,8 @@ from common import CONFIG, ROOT, run, step  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--context", type=Path, default=ROOT / "engines",
+                   help="the directory of the Dockerfile, its build context (default: engines/)")
     p.add_argument("--tag", default=CONFIG["engines"]["image"], help="default: engines.image")
     p.add_argument("--archive", type=Path, help="default: engines.archive with the default tag, none otherwise")
     p.add_argument("--no-save", action="store_true", help="do not write an archive")
@@ -43,7 +48,7 @@ def main():
     cmd = ["docker", "build", "--progress=plain", "-t", a.tag]
     for kv in a.build_arg:
         cmd += ["--build-arg", kv]
-    run(cmd + [str(ROOT / "engines")])
+    run(cmd + [str(a.context)])
     image_id = run(["docker", "image", "inspect", "-f", "{{.Id}}", a.tag], stdout=subprocess.PIPE,
                    universal_newlines=True).stdout.strip()
     step(f"{a.tag} built: {image_id}")

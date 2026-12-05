@@ -33,9 +33,11 @@ endpoint:
 
 engines:
   # image of the client engines (engines/README.md); engines/load.sh loads it from the archive
-  # the latest releases on 2026-12-01 (engines/Dockerfile); the campaign of 2026-11 used serval/engines:2026-11-12
-  image: serval/engines:2026-12-01
-  archive: serval-data/images/serval-engines-2026-12-01.tar.gz
+  # the latest releases on 2026-12-01 (engines/Dockerfile); the campaign of 2026-11 used serval/engines:2026-11-12.
+  # Branch hefquin-serval: that image plus HeFQUIN-serval, HeFQUIN at a commit of main (engines/hefquin-serval), which
+  # keeps every other engine unchanged; on main: serval/engines:2026-12-01, serval-engines-2026-12-01.tar.gz
+  image: serval/engines:2026-12-05-hefquin-serval
+  archive: serval-data/images/serval-engines-2026-12-05-hefquin-serval.tar.gz
   cpus: "8-15"
   # memory of the container of every client engine, the QLever and Virtuoso clients included (no swap): the endpoint's
   # memory (endpoint.memory); 16g since 2026-12-01 (the campaign of 2026-11 used 24g)
@@ -46,8 +48,9 @@ engines:
   # (2026-11: JVM 15.7 GB, Node.js its default 4.1 GB, QLever 6 GB, Virtuoso 6 GB plus 2.6 GB of buffers)
   work_memory_gb: 12
   # the engines, in the order of the runs of each case; comunica addresses the members by path (comunica-dev: the
-  # development version of the campaign of 2026-11)
-  list: [jena, rdf4j, fedx, fedx-modified, hefquin, comunica, qlever, virtuoso]
+  # development version of the campaign of 2026-11); hefquin-serval: the development version of HeFQUIN (branch
+  # hefquin-serval only, not a release)
+  list: [jena, rdf4j, fedx, fedx-modified, hefquin, hefquin-serval, comunica, qlever, virtuoso]
 
 federations:
   largerdfbench:
