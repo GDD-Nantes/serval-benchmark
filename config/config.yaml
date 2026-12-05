@@ -3,8 +3,12 @@
 # Downloads (Zenodo archives) and QLever indexes: about 30 GB (endpoint/build-index.sh)
 data: serval-data
 # Working directories, results, logs and traces of the runs: the campaign of 2026-12 (latest releases, the 32
-# LargeRDFBench queries as written); output/ holds the runs of the campaign of 2026-11
-output: output-2026-12
+# LargeRDFBench queries as written); output/ holds the runs of the campaign of 2026-11.
+# Branch hefquin-serval: the runs of hefquin-serval alone, apart from the campaign (output-2026-12 on main). Its working
+# directories are copies of those of the campaign (queries, queries-paths, the reference answers), so that hefquin-serval
+# runs the same queries and is judged against the same answers; the endpoint is started from this branch, so that its
+# proxy log and trace are those of these runs only (engines/README.md, HeFQUIN-serval)
+output: output-hefquin-serval
 
 # Timeout of a run, in seconds (the engine is killed after it)
 timeout: 120
