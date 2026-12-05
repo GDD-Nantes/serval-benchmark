@@ -196,7 +196,7 @@ reference answers), and the query.</p>"""
 
 
 # The repository of the benchmark, linked from the banner and the footer of the explorer and of the companion site.
-REPOSITORY = "https://github.com/momo54/serval-benchmark"
+REPOSITORY = "https://github.com/GDD-Nantes/serval-benchmark"
 
 # The menu of the companion site (scripts/site.py takes it from here): its pages, relative to the directory of the site.
 # The last one is the explorer, ../index.html from the site; in the explorer, the page itself.
