@@ -208,6 +208,18 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   (FedShop200: the JoU and UoJ queries of FeDivers, the SERVICE-IRI ones unfolded from the JoU ones; LargeRDFBench:
   the other forms generated from the queries as written; the motivating example: written by hand from S6); the nine
   reports regenerated on wan from `results.csv` (`write_report` only, no judging).
+- **Reference answers published (2026-12-05).** `fedshop200/truth/reference.tar.xz` (260 files, 25,203 rows),
+  `largerdfbench/truth/reference.tar.xz` (35 files, 1,598,471 rows, with `L6.reference-source.txt`) and
+  `largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows): the `GRAPH` references of the campaign as they are
+  in `output-2026-12/<federation>/truth/reference/` on wan, one file per query (its iri form; the files of the other
+  formulations are byte-identical copies, checked by MD5 for every query), without the flat references and without
+  `C5-*.graph-nolimit.invalid` (the 14.7 MB that QLever streamed before its time limit). The number of rows of every
+  file equals that of `ground-truth.log` (L6: 282,154, from Virtuoso, as `L6.reference-source.txt` says).
+- **`scripts/check_values_before.py` (2026-12-05).** Every service variable of every Value/Service query is bound by a
+  `VALUES` clause placed before its `SERVICE` clause, in the same group or an enclosing one, with no `UNDEF`: 0
+  violations over the 722 `SERVICE` clauses with a variable (FedShop200 var-jou 280, var-uoj 280; LargeRDFBench var-jou
+  79, var-uoj 79, motivating example 4); the iri forms have none. Under this condition both readings of `SERVICE` with
+  a variable give the answers of the unfolded query, those of the iri query.
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

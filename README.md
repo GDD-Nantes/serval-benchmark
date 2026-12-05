@@ -157,10 +157,24 @@ holds a blank node (`output/<federation>/truth/blank-nodes.md`; `snakemake -c1 o
 with the endpoint started). It holds for every query of both federations: FedShop200 has no blank node; in
 LargeRDFBench only SWDFood has some, and C7, C8 and S6 have one clause on it (`results/*/truth/blank-nodes.md`). The iri query is the query as written for LargeRDFBench and the SERVICE-IRI query for FedShop200; it is
 sent to QLever directly with a time limit of 1 h (`reference_timeout`), written as `<query>-<form>.graph.json` (and
-`.graph-nolimit.json`), and copied for the other formulations, which have the same answers. The reference contains no
-`SERVICE` clause with a variable, so correctness does not depend on how an engine reads `SERVICE` with a variable
-endpoint, which the SPARQL 1.1 recommendation leaves informative [7]. Since this reference keeps the multiplicities of
-the query, the answers of the engines are compared with it as multisets (since 2026-12-04; as sets before).
+`.graph-nolimit.json`), and copied for the other formulations, which have the same answers (LargeRDFBench L6: QLever
+did not finish within 1 h, and its reference is the answer of Virtuoso, `reference/L6.reference-source.txt`). The iri
+query uses `SERVICE` only with constant IRIs, the case that the SPARQL 1.1 recommendation defines normatively [7]. In
+every Value/Service query, each service variable is bound by a `VALUES` clause placed before its `SERVICE` clause, in
+the same group or an enclosing one, with no `UNDEF`; so both readings of `SERVICE` with a variable (evaluated at every
+endpoint then joined, or invoked once per binding) give the answers of the query with every `VALUES` clause unfolded
+into a `UNION` over its rows, those of the iri query (`scripts/check_values_before.py`: 0 violations over the 722
+`SERVICE` clauses with a variable). Since this reference keeps the multiplicities of the query, the answers of the
+engines are compared with it as multisets (since 2026-12-04; as sets before).
+
+**Published reference answers.** `results/<federation>/truth/reference.tar.xz` holds the reference answers of every
+query of the campaign of 2026-12, one file per query, that of its iri form (`<query>-pure.graph.json` for FedShop200,
+`<query>-svc.graph.json` for LargeRDFBench, and `.graph-nolimit.json` without the `LIMIT`), in the SPARQL JSON results
+format as the endpoint returned them; the files of the other formulations are copies of it. FedShop200: 260 files,
+25,203 rows; LargeRDFBench: 35 files, 1,598,471 rows, and `L6.reference-source.txt` (C5 has none without its `LIMIT`,
+see step 3 below); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
+The number of rows of each is in `ground-truth.log`. Extract with `tar -xJf reference.tar.xz`; the archives are
+reproducible (`tar --sort=name --mtime="2026-12-01 00:00:00Z" --owner=0 --group=0 --numeric-owner`, `xz -6 -T1`).
 
 The **flat version** of every query is computed as well, as a check of the source assignment: the query that the engine
 receives, with its source assignment removed, evaluated by the endpoint as if the federation were one dataset (until

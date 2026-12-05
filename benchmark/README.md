@@ -213,7 +213,9 @@ by its authors; FedShop200: the SERVICE-IRI query) with every `SERVICE` evaluate
 all its formulations (`scripts/ground_truth.py`; time limit `reference_timeout`, 1 h per query;
 [main README](../README.md#reference-answers)). In every query of both federations, at most one `SERVICE` clause may
 address a member with blank nodes, and no reference answer holds one (`truth/blank-nodes.md`), so these are the answers
-of the query. Its flat version, the `SERVICE` clauses and the `VALUES` clauses binding
+of the query; and every service variable is bound by a `VALUES` clause placed before its `SERVICE` clause
+(`scripts/check_values_before.py`), so both readings of `SERVICE` with a variable give them for the Value/Service
+queries too. They are published in `results/<federation>/truth/reference.tar.xz`, one file per query. Its flat version, the `SERVICE` clauses and the `VALUES` clauses binding
 service variables removed, evaluated over the union of the members, checks the source assignment: it differs on
 LargeRDFBench C4 (4,117 answers lost by the authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`). Answers are compared as multisets, the service variables (`?__g…`)
 ignored: each solution must occur as often as in the reference answers (since 2026-12-04; as sets before, when the flat
@@ -291,7 +293,7 @@ request is **repeated** when the same text was sent to the same member earlier i
 | [`serval-data/images/`](../serval-data/images/) | the archive of the engine image |
 | [`serval-data/clients/`](../serval-data/clients/) | the data directories of the QLever and Virtuoso clients |
 | `output/<federation>/r<k>/` | a repetition: `queries/`, `queries-paths/`, `runs/` (answers, standard errors, `runs.csv`), `results.csv`, `exec-times.csv`, `failures.csv`, `trace-runs.csv`, `REPORT.md` |
-| `output/<federation>/truth/` | the reference answers (`reference/`) |
+| `output/<federation>/truth/` | the reference answers (`reference/`; published in `results/<federation>/truth/reference.tar.xz`) |
 | `output/<federation>/endpoint/` | `proxy.log` (one line per request) and `trace.jsonl` (with the query text) |
 | [`results/`](../results/) | the results of the paper, in the same layout ([`results/README.md`](../results/README.md)) |
 | [`tests/`](../tests/) | the end-to-end tests of the measures: stub endpoint, fake engine, checks, mutation tests |
