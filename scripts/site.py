@@ -837,7 +837,7 @@ engines, as they are, on all of them against frozen federations, and checks ever
 <li><a href="s6.html">Query S6</a>: LargeRDFBench S6 as written and as Value/Service queries.</li>
 <li><a href="setup.html">Setup</a>: the exact setup of the experiment behind these results: the machine, the data, the images and the version of every engine, the command of every component, and the commit of each step.</li>
 <li><a href="protocol.html">Protocol</a>: the endpoint, a run, and the measures.</li>
-<li><a href="../index.html">Explorer</a>: every query of every engine, interactively, with the failure messages and the queries.</li>
+<li><a href="../index.html">Explorer</a>: every query of every engine, interactively, with the failure messages, the queries, and the reference answers.</li>
 </ul>
 <h2>Federations</h2>
 {federations_table(site.results)}

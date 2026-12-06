@@ -107,6 +107,12 @@ pre.query.formatted { white-space: pre; overflow-wrap: normal; overflow: auto; }
 pre.query .sx-kw { color: var(--sx-kw); font-weight: 600; } pre.query .sx-var { color: var(--sx-var); }
 pre.query .sx-iri, pre.query .sx-pn { color: var(--sx-iri); } pre.query .sx-str, pre.query .sx-num { color: var(--sx-str); }
 pre.query .sx-com { color: var(--sx-com); font-style: italic; }
+dialog.case details.reference > summary { cursor: pointer; margin: 1.2rem 0 .3rem; }
+dialog.case details.reference > summary h3 { display: inline; margin: 0; }
+dialog.case h4 { margin: .9rem 0 .3rem; font-size: 1rem; }
+dialog.case .answers { max-height: 60vh; overflow: auto; }
+dialog.case .answers td { white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .8rem; }
+dialog.case .answers thead th { position: sticky; top: 0; background: var(--head); }
 dialog.case .buttons { display: inline-flex; gap: .4rem; align-items: center; }
 dialog.case select { font: inherit; font-size: .85rem; padding: .18rem .35rem; border: 1px solid var(--strong); border-radius: 3px;
   background: var(--bg); color: var(--fg); max-width: 14rem; }

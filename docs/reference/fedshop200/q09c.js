@@ -1,0 +1,2 @@
+window.SERVAL_REFERENCE = window.SERVAL_REFERENCE || {};
+window.SERVAL_REFERENCE["fedshop200/q09c"] = {"query":"SELECT  ?x\nWHERE\n  { GRAPH <http://www.ratingsite3.fr/> { SELECT  ?x\n        WHERE\n          { <http://www.ratingsite3.fr/Review1276>\n                      <http://purl.org/stuff/rev#reviewer>  ?x\n          }\n      }\n  }\n\n","rewritten":null,"vars":["x"],"archive":"results/fedshop200/truth/reference.tar.xz","file":"reference/q09c-pure.graph.json","rows":[["<http://www.ratingsite3.fr/Person312>"]]};

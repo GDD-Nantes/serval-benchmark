@@ -262,7 +262,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
 | `results/` | the results of the paper: outcomes, times, calls, data, and failures of every run, per federation and repetition (`results/README.md`) |
 | `tests/` | the end-to-end tests of the measures, against a fake engine whose instants and transfers are known, and their mutation tests (`tests/README.md`) |
-| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
+| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`), with the GRAPH query and the first 1,000 reference answers of each query (`docs/reference/`, from `results/*/truth/reference.tar.xz`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists, the settings of the Virtuoso backend (`virtuoso.ini`); how the endpoint emulates a federation (`endpoint/README.md`) |
 | `engines/` | the engine image (`Dockerfile`, which fetches every engine from its publisher; `build.py`; `compare_images.py`), `Rdf4jRun`, the QLever and Virtuoso clients (`clients.py`, `virtuoso-client.ini`); how to add an engine (`engines/README.md`) |

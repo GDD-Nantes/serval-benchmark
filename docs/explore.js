@@ -395,6 +395,64 @@
     tag.onerror = function () { done(null); };
     document.head.appendChild(tag);
   }
+  // The reference answers of a query (reference/<federation>/<query>.js, scripts/explore.py write_references): its
+  // GRAPH query, its variables, and its first answers
+  function loadReference(fed, q, done) {
+    var key = D.keys[fed] + "/" + q;
+    window.SERVAL_REFERENCE = window.SERVAL_REFERENCE || {};
+    if (window.SERVAL_REFERENCE[key]) { done(window.SERVAL_REFERENCE[key]); return; }
+    var tag = document.createElement("script");
+    tag.src = "reference/" + D.keys[fed] + "/" + q + ".js";
+    tag.onload = function () { done(window.SERVAL_REFERENCE[key] || null); };
+    tag.onerror = function () { done(null); };
+    document.head.appendChild(tag);
+  }
+  function fillReference(box, r, counts) {
+    box.innerHTML = "";
+    if (!r) {
+      box.appendChild(el("p", {"class": "legend", text: "(the reference answers are not available on this copy of the site)"}));
+      return;
+    }
+    box.appendChild(el("p", {"class": "legend", text: "The reference answers of a query are those of its iri query with " +
+      "every SERVICE clause evaluated as a GRAPH clause on its member, computed with all the data by the backend of the " +
+      "federation (scripts/ground_truth.py); they are the same for every formulation of the query." +
+      (r.rewritten ? " This GRAPH query is rewritten so that the backend answers it in time, with the same answers " +
+       "(" + r.rewritten + ": its comments say why)." : "")}));
+    var copyRef = el("button", {type: "button", "class": "chip", text: "copy"});
+    copyRef.addEventListener("click", function () {
+      if (navigator.clipboard) { navigator.clipboard.writeText(r.query).then(function () { copyRef.textContent = "copied"; }); }
+    });
+    var code = el("code");
+    if (window.SERVAL_SPARQL) { code.innerHTML = window.SERVAL_SPARQL.highlight(r.query); } else { code.textContent = r.query; }
+    box.appendChild(el("div", {"class": "case-head"}, [el("h4", {text: "The GRAPH query"}), el("span", {"class": "buttons"}, [copyRef])]));
+    box.appendChild(el("pre", {"class": "query formatted"}, [code]));
+    var total = counts ? counts[0] : r.rows.length, shown = r.rows.length;
+    box.appendChild(el("h4", {text: shown < total ? "Its first " + fmtCount(shown) + " answers, of " + fmtCount(total) :
+      "Its " + fmtCount(total) + (total === 1 ? " answer" : " answers")}));
+    if (shown) {
+      var head = el("tr", {}, [el("th", {scope: "col", "class": "r", text: "#"})].concat(r.vars.map(function (v) {
+        return el("th", {scope: "col", "class": "l", text: "?" + v}); })));
+      var tb = el("tbody");
+      r.rows.forEach(function (row, i) {
+        tb.appendChild(el("tr", {}, [el("td", {"class": "r", text: String(i + 1)})].concat(row.map(function (t) {
+          return el("td", {"class": "l", text: t === null ? "" : t}); }))));
+      });
+      box.appendChild(el("div", {"class": "table-wrap answers"}, [el("table", {}, [el("thead", {}, [head]), tb])]));
+    }
+    var notes = "In the order in which the backend returned them, which is not compared; an empty cell is an unbound " +
+      "variable; literals and IRIs as in SPARQL. Engines are judged against all the answers, as a multiset.";
+    if (counts && counts[1] >= 0) {
+      notes += " The query ends with a LIMIT: without it, the query has " + fmtCount(counts[1]) + " answers, and the answers " +
+        "of an engine are correct if they are included in those (as a multiset), number at most the LIMIT, and either " +
+        "fill it or are all the answers (ties in ORDER BY make the exact prefix engine-dependent).";
+    }
+    box.appendChild(el("p", {"class": "legend", text: notes}));
+    if (r.archive) {
+      var link = el("a", {href: (D.repository || "") + "/blob/main/" + r.archive, text: r.archive});
+      box.appendChild(el("p", {"class": "legend"}, ["All the answers: ", link, ", file " + r.file +
+        " (tar -xJf " + r.archive + " " + r.file + ")."]));
+    }
+  }
   function showDialog() {
     dialog.scrollTop = 0;
     if (dialog.open) { return; }
@@ -501,6 +559,18 @@
       original = qs[q];
       showQuery();
     });
+    // the reference answers: the GRAPH query whose answers they are and its first answers, loaded when opened
+    if (D.references && D.references[fed] && D.references[fed].indexOf(q) >= 0) {
+      var refBox = el("details", {"class": "reference"});
+      var refBody = el("div", {}, [el("p", {"class": "legend", text: "loading the reference answers\u2026"})]);
+      refBox.appendChild(el("summary", {}, [el("h3", {text: "The reference answers and their GRAPH query"})]));
+      refBox.appendChild(refBody);
+      var refLoaded = false;
+      refBox.addEventListener("toggle", function () {
+        if (refBox.open && !refLoaded) { refLoaded = true; loadReference(fed, q, function (r) { fillReference(refBody, r, ref); }); }
+      });
+      dialog.appendChild(refBox);
+    }
     // the command that replays the case in a copy of the benchmark (scripts/rerun.py): the engine picked, or every
     // engine of the table
     var ids = ENG.filter(function (e, i) { return rows[i]; }).map(function (e) { return e.id; });
