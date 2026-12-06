@@ -5,17 +5,20 @@ timeout, raised to the timeout of the runs. Each engine, runtime and image is th
 the campaign, 2026-12-01: no development versions (rule of 2026-12-01). The only exception is FeDivers-exec, the modified FedX
 of the FeDivers experiments, which has no release. The campaign of 2026-11 used earlier versions, given in parentheses below (`results/SETUP.md` at commit `2e9e338`).
 
-| Engine (`config/config.yaml`) | Version | How it runs |
+| Engine | Version | How it runs |
 |---|---|---|
 | `jena` | [Apache Jena](https://jena.apache.org/) 6.3.0 (2026-11: 6.2.0) | `arq.query` |
 | `rdf4j` | [Eclipse RDF4J](https://rdf4j.org/) 6.1.0 (2026-11: 5.3.2) | `Rdf4jRun rdf4j` (`engines/runners`) |
 | `fedx` | [FedX](https://rdf4j.org/documentation/programming/federation/) 6.1.0 (RDF4J; 2026-11: 5.3.2), the members declared | `Rdf4jRun fedx` |
-| `fedx-modified` | FeDivers-exec, the modified FedX of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) (`jars/custom-fedx.jar`): bound joins as `VALUES` blocks of 30, parallel union and join workers | its command line |
+| `fedivers-exec` | FeDivers-exec, the modified FedX of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) (`jars/custom-fedx.jar`): bound joins as `VALUES` blocks of 30, parallel union and join workers | its command line |
 | `hefquin` | [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) 0.0.14 (release) | `bin/hefquin`, a federation description of the members |
 | `hefquin-serval` | HeFQUIN-serval, branch `hefquin-serval` only: HeFQUIN's development version, `main` at commit [`eefe6c0`](https://github.com/LiUSemWeb/HeFQUIN/commit/eefe6c03188e8497699adc6a2e999ca800bee944) of 2026-12-05 (not a release) | `bin/hefquin` with `HEFQUIN_HOME` set, as `hefquin` |
 | `comunica` | [Comunica](https://comunica.dev/) 5.5.1 (the git tag `v5.5.1` of the release), with `--serviceAllowVariableTargets`; members addressed by path, since its HTTP client drops the query string of endpoint IRIs. 2026-11: engine `comunica-dev`, the development version (`master`, commit [`9b43a2c`](https://github.com/comunica/comunica/commit/9b43a2c) of 2026-10-26, which fixed `SERVICE` with a variable endpoint before any release had the fix; 5.5.1 contains that commit) | `query-sparql` |
 | `qlever` | [QLever](https://github.com/ad-freiburg/qlever) [v0.6.0](https://github.com/ad-freiburg/qlever/releases/tag/v0.6.0) (2026-11: git `a96c6ce`), a server without data used as a client | HTTP, port 7051 (`engines/clients.py`) |
 | `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.17) 7.2.17 (2026-11: 7.2.7), a server without data used as a client | HTTP, port 7031 (`engines/clients.py`) |
+
+FeDivers-exec has the key `fedx-modified` in `config/config.yaml` and in the results; the pages, the explorer, and
+`scripts/rerun.py` call it `fedivers-exec` (`scripts/common.py`, `PUBLIC_KEYS`).
 
 ## Images
 

@@ -31,6 +31,14 @@ source assignment of its authors as a var-jou (`S6-jou.rq`) and a var-uoj (`S6-u
 written by hand from S6 as written (`as-written/S6.rq`), with the same four endpoints; `snakemake -c1 motivation` runs
 them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
 
+`largerdfbench/reference/` holds rewritten reference queries, outside the workloads (since 2026-12-06): `L5.rq`,
+`L6.rq` and `C5-nolimit.rq` (C5 without its `LIMIT`). These three queries join two graph patterns only through a
+`FILTER` (a theta join), and QLever does not evaluate them with `SERVICE` as `GRAPH` within 1 h (L5: 46 min). The
+rewritten `GRAPH` queries evaluate the small side first and, for L5 and C5, turn the filter into a join on a key
+bound by `BIND(STR(…))`; QLever answers them in about 1 min, 40 s and 1 s. `scripts/ground_truth.py` uses them in place
+of the query with `SERVICE` as `GRAPH`, after checking the condition on the data that each file states (L5, C5:
+string literals). Each file says why it has the same answers, and which answers it was checked against.
+
 ## Provenance
 
 - **Base, var-jou and var-uoj queries:** the FeDivers experiments, <https://github.com/GDD-Nantes/fedivers-experiments>,
@@ -80,4 +88,12 @@ them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
   on 2026-11-07, sha256 `39a31b9a298615392bd627c2eca45f3e893fb2668b00ac384b2e3a547525063d`), extracted by
   `scripts/extract_lrb_service.py`: each endpoint `<http://<name>.system.ip.address:<port>/sparql>` becomes the member
   of the Interoperable Edition served on that port in the README's table, then the SERVAL proxy's member endpoint;
-  nothing else is changed. LargeRDFBench is distributed under AGPL-3.0.
+  nothing else is changed, except in L4 (below). LargeRDFBench is distributed under AGPL-3.0.
+- **LargeRDFBench L4, corrected since 2026-12-06** (`scripts/generate_queries.py`, `LRB_CORRECTIONS`): its two
+  `FILTER REGEX(?country, "Brazil|Argentina", "i")` become `FILTER REGEX(STR(?country), "Brazil|Argentina", "i")`, in
+  the query as written, hence in its generated forms, and in its base query. `?country` is the object of
+  `dbpedia:country`, whose 15 values in LinkedTCGA-A are IRIs (`<http://dbpedia.org/resource/Brazil>`, …): `REGEX` on
+  an IRI is a type error in SPARQL 1.1, so the query as written has no answer. Virtuoso casts the IRI to a string,
+  which gives the expected result of the Interoperable Edition (B4, 397,204 rows); `STR` writes that cast, and the
+  corrected query has these answers on any SPARQL 1.1 endpoint (checked on QLever: equal to B4 as bags). The campaign
+  of 2026-12 ran L4 again with it (`results/SETUP.md`).

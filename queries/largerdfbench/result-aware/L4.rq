@@ -12,7 +12,7 @@ WHERE
   ?patient dbpedia:country ?country.
   ?patient tcga:result ?results.
   ?results  tcga:reads_per_million_miRNA_mapped ?expressionValues.
-   FILTER REGEX(?country,"Brazil|Argentina", "i")
+   FILTER REGEX(STR(?country),"Brazil|Argentina", "i")
   } 
  }
 UNION
@@ -20,7 +20,7 @@ UNION
  SERVICE ?__g2 {
   ?patient dbpedia:country ?country.
   ?s tcga:bcr_patient_barcode ?patient.
-  FILTER REGEX(?country,"Brazil|Argentina", "i")
+  FILTER REGEX(STR(?country),"Brazil|Argentina", "i")
   }
   SERVICE ?__g3 {
   ?patient tcga:result ?exonResults.

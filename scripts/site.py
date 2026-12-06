@@ -39,7 +39,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import CONFIG, ROOT, reported_forms  # noqa: E402
+from common import CONFIG, ROOT, engine_key, public_key, reported_forms  # noqa: E402
 import explore  # noqa: E402
 import summarize  # noqa: E402
 
@@ -494,7 +494,7 @@ def write_data(site, data):
             for (q, f, e), r in sorted(group_data(data[fed], forms).items(),
                                        key=lambda kv: (order(kv[0][0]), kv[0][1], rank[kv[0][2]])):
                 time = "%.3f" % r["time"] if r["outcome"] == "correct" else ""
-                lines.append(",".join([FEDS[fed], title, q, f, e, '"%s"' % LABEL[e], r["outcome"], time,
+                lines.append(",".join([FEDS[fed], title, q, f, public_key(e), '"%s"' % LABEL[e], r["outcome"], time,
                                        str(r["requests"]), "%.6f" % r["mb"], " ".join(r["outcomes"])]))
             (site.to / "data" / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
             counts[name] = len(lines) - 1
@@ -799,8 +799,8 @@ def engines_section():
     j = k
     while j < len(lines) and lines[j].lstrip().startswith("|"):
         j += 1
-    keep = lambda cells: cells[0].strip("`") not in explore.UNOFFICIAL  # noqa: E731
-    shown = [md_cells(line)[0].strip("`") for line in lines[k + 2:j] if keep(md_cells(line))]
+    keep = lambda cells: engine_key(cells[0].strip("`")) not in explore.UNOFFICIAL  # noqa: E731
+    shown = [engine_key(md_cells(line)[0].strip("`")) for line in lines[k + 2:j] if keep(md_cells(line))]
     return md_blocks(intro) + md_table(lines[k:j], keep), shown
 
 
@@ -837,7 +837,7 @@ engines, as they are, on all of them against frozen federations, and checks ever
 <li><a href="s6.html">Query S6</a>: LargeRDFBench S6 as written and as Value/Service queries.</li>
 <li><a href="setup.html">Setup</a>: the exact setup of the experiment behind these results: the machine, the data, the images and the version of every engine, the command of every component, and the commit of each step.</li>
 <li><a href="protocol.html">Protocol</a>: the endpoint, a run, and the measures.</li>
-<li><a href="../index.html">Explorer</a>: every query of every engine, interactively, with the failure messages and the queries.</li>
+<li><a href="../index.html">Explorer</a>: every query of every engine, interactively, with the failure messages, the queries, and the reference answers.</li>
 </ul>
 <h2>Federations</h2>
 {federations_table(site.results)}

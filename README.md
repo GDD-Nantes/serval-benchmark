@@ -157,8 +157,18 @@ holds a blank node (`output/<federation>/truth/blank-nodes.md`; `snakemake -c1 o
 with the endpoint started). It holds for every query of both federations: FedShop200 has no blank node; in
 LargeRDFBench only SWDFood has some, and C7, C8 and S6 have one clause on it (`results/*/truth/blank-nodes.md`). The iri query is the query as written for LargeRDFBench and the SERVICE-IRI query for FedShop200; it is
 sent to QLever directly with a time limit of 1 h (`reference_timeout`), written as `<query>-<form>.graph.json` (and
-`.graph-nolimit.json`), and copied for the other formulations, which have the same answers (LargeRDFBench L6: QLever
-did not finish within 1 h, and its reference is the answer of Virtuoso, `reference/L6.reference-source.txt`). The iri
+`.graph-nolimit.json`), and copied for the other formulations, which have the same answers. Three LargeRDFBench queries
+join two graph patterns only through a `FILTER` (a theta join), which QLever evaluates as a product: L5 takes 46 min,
+L6 and C5 without its `LIMIT` more than 1 h. Since 2026-12-06 their references are computed with rewritten `GRAPH`
+queries, `queries/largerdfbench/reference/` (`L5.rq`, `L6.rq`, `C5-nolimit.rq`; `queries/README.md`), which evaluate the
+small side first and, for L5 and C5, join on a key bound by `BIND(STR(…))`. With them, the references of C5, L5 and L6
+take 6 min in all, most of it for C5 with its `LIMIT 500`, which is evaluated as written.
+Each file states why it has the same answers; L5 and C5 hold on a condition on the data (string literals), which
+`ground_truth.py` checks before using them, and `ground-truth.log` names the query used. Their answers equal the
+campaign's references as bags (L5, L6, C5 with `LIMIT`), the edition's expected results (L5, L6) and Virtuoso's answer
+to C5 without `LIMIT` (39,437 rows). In the campaign of 2026-12, L6's reference was the answer of Virtuoso and C5 had
+none without its `LIMIT`; judged again with the new references, the three repetitions of LargeRDFBench give the same
+`results.csv`, byte for byte, and the published references are the new ones (`results/SETUP.md`). The iri
 query uses `SERVICE` only with constant IRIs, the case that the SPARQL 1.1 recommendation defines normatively [7]. In
 every Value/Service query, each service variable is bound by a `VALUES` clause placed before its `SERVICE` clause, in
 the same group or an enclosing one, with no `UNDEF`; so both readings of `SERVICE` with a variable (evaluated at every
@@ -171,14 +181,15 @@ engines are compared with it as multisets (since 2026-12-04; as sets before).
 query of the campaign of 2026-12, one file per query, that of its iri form (`<query>-pure.graph.json` for FedShop200,
 `<query>-svc.graph.json` for LargeRDFBench, and `.graph-nolimit.json` without the `LIMIT`), in the SPARQL JSON results
 format as the endpoint returned them; the files of the other formulations are copies of it. FedShop200: 260 files,
-25,203 rows; LargeRDFBench: 35 files, 1,598,471 rows, and `L6.reference-source.txt` (C5 has none without its `LIMIT`,
-see step 3 below); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
+25,203 rows; LargeRDFBench: 36 files, 2,035,112 rows (since 2026-12-06: L6 and C5 without its `LIMIT` from the
+rewritten queries above, and L4 corrected, `queries/README.md`); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
 The number of rows of each is in `ground-truth.log`. Extract with `tar -xJf reference.tar.xz`; the archives are
 reproducible (`tar --sort=name --mtime="2026-12-01 00:00:00Z" --owner=0 --group=0 --numeric-owner`, `xz -6 -T1`).
 
-The **flat version** of every query is computed as well, as a check of the source assignment: the query that the engine
-receives, with its source assignment removed, evaluated by the endpoint as if the federation were one dataset (until
-2026-12-04, the reference of FedShop200).
+The **flat version** of a query is the query that the engine receives with its source assignment removed, evaluated
+by the endpoint as if the federation were one dataset. It was the reference of FedShop200 until 2026-12-04, and it was
+computed with the references from 2026-12-04 to 2026-12-06. It is not a reference answer: since 2026-12-06 it is computed
+only for the check of the source assignment below (`scripts/ground_truth.py --flat`, rule `check_assignment`):
 
 1. Every `SERVICE <member> { P }` and every `SERVICE ?g { P }` is replaced by its group `{ P }`, and every `VALUES`
    clause that binds a service variable (`?__g…`) is removed. Groups left bare are then flattened where this keeps the
@@ -186,12 +197,14 @@ receives, with its source assignment removed, evaluated by the endpoint as if th
 2. The flat query is sent to the endpoint without `default-graph-uri`: QLever's default graph is then the union of all
    the members (a triple held by several members counts once).
 3. A query with `LIMIT` is also evaluated without it, for the inclusion checks of the evaluation. If the endpoint stops
-   it (LargeRDFBench C5, as `GRAPH` and flat), the answers of an engine are checked for inclusion, as a multiset, in
-   those of the iri query as `GRAPH` restricted to them by `VALUES`, on the endpoint (since 2026-12-04; in those of the
-   base query before, which reads the union of the graphs).
+   it (LargeRDFBench C5 in the campaign of 2026-12, as `GRAPH` and flat; its `GRAPH` reference without `LIMIT` is computed
+   with `queries/largerdfbench/reference/C5-nolimit.rq` since 2026-12-06), the answers of an engine are checked for
+   inclusion, as a multiset, in those of the iri query as `GRAPH` restricted to them by `VALUES`, on the endpoint (since
+   2026-12-04; in those of the base query before, which reads the union of the graphs).
 
-The flat references are in `output/<federation>/truth/reference/` too: `<query>-<form>.flat.json`, and
-`.flat-nolimit.json` (or `.flat-nolimit.invalid`); `scripts/evaluate.py` takes the `GRAPH` reference where there is one.
+The flat versions are written to `output/<federation>/truth/reference/` (`<query>-<form>.flat.json`, and
+`.flat-nolimit.json` or `.flat-nolimit.invalid`). `scripts/evaluate.py` never judges a run against one in a working
+directory with `GRAPH` references: a missing `GRAPH` reference stops the evaluation.
 The LargeRDFBench formulations, generated from the queries as written, have the same answers (checked on QLever and
 Virtuoso by `scripts/check_lrb_formulations.py`).
 
@@ -199,18 +212,22 @@ An iri query is unfolded from the var-jou query, so its flat version only repeat
 `UNION` branches, once per member. Its reference files are copies of the var-jou ones. Evaluated as such, the repeated
 branches exhaust QLever's memory on some FedShop200 queries, and with `LIMIT` they fill the `LIMIT` with duplicates.
 
-**What the assignment changes.** With an exact source assignment, the query has the answers of its flat version.
-`scripts/check_assignment.py` compares them: each iri query and each LargeRDFBench query as written, with its `SERVICE`
-clauses replaced by `GRAPH` clauses on the same members, against the flat version (without `LIMIT`; written as
-`<query>-<form>.graph-check.json`). Run it with the endpoint started, before or after the runs:
+**What the assignment and the decomposition change.** `scripts/check_assignment.py` tells whether each federated
+query has the answers of the original query over the union of the members, given its source assignment and its
+decomposition into `SERVICE` clauses. Each iri query and each LargeRDFBench query as written, with its `SERVICE` clauses
+replaced by `GRAPH` clauses on the same members, is compared with its flat version (as sets, without `LIMIT`; written as
+`<query>-<form>.graph-check.json`). This does not judge the engines, whose reference answers are those of the query.
+The rule computes the flat versions it needs first. Run it with the endpoint started, not while engines run:
 
     snakemake -c1 output/largerdfbench/truth/assignment.md
 
 In the campaign of the paper (2026-12), 179 of the 180 FedShop200 iri queries have the answers of their flat version.
 On q07i, whose `OPTIONAL` part on the offers is inside the `SERVICE` clause of each member, the query has 7 more distinct
 answers than the flat version: the reviews of the product at the rating sites, without the offer that only a vendor
-holds (`results/fedshop200/truth/assignment.md`, `results/SETUP.md`); the reference answers are those of the query. The assignment of the LargeRDFBench authors loses 4,117 of the 74,936 answers of C4 without `LIMIT`, which
-its `LIMIT 50` makes harmless: any 50 of the answers are accepted.
+holds (`results/fedshop200/truth/assignment.md`, `results/SETUP.md`). On LargeRDFBench (`results/largerdfbench/truth/assignment.md`,
+from the check of 2026-11-30 on QLever and Virtuoso), the assignment of the authors loses 4,117 of the 74,936 answers of
+C4 without `LIMIT`; its `LIMIT 50` makes this harmless, since any 50 of the answers are accepted. The queries as written
+have the answers of their flat version wherever QLever computed both, except C4.
 
 ## How a run is judged
 
@@ -245,7 +262,7 @@ QLever, as public endpoints bound their concurrency, and records every request i
 | `Snakefile` | the steps: download, index, workdir, truth, run, evaluate, traces, summary, check_queries |
 | `results/` | the results of the paper: outcomes, times, calls, data, and failures of every run, per federation and repetition (`results/README.md`) |
 | `tests/` | the end-to-end tests of the measures, against a fake engine whose instants and transfers are known, and their mutation tests (`tests/README.md`) |
-| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
+| `docs/` | the interactive explorer of `results/` (`python3 scripts/explore.py --output results --to docs --site site/index.html`), with the GRAPH query and the first 1,000 reference answers of each query (`docs/reference/`, from `results/*/truth/reference.tar.xz`) and the companion site, `docs/site/` (`python3 scripts/site.py`) |
 | `queries/` | the workloads (`queries/README.md`) |
 | `endpoint/` | the SERVAL proxy, the endpoint check, the member lists, the settings of the Virtuoso backend (`virtuoso.ini`); how the endpoint emulates a federation (`endpoint/README.md`) |
 | `engines/` | the engine image (`Dockerfile`, which fetches every engine from its publisher; `build.py`; `compare_images.py`), `Rdf4jRun`, the QLever and Virtuoso clients (`clients.py`, `virtuoso-client.ini`); how to add an engine (`engines/README.md`) |

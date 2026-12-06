@@ -7,16 +7,19 @@ Outcome of a run (engine as it is, timeout T):
   correct   the answers equal those of the ground truth (scripts/ground_truth.py): the iri form of the query with
             SERVICE evaluated as GRAPH on its members (reference/<q>-<form>.graph.json; LargeRDFBench since
             2026-12-01, FedShop200 since 2026-12-04), compared as multisets (since 2026-12-04: an answer must occur
-            as often as in the reference); or, where there is none, the flat version of the query the engine received
+            as often as in the reference; a missing one stops the evaluation); or, in a working directory without
+            GRAPH references (the campaign of 2026-11), the flat version of the query the engine received
             (no SERVICE, no VALUES binding a service variable, no GRAPH), evaluated centrally over the union of the
-            graphs (reference/<q>-<form>.flat.json; the campaign of 2026-11), compared as sets, since the union counts
+            graphs (reference/<q>-<form>.flat.json), compared as sets, since the union counts
             a triple once even when several members hold it. Duplicates are wrong under a DISTINCT of the query
             received (after its prologue). Numeric literals are compared by value ("32" and "32.0" as xsd:decimal are
             the same answer: Virtuoso rewrites the lexical form of the decimals it receives); the order of the answers
             is never compared. For a query with LIMIT, the answers must be included in the ground truth without LIMIT
             (as multisets: no answer more often than there) and number at most LIMIT, and either fill the LIMIT or be
             all the answers (ties in ORDER BY make the exact prefix engine-dependent). When the ground truth without
-            LIMIT could not be computed (reference/<q>-<form>.graph-nolimit.invalid: LargeRDFBench C5), the inclusion
+            LIMIT could not be computed (reference/<q>-<form>.graph-nolimit.invalid: LargeRDFBench C5 in the
+            campaign of 2026-12; since 2026-12-06 it is computed with queries/largerdfbench/reference/C5-nolimit.rq,
+            scripts/ground_truth.py), the inclusion
             is checked on the endpoint instead: in the answers of the iri query with SERVICE as GRAPH, restricted to
             the run's answers (answers_of_graph, since 2026-12-04; until then in those of the base query,
             answers_of_base, which reads the union of the graphs and can accept a row built from other members). When the query received has a LIMIT that is not its last clause, the
@@ -141,6 +144,8 @@ def outcome(q, f, e, rc, seconds):
     # The GRAPH references keep the multiplicities of the query: answers are compared with them as multisets (since
     # 2026-12-04). The flat references count a triple once even when several members hold it: sets.
     bags = ".graph" in truth.name
+    if bags and not truth.exists():
+        sys.exit(f"{q}-{f}: no reference answers ({truth} is missing; see ground-truth.log)")
 
     def same(a, b):
         return Counter(a) == Counter(b) if bags else set(a) == set(b)
@@ -197,12 +202,26 @@ def outcome(q, f, e, rc, seconds):
 
 def reference_file(work, q, f, nolimit=False):
     """The reference answers of query q in form f (scripts/ground_truth.py): reference/<q>-<f>.graph.json, the query
-    with SERVICE evaluated as GRAPH (LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04), else
-    reference/<q>-<f>.flat.json, its flat version (the campaign of 2026-11); -nolimit: the same without the final
-    LIMIT."""
+    with SERVICE evaluated as GRAPH (LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04), even when it is
+    missing in a working directory with GRAPH references (never a flat reference in its place, since 2026-12-06);
+    reference/<q>-<f>.flat.json, its flat version, in a working directory without any (the campaign of 2026-11);
+    -nolimit: the same without the final LIMIT."""
     kind = "-nolimit" if nolimit else ""
-    graph = Path(work) / "reference" / f"{q}-{f}.graph{kind}.json"
-    return graph if graph.exists() else Path(work) / "reference" / f"{q}-{f}.flat{kind}.json"
+    ref = Path(work) / "reference"
+    graph = ref / f"{q}-{f}.graph{kind}.json"
+    if graph.exists() or graph_references(ref):
+        return graph
+    return ref / f"{q}-{f}.flat{kind}.json"
+
+
+_GRAPH = {}
+
+
+def graph_references(ref):
+    """Whether the reference directory REF holds GRAPH references (<q>-<f>.graph.json)."""
+    if ref not in _GRAPH:
+        _GRAPH[ref] = any(ref.glob("*.graph.json"))
+    return _GRAPH[ref]
 
 
 def term(v):

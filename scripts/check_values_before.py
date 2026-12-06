@@ -120,7 +120,7 @@ def main():
     proj = defaultdict(set)
     for fed in ("largerdfbench", "fedshop200"):
         for d in sorted((ROOT / fed).iterdir()):
-            if not d.is_dir() or d.name in ("base",):
+            if not d.is_dir() or d.name in ("base", "reference"):
                 continue
             for f in sorted(d.glob("*.rq")):
                 n_var, n_iri, problems, projected = check(f)

@@ -15,8 +15,6 @@ L2,jou,fedx-modified,timeout,137,,stopped by the timeout
 L2,uoj,fedx-modified,timeout,137,,stopped by the timeout
 L3,jou,fedx-modified,timeout,137,,stopped by the timeout
 L3,uoj,fedx-modified,timeout,137,,stopped by the timeout
-L4,pure,fedx-modified,timeout,124,,stopped by the timeout
-L4,svc,fedx-modified,timeout,124,,stopped by the timeout
 L5,jou,fedx-modified,timeout,137,"Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread ""rdf4j-SharedHttpClientSessionManager-2""",stopped by the timeout
 L5,pure,fedx-modified,timeout,124,,stopped by the timeout
 L5,svc,fedx-modified,timeout,124,,stopped by the timeout
@@ -55,7 +53,6 @@ L2,pure,hefquin,wrong,0,,365775 rows returned (152899 distinct); the reference h
 L2,svc,hefquin,wrong,0,,365775 rows returned (152899 distinct); the reference has 152899 distinct rows; 212876 duplicate rows under SELECT DISTINCT
 L2,uoj,hefquin,wrong,0,,365775 rows returned (152899 distinct); the reference has 152899 distinct rows; 212876 duplicate rows under SELECT DISTINCT
 L3,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
-L4,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
 L5,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
 L5,pure,hefquin,timeout,124,,stopped by the timeout
 L5,svc,hefquin,timeout,124,,stopped by the timeout
@@ -95,8 +92,6 @@ C5,svc,comunica,timeout,124,,stopped by the timeout
 C5,uoj,comunica,timeout,124,,stopped by the timeout
 L2,jou,comunica,timeout,124,,stopped by the timeout
 L2,uoj,comunica,timeout,124,,stopped by the timeout
-L4,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
-L4,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
 L5,jou,comunica,timeout,124,,stopped by the timeout
 L5,pure,comunica,timeout,124,,stopped by the timeout
 L5,svc,comunica,timeout,124,,stopped by the timeout
@@ -180,8 +175,6 @@ L2,svc,virtuoso,timeout,124,,stopped by the timeout
 L2,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
 L3,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
 L3,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
-L4,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
-L4,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
 L5,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
 L5,pure,virtuoso,timeout,124,,stopped by the timeout
 L5,svc,virtuoso,timeout,124,,stopped by the timeout
@@ -252,10 +245,6 @@ L3,jou,rdf4j,timeout,124,,stopped by the timeout
 L3,pure,rdf4j,timeout,124,,stopped by the timeout
 L3,svc,rdf4j,timeout,124,,stopped by the timeout
 L3,uoj,rdf4j,timeout,124,,stopped by the timeout
-L4,jou,rdf4j,timeout,124,,stopped by the timeout
-L4,pure,rdf4j,timeout,124,,stopped by the timeout
-L4,svc,rdf4j,timeout,124,,stopped by the timeout
-L4,uoj,rdf4j,timeout,124,,stopped by the timeout
 L5,jou,rdf4j,timeout,124,,stopped by the timeout
 L5,pure,rdf4j,timeout,124,,stopped by the timeout
 L5,svc,rdf4j,timeout,124,,stopped by the timeout
@@ -308,10 +297,6 @@ L2,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently n
 L2,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 L3,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 L3,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
-L4,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
-L4,pure,qlever,timeout,124,,stopped by the timeout
-L4,svc,qlever,timeout,124,,stopped by the timeout
-L4,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 L5,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
 L5,pure,qlever,timeout,124,,stopped by the timeout
 L5,svc,qlever,timeout,124,,stopped by the timeout
@@ -388,3 +373,20 @@ S10,jou,fedx,timeout,124,,stopped by the timeout
 S10,uoj,fedx,timeout,124,,stopped by the timeout
 S9,pure,fedx,error,1,"Tried to allocate 8 GB, but only 8 GB were available",
 S9,svc,fedx,error,1,"Tried to allocate 8 GB, but only 8 GB were available",
+L4,jou,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L4,pure,qlever,timeout,124,,stopped by the timeout
+L4,svc,qlever,timeout,124,,stopped by the timeout
+L4,uoj,qlever,error,1,Not supported: Variable endpoint in SERVICE is currently not supported by QLever.,
+L4,jou,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L4,pure,virtuoso,timeout,124,,stopped by the timeout
+L4,svc,virtuoso,timeout,124,,stopped by the timeout
+L4,uoj,virtuoso,error,1,"Virtuoso 37000 Error SP031: SPARQL compiler: Unable to use variable ?__g1 in OPTION () clause, try to rephrase the query",
+L4,jou,hefquin,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g1) as service node,
+L4,jou,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+L4,uoj,comunica,error,1,RDF joining failed: none of the configured actors were able to handle the join type inner,
+L4,jou,rdf4j,timeout,124,,stopped by the timeout
+L4,pure,rdf4j,timeout,124,,stopped by the timeout
+L4,svc,rdf4j,timeout,124,,stopped by the timeout
+L4,uoj,rdf4j,timeout,124,,stopped by the timeout
+L4,pure,fedx-modified,timeout,124,,stopped by the timeout
+L4,svc,fedx-modified,timeout,124,,stopped by the timeout

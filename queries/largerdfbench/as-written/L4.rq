@@ -10,7 +10,7 @@ WHERE
   ?patient dbpedia:country ?country.
   ?patient tcga:result ?results.
   ?results  tcga:reads_per_million_miRNA_mapped ?expressionValues.
-   FILTER REGEX(?country,"Brazil|Argentina", "i")
+   FILTER REGEX(STR(?country),"Brazil|Argentina", "i")
   } 
  }
 UNION
@@ -19,7 +19,7 @@ UNION
   {
   ?patient dbpedia:country ?country.
   ?s tcga:bcr_patient_barcode ?patient.
-  FILTER REGEX(?country,"Brazil|Argentina", "i")
+  FILTER REGEX(STR(?country),"Brazil|Argentina", "i")
   }
   SERVICE <http://localhost:7013/?default-graph-uri=http://example.org/LinkedTCGA-E>  
    {

@@ -1,0 +1,26 @@
+# Reference query of C5 without its LIMIT (scripts/ground_truth.py, the inclusion check of evaluate.py): C5 as written
+# with SERVICE as GRAPH and without LIMIT 500, rewritten so that QLever answers it in about 1 s; as written, QLever
+# stops it after 1 h (2026-12-06). C5 joins DBPedia-Subset and LMDB only through FILTER(STR(?actor_name_en) =
+# STR(?actor_name)): QLever builds their product. Here the DBpedia name is bound as STR(?actor_name_en) to
+# ?actor_name, so that LMDB joins on it; the original FILTER stays (it removes the rows of a failed BIND, whose
+# unbound ?actor_name would join with every LMDB name).
+# Equivalent to C5 as GRAPH without LIMIT when every linkedmdb:actor_name of LMDB is a string literal (then
+# ?actor_name = STR(?actor_name_en) as terms iff STR(?actor_name_en) = STR(?actor_name)); ground_truth.py checks it:
+# condition (string literals): SELECT DISTINCT ?n WHERE { GRAPH <http://example.org/LMDB> { ?a <http://data.linkedmdb.org/resource/movie/actor_name> ?n } }
+# Checked on 2026-12-06: 39,437 rows, equal as bags to Virtuoso 7.2.7's answer to C5 as written with GRAPH and without
+# LIMIT (2026-11-30); the reference with LIMIT 500 of the campaign of 2026-12 is included in it as a bag. The edition
+# has no expected results for C5.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbpedia: <http://dbpedia.org/ontology/>
+PREFIX linkedmdb: <http://data.linkedmdb.org/resource/movie/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?actor ?movie ?movieTitle ?movieDate ?birthDate ?spouseName WHERE {
+  GRAPH <http://example.org/DBPedia-Subset> {
+    ?actor rdfs:label ?actor_name_en ; dbpedia:birthDate ?birthDate ; dbpedia:spouse ?spouseURI .
+    ?spouseURI rdfs:label ?spouseName . }
+  BIND(STR(?actor_name_en) AS ?actor_name)
+  GRAPH <http://example.org/LMDB> {
+    ?imdbactor linkedmdb:actor_name ?actor_name .
+    ?movie linkedmdb:actor ?imdbactor ; dcterms:title ?movieTitle ; dcterms:date ?movieDate . }
+  FILTER(STR(?actor_name_en) = STR(?actor_name))
+}

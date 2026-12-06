@@ -16,5 +16,5 @@ UNION
   ?patient tcga:result ?exonResults.
   ?exonResults tcga:RPKM ?expressionValues.
  }
-FILTER REGEX(?country,"Brazil|Argentina", "i")
+FILTER REGEX(STR(?country),"Brazil|Argentina", "i")
 }

@@ -46,13 +46,15 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
 
 - **Queries:** LargeRDFBench 3 × 32 = 96 (S1–S14, C1–C10, L1–L8), FedShop200 3 × 180 = 540 (18 templates × 10 instances
   `a`–`j`), 636 in all. LargeRDFBench's generated [`service-iri/`](../queries/largerdfbench/service-iri/) queries are
-  its queries as written up to braces and blanks, and are not run (`queries/README.md`).
+  its queries as written up to braces and blanks, and are not run (`queries/README.md`). LargeRDFBench L4 is
+  corrected (since 2026-12-06): `REGEX(STR(?country), …)` in place of `REGEX(?country, …)`, an IRI
+  (`queries/README.md`).
 - **Files:** one file per query, `<query>.rq` (base queries: `<query>.sparql`), members written as proxy endpoints.
   Before a repetition, [`scripts/workdir.py`](../scripts/workdir.py) copies them into its working directory
   `output/<federation>/r<k>/` as `queries/<query>-<code>.rq` (the text sent to the engines) and
   `queries-paths/<query>-<code>.rq` (the same, members addressed by path, for Comunica).
 - **Provenance and generation:** [`queries/README.md`](../queries/README.md). **Reference answers** (the iri query
-  with `SERVICE` evaluated as `GRAPH`, evaluated by the endpoint; the flat version as a check):
+  with `SERVICE` evaluated as `GRAPH`, evaluated by the endpoint; the flat version only for an optional check):
   [main README](../README.md#reference-answers).
 - [`queries/largerdfbench/motivation/`](../queries/largerdfbench/motivation/) holds the motivating example of the paper
   (S6 with the source assignment of its authors), outside the workloads.
@@ -211,13 +213,18 @@ transfers are known ([`tests/README.md`](../tests/README.md)).
 **Correct answers.** The reference answers of a query are those of its iri query (LargeRDFBench: the query as written
 by its authors; FedShop200: the SERVICE-IRI query) with every `SERVICE` evaluated as `GRAPH` on its member, the same for
 all its formulations (`scripts/ground_truth.py`; time limit `reference_timeout`, 1 h per query;
-[main README](../README.md#reference-answers)). In every query of both federations, at most one `SERVICE` clause may
+[main README](../README.md#reference-answers)). LargeRDFBench L5, L6 and C5 without its `LIMIT`, which join two graph
+patterns only through a `FILTER`, are evaluated with rewritten `GRAPH` queries with the same answers
+(`queries/largerdfbench/reference/`, since 2026-12-06). In every query of both federations, at most one `SERVICE` clause may
 address a member with blank nodes, and no reference answer holds one (`truth/blank-nodes.md`), so these are the answers
 of the query; and every service variable is bound by a `VALUES` clause placed before its `SERVICE` clause
 (`scripts/check_values_before.py`), so both readings of `SERVICE` with a variable give them for the Value/Service
-queries too. They are published in `results/<federation>/truth/reference.tar.xz`, one file per query. Its flat version, the `SERVICE` clauses and the `VALUES` clauses binding
-service variables removed, evaluated over the union of the members, checks the source assignment: it differs on
-LargeRDFBench C4 (4,117 answers lost by the authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`). Answers are compared as multisets, the service variables (`?__g…`)
+queries too. They are published in `results/<federation>/truth/reference.tar.xz`, one file per query. The flat version of a query is the query with
+its `SERVICE` clauses and the `VALUES` clauses binding service variables removed, evaluated over the union of the
+members. It is not needed to judge the runs, and is computed only by the optional check of `scripts/check_assignment.py`
+(rule `check_assignment`, since 2026-12-06). That check tells whether the federated query, with its source assignment
+and decomposition, has the answers of the original query: it differs on LargeRDFBench C4 (4,117 answers lost by the
+authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`; `results/*/truth/assignment.md`). Answers are compared as multisets, the service variables (`?__g…`)
 ignored: each solution must occur as often as in the reference answers (since 2026-12-04; as sets before, when the flat
 version, which counts a triple once even when several members hold it, was the reference of FedShop200).
 Duplicates are therefore wrong whenever the reference has none, in particular under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and `32.0` as

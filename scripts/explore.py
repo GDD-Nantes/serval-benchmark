@@ -6,11 +6,14 @@ execution time, process time, HTTP calls, and data received, why a failed run fa
 and the query the engines received (queries/). The page draws cactus plots for any federation, formulation, measure,
 and set of engines, compares two engines query by query, and shows every query as a table or as bars (FedShop200 per
 template, the median over its instances, or per instance); a click on a query shows every engine on it with its number
-of answers, the number of reference answers, the failure messages, the query, and the command that replays it
-(scripts/rerun.py). A view can be shared by its address (#fed=fs&form=jou&metric=calls).
+of answers, the number of reference answers, the failure messages, the query, the command that replays it
+(scripts/rerun.py), and, on demand, the GRAPH query whose answers are the reference answers with its first
+REFERENCE_ROWS answers. A view can be shared by its address (#fed=fs&form=jou&metric=calls).
 
 Writes TO/index.html, explore-data.js (the data), explore.js (sparql-format.js, which pretty-prints the queries, and the
-explorer), explore.css, and queries/<federation>-<form>.js (loaded when a query is opened). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the
+explorer), explore.css, queries/<federation>-<form>.js (loaded when a query is opened), and
+reference/<federation>/<query>.js (loaded when its reference answers are opened; from OUTPUT/<federation>/truth/
+reference.tar.xz, write_references()). The functions build(), write_assets(), and data_script() serve other pages too (the companion site of the
 paper builds its explorer with them).
 
 The patched HeFQUIN (hefquin-patched), a local test build and not a released engine, is left out unless --all.
@@ -31,12 +34,14 @@ import json
 import re
 import shutil
 import sys
+import tarfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import CONFIG, FORMS, ROOT, path, reported_forms  # noqa: E402
+from common import CONFIG, FORMS, ROOT, engine_key, path, public_key, reported_forms  # noqa: E402
 from summarize import combine, load  # noqa: E402
+from ground_truth import as_graph  # noqa: E402
 
 FEDERATIONS = {"largerdfbench": "LargeRDFBench", "fedshop200": "FedShop200"}
 # LargeRDFBench's queries as written (svc) are its iri queries (config/config.yaml)
@@ -126,7 +131,7 @@ def build(output, exclude=()):
                            round(float(x["seconds"]), 3), int(x["requests"] or 0), round(float(x["mb"] or 0) * 1e6)]
                           for x in runs] if runs else None])
     return {"federations": [FEDERATIONS.get(f, f) for f in feds], "keys": feds, "forms": FORM_LABELS,
-            "engines": [{"id": e, "label": label, "color": color, "dash": dash} for e, label, color, dash in engines],
+            "engines": [{"id": public_key(e), "label": label, "color": color, "dash": dash} for e, label, color, dash in engines],
             "texts": texts, "rows": rows, "reference": [reference(output, fed) for fed in feds]}
 
 
@@ -147,6 +152,105 @@ def reference(output, fed):
     graph.update({k: graph[v] for k, v in gsame.items()})
     flat.update({k: flat[v] for k, v in fsame.items() if v in flat})
     return {**flat, **graph}
+
+
+# The reference answers shown per query (write_references()); the archive of the references has them all.
+REFERENCE_ROWS = 1000
+XSD = "http://www.w3.org/2001/XMLSchema#"
+
+
+def sparql_term(t):
+    """An RDF term of the SPARQL JSON results, written as in SPARQL (xsd: for the XML Schema datatypes); None: unbound."""
+    if t is None:
+        return None
+    if t["type"] == "uri":
+        return "<" + t["value"] + ">"
+    if t["type"] == "bnode":
+        return "_:" + t["value"]
+    lexical = json.dumps(t["value"], ensure_ascii=False)
+    if "xml:lang" in t:
+        return lexical + "@" + t["xml:lang"]
+    dt = t.get("datatype")
+    if not dt or dt == XSD + "string":
+        return lexical
+    return lexical + "^^" + ("xsd:" + dt[len(XSD):] if dt.startswith(XSD) else "<" + dt + ">")
+
+
+def first_answers(text, n):
+    """(variables, first n bindings) of a SPARQL JSON result, without parsing the rest (some have 400,000 rows)."""
+    dec = json.JSONDecoder()
+    variables, _ = dec.raw_decode(text, text.index("[", text.index('"vars"')))
+    i, rows = text.index("[", text.index('"bindings"')) + 1, []
+    skip = re.compile(r"[\s,]*")
+    while len(rows) < n:
+        i = skip.match(text, i).end()
+        if text[i] == "]":
+            break
+        b, i = dec.raw_decode(text, i)
+        rows.append(b)
+    return variables, rows
+
+
+def graph_queries(output, fed, queries=ROOT / "queries"):
+    """{query: (stem, GRAPH query, rewritten query file or None)} of the GRAPH references of a federation
+    (OUTPUT/<federation>/truth/ground-truth.log, "<q>-<form> (SERVICE as GRAPH) N rows"): the iri query with every
+    SERVICE as GRAPH (scripts/ground_truth.py, as_graph), or the rewritten query that the log names for it."""
+    log = Path(output) / fed / "truth" / "ground-truth.log"
+    out = {}
+    if not log.exists():
+        return out
+    for line in log.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"(\S+)-(\w+) \(SERVICE as GRAPH\) (.*)$", line)
+        if not m or m.group(2) not in QUERY_DIRS:
+            continue
+        q, form = m.group(1), m.group(2)
+        own = re.search(r"\(rewritten query (\S+)\)", m.group(3).split("; without LIMIT")[0])
+        if own and (ROOT / own.group(1)).exists():
+            out[q] = (f"{q}-{form}", (ROOT / own.group(1)).read_text(encoding="utf-8"), own.group(1))
+        elif (Path(queries) / fed / QUERY_DIRS[form] / f"{q}.rq").exists():
+            out[q] = (f"{q}-{form}", as_graph((Path(queries) / fed / QUERY_DIRS[form] / f"{q}.rq").read_text(encoding="utf-8")), None)
+    return out
+
+
+def write_references(data, to, output, queries=ROOT / "queries", n=REFERENCE_ROWS):
+    """reference/<federation>/<query>.js in TO for every query of the explorer whose GRAPH reference is in
+    OUTPUT/<federation>/truth/reference.tar.xz (reference/<q>-<form>.graph.json): its GRAPH query (graph_queries()),
+    its variables, and its first n answers, each term as in SPARQL. Sets data["references"] (per federation, the
+    queries that have one), data["reference_rows"], and data["repository"]. Returns {federation: (files, bytes)}."""
+    to = Path(to)
+    if (to / "reference").exists():
+        shutil.rmtree(str(to / "reference"))
+    data["references"], data["reference_rows"], data["repository"], written = [], n, REPOSITORY, {}
+    for fi, key in enumerate(data["keys"]):
+        archive = Path(output) / key / "truth" / "reference.tar.xz"
+        shown = {r[2] for r in data["rows"] if r[0] == fi}
+        wanted = {stem + ".graph.json": (q, stem, query, own)
+                  for q, (stem, query, own) in graph_queries(output, key, queries).items() if q in shown}
+        done = []
+        if archive.exists() and wanted:
+            (to / "reference" / key).mkdir(parents=True, exist_ok=True)
+            try:
+                where = archive.resolve().relative_to(ROOT).as_posix()
+            except ValueError:
+                where = None
+            with tarfile.open(archive, "r:xz") as tar:
+                for member in tar:
+                    name = member.name.rsplit("/", 1)[-1]
+                    if name not in wanted:
+                        continue
+                    q, stem, query, own = wanted[name]
+                    variables, rows = first_answers(tar.extractfile(member).read().decode("utf-8"), n)
+                    payload = {"query": query, "rewritten": own, "vars": variables, "archive": where,
+                               "file": member.name, "rows": [[sparql_term(b.get(v)) for v in variables] for b in rows]}
+                    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+                    (to / "reference" / key / f"{q}.js").write_text(
+                        "window.SERVAL_REFERENCE = window.SERVAL_REFERENCE || {};\n"
+                        f"window.SERVAL_REFERENCE[{json.dumps(key + '/' + q)}] = {text};\n", encoding="utf-8")
+                    done.append(q)
+        data["references"].append(sorted(done, key=order))
+        size = sum(f.stat().st_size for f in (to / "reference" / key).glob("*.js")) if done else 0
+        written[key] = (len(done), size)
+    return written
 
 
 def write_assets(data, to, queries=ROOT / "queries"):
@@ -194,7 +298,8 @@ def data_script(data):
 INTRO = """<p class="lead">Every query of the benchmark, with every engine: choose the federation and the formulation
 (or All, for every query at once; each formulation of a query counts as one query), the measure, and the engines. An engine's result on a query is the median run of its repetitions. Click a query (a point or a row) for the
 outcome of every engine, why the failed runs failed (the message of the engine, or how wrong answers differ from the
-reference answers), and the query.</p>"""
+reference answers), the query, and its reference answers: the GRAPH query that computes them and its first 1,000
+answers.</p>"""
 
 
 # The repository of the benchmark, linked from the banner and the footer of the explorer and of the companion site.
@@ -264,15 +369,18 @@ def main():
     a = p.parse_args()
     output = Path(a.output) if a.output else path("output")
     to = Path(a.to) if a.to else output / "summary" / "explore"
-    data = build(output, set(a.exclude) | (set() if a.all else UNOFFICIAL))
+    data = build(output, {engine_key(e) for e in a.exclude} | (set() if a.all else UNOFFICIAL))
     if not data["rows"]:
         sys.exit(f"no results in {output}/<federation>/r<k>/")
+    to.mkdir(parents=True, exist_ok=True)
+    refs = write_references(data, to, output)
     found = write_assets(data, to)
     missing = [f"{k}/{f}: {n - m}" for (k, f), (n, m) in found.items() if m < n]
     (to / "index.html").write_text(page(data, a.title, a.site), encoding="utf-8")
     print(f"{to}/index.html: {len(data['rows'])} query-engine pairs, {len(data['engines'])} engines, "
           f"{sum(1 for r in data['rows'] if r[4] != 'c')} failed ({sum(1 for r in data['rows'] if r[10] >= 0)} with a message)"
-          + (f"; queries missing: {', '.join(missing)}" if missing else "") + ("" if data["queries"] else "; no queries"))
+          + (f"; queries missing: {', '.join(missing)}" if missing else "") + ("" if data["queries"] else "; no queries")
+          + "; reference answers: " + ", ".join(f"{k} {n} queries ({b / 1e6:.1f} MB)" for k, (n, b) in refs.items()))
 
 
 if __name__ == "__main__":

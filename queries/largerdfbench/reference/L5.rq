@@ -1,0 +1,38 @@
+# Reference query of L5 (scripts/ground_truth.py): L5 as written with SERVICE as GRAPH, rewritten so that QLever
+# answers it in about 1 min instead of 46 min (2026-12-06). L5 joins LinkedTCGA-M with the gene side only through
+# FILTER (a band on ?position and str(?chromosome) = str(?lookupChromosome)); as written, QLever evaluates the
+# LinkedTCGA-M block (83 M rows) on its own, then the product.
+#   1. the gene side first, distinct (1 row on this data: chromosome 7, start, stop);
+#   2. its chromosome bound as STR(?lookupChromosome) to ?chromosome, so that LinkedTCGA-M joins on it (5 M records);
+#   3. the original FILTER, unchanged;
+#   4. a join with the gene side, which restores L5's multiplicities (L5 is not DISTINCT; 21 identical gene rows).
+# Equivalent to L5 as GRAPH when every tcga:chromosome of LinkedTCGA-M is a string literal (then ?chromosome =
+# STR(?lookupChromosome) as terms iff str(?chromosome) = str(?lookupChromosome)); ground_truth.py checks it first:
+# condition (string literals): SELECT DISTINCT ?c WHERE { GRAPH <http://example.org/LinkedTCGA-M> { ?r <http://tcga.deri.ie/schema/chromosome> ?c } }
+# Checked on 2026-12-06: 190,575 rows, equal as bags to the reference of the campaign of 2026-12 (L5 as written, QLever,
+# 2,774 s) and to the expected results of the LargeRDFBench Interoperable Edition (B5).
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX tcga: <http://tcga.deri.ie/schema/>
+PREFIX affymetrix: <http://bio2rdf.org/affymetrix_vocabulary:>
+SELECT ?methylationCNTNAP2 WHERE {
+  { SELECT ?lookupChromosome ?start ?stop ?methylationCNTNAP2 WHERE {
+      { SELECT DISTINCT ?lookupChromosome ?start ?stop WHERE {
+          GRAPH <http://example.org/Affymetrix> {
+            ?s affymetrix:x-symbol <http://bio2rdf.org/symbol:CNTNAP2> . ?s affymetrix:x-geneid ?geneId }
+          GRAPH <http://example.org/LinkedTCGA-A> {
+            ?geneId rdf:type tcga:expression_gene_lookup . ?geneId tcga:chromosome ?lookupChromosome .
+            ?geneId tcga:start ?start . ?geneId tcga:stop ?stop . } } }
+      BIND(STR(?lookupChromosome) AS ?chromosome)
+      GRAPH <http://example.org/LinkedTCGA-M> {
+        ?uri tcga:bcr_patient_barcode ?patient . ?patient tcga:result ?recordNo .
+        ?recordNo tcga:chromosome ?chromosome . ?recordNo tcga:position ?position .
+        ?recordNo tcga:beta_value ?methylationCNTNAP2 . }
+      FILTER (?position >= ?start && ?position <= ?stop && str(?chromosome) = str(?lookupChromosome))
+  } }
+  { SELECT ?lookupChromosome ?start ?stop WHERE {
+      GRAPH <http://example.org/Affymetrix> {
+        ?s affymetrix:x-symbol <http://bio2rdf.org/symbol:CNTNAP2> . ?s affymetrix:x-geneid ?geneId }
+      GRAPH <http://example.org/LinkedTCGA-A> {
+        ?geneId rdf:type tcga:expression_gene_lookup . ?geneId tcga:chromosome ?lookupChromosome .
+        ?geneId tcga:start ?start . ?geneId tcga:stop ?stop . } } }
+}

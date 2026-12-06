@@ -137,6 +137,7 @@ multisets since 2026-12-04 (as sets before). Their definitions: `benchmark/READM
 | 2026-12-02 17:02–23:11: LargeRDFBench, the runs hit by the full disk, again; evaluations and traces | `snakemake -c1 --rerun-incomplete largerdfbench motivation` | `2e9e338` |
 | 2026-12-02 23:12 to 2026-12-03 20:11: FedShop200, the remaining runs; evaluations, traces, summary | `snakemake -c1 --rerun-incomplete fedshop200`, `snakemake -c1 summary` | `2e9e338` |
 | 2026-12-04, ended 06:51: FedShop200 source assignments against the reference answers (`truth/assignment.md`) | `python3 scripts/check_assignment.py fedshop200` | `2e9e338` |
+| 2026-12-06 10:05–12:12: LargeRDFBench L4, corrected, run again (below): its 96 runs (10:05–11:51), then the evaluations and traces of the three repetitions, and the summary | `prepare_rerun.sh` (below), `python3 scripts/endpoint.py start largerdfbench`, `snakemake -c1 -R run largerdfbench`, `python3 scripts/summarize.py`, `python3 scripts/explore.py` | `6b78173`, with the L4 queries of the working directories corrected as in `queries/`; the scripts of the runs are unchanged since |
 
 The summary in `summary/` and the explorer were then made again from these files without the generated `service-iri`
 queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files are those of the server.
@@ -209,7 +210,8 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   the other forms generated from the queries as written; the motivating example: written by hand from S6); the nine
   reports regenerated on wan from `results.csv` (`write_report` only, no judging).
 - **Reference answers published (2026-12-05).** `fedshop200/truth/reference.tar.xz` (260 files, 25,203 rows),
-  `largerdfbench/truth/reference.tar.xz` (35 files, 1,598,471 rows, with `L6.reference-source.txt`) and
+  `largerdfbench/truth/reference.tar.xz` (35 files, 1,598,471 rows, with `L6.reference-source.txt`; since 2026-12-06,
+  36 files, below) and
   `largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows): the `GRAPH` references of the campaign as they are
   in `output-2026-12/<federation>/truth/reference/` on wan, one file per query (its iri form; the files of the other
   formulations are byte-identical copies, checked by MD5 for every query), without the flat references and without
@@ -220,6 +222,63 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   violations over the 722 `SERVICE` clauses with a variable (FedShop200 var-jou 280, var-uoj 280; LargeRDFBench var-jou
   79, var-uoj 79, motivating example 4); the iri forms have none. Under this condition both readings of `SERVICE` with
   a variable give the answers of the unfolded query, those of the iri query.
+- **Rewritten reference queries for L5, L6 and C5 (2026-12-06).** These three LargeRDFBench queries join two graph
+  patterns only through a `FILTER`. With `SERVICE` as `GRAPH`, QLever takes 46 min on L5 and does not finish L6 or C5
+  without its `LIMIT` within 1 h; a replay on a slower machine got no reference for L5 either. Their references are now
+  computed with rewritten `GRAPH` queries (`queries/largerdfbench/reference/`, `scripts/ground_truth.py`):
+  - L6 (`L6.rq`): the gene side first, as its distinct chromosomes; exact on any data, since L6 is `SELECT DISTINCT`
+    over the records' variables. 282,154 rows.
+  - L5 (`L5.rq`): the same, then a join of LinkedTCGA-M on `BIND(STR(?lookupChromosome) AS ?chromosome)`, the band
+    `FILTER` unchanged, and a join with the gene side that restores the multiplicities. Exact when every chromosome of
+    LinkedTCGA-M is a string literal (24 values, checked). 190,575 rows.
+  - C5 without `LIMIT` (`C5-nolimit.rq`): LMDB joined on `BIND(STR(?actor_name_en) AS ?actor_name)`. Exact when every
+    `linkedmdb:actor_name` is a string literal (48,737 values, checked). 39,437 rows.
+  - **Checks.** The references were computed on wan apart from the campaign (`/GDD/serval/tmp/truth-rewrite`; 6 min for
+    C5, L5 and L6, most of it for C5 with its `LIMIT 500`). They equal, as bags, the campaign's references (L5 from
+    QLever in 46 min, L6 from Virtuoso, C5 with `LIMIT`), the expected results of the Interoperable Edition (B5, B6),
+    and Virtuoso 7.2.7's answer to C5 as written without `LIMIT` (2026-11-30). The three repetitions of LargeRDFBench,
+    judged again with them (`evaluate.py`; no engine run), give the campaign's `results.csv` and `REPORT.md`, byte for
+    byte: 3,072 runs, no change. C5, which had no reference without `LIMIT`, is now judged against one instead of on
+    the endpoint (`answers_of_graph`), with the same outcomes.
+  - **Published references.** `largerdfbench/truth/reference.tar.xz` holds L6 from `L6.rq` (QLever) in place of
+    Virtuoso's answer, and C5 without `LIMIT` from `C5-nolimit.rq`; `L6.reference-source.txt` is removed. 36 files,
+    1,637,908 rows (35 files and 1,598,471 rows before, + 39,437). L5 and C5 with `LIMIT` keep the campaign's files,
+    equal as bags to the new ones. The archive is built by the same command as before, which rebuilds the former one
+    byte for byte. `largerdfbench/truth/ground-truth.log` ends with the lines of the new computation. The campaign's
+    directory on wan, `output-2026-12`, keeps its references of C5, L5 and L6.
+- **LargeRDFBench L4 corrected and run again (2026-12-06).** L4 applies `REGEX` to `?country`, the object of
+  `dbpedia:country`, whose 15 values in LinkedTCGA-A are IRIs: a type error in SPARQL 1.1, so the query as written had
+  no answer (reference: 0 rows), and every engine that sends the `FILTER` with its pattern was correct with 0 rows.
+  Virtuoso casts the IRI to a string, which gives the expected result of the Interoperable Edition (B4, 397,204 rows).
+  L4 is corrected with `REGEX(STR(?country), …)` (`queries/README.md`, `scripts/generate_queries.py`) and was run again
+  in the campaign.
+  - **Checks before the runs.** With the documented sources, the generator changes the 5 files of L4 only, by `STR`
+    only; the 875 other queries are identical. The reference of the corrected query (`ground_truth.py`, 397,204 rows)
+    is the same for the four forms and their flat versions, and equals B4 as bags.
+  - **The rerun.** Everything it changed was first copied to `/GDD/serval/tmp/l4-fix/backup` on the server. The script
+    `prepare_rerun.sh` corrected the 32 L4 queries of the working directories (`truth`, `r1`–`r3`; `queries/` and
+    `queries-paths/`) as in `queries/` and replaced the L4 references. It removed the 32 L4 rows of each
+    `runs/runs.csv`, moving their run files to the backup, and removed the `runs/<engine>.done` markers. The endpoint
+    was started again from the campaign's directory, since its proxy had been started for another experiment and
+    logged elsewhere. `snakemake -c1 -R run largerdfbench` then ran the 96 L4 runs: `run_engines.py` skips the runs
+    in `runs.csv`, which leaves 4 forms × 8 engines × 3 repetitions. The `service-iri` form is included, so that no L4
+    row comes from the former query. Snakemake then judged the three repetitions again and computed their traces,
+    and the summary was made again.
+  - **Outcome.** Outside L4, `results.csv`, `exec-times.csv`, `failures.csv` and `trace-runs.csv` of the three
+    repetitions are unchanged (992 runs each), and so is `summary/cases.csv` (the 23 rows that change are L4's). In L4,
+    one outcome changes, the same in the three repetitions: the Virtuoso client on `svc` and `pure` was correct with
+    0 rows and now times out. The 15 correct runs of each repetition return the 397,204 rows of the reference, in 3 to
+    16 s instead of 1 to 4 s.
+  - **Published references.** `largerdfbench/truth/reference.tar.xz` holds the reference of the corrected L4: 36 files,
+    2,035,112 rows. `ground-truth.log` ends with its lines.
+- **The flat versions are no longer computed with the reference answers (2026-12-06).** They are not reference
+  answers: every query of the campaign has its `GRAPH` reference (LargeRDFBench 128, FedShop200 540, the motivating
+  example 2), and LargeRDFBench was judged in the campaign without any flat file. `scripts/ground_truth.py` computes them
+  only with `--flat`, for the forms that `scripts/check_assignment.py` reads (rule `check_assignment`). `scripts/evaluate.py`
+  no longer falls back on a flat reference in a working directory with `GRAPH` references: a missing one stops the
+  evaluation. No outcome of the campaign changes. The check of the source assignments is kept:
+  `fedshop200/truth/assignment.md` (q07i) and `largerdfbench/truth/assignment.md` (C4, from the check of 2026-11-30 on
+  QLever and Virtuoso 7.2.7, `formulations-qlever.md` and `formulations-virtuoso.md`).
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

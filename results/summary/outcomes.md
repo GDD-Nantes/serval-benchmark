@@ -8,43 +8,43 @@ LargeRDFBench's queries as written (as-written) are its iri workload (config/con
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.3.0 | 26 | 1 | 0 | 5 | 2.27 | 327 |
+| Jena 6.3.0 | 26 | 1 | 0 | 5 | 3.04 | 331 |
 | RDF4J 6.1.0 | 23 | 0 | 1 | 8 | 1.59 | 212 |
-| FedX 6.1.0 | 25 | 0 | 3 | 4 | 1.42 | 94 |
+| FedX 6.1.0 | 25 | 0 | 3 | 4 | 1.98 | 96 |
 | FeDivers-exec | 24 | 0 | 3 | 5 | 1.84 | 94 |
-| HeFQUIN 0.0.14 | 28 | 1 | 0 | 3 | 1.33 | 179 |
-| Comunica 5.5.1 | 28 | 0 | 0 | 4 | 1.57 | 173 |
+| HeFQUIN 0.0.14 | 28 | 1 | 0 | 3 | 1.33 | 189 |
+| Comunica 5.5.1 | 28 | 0 | 0 | 4 | 1.57 | 181 |
 | QLever 0.6.0 (client) | 25 | 2 | 0 | 5 | 1.24 | 82 |
-| Virtuoso 7.2.17 (client) | 15 | 1 | 9 | 7 | 0.13 | 155 |
-| Virtual best engine | 30 | | | | 0.59 | 51 |
+| Virtuoso 7.2.17 (client) | 14 | 1 | 9 | 8 | 0.19 | 155 |
+| Virtual best engine | 30 | | | | 0.71 | 53 |
 
 ## largerdfbench, gp-aware (32 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.3.0 | 26 | 1 | 0 | 5 | 2.34 | 332 |
+| Jena 6.3.0 | 26 | 1 | 0 | 5 | 3.22 | 335 |
 | RDF4J 6.1.0 | 18 | 0 | 1 | 13 | 1.06 | 153 |
-| FedX 6.1.0 | 22 | 0 | 1 | 9 | 0.67 | 139 |
-| FeDivers-exec | 25 | 0 | 2 | 5 | 0.66 | 111 |
+| FedX 6.1.0 | 22 | 0 | 1 | 9 | 1.62 | 142 |
+| FeDivers-exec | 25 | 0 | 2 | 5 | 0.76 | 114 |
 | HeFQUIN 0.0.14 | 0 | 0 | 32 | 0 | nan | 0 |
 | Comunica 5.5.1 | 23 | 0 | 2 | 7 | 0.93 | 53 |
 | QLever 0.6.0 (client) | 0 | 0 | 32 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 32 | 0 | nan | 0 |
-| Virtual best engine | 29 | | | | 0.64 | 98 |
+| Virtual best engine | 29 | | | | 0.66 | 101 |
 
 ## largerdfbench, result-aware (32 queries, 3 repetitions)
 
 | Engine | correct | W | E | T | median (s) | total (s) |
 |---|---|---|---|---|---|---|
-| Jena 6.3.0 | 26 | 1 | 0 | 5 | 2.32 | 331 |
+| Jena 6.3.0 | 26 | 1 | 0 | 5 | 3.08 | 334 |
 | RDF4J 6.1.0 | 18 | 0 | 1 | 13 | 1.15 | 150 |
-| FedX 6.1.0 | 22 | 0 | 1 | 9 | 0.66 | 139 |
-| FeDivers-exec | 25 | 0 | 2 | 5 | 0.48 | 107 |
-| HeFQUIN 0.0.14 | 20 | 1 | 8 | 3 | 0.84 | 71 |
+| FedX 6.1.0 | 22 | 0 | 1 | 9 | 1.62 | 142 |
+| FeDivers-exec | 25 | 0 | 2 | 5 | 0.65 | 110 |
+| HeFQUIN 0.0.14 | 20 | 1 | 8 | 3 | 0.84 | 83 |
 | Comunica 5.5.1 | 22 | 0 | 4 | 6 | 0.77 | 45 |
 | QLever 0.6.0 (client) | 0 | 0 | 32 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 32 | 0 | nan | 0 |
-| Virtual best engine | 29 | | | | 0.48 | 55 |
+| Virtual best engine | 29 | | | | 0.53 | 58 |
 
 ## fedshop200, service-iri (180 queries, 3 repetitions)
 

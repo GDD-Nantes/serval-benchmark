@@ -26,6 +26,20 @@ FORMS = {"as-written": "svc", "service-iri": "pure", "gp-aware": "jou", "result-
 # VALUES, join over union and union over join. LargeRDFBench's queries as written are its iri queries (config/config.yaml)
 WORKLOAD_LABELS = {"as-written": "iri (as written)", "service-iri": "iri", "gp-aware": "var-jou", "result-aware": "var-uoj"}
 
+# The public name of an engine whose key (config/config.yaml, the engine column of results/) differs (2026-12-06): the
+# pages, the explorer, and the commands they show use it, and the scripts that take engine names accept both.
+PUBLIC_KEYS = {"fedx-modified": "fedivers-exec"}
+
+
+def public_key(engine):
+    """The name of an engine as the pages and the commands they show give it."""
+    return PUBLIC_KEYS.get(engine, engine)
+
+
+def engine_key(name):
+    """The key of an engine (config/config.yaml) named by its key or its public name."""
+    return {v: k for k, v in PUBLIC_KEYS.items()}.get(name, name)
+
 
 def reported_forms(fed):
     """The forms that the reports show for a federation: those of its workloads in config/config.yaml. The runs of
