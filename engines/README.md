@@ -12,7 +12,7 @@ of the FeDivers experiments, which has no release. The campaign of 2026-11 used 
 | `fedx` | [FedX](https://rdf4j.org/documentation/programming/federation/) 6.1.0 (RDF4J; 2026-11: 5.3.2), the members declared | `Rdf4jRun fedx` |
 | `fedivers-exec` | FeDivers-exec, the modified FedX of the [FeDivers experiments](https://github.com/GDD-Nantes/fedivers-experiments) (`jars/custom-fedx.jar`): bound joins as `VALUES` blocks of 30, parallel union and join workers | its command line |
 | `hefquin` | [HeFQUIN](https://github.com/LiUSemWeb/HeFQUIN) 0.0.14 (release) | `bin/hefquin`, a federation description of the members |
-| `hefquin-serval` | HeFQUIN-serval, branch `hefquin-serval` only: HeFQUIN's development version, `main` at commit [`eefe6c0`](https://github.com/LiUSemWeb/HeFQUIN/commit/eefe6c03188e8497699adc6a2e999ca800bee944) of 2026-12-05 (not a release) | `bin/hefquin` with `HEFQUIN_HOME` set, as `hefquin` |
+| `hefquin-serval` | HeFQUIN-serval, branch `hefquin-serval` only: [HeFQUIN 0.0.15](https://github.com/LiUSemWeb/HeFQUIN/releases/tag/0.0.15) (release of 2026-12-06), not in the campaign (see the image below) | `bin/hefquin` with `HEFQUIN_HOME` set, as `hefquin` |
 | `comunica` | [Comunica](https://comunica.dev/) 5.5.1 (the git tag `v5.5.1` of the release), with `--serviceAllowVariableTargets`; members addressed by path, since its HTTP client drops the query string of endpoint IRIs. 2026-11: engine `comunica-dev`, the development version (`master`, commit [`9b43a2c`](https://github.com/comunica/comunica/commit/9b43a2c) of 2026-10-26, which fixed `SERVICE` with a variable endpoint before any release had the fix; 5.5.1 contains that commit) | `query-sparql` |
 | `qlever` | [QLever](https://github.com/ad-freiburg/qlever) [v0.6.0](https://github.com/ad-freiburg/qlever/releases/tag/v0.6.0) (2026-11: git `a96c6ce`), a server without data used as a client | HTTP, port 7051 (`engines/clients.py`) |
 | `virtuoso` | [Virtuoso](https://github.com/openlink/virtuoso-opensource/releases/tag/v7.2.17) 7.2.17 (2026-11: 7.2.7), a server without data used as a client | HTTP, port 7031 (`engines/clients.py`) |
@@ -41,24 +41,28 @@ FeDivers-exec has the key `fedx-modified` in `config/config.yaml` and in the res
   2026-11-22, that image has the same files, byte for byte, except for products of Comunica's build that SERVAL does not
   run (`results/engine-image-check.md`). `python3 engines/compare_images.py IMAGE_A IMAGE_B` repeats this comparison.
   `build.py` refuses to replace an existing image or archive: build under another tag (`--tag`) to compare.
-- `serval/engines:2026-12-05-hefquin-serval` (branch `hefquin-serval`): `serval/engines:2026-12-01` plus
-  HeFQUIN-serval in `/opt/serval/hefquin-serval` (`engines/hefquin-serval/Dockerfile`). HeFQUIN has no release after
-  0.0.14 (2026-10-22). Its `main` at `eefe6c0` is 115 commits ahead, with fixes for `VALUES`-`SERVICE` combinations in
-  `UNION` branches and subqueries (#799, #801, #803), for Jena-renamed variables (#798, #804), and for projections lost
-  in bind joins (#792). The image derives from the engine image, so every other engine is unchanged by construction. Its
-  build stage fetches the commit, checks it, and compiles it with Maven 3.9.9 and the image's JDK, with Maven
-  Central's checksums checked; tests and Javadoc are skipped. It lays out the result as HeFQUIN's release script does:
-  `bin/`, and the shaded jar of `hefquin-cli` in `libs/`. Build it with `python3 engines/build.py --context
-  engines/hefquin-serval --tag serval/engines:2026-12-05-hefquin-serval --archive
-  serval-data/images/serval-engines-2026-12-05-hefquin-serval.tar.gz`. Without `--context`, `build.py` would build
+- `serval/engines:2026-12-06-hefquin-serval` (branch `hefquin-serval`): `serval/engines:2026-12-01` plus
+  HeFQUIN-serval, the release asset of HeFQUIN 0.0.15 checked against GitHub's digest, in
+  `/opt/serval/hefquin-serval/HeFQUIN-0.0.15` (`engines/hefquin-serval/Dockerfile`). The image derives from the engine
+  image, so every other engine, HeFQUIN 0.0.14 included, is unchanged by construction. Build it with
+  `python3 engines/build.py --context engines/hefquin-serval --tag serval/engines:2026-12-06-hefquin-serval --archive
+  serval-data/images/serval-engines-2026-12-06-hefquin-serval.tar.gz`. Without `--context`, `build.py` would build
   `engines/Dockerfile` under this tag.
 
-  To run it apart from the campaign, `config/config.yaml` on the branch sets `output: output-hefquin-serval`. That
-  output holds copies of the campaign's working directories: `queries/`, `queries-paths/`, `queries.done`, the
+  The campaign keeps HeFQUIN 0.0.14. Version 0.0.14 predates SERVAL. Version 0.0.15 was released after HeFQUIN's
+  developers had seen SERVAL's queries and results, and it fixes failures that SERVAL reports, so it would not be
+  compared fairly with the other engines. Until 2026-12-06, HeFQUIN-serval was HeFQUIN's `main` at commit
+  [`eefe6c0`](https://github.com/LiUSemWeb/HeFQUIN/commit/eefe6c03188e8497699adc6a2e999ca800bee944), compiled from
+  source in `serval/engines:2026-12-05-hefquin-serval`. Its Dockerfile and results are at commit `2af7397` of the
+  branch. Version 0.0.15 is `eefe6c0` plus a fix for `VALUES`-`SERVICE` combinations within `OPTIONAL` blocks
+  (`9d8057d`) and a default of 50 parallel requests per server (#805).
+
+  To run it apart from the campaign, `config/config.yaml` on the branch sets `output: output-hefquin-serval-0.0.15`.
+  That output holds copies of the campaign's working directories: `queries/`, `queries-paths/`, `queries.done`, the
   `reference` link, and `truth/`. The endpoint is restarted from the branch, so its proxy log and trace record these
   runs only. The runs use `python3 scripts/run_engines.py OUT/FED/rN FED hefquin-serval`. They are evaluated by the
   commands of the rule `evaluate` of the `Snakefile`, with `ENGINES=hefquin-serval`, then traced by the rule `traces`.
-  These runs are compared with the campaign's runs case by case. The results of the runs of 2026-12-05 are in
+  These runs are compared with the campaign's runs case by case. The results are in
   [`results-hefquin-serval/`](../results-hefquin-serval/README.md).
 - QLever v0.6.0 (`adfreiburg/qlever@sha256:3a777f06…`, Docker tag `commit-6c5861a652`): the endpoint and the QLever client (2026-11: git `a96c6ce`, `sha256:cdb1516d…`).
 - Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`, tag `7.2.17-r25-g6eb68b6-ubuntu`; 2026-11: `7.2.7`): the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP

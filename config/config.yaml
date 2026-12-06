@@ -7,8 +7,9 @@ data: serval-data
 # Branch hefquin-serval: the runs of hefquin-serval alone, apart from the campaign (output-2026-12 on main). Its working
 # directories are copies of those of the campaign (queries, queries-paths, the reference answers), so that hefquin-serval
 # runs the same queries and is judged against the same answers; the endpoint is started from this branch, so that its
-# proxy log and trace are those of these runs only (engines/README.md, HeFQUIN-serval)
-output: output-hefquin-serval
+# proxy log and trace are those of these runs only (engines/README.md, HeFQUIN-serval). HeFQUIN-serval is HeFQUIN 0.0.15
+# since 2026-12-06; the runs of HeFQUIN's main at eefe6c0 (2026-12-05) are in output-hefquin-serval on the server
+output: output-hefquin-serval-0.0.15
 
 # Timeout of a run, in seconds (the engine is killed after it)
 timeout: 120
@@ -38,10 +39,10 @@ endpoint:
 engines:
   # image of the client engines (engines/README.md); engines/load.sh loads it from the archive
   # the latest releases on 2026-12-01 (engines/Dockerfile); the campaign of 2026-11 used serval/engines:2026-11-12.
-  # Branch hefquin-serval: that image plus HeFQUIN-serval, HeFQUIN at a commit of main (engines/hefquin-serval), which
-  # keeps every other engine unchanged; on main: serval/engines:2026-12-01, serval-engines-2026-12-01.tar.gz
-  image: serval/engines:2026-12-05-hefquin-serval
-  archive: serval-data/images/serval-engines-2026-12-05-hefquin-serval.tar.gz
+  # Branch hefquin-serval: that image plus HeFQUIN-serval, HeFQUIN 0.0.15 (engines/hefquin-serval), which keeps every
+  # other engine unchanged; on main: serval/engines:2026-12-01, serval-engines-2026-12-01.tar.gz
+  image: serval/engines:2026-12-06-hefquin-serval
+  archive: serval-data/images/serval-engines-2026-12-06-hefquin-serval.tar.gz
   cpus: "8-15"
   # memory of the container of every client engine, the QLever and Virtuoso clients included (no swap): the endpoint's
   # memory (endpoint.memory); 16g since 2026-12-01 (the campaign of 2026-11 used 24g)
@@ -52,8 +53,8 @@ engines:
   # (2026-11: JVM 15.7 GB, Node.js its default 4.1 GB, QLever 6 GB, Virtuoso 6 GB plus 2.6 GB of buffers)
   work_memory_gb: 12
   # the engines, in the order of the runs of each case; comunica addresses the members by path (comunica-dev: the
-  # development version of the campaign of 2026-11); hefquin-serval: the development version of HeFQUIN (branch
-  # hefquin-serval only, not a release)
+  # development version of the campaign of 2026-11); hefquin-serval: HeFQUIN 0.0.15 (branch hefquin-serval only; the
+  # campaign keeps HeFQUIN 0.0.14, which predates SERVAL)
   # fedx-modified: FeDivers-exec, named fedivers-exec on the pages and in the commands they show (scripts/common.py)
   list: [jena, rdf4j, fedx, fedx-modified, hefquin, hefquin-serval, comunica, qlever, virtuoso]
 
@@ -87,10 +88,9 @@ federations:
     reference: graph
     reference_timeout: 3600
 
-# Description of the setting, copied into every REPORT.md (branch hefquin-serval: the image of engines.image; the
-# REPORT.md files of results-hefquin-serval/ were written before this line was changed and name serval/engines:2026-12-01)
+# Description of the setting, copied into every REPORT.md (branch hefquin-serval: the image of engines.image)
 setting: >-
   QLever v0.6.0 with `-j 8` and `disable-caching=true` (no result cache), proxy cap 8 (`--max-concurrent 8`)
   writing a trace of every request; engines and endpoint on the same server: endpoint on cores 0-7, each client
-  engine in a container (serval/engines:2026-12-05-hefquin-serval) on cores 8-15 with 16 GB (12 GB for the engine itself); one engine at a time, each run starting
+  engine in a container (serval/engines:2026-12-06-hefquin-serval) on cores 8-15 with 16 GB (12 GB for the engine itself); one engine at a time, each run starting
   once the endpoint is idle (restarted when still busy after 660 s)

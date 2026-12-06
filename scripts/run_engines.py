@@ -32,9 +32,9 @@ import virtuoso  # noqa: E402
 # the engines inside the image (engines/Dockerfile)
 J6, R, RUNNERS = "/opt/serval/jena/lib", "/opt/serval/rdf4j/lib", "/opt/serval/runners/build"
 H = "/opt/serval/hefquin/HeFQUIN-0.0.14/bin/hefquin"
-# HeFQUIN-serval, HeFQUIN at a commit of main (engines/hefquin-serval): HEFQUIN_HOME set, since the image sets it to
-# 0.0.14, and bin/hefquin takes the jar of HEFQUIN_HOME when it is set
-HS = "/opt/serval/hefquin-serval"
+# HeFQUIN-serval, HeFQUIN 0.0.15 (engines/hefquin-serval): HEFQUIN_HOME set, since the image sets it to 0.0.14, and
+# bin/hefquin takes the jar of HEFQUIN_HOME when it is set
+HS = "/opt/serval/hefquin-serval/HeFQUIN-0.0.15"
 CDEV = "/opt/serval/comunica-dev/engines/query-sparql/bin/query.js"  # the development version of the campaign of 2026-11
 CREL = "/opt/serval/comunica/engines/query-sparql/bin/query.js"  # the release (engines/Dockerfile)
 FEDX_MOD = "/opt/serval/fedx-custom/custom-fedx.jar"

@@ -49,11 +49,11 @@ FORM_LABELS = {"svc": "iri (as written)", "pure": "iri", "jou": "var-jou", "uoj"
 QUERY_DIRS = {code: name for name, code in FORMS.items()}  # svc -> as-written, ...
 # The engines in the order of the paper's tables, with their labels and the line styles of its figures: the
 # categorical slots of a validated palette, one hue per engine; the two clients share a gray, told apart by the dash,
-# and the patched HeFQUIN and HeFQUIN-serval (HeFQUIN at a commit of main, branch hefquin-serval) keep HeFQUIN's hue
+# and the patched HeFQUIN and HeFQUIN-serval (HeFQUIN 0.0.15, branch hefquin-serval) keep HeFQUIN's hue
 # with a dash.
 ENGINES = [("jena", "Jena 6.3.0", "#eda100", ""), ("rdf4j", "RDF4J 6.1.0", "#e87ba4", ""),
            ("fedx", "FedX 6.1.0", "#2a78d6", ""), ("hefquin", "HeFQUIN 0.0.14", "#1baf7a", ""),
-           ("hefquin-serval", "HeFQUIN-serval (main eefe6c0)", "#1baf7a", "2 2"),
+           ("hefquin-serval", "HeFQUIN-serval (0.0.15)", "#1baf7a", "2 2"),
            ("comunica-dev", "Comunica (dev.)", "#008300", ""), ("comunica", "Comunica 5.5.1", "#008300", ""),
            ("fedx-modified", "FeDivers-exec", "#eb6834", ""),
            ("hefquin-patched", "HeFQUIN, patched", "#1baf7a", "5 3"), ("qlever", "QLever 0.6.0 (client)", "#52514e", ""),

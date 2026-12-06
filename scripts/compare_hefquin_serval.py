@@ -4,7 +4,7 @@ Median run of the repetitions as scripts/summarize.py (combine). Reads only; pri
 
 Usage: python3 scripts/compare_hefquin_serval.py CAMPAIGN BRANCH FED
   CAMPAIGN  the results of the campaign: results/ (or output-2026-12 on the server)
-  BRANCH    those of HeFQUIN-serval: results-hefquin-serval/ (or output-hefquin-serval on the server)
+  BRANCH    those of HeFQUIN-serval: results-hefquin-serval/ (or output-hefquin-serval-0.0.15 on the server)
   FED       fedshop200 or largerdfbench
 results-hefquin-serval/compare-FED.md were written by it.
 """

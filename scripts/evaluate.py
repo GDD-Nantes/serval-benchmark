@@ -75,7 +75,7 @@ DATA = os.environ.get("DATA_DESCRIPTION") or {"fedshop200": "local QLever index 
 # the engines evaluated
 ENGINES = os.environ.get("ENGINES", "fedx fedx-modified hefquin jena rdf4j comunica").split()
 NAMES = {"jena": "Jena 6.3.0", "rdf4j": "RDF4J 6.1.0", "fedx": "FedX 6.1.0", "fedx-modified": "FeDivers-exec",
-         "hefquin": "HeFQUIN 0.0.14", "hefquin-serval": "HeFQUIN-serval (main eefe6c0)", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
+         "hefquin": "HeFQUIN 0.0.14", "hefquin-serval": "HeFQUIN-serval (0.0.15)", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
          "qlever": "QLever v0.6.0", "virtuoso": "Virtuoso 7.2.17"}
 
 
