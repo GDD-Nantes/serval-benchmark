@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Compute the ground truth of each prepared Value/Service query: its flat version, i.e., the
-query without source assignment (no SERVICE clause, no VALUES clause binding a service variable,
+"""Compute the reference answers of the prepared queries (rule truth). A federation with reference: graph
+(config.yaml; LargeRDFBench since 2026-12-01, FedShop200 since 2026-12-04) takes those of its iri query with SERVICE
+evaluated as GRAPH (below). Otherwise (reference: flat, the campaign of 2026-11), or with --flat: its flat version, i.e.,
+the query without source assignment (no SERVICE clause, no VALUES clause binding a service variable,
 no GRAPH clause), evaluated centrally over the union of the graphs. Engines are compared with it
 on sets of answers (evaluate.py): the union of the graphs counts a triple once even when several
 members hold it, whereas a federated evaluation finds it at each of them (LargeRDFBench S7, C3,
@@ -38,10 +40,13 @@ other forms are generated from it, scripts/check_lrb_formulations.py), otherwise
 endpoint of the proxy serves one graph, so SERVICE as GRAPH has the semantics of SERVICE unless two SERVICE clauses
 join on a blank node, whose scope is the response of one endpoint: FedShop200 has no blank node, and in LargeRDFBench
 only SWDFood has some, which no query joins with another clause on the same member (checked by
-scripts/check_assignment.py --blank-nodes). The flat references are computed
-as well: they check the source assignment (scripts/check_assignment.py), since an assignment can lose answers
-(LargeRDFBench C4) or place an OPTIONAL inside SERVICE (FedShop200 q07i), and evaluate.py takes the GRAPH reference
-where there is one. The GRAPH queries go to the backend directly (not through the proxy, whose log is the campaign's),
+scripts/check_assignment.py --blank-nodes). The flat versions are then not
+reference answers and are not computed (since 2026-12-06; from 2026-12-04 they were computed as well). With --flat,
+only they are computed, without the GRAPH references, for scripts/check_assignment.py (rule check_assignment): the
+comparison tells whether the federated query, with its source assignment and decomposition, has the answers of the
+original query over the union of the members. It differs on LargeRDFBench C4, whose authors' assignment loses 4,117 of
+its 74,936 answers without LIMIT, and on FedShop200 q07i, whose OPTIONAL inside SERVICE adds 7 distinct answers
+(results/*/truth/assignment.md). The GRAPH queries go to the backend directly (not through the proxy, whose log is the campaign's),
 with the time limit federations.<fed>.reference_timeout: QLever's timeout parameter, with its access token (L5 takes
 46 min). A query without an iri form in the working directory (the motivation queries S6-jou and S6-uoj) takes
 its query as written, queries/<fed>/as-written/<q>.rq (iri_query).
@@ -56,7 +61,8 @@ answers must all be string literals (no language tag, xsd:string), checked on th
 used (rewritten). If the condition fails or cannot be checked, the query with SERVICE as GRAPH is evaluated instead.
 ground-truth.log names the rewritten query used, or why it was not.
 
-Usage: [WORK=dir] [FED=federation] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
+Usage: [WORK=dir] [FED=federation] python3 ground_truth.py [endpoint base, default http://localhost:7003/] [--flat]
+  --flat  the flat versions only (for scripts/check_assignment.py), not the GRAPH references
   FED  default: the name of WORK's parent directory (OUTPUT/<federation>/truth)
 """
 import json
@@ -70,7 +76,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("WORK", HERE)).resolve()
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:7003/"
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+BASE = ARGS[0] if ARGS else "http://localhost:7003/"
+FLAT = "--flat" in sys.argv[1:]  # the flat versions only (scripts/check_assignment.py)
 FED = os.environ.get("FED") or WORK.parent.name
 # the member endpoints of the SERVAL proxy, <http://localhost:PORT/?default-graph-uri=G>
 MEMBER = re.compile(r"<http://localhost:\d+/\?default-graph-uri=([^<>\s]+)>")
@@ -387,8 +395,12 @@ def main():
     (WORK / "reference").mkdir(parents=True, exist_ok=True)
     files = sorted((WORK / "queries").glob("*.rq"))
     graph = graph_settings()
-    if graph:  # the GRAPH references; the flat ones below check the source assignment
+    if graph and not FLAT:  # the GRAPH references; the flat versions only with --flat (scripts/check_assignment.py)
         graph_references(files, *graph)
+        return
+    if FLAT:  # the forms that scripts/check_assignment.py reads: svc and pure (whose flat version is that of jou)
+        files = [qf for qf in files if qf.stem.rsplit("-", 1)[1] in ("svc", "pure")
+                 or (qf.stem.endswith("-jou") and qf.with_name(qf.stem[:-4] + "-pure.rq").exists())]
     unfolded = [qf for qf in files if qf.stem.endswith("-pure") and qf.with_name(qf.stem[:-5] + "-jou.rq").exists()]
     for qf in files:
         if qf in unfolded:

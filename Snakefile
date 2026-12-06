@@ -81,8 +81,9 @@ rule workdir:
 
 
 rule truth:
-    """Reference answers, evaluated by the endpoint (scripts/ground_truth.py): the flat version of every query, or for a
-    federation with reference: graph (both since 2026-12-04), its iri form with SERVICE evaluated as GRAPH as well."""
+    """Reference answers, evaluated by the endpoint (scripts/ground_truth.py): for a federation with reference: graph
+    (both since 2026-12-04), its iri form with SERVICE evaluated as GRAPH; with reference: flat, the flat version of
+    every query. The flat versions are not computed for reference: graph (since 2026-12-06; rule check_assignment)."""
     input: OUT + "/{fed}/truth/queries.done"
     output: touch(OUT + "/{fed}/truth/reference/truth.done")
     log: OUT + "/{fed}/truth/ground-truth.log"
@@ -94,8 +95,7 @@ rule truth:
 
 rule motivation_truth:
     """Reference answers of the motivation queries: as for the other queries, the query as written (S6) with SERVICE
-    evaluated as GRAPH, copied for S6-jou and S6-uoj (since 2026-12-04; their flat versions before, still computed as
-    a check)."""
+    evaluated as GRAPH, copied for S6-jou and S6-uoj (since 2026-12-04; their flat versions before)."""
     input: OUT + "/largerdfbench/motivation-truth/queries.done"
     output: touch(OUT + "/largerdfbench/motivation-truth/reference/truth.done")
     log: OUT + "/largerdfbench/motivation-truth/ground-truth.log"
@@ -106,13 +106,19 @@ rule motivation_truth:
 
 
 rule check_assignment:
-    """SERVICE as GRAPH against the reference answers: the source assignment loses no answer (scripts/check_assignment.py).
-    With the endpoint started, not while engines run: snakemake -c1 output/<fed>/truth/assignment.md"""
+    """Whether the federated queries, with their source assignment and decomposition, have the answers of the original
+    queries over the union of the members: their flat versions (scripts/ground_truth.py --flat, log
+    truth/ground-truth-flat.log), then each query as written or SERVICE-IRI query with SERVICE as GRAPH against its flat
+    version (scripts/check_assignment.py). Not needed to judge the runs. With the endpoint started, not while engines
+    run: snakemake -c1 output/<fed>/truth/assignment.md"""
     input: OUT + "/{fed}/truth/reference/truth.done"
     output: OUT + "/{fed}/truth/assignment.md"
     log: OUT + "/{fed}/truth/check-assignment.log"
+    params: base=lambda w: base(w.fed)
     shell:
         "python3 scripts/endpoint.py check {wildcards.fed} && "
+        "WORK={OUT}/{wildcards.fed}/truth python3 scripts/ground_truth.py {params.base} --flat "
+        "> {OUT}/{wildcards.fed}/truth/ground-truth-flat.log 2>&1 && "
         "python3 scripts/check_assignment.py {wildcards.fed} > {log} 2>&1"
 
 

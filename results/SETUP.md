@@ -271,6 +271,14 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
     16 s instead of 1 to 4 s.
   - **Published references.** `largerdfbench/truth/reference.tar.xz` holds the reference of the corrected L4: 36 files,
     2,035,112 rows. `ground-truth.log` ends with its lines.
+- **The flat versions are no longer computed with the reference answers (2026-12-06).** They are not reference
+  answers: every query of the campaign has its `GRAPH` reference (LargeRDFBench 128, FedShop200 540, the motivating
+  example 2), and LargeRDFBench was judged in the campaign without any flat file. `scripts/ground_truth.py` computes them
+  only with `--flat`, for the forms that `scripts/check_assignment.py` reads (rule `check_assignment`). `scripts/evaluate.py`
+  no longer falls back on a flat reference in a working directory with `GRAPH` references: a missing one stops the
+  evaluation. No outcome of the campaign changes. The check of the source assignments is kept:
+  `fedshop200/truth/assignment.md` (q07i) and `largerdfbench/truth/assignment.md` (C4, from the check of 2026-11-30 on
+  QLever and Virtuoso 7.2.7, `formulations-qlever.md` and `formulations-virtuoso.md`).
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

@@ -54,7 +54,7 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
   `output/<federation>/r<k>/` as `queries/<query>-<code>.rq` (the text sent to the engines) and
   `queries-paths/<query>-<code>.rq` (the same, members addressed by path, for Comunica).
 - **Provenance and generation:** [`queries/README.md`](../queries/README.md). **Reference answers** (the iri query
-  with `SERVICE` evaluated as `GRAPH`, evaluated by the endpoint; the flat version as a check):
+  with `SERVICE` evaluated as `GRAPH`, evaluated by the endpoint; the flat version only for an optional check):
   [main README](../README.md#reference-answers).
 - [`queries/largerdfbench/motivation/`](../queries/largerdfbench/motivation/) holds the motivating example of the paper
   (S6 with the source assignment of its authors), outside the workloads.
@@ -219,9 +219,12 @@ patterns only through a `FILTER`, are evaluated with rewritten `GRAPH` queries w
 address a member with blank nodes, and no reference answer holds one (`truth/blank-nodes.md`), so these are the answers
 of the query; and every service variable is bound by a `VALUES` clause placed before its `SERVICE` clause
 (`scripts/check_values_before.py`), so both readings of `SERVICE` with a variable give them for the Value/Service
-queries too. They are published in `results/<federation>/truth/reference.tar.xz`, one file per query. Its flat version, the `SERVICE` clauses and the `VALUES` clauses binding
-service variables removed, evaluated over the union of the members, checks the source assignment: it differs on
-LargeRDFBench C4 (4,117 answers lost by the authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`). Answers are compared as multisets, the service variables (`?__g…`)
+queries too. They are published in `results/<federation>/truth/reference.tar.xz`, one file per query. The flat version of a query is the query with
+its `SERVICE` clauses and the `VALUES` clauses binding service variables removed, evaluated over the union of the
+members. It is not needed to judge the runs, and is computed only by the optional check of `scripts/check_assignment.py`
+(rule `check_assignment`, since 2026-12-06). That check tells whether the federated query, with its source assignment
+and decomposition, has the answers of the original query: it differs on LargeRDFBench C4 (4,117 answers lost by the
+authors' assignment) and FedShop200 q07i (an `OPTIONAL` inside `SERVICE`; `results/*/truth/assignment.md`). Answers are compared as multisets, the service variables (`?__g…`)
 ignored: each solution must occur as often as in the reference answers (since 2026-12-04; as sets before, when the flat
 version, which counts a triple once even when several members hold it, was the reference of FedShop200).
 Duplicates are therefore wrong whenever the reference has none, in particular under `SELECT DISTINCT`. Numeric literals are compared by value (`32` and `32.0` as
