@@ -47,14 +47,14 @@ LargeRDFBench,iri,S3,svc,comunica,"Comunica 5.5.1",correct,0.182,7,0.001900,corr
 LargeRDFBench,iri,S3,svc,fedx-modified,"FeDivers-exec",correct,0.077,11,0.001900,correct correct correct
 LargeRDFBench,iri,S3,svc,qlever,"QLever 0.6.0 (client)",correct,0.607,2,5.974700,correct correct correct
 LargeRDFBench,iri,S3,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.068,11,0.004400,correct correct correct
-LargeRDFBench,iri,L4,svc,jena,"Jena 6.3.0",correct,0.233,2,0.000300,correct correct correct
-LargeRDFBench,iri,L4,svc,rdf4j,"RDF4J 6.1.0",timeout,,8222,5.537800,timeout timeout timeout
-LargeRDFBench,iri,L4,svc,fedx,"FedX 6.1.0",correct,0.159,2,0.000300,correct correct correct
-LargeRDFBench,iri,L4,svc,hefquin,"HeFQUIN 0.0.14",correct,1.508,3,0.000700,correct correct correct
-LargeRDFBench,iri,L4,svc,comunica,"Comunica 5.5.1",correct,1.795,6,0.001300,correct correct correct
-LargeRDFBench,iri,L4,svc,fedx-modified,"FeDivers-exec",timeout,,20762,212.654500,timeout timeout timeout
-LargeRDFBench,iri,L4,svc,qlever,"QLever 0.6.0 (client)",timeout,,2,0.000300,timeout timeout timeout
-LargeRDFBench,iri,L4,svc,virtuoso,"Virtuoso 7.2.17 (client)",correct,0.132,2,0.000400,correct correct correct
+LargeRDFBench,iri,L4,svc,jena,"Jena 6.3.0",correct,3.731,20,79.112900,correct correct correct
+LargeRDFBench,iri,L4,svc,rdf4j,"RDF4J 6.1.0",timeout,,8381,5.572100,timeout timeout timeout
+LargeRDFBench,iri,L4,svc,fedx,"FedX 6.1.0",correct,1.978,20,5.743700,correct correct correct
+LargeRDFBench,iri,L4,svc,hefquin,"HeFQUIN 0.0.14",correct,11.705,9,52.944200,correct correct correct
+LargeRDFBench,iri,L4,svc,comunica,"Comunica 5.5.1",correct,10.444,11,4.802000,correct correct correct
+LargeRDFBench,iri,L4,svc,fedx-modified,"FeDivers-exec",timeout,,20507,212.864300,timeout timeout timeout
+LargeRDFBench,iri,L4,svc,qlever,"QLever 0.6.0 (client)",timeout,,2,0.397600,timeout timeout timeout
+LargeRDFBench,iri,L4,svc,virtuoso,"Virtuoso 7.2.17 (client)",timeout,,17,31.272700,timeout timeout timeout
 LargeRDFBench,iri,S4,svc,jena,"Jena 6.3.0",correct,0.085,3,0.001000,correct correct correct
 LargeRDFBench,iri,S4,svc,rdf4j,"RDF4J 6.1.0",correct,0.076,2,0.000500,correct correct correct
 LargeRDFBench,iri,S4,svc,fedx,"FedX 6.1.0",correct,0.086,3,0.000600,correct correct correct
