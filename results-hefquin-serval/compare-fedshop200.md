@@ -9,7 +9,7 @@
 | FedX 6.1.0 | 180 | 0 | 0 | 0 | 0.15 | 83 |
 | FeDivers-exec | 180 | 0 | 0 | 0 | 0.13 | 87 |
 | HeFQUIN 0.0.14 | 140 | 30 | 10 | 0 | 0.33 | 92 |
-| HeFQUIN-serval (main eefe6c0) | 160 | 10 | 10 | 0 | 0.24 | 49 |
+| HeFQUIN-serval (0.0.15) | 160 | 10 | 10 | 0 | 0.23 | 49 |
 | Comunica 5.5.1 | 156 | 0 | 0 | 24 | 0.39 | 386 |
 | QLever 0.6.0 (client) | 179 | 0 | 0 | 1 | 0.33 | 646 |
 | Virtuoso 7.2.17 (client) | 151 | 0 | 19 | 10 | 0.25 | 193 |
@@ -23,7 +23,7 @@
 | wrong → wrong | 10 | q05a q05b q05c q05d q05e q05f q05g q05h q05i q05j |
 | wrong → correct | 20 | q02a q02b q02c q02d q02e q02f q02g q02h q02i q02j q11a q11b q11c q11d q11e q11f q11g q11h q11i q11j |
 
-Both correct on 140 queries: total 92.4 s (0.14) against 45.0 s (serval); median ratio serval/0.14 0.76
+Both correct on 140 queries: total 92.4 s (0.14) against 44.9 s (serval); median ratio serval/0.14 0.75
 
 ## Jou (180 queries)
 
@@ -34,7 +34,7 @@ Both correct on 140 queries: total 92.4 s (0.14) against 45.0 s (serval); median
 | FedX 6.1.0 | 165 | 0 | 0 | 15 | 0.26 | 405 |
 | FeDivers-exec | 180 | 0 | 0 | 0 | 0.14 | 40 |
 | HeFQUIN 0.0.14 | 50 | 0 | 130 | 0 | 0.21 | 12 |
-| HeFQUIN-serval (main eefe6c0) | 151 | 19 | 10 | 0 | 0.22 | 43 |
+| HeFQUIN-serval (0.0.15) | 151 | 19 | 10 | 0 | 0.22 | 43 |
 | Comunica 5.5.1 | 120 | 0 | 60 | 0 | 0.64 | 590 |
 | QLever 0.6.0 (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 180 | 0 | nan | 0 |
@@ -48,7 +48,7 @@ Both correct on 140 queries: total 92.4 s (0.14) against 45.0 s (serval); median
 | error → correct | 101 | q02a q02b q02c q02d q02e q02f q02g q02h q02i q02j q04f q06a q06b q06c q06d q06e q06f q06g q06h q06i q06j q09a q09b q09c q09d q09e q09f q09g q09h q09i q09j q11a q11b q11c q11d q11e q11f q11g q11h q11i … |
 | error → wrong | 19 | q04a q04b q04c q04d q04e q04g q04h q04i q04j q05a q05b q05c q05d q05e q05f q05g q05h q05i q05j |
 
-Both correct on 50 queries: total 12.4 s (0.14) against 10.0 s (serval); median ratio serval/0.14 0.85
+Both correct on 50 queries: total 12.4 s (0.14) against 10.0 s (serval); median ratio serval/0.14 0.87
 
 ## Uoj (180 queries)
 
@@ -59,7 +59,7 @@ Both correct on 50 queries: total 12.4 s (0.14) against 10.0 s (serval); median 
 | FedX 6.1.0 | 165 | 0 | 0 | 15 | 0.24 | 384 |
 | FeDivers-exec | 179 | 0 | 0 | 1 | 0.14 | 375 |
 | HeFQUIN 0.0.14 | 109 | 10 | 61 | 0 | 0.32 | 75 |
-| HeFQUIN-serval (main eefe6c0) | 150 | 19 | 11 | 0 | 0.22 | 43 |
+| HeFQUIN-serval (0.0.15) | 150 | 19 | 11 | 0 | 0.22 | 42 |
 | Comunica 5.5.1 | 50 | 0 | 130 | 0 | 0.13 | 30 |
 | QLever 0.6.0 (client) | 0 | 0 | 180 | 0 | nan | 0 |
 | Virtuoso 7.2.17 (client) | 0 | 0 | 180 | 0 | nan | 0 |
@@ -74,7 +74,7 @@ Both correct on 50 queries: total 12.4 s (0.14) against 10.0 s (serval); median 
 | error → correct | 41 | q02a q02b q02c q02d q02e q02f q02g q02h q02i q02j q04f q06a q06b q06c q06d q06e q06f q06g q06h q06i q06j q09a q09b q09c q09d q09e q09f q09g q09h q09i q09j q11a q11b q11c q11d q11e q11f q11g q11h q11i … |
 | error → wrong | 9 | q04a q04b q04c q04d q04e q04g q04h q04i q04j |
 
-Both correct on 109 queries: total 74.8 s (0.14) against 34.2 s (serval); median ratio serval/0.14 0.73
+Both correct on 109 queries: total 74.8 s (0.14) against 33.5 s (serval); median ratio serval/0.14 0.70
 
 ## Why hefquin-serval fails (repetition 1, scripts/failures.py)
 

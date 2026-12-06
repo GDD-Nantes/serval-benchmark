@@ -1,35 +1,41 @@
 # Results of HeFQUIN-serval (branch `hefquin-serval`)
 
-HeFQUIN-serval is HeFQUIN's development version, its `main` at commit
-[`eefe6c0`](https://github.com/LiUSemWeb/HeFQUIN/commit/eefe6c03188e8497699adc6a2e999ca800bee944) of 2026-12-05
-(version 0.0.15-SNAPSHOT), run on the queries of the campaign of 2026-12 to see what the fixes made since HeFQUIN 0.0.14
-change. It is not a release, so it is not part of the campaign nor of the paper, which use the latest release of every
-engine on 2026-12-01 (`results/`).
+HeFQUIN-serval is [HeFQUIN 0.0.15](https://github.com/LiUSemWeb/HeFQUIN/releases/tag/0.0.15), released on 2026-12-06.
+It was run on the queries of the campaign of 2026-12, to see what HeFQUIN's fixes since 0.0.14 change.
+
+It is not part of the campaign, nor of the paper: they keep HeFQUIN 0.0.14 (`results/`). Version 0.0.14 predates
+SERVAL. Version 0.0.15 was released after HeFQUIN's developers had seen SERVAL's queries and results, and it fixes
+failures that SERVAL reports, so it would not be compared fairly with the other engines.
+
+Until 2026-12-06, HeFQUIN-serval was HeFQUIN's `main` at commit
+[`eefe6c0`](https://github.com/LiUSemWeb/HeFQUIN/commit/eefe6c03188e8497699adc6a2e999ca800bee944) (2026-12-05). Its
+results, run on 2026-12-05, are in this directory at commit `2af7397` of the branch. Version 0.0.15 is `eefe6c0` plus:
+- a fix for `VALUES`-`SERVICE` combinations within `OPTIONAL` blocks (`9d8057d`);
+- a default of 50 parallel requests per server (#805).
 
 ## Setup
 
 The setting of the campaign of 2026-12 (`results/SETUP.md`), with these differences:
 
-- **Engine image:** `serval/engines:2026-12-05-hefquin-serval` (`sha256:f04ce87eff66c5c688ed10b5aa87e84fc241cb036bdf950ee55fd77246308e85`),
-  the campaign's image `serval/engines:2026-12-01` plus HeFQUIN-serval (`engines/hefquin-serval/Dockerfile`,
-  `engines/README.md`). The `REPORT.md` files name `serval/engines:2026-12-01`: they copy the description of the setting
-  of `config/config.yaml`, which was corrected after these runs.
-- **Repository:** branch `hefquin-serval` at commit `3c8f4f1`, in a separate worktree on the lab server, with its own output
-  `output-hefquin-serval`. Its working directories are copies of the campaign's (queries, source assignments, reference
-  answers), so HeFQUIN-serval runs the same queries and is judged against the same answers. The campaign's output was
-  not written to.
-- **Endpoint:** the same QLever indexes and proxy setting, restarted from the worktree, so that its proxy log and trace
+- **Engine image:** `serval/engines:2026-12-06-hefquin-serval`
+  (`sha256:68e84942a5d51be41c4a8d705a9af0337045c358e2536725d3f618aed9535257`). It is the campaign's image
+  `serval/engines:2026-12-01` plus the release asset of HeFQUIN 0.0.15 (`engines/hefquin-serval/Dockerfile`,
+  `engines/README.md`). Its 26 first layers are those of the campaign's image, so every other engine, HeFQUIN 0.0.14
+  included, is the same.
+- **Repository:** branch `hefquin-serval` at commit `eb94a10`, in a separate worktree on the lab server, with its own
+  output, `output-hefquin-serval-0.0.15`.
+  - Its working directories are copies of the campaign's, taken on 2026-12-06 after the correction of L4: queries,
+    source assignments, and reference answers. HeFQUIN-serval thus runs the same queries as the campaign and is judged
+    against the same answers.
+  - The campaign's output was not written to.
+- **Endpoint:** the same QLever indexes and proxy setting, started from the worktree. Its proxy log and trace thus
   hold these runs only.
-- **Runs:** HeFQUIN-serval alone, three repetitions, timeout 120 s, on 2026-12-05 (UTC): FedShop200 16:56–18:31
-  (540 runs per repetition: iri, var-jou, var-uoj), LargeRDFBench 18:46–21:23 (96 runs per repetition: the queries as
-  written, var-jou, var-uoj; the generated service-iri queries, which the campaign no longer reports, were not run).
-  Evaluation, execution times, failures and traces as in the `Snakefile` (rules `evaluate` and `traces`, with
-  `ENGINES=hefquin-serval`).
-- **L4 not up to date.** These runs predate the correction of LargeRDFBench L4 (2026-12-06, `REGEX(STR(?country), …)`,
-  `queries/README.md`). `main` has the correction, and so does this branch since `main` was merged into it. The L4
-  rows of HeFQUIN-serval come from the former query: correct with 0 answers, judged against the former reference of
-  0 rows. The campaign's L4 rows, in `results/`, come from the corrected query (397,204 answers). The rewritten
-  references of C5, L5 and L6 change no outcome of the campaign, and HeFQUIN-serval times out on these three queries.
+- **Runs:** HeFQUIN-serval alone, three repetitions, timeout 120 s, on 2026-12-06 (UTC).
+  - FedShop200, 16:47–18:23: 540 runs per repetition (Iri, Jou, Uoj).
+  - LargeRDFBench, 18:25–21:08: 96 runs per repetition (Iri as written, Jou, Uoj). The generated service-iri queries,
+    which the campaign does not report, were not run.
+  - Evaluation, execution times, failures and traces as in the `Snakefile` (rules `evaluate` and `traces`, with
+    `ENGINES=hefquin-serval`).
 
 ## Files
 
@@ -51,24 +57,38 @@ then open `output-hefquin-serval/merged/explore/index.html`.
 
 ## Outcome
 
-Correct answers of the median run of three, HeFQUIN 0.0.14 (campaign) and HeFQUIN-serval:
+Correct answers of the median run of three:
 
-| Federation | Formulation | HeFQUIN 0.0.14 | HeFQUIN-serval |
-|---|---|---|---|
-| FedShop200 | iri | 140 / 180 | 160 / 180 |
-| | var-jou | 50 / 180 | 151 / 180 |
-| | var-uoj | 109 / 180 | 150 / 180 |
-| LargeRDFBench | iri (as written) | 28 / 32 | 29 / 32 |
-| | var-jou | 0 / 32 | 21 / 32 |
-| | var-uoj | 20 / 32 | 21 / 32 |
-| **Total** | | **347 / 636** | **532 / 636** |
+| Federation | Formulation | HeFQUIN 0.0.14 (campaign) | `eefe6c0` (2026-12-05) | HeFQUIN 0.0.15 |
+|---|---|---|---|---|
+| FedShop200 | Iri | 140 / 180 | 160 / 180 | 160 / 180 |
+| | Jou | 50 / 180 | 151 / 180 | 151 / 180 |
+| | Uoj | 109 / 180 | 150 / 180 | 150 / 180 |
+| LargeRDFBench | Iri (as written) | 28 / 32 | 29 / 32 | 29 / 32 |
+| | Jou | 0 / 32 | 21 / 32 | 28 / 32 |
+| | Uoj | 20 / 32 | 21 / 32 | 21 / 32 |
+| **Total** | | **347 / 636** | **532 / 636** | **539 / 636** |
 
-- **Fixed:** FedShop200 q02 and q11 (wrong in iri); 101 var-jou and 41 var-uoj queries that failed with an error;
-  LargeRDFBench L2 (wrong) and 21 var-jou queries.
+The LargeRDFBench column of `eefe6c0` comes from L4 before its correction. L4 is correct in all three versions.
+
+- **Fixed since 0.0.14:**
+  - FedShop200: q02 and q11 (wrong in Iri); 101 Jou and 41 Uoj queries that failed with an error.
+  - LargeRDFBench: L2 (wrong); 28 Jou queries that failed with an error.
+- **From `eefe6c0` to 0.0.15:**
+  - Seven LargeRDFBench Jou queries with an `OPTIONAL`, which `eefe6c0` refused, are now correct in every repetition:
+    C1, C3, C4, C7, C8, C9 and S14 (fix `9d8057d`).
+  - Every other query has the same outcome. The median ratio of the times on the queries that both answer correctly
+    is 1.0, on both federations.
 - **Still failing:**
-  - FedShop200: q04 and q05 return duplicate rows under `SELECT DISTINCT` (wrong); q07 fails in every formulation;
-    qe15b var-uoj ends with a `StackOverflowError`.
-  - LargeRDFBench: C5, L5 and L6 (theta joins) time out; the 8 queries with an `OPTIONAL` (C1–C4, C7–C9, S14) fail in
-    var-jou (a `SERVICE` clause with a variable as service node, inside the `OPTIONAL`) and in var-uoj (a `VALUES`
-    variable mentioned outside its `SERVICE` clause), as in 0.0.14 for var-uoj.
-- **Time:** on the queries that both versions answer correctly, HeFQUIN-serval's median ratio to 0.0.14 is 0.72–0.85.
+  - FedShop200:
+    - q04 and q05 return duplicate rows under `SELECT DISTINCT` (wrong);
+    - q07 fails in every formulation;
+    - qe15b Uoj ends with a `StackOverflowError`.
+  - LargeRDFBench:
+    - C5, L5 and L6 (theta joins) time out.
+    - C2 Jou is accepted since 0.0.15, but in two repetitions of three it ends with an `OutOfMemoryError` (Java heap,
+      12 GB) in the bind join with `VALUES`, after about 85 s. In the third it is correct (4 answers, 85 s).
+    - The 8 queries with an `OPTIONAL` (C1–C4, C7–C9, S14) are still refused in Uoj: a `VALUES` variable is mentioned
+      elsewhere than as the variable of a `SERVICE` clause.
+- **Time:** on the queries that 0.0.14 and 0.0.15 both answer correctly, the median ratio of 0.0.15 to 0.0.14 is
+  0.70–0.87, depending on the federation and formulation.
