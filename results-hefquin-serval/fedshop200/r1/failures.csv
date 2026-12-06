@@ -1,0 +1,80 @@
+query,form,engine,outcome,exit,message,detail
+q04a,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 7 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04a,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 7 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04b,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 6 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04b,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 6 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04c,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 10 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04c,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 10 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04d,jou,hefquin-serval,wrong,0,,2 rows returned (1 distinct); the reference has 1 distinct rows; 1 duplicate rows under SELECT DISTINCT
+q04d,uoj,hefquin-serval,wrong,0,,2 rows returned (1 distinct); the reference has 1 distinct rows; 1 duplicate rows under SELECT DISTINCT
+q04e,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 6 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04e,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 6 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04g,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 8 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04g,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 8 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04h,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 9 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04h,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 9 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04i,jou,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 8 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04i,uoj,hefquin-serval,wrong,0,,10 rows returned (5 distinct); the reference has 8 distinct rows; 5 duplicate rows under SELECT DISTINCT
+q04j,jou,hefquin-serval,wrong,0,,8 rows returned (4 distinct); the reference has 4 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q04j,uoj,hefquin-serval,wrong,0,,8 rows returned (4 distinct); the reference has 4 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05a,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05a,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05a,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05b,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05b,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05b,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05c,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 1 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05c,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 1 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05c,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 1 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05d,jou,hefquin-serval,wrong,0,,5 rows returned (2 distinct); the reference has 3 distinct rows; 3 duplicate rows under SELECT DISTINCT
+q05d,pure,hefquin-serval,wrong,0,,5 rows returned (2 distinct); the reference has 3 distinct rows; 3 duplicate rows under SELECT DISTINCT
+q05d,uoj,hefquin-serval,wrong,0,,5 rows returned (2 distinct); the reference has 3 distinct rows; 3 duplicate rows under SELECT DISTINCT
+q05e,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 1 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05e,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 1 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05e,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 1 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05f,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05f,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05f,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05g,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05g,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05g,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05h,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05h,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05h,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 5 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05i,jou,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05i,pure,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05i,uoj,hefquin-serval,wrong,0,,5 rows returned (1 distinct); the reference has 2 distinct rows; 4 duplicate rows under SELECT DISTINCT
+q05j,jou,hefquin-serval,wrong,0,,5 rows returned (2 distinct); the reference has 3 distinct rows; 3 duplicate rows under SELECT DISTINCT
+q05j,pure,hefquin-serval,wrong,0,,5 rows returned (2 distinct); the reference has 3 distinct rows; 3 duplicate rows under SELECT DISTINCT
+q05j,uoj,hefquin-serval,wrong,0,,5 rows returned (2 distinct); the reference has 3 distinct rows; 3 duplicate rows under SELECT DISTINCT
+q07a,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07a,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07a,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07b,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07b,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07b,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07c,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07c,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07c,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07d,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07d,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07d,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07e,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07e,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07e,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07f,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07f,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07f,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07g,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07g,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07g,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07h,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07h,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07h,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07i,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07i,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07i,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+q07j,jou,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support SERVICE clauses with a variable that is not bound by the VALUES clause that comes closest before the SERVICE clause (which is not the case for variable ?__g1467211248).,
+q07j,pure,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.util.NoSuchElementException): Unsupported type of logical operator: se.liu.ida.hefquin.engine.queryplan.logical.impl.LogicalOpLeftJoin.,
+q07j,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1562431130).,
+qe15b,uoj,hefquin-serval,error,1,java.lang.StackOverflowError,

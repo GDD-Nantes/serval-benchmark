@@ -1,0 +1,26 @@
+query,form,engine,outcome,exit,message,detail
+C1,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g3) as service node,
+C1,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C2,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g5) as service node,
+C2,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C3,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g4) as service node,
+C3,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C4,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g2) as service node,
+C4,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C5,jou,hefquin-serval,timeout,124,,stopped by the timeout
+C5,svc,hefquin-serval,timeout,124,,stopped by the timeout
+C5,uoj,hefquin-serval,timeout,124,,stopped by the timeout
+C7,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g2) as service node,
+C7,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C8,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g2) as service node,
+C8,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+C9,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g3) as service node,
+C9,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,
+L5,jou,hefquin-serval,timeout,124,,stopped by the timeout
+L5,svc,hefquin-serval,timeout,124,,stopped by the timeout
+L5,uoj,hefquin-serval,timeout,124,,stopped by the timeout
+L6,jou,hefquin-serval,timeout,124,,stopped by the timeout
+L6,svc,hefquin-serval,timeout,124,,stopped by the timeout
+L6,uoj,hefquin-serval,timeout,124,,stopped by the timeout
+S14,jou,hefquin-serval,error,0,Exception 1: Executing a SELECT query using the Jena machinery failed with an exception (java.lang.IllegalArgumentException): unsupported SERVICE clause: it has a variable (?__g3) as service node,
+S14,uoj,hefquin-serval,error,0,The given query is not supported by HeFQUIN: HeFQUIN does not support VALUES clauses with variables that are mentioned anywhere else than as the variable of a SERVICE clause (which is not the case for variable ?__g1).,

@@ -86,9 +86,10 @@ federations:
     reference: graph
     reference_timeout: 3600
 
-# Description of the setting, copied into every REPORT.md
+# Description of the setting, copied into every REPORT.md (branch hefquin-serval: the image of engines.image; the
+# REPORT.md files of results-hefquin-serval/ were written before this line was changed and name serval/engines:2026-12-01)
 setting: >-
   QLever v0.6.0 with `-j 8` and `disable-caching=true` (no result cache), proxy cap 8 (`--max-concurrent 8`)
   writing a trace of every request; engines and endpoint on the same server: endpoint on cores 0-7, each client
-  engine in a container (serval/engines:2026-12-01) on cores 8-15 with 16 GB (12 GB for the engine itself); one engine at a time, each run starting
+  engine in a container (serval/engines:2026-12-05-hefquin-serval) on cores 8-15 with 16 GB (12 GB for the engine itself); one engine at a time, each run starting
   once the endpoint is idle (restarted when still busy after 660 s)

@@ -55,7 +55,8 @@ of the FeDivers experiments, which has no release. The campaign of 2026-11 used 
   `reference` link, and `truth/`. The endpoint is restarted from the branch, so its proxy log and trace record these
   runs only. The runs use `python3 scripts/run_engines.py OUT/FED/rN FED hefquin-serval`. They are evaluated by the
   commands of the rule `evaluate` of the `Snakefile`, with `ENGINES=hefquin-serval`, then traced by the rule `traces`.
-  These runs are compared with the campaign's runs case by case.
+  These runs are compared with the campaign's runs case by case. The results of the runs of 2026-12-05 are in
+  [`results-hefquin-serval/`](../results-hefquin-serval/README.md).
 - QLever v0.6.0 (`adfreiburg/qlever@sha256:3a777f06…`, Docker tag `commit-6c5861a652`): the endpoint and the QLever client (2026-11: git `a96c6ce`, `sha256:cdb1516d…`).
 - Virtuoso 7.2.17 (`openlink/virtuoso-opensource-7@sha256:2a9914b9…`, tag `7.2.17-r25-g6eb68b6-ubuntu`; 2026-11: `7.2.7`): the Virtuoso client (`engines/virtuoso-client.ini`: an empty database, HTTP
   port 7031, the limits of the Virtuoso endpoint of FeDivers).
