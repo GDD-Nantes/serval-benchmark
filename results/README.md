@@ -5,7 +5,7 @@ repository, at commit `2e9e338`, on the lab server, between 2026-12-01 and 2026-
 1 to 6), with the latest release of every engine and of the endpoint on 2026-12-01. **[`SETUP.md`](SETUP.md) records
 the exact setup of this campaign**: the machine, the data and image digests, the version of every engine, the command
 of every component, when each step ran, and the deviations (the disk of the server filled up on 2026-12-02; the runs
-hit were done again).
+hit were done again; L4 of LargeRDFBench, corrected, was run again on 2026-12-06).
 
 The answers of the engines, the proxy logs, and the traces stay on the server; this directory holds, per federation:
 

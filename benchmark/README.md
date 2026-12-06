@@ -46,7 +46,9 @@ C7 has 92 reference answers, against 112 in the expected results of the Interope
 
 - **Queries:** LargeRDFBench 3 × 32 = 96 (S1–S14, C1–C10, L1–L8), FedShop200 3 × 180 = 540 (18 templates × 10 instances
   `a`–`j`), 636 in all. LargeRDFBench's generated [`service-iri/`](../queries/largerdfbench/service-iri/) queries are
-  its queries as written up to braces and blanks, and are not run (`queries/README.md`).
+  its queries as written up to braces and blanks, and are not run (`queries/README.md`). LargeRDFBench L4 is
+  corrected (since 2026-12-06): `REGEX(STR(?country), …)` in place of `REGEX(?country, …)`, an IRI
+  (`queries/README.md`).
 - **Files:** one file per query, `<query>.rq` (base queries: `<query>.sparql`), members written as proxy endpoints.
   Before a repetition, [`scripts/workdir.py`](../scripts/workdir.py) copies them into its working directory
   `output/<federation>/r<k>/` as `queries/<query>-<code>.rq` (the text sent to the engines) and

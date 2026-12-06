@@ -11,6 +11,7 @@
                                    gp-aware/ and result-aware/ are generated from it (scripts/lrb_formulations.py): the
                                    authors' source assignment, 32 queries; base/ is queries.zip of the Interoperable
                                    Edition (B1-B8 named L1-L8). The FeDivers queries of LargeRDFBench are no longer used.
+                                   Both are kept as written, except for the corrections of LRB_CORRECTIONS (L4).
   FedShop200 q07                   published by FeDivers on 2026-11-22 (commit c3084ef9) as GP-aware queries only
                                    (jou_id): its result-aware queries are written by result_aware_optional. The campaign
                                    of 2026-11 used a separate, unpublished generation (queries/sources/fedshop200-q07/).
@@ -40,6 +41,13 @@ FEDIVERS = "https://github.com/GDD-Nantes/fedivers-experiments.git"
 COMMIT = "c3084ef9d6fc11dcd17630ee6af7d62d6e7b24e8"  # 2026-11-22, "added missing q07s"; d3bca618 before
 OLD_PREFIX = r"http://localhost:\d+/sparql\?default-graph-uri="
 VALUES1 = re.compile(r"VALUES (\?__g\d+) \{([^{}]*)\}")
+# Corrections of the LargeRDFBench queries, applied to the queries as written (before their formulations are
+# generated) and to the base queries of the Interoperable Edition: {query: [(old, new)]}, every occurrence replaced.
+# L4 (2026-12-06): REGEX is applied to ?country, the object of dbpedia:country, whose 15 values in LinkedTCGA-A are
+# IRIs (<http://dbpedia.org/resource/Brazil>, ...). In SPARQL 1.1 this is a type error, so the FILTER is false and the
+# query has no answer; Virtuoso casts the IRI to a string, which gives the Interoperable Edition's expected result
+# (B4, 397,204 rows). STR(?country) writes that cast: the query then has these answers on any SPARQL 1.1 endpoint.
+LRB_CORRECTIONS = {"L4": [('REGEX(?country,"Brazil|Argentina", "i")', 'REGEX(STR(?country),"Brazil|Argentina", "i")')]}
 
 
 def result_aware_optional(jou):
@@ -86,6 +94,15 @@ def rewriter(fed):
     return lambda text: members.sub(lambda m: f"<{new}{m.group(1)}>", text)
 
 
+def lrb_correct(q, text):
+    """TEXT, the LargeRDFBench query Q, with the corrections of LRB_CORRECTIONS; an error if one does not apply."""
+    for old, new in LRB_CORRECTIONS.get(q, []):
+        if old not in text:
+            sys.exit(f"{q}: the correction of {old!r} does not apply")
+        text = text.replace(old, new)
+    return text
+
+
 def largerdfbench(lrb_file, lrb_queries):
     """The LargeRDFBench workloads (since 2026-12-01): the four forms of the 32 queries as written by the authors
     (scripts/lrb_formulations.py), and as base queries the 32 queries of the Interoperable Edition (queries.zip of Zenodo
@@ -96,15 +113,15 @@ def largerdfbench(lrb_file, lrb_queries):
         subprocess.run([sys.executable, str(ROOT / "scripts" / "extract_lrb_service.py"), str(lrb_file), tmp],
                        check=True, stdout=subprocess.DEVNULL)
         for f in sorted(Path(tmp).glob("*.sparql")):
-            forms, _ = lrb_formulations.formulations(rewrite(f.read_text()))
+            forms, _ = lrb_formulations.formulations(rewrite(lrb_correct(f.stem, f.read_text())))
             for form, text in forms.items():
                 out[f"largerdfbench/{form}/{f.stem}.rq"] = text
     with zipfile.ZipFile(lrb_queries) as z:
         for name in z.namelist():
             q = Path(name).stem
             if name.endswith(".sparql"):
-                out[f"largerdfbench/base/{q.replace('B', 'L', 1) if q.startswith('B') else q}.sparql"] = \
-                    normalize(z.read(name).decode("utf-8"))
+                q = q.replace('B', 'L', 1) if q.startswith('B') else q
+                out[f"largerdfbench/base/{q}.sparql"] = lrb_correct(q, normalize(z.read(name).decode("utf-8")))
     return out
 
 

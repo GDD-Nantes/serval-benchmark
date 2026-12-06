@@ -137,6 +137,7 @@ multisets since 2026-12-04 (as sets before). Their definitions: `benchmark/READM
 | 2026-12-02 17:02–23:11: LargeRDFBench, the runs hit by the full disk, again; evaluations and traces | `snakemake -c1 --rerun-incomplete largerdfbench motivation` | `2e9e338` |
 | 2026-12-02 23:12 to 2026-12-03 20:11: FedShop200, the remaining runs; evaluations, traces, summary | `snakemake -c1 --rerun-incomplete fedshop200`, `snakemake -c1 summary` | `2e9e338` |
 | 2026-12-04, ended 06:51: FedShop200 source assignments against the reference answers (`truth/assignment.md`) | `python3 scripts/check_assignment.py fedshop200` | `2e9e338` |
+| 2026-12-06 10:05–12:12: LargeRDFBench L4, corrected, run again (below): its 96 runs (10:05–11:51), then the evaluations and traces of the three repetitions, and the summary | `prepare_rerun.sh` (below), `python3 scripts/endpoint.py start largerdfbench`, `snakemake -c1 -R run largerdfbench`, `python3 scripts/summarize.py`, `python3 scripts/explore.py` | `6b78173`, with the L4 queries of the working directories corrected as in `queries/`; the scripts of the runs are unchanged since |
 
 The summary in `summary/` and the explorer were then made again from these files without the generated `service-iri`
 queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files are those of the server.
@@ -244,7 +245,32 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
     1,637,908 rows (35 files and 1,598,471 rows before, + 39,437). L5 and C5 with `LIMIT` keep the campaign's files,
     equal as bags to the new ones. The archive is built by the same command as before, which rebuilds the former one
     byte for byte. `largerdfbench/truth/ground-truth.log` ends with the lines of the new computation. The campaign's
-    directory on wan, `output-2026-12`, is unchanged.
+    directory on wan, `output-2026-12`, keeps its references of C5, L5 and L6.
+- **LargeRDFBench L4 corrected and run again (2026-12-06).** L4 applies `REGEX` to `?country`, the object of
+  `dbpedia:country`, whose 15 values in LinkedTCGA-A are IRIs: a type error in SPARQL 1.1, so the query as written had
+  no answer (reference: 0 rows), and every engine that sends the `FILTER` with its pattern was correct with 0 rows.
+  Virtuoso casts the IRI to a string, which gives the expected result of the Interoperable Edition (B4, 397,204 rows).
+  L4 is corrected with `REGEX(STR(?country), …)` (`queries/README.md`, `scripts/generate_queries.py`) and was run again
+  in the campaign.
+  - **Checks before the runs.** With the documented sources, the generator changes the 5 files of L4 only, by `STR`
+    only; the 875 other queries are identical. The reference of the corrected query (`ground_truth.py`, 397,204 rows)
+    is the same for the four forms and their flat versions, and equals B4 as bags.
+  - **The rerun.** Everything it changed was first copied to `/GDD/serval/tmp/l4-fix/backup` on the server. The script
+    `prepare_rerun.sh` corrected the 32 L4 queries of the working directories (`truth`, `r1`–`r3`; `queries/` and
+    `queries-paths/`) as in `queries/` and replaced the L4 references. It removed the 32 L4 rows of each
+    `runs/runs.csv`, moving their run files to the backup, and removed the `runs/<engine>.done` markers. The endpoint
+    was started again from the campaign's directory, since its proxy had been started for another experiment and
+    logged elsewhere. `snakemake -c1 -R run largerdfbench` then ran the 96 L4 runs: `run_engines.py` skips the runs
+    in `runs.csv`, which leaves 4 forms × 8 engines × 3 repetitions. The `service-iri` form is included, so that no L4
+    row comes from the former query. Snakemake then judged the three repetitions again and computed their traces,
+    and the summary was made again.
+  - **Outcome.** Outside L4, `results.csv`, `exec-times.csv`, `failures.csv` and `trace-runs.csv` of the three
+    repetitions are unchanged (992 runs each), and so is `summary/cases.csv` (the 23 rows that change are L4's). In L4,
+    one outcome changes, the same in the three repetitions: the Virtuoso client on `svc` and `pure` was correct with
+    0 rows and now times out. The 15 correct runs of each repetition return the 397,204 rows of the reference, in 3 to
+    16 s instead of 1 to 4 s.
+  - **Published references.** `largerdfbench/truth/reference.tar.xz` holds the reference of the corrected L4: 36 files,
+    2,035,112 rows. `ground-truth.log` ends with its lines.
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

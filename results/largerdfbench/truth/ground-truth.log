@@ -141,3 +141,8 @@ L6-svc (SERVICE as GRAPH) 282154 rows (rewritten query queries/largerdfbench/ref
 L6-pure answers of L6-svc
 L6-jou answers of L6-svc
 L6-uoj answers of L6-svc
+# 2026-12-06: L4 corrected (REGEX(STR(?country), ...), scripts/generate_queries.py LRB_CORRECTIONS) and run again; these lines replace those above
+L4-svc (SERVICE as GRAPH) 397204 rows
+L4-pure answers of L4-svc
+L4-jou answers of L4-svc
+L4-uoj answers of L4-svc

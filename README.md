@@ -181,8 +181,8 @@ engines are compared with it as multisets (since 2026-12-04; as sets before).
 query of the campaign of 2026-12, one file per query, that of its iri form (`<query>-pure.graph.json` for FedShop200,
 `<query>-svc.graph.json` for LargeRDFBench, and `.graph-nolimit.json` without the `LIMIT`), in the SPARQL JSON results
 format as the endpoint returned them; the files of the other formulations are copies of it. FedShop200: 260 files,
-25,203 rows; LargeRDFBench: 36 files, 1,637,908 rows (since 2026-12-06, L6 and C5 without its `LIMIT` from the
-rewritten queries above); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
+25,203 rows; LargeRDFBench: 36 files, 2,035,112 rows (since 2026-12-06: L6 and C5 without its `LIMIT` from the
+rewritten queries above, and L4 corrected, `queries/README.md`); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
 The number of rows of each is in `ground-truth.log`. Extract with `tar -xJf reference.tar.xz`; the archives are
 reproducible (`tar --sort=name --mtime="2026-12-01 00:00:00Z" --owner=0 --group=0 --numeric-owner`, `xz -6 -T1`).
 
