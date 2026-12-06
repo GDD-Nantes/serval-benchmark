@@ -157,8 +157,18 @@ holds a blank node (`output/<federation>/truth/blank-nodes.md`; `snakemake -c1 o
 with the endpoint started). It holds for every query of both federations: FedShop200 has no blank node; in
 LargeRDFBench only SWDFood has some, and C7, C8 and S6 have one clause on it (`results/*/truth/blank-nodes.md`). The iri query is the query as written for LargeRDFBench and the SERVICE-IRI query for FedShop200; it is
 sent to QLever directly with a time limit of 1 h (`reference_timeout`), written as `<query>-<form>.graph.json` (and
-`.graph-nolimit.json`), and copied for the other formulations, which have the same answers (LargeRDFBench L6: QLever
-did not finish within 1 h, and its reference is the answer of Virtuoso, `reference/L6.reference-source.txt`). The iri
+`.graph-nolimit.json`), and copied for the other formulations, which have the same answers. Three LargeRDFBench queries
+join two graph patterns only through a `FILTER` (a theta join), which QLever evaluates as a product: L5 takes 46 min,
+L6 and C5 without its `LIMIT` more than 1 h. Since 2026-12-06 their references are computed with rewritten `GRAPH`
+queries, `queries/largerdfbench/reference/` (`L5.rq`, `L6.rq`, `C5-nolimit.rq`; `queries/README.md`), which evaluate the
+small side first and, for L5 and C5, join on a key bound by `BIND(STR(…))`. With them, the references of C5, L5 and L6
+take 6 min in all, most of it for C5 with its `LIMIT 500`, which is evaluated as written.
+Each file states why it has the same answers; L5 and C5 hold on a condition on the data (string literals), which
+`ground_truth.py` checks before using them, and `ground-truth.log` names the query used. Their answers equal the
+campaign's references as bags (L5, L6, C5 with `LIMIT`), the edition's expected results (L5, L6) and Virtuoso's answer
+to C5 without `LIMIT` (39,437 rows). In the campaign of 2026-12, L6's reference was the answer of Virtuoso and C5 had
+none without its `LIMIT`; judged again with the new references, the three repetitions of LargeRDFBench give the same
+`results.csv`, byte for byte, and the published references are the new ones (`results/SETUP.md`). The iri
 query uses `SERVICE` only with constant IRIs, the case that the SPARQL 1.1 recommendation defines normatively [7]. In
 every Value/Service query, each service variable is bound by a `VALUES` clause placed before its `SERVICE` clause, in
 the same group or an enclosing one, with no `UNDEF`; so both readings of `SERVICE` with a variable (evaluated at every
@@ -171,8 +181,8 @@ engines are compared with it as multisets (since 2026-12-04; as sets before).
 query of the campaign of 2026-12, one file per query, that of its iri form (`<query>-pure.graph.json` for FedShop200,
 `<query>-svc.graph.json` for LargeRDFBench, and `.graph-nolimit.json` without the `LIMIT`), in the SPARQL JSON results
 format as the endpoint returned them; the files of the other formulations are copies of it. FedShop200: 260 files,
-25,203 rows; LargeRDFBench: 35 files, 1,598,471 rows, and `L6.reference-source.txt` (C5 has none without its `LIMIT`,
-see step 3 below); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
+25,203 rows; LargeRDFBench: 36 files, 1,637,908 rows (since 2026-12-06, L6 and C5 without its `LIMIT` from the
+rewritten queries above); the motivating example: `results/largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows).
 The number of rows of each is in `ground-truth.log`. Extract with `tar -xJf reference.tar.xz`; the archives are
 reproducible (`tar --sort=name --mtime="2026-12-01 00:00:00Z" --owner=0 --group=0 --numeric-owner`, `xz -6 -T1`).
 
@@ -186,9 +196,10 @@ receives, with its source assignment removed, evaluated by the endpoint as if th
 2. The flat query is sent to the endpoint without `default-graph-uri`: QLever's default graph is then the union of all
    the members (a triple held by several members counts once).
 3. A query with `LIMIT` is also evaluated without it, for the inclusion checks of the evaluation. If the endpoint stops
-   it (LargeRDFBench C5, as `GRAPH` and flat), the answers of an engine are checked for inclusion, as a multiset, in
-   those of the iri query as `GRAPH` restricted to them by `VALUES`, on the endpoint (since 2026-12-04; in those of the
-   base query before, which reads the union of the graphs).
+   it (LargeRDFBench C5 in the campaign of 2026-12, as `GRAPH` and flat; its `GRAPH` reference without `LIMIT` is computed
+   with `queries/largerdfbench/reference/C5-nolimit.rq` since 2026-12-06), the answers of an engine are checked for
+   inclusion, as a multiset, in those of the iri query as `GRAPH` restricted to them by `VALUES`, on the endpoint (since
+   2026-12-04; in those of the base query before, which reads the union of the graphs).
 
 The flat references are in `output/<federation>/truth/reference/` too: `<query>-<form>.flat.json`, and
 `.flat-nolimit.json` (or `.flat-nolimit.invalid`); `scripts/evaluate.py` takes the `GRAPH` reference where there is one.

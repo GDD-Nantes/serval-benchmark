@@ -31,6 +31,14 @@ source assignment of its authors as a var-jou (`S6-jou.rq`) and a var-uoj (`S6-u
 written by hand from S6 as written (`as-written/S6.rq`), with the same four endpoints; `snakemake -c1 motivation` runs
 them in `output/largerdfbench/motivation-*` (`scripts/workdir.py`).
 
+`largerdfbench/reference/` holds rewritten reference queries, outside the workloads (since 2026-12-06): `L5.rq`,
+`L6.rq` and `C5-nolimit.rq` (C5 without its `LIMIT`). These three queries join two graph patterns only through a
+`FILTER` (a theta join), and QLever does not evaluate them with `SERVICE` as `GRAPH` within 1 h (L5: 46 min). The
+rewritten `GRAPH` queries evaluate the small side first and, for L5 and C5, turn the filter into a join on a key
+bound by `BIND(STR(…))`; QLever answers them in about 1 min, 40 s and 1 s. `scripts/ground_truth.py` uses them in place
+of the query with `SERVICE` as `GRAPH`, after checking the condition on the data that each file states (L5, C5:
+string literals). Each file says why it has the same answers, and which answers it was checked against.
+
 ## Provenance
 
 - **Base, var-jou and var-uoj queries:** the FeDivers experiments, <https://github.com/GDD-Nantes/fedivers-experiments>,

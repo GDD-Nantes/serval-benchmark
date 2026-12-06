@@ -126,3 +126,18 @@ S9-svc (SERVICE as GRAPH) 333 rows
 S9-pure answers of S9-svc
 S9-jou answers of S9-svc
 S9-uoj answers of S9-svc
+# 2026-12-06: C5, L5 and L6 computed again with the rewritten reference queries (queries/largerdfbench/reference/,
+# results/SETUP.md); these lines replace those above. reference.tar.xz holds the new L6 and C5 without LIMIT, and the
+# campaign's files for L5 and C5 with LIMIT, equal to the new ones as bags.
+C5-svc (SERVICE as GRAPH) 500 rows; without LIMIT 39437 rows (rewritten query queries/largerdfbench/reference/C5-nolimit.rq)
+C5-pure answers of C5-svc
+C5-jou answers of C5-svc
+C5-uoj answers of C5-svc
+L5-svc (SERVICE as GRAPH) 190575 rows (rewritten query queries/largerdfbench/reference/L5.rq)
+L5-pure answers of L5-svc
+L5-jou answers of L5-svc
+L5-uoj answers of L5-svc
+L6-svc (SERVICE as GRAPH) 282154 rows (rewritten query queries/largerdfbench/reference/L6.rq)
+L6-pure answers of L6-svc
+L6-jou answers of L6-svc
+L6-uoj answers of L6-svc

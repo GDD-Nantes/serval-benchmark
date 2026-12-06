@@ -209,7 +209,8 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   the other forms generated from the queries as written; the motivating example: written by hand from S6); the nine
   reports regenerated on wan from `results.csv` (`write_report` only, no judging).
 - **Reference answers published (2026-12-05).** `fedshop200/truth/reference.tar.xz` (260 files, 25,203 rows),
-  `largerdfbench/truth/reference.tar.xz` (35 files, 1,598,471 rows, with `L6.reference-source.txt`) and
+  `largerdfbench/truth/reference.tar.xz` (35 files, 1,598,471 rows, with `L6.reference-source.txt`; since 2026-12-06,
+  36 files, below) and
   `largerdfbench/motivation-truth/reference.tar.xz` (S6, 11 rows): the `GRAPH` references of the campaign as they are
   in `output-2026-12/<federation>/truth/reference/` on wan, one file per query (its iri form; the files of the other
   formulations are byte-identical copies, checked by MD5 for every query), without the flat references and without
@@ -220,6 +221,30 @@ queries of LargeRDFBench (`config/config.yaml`, below); the per-repetition files
   violations over the 722 `SERVICE` clauses with a variable (FedShop200 var-jou 280, var-uoj 280; LargeRDFBench var-jou
   79, var-uoj 79, motivating example 4); the iri forms have none. Under this condition both readings of `SERVICE` with
   a variable give the answers of the unfolded query, those of the iri query.
+- **Rewritten reference queries for L5, L6 and C5 (2026-12-06).** These three LargeRDFBench queries join two graph
+  patterns only through a `FILTER`. With `SERVICE` as `GRAPH`, QLever takes 46 min on L5 and does not finish L6 or C5
+  without its `LIMIT` within 1 h; a replay on a slower machine got no reference for L5 either. Their references are now
+  computed with rewritten `GRAPH` queries (`queries/largerdfbench/reference/`, `scripts/ground_truth.py`):
+  - L6 (`L6.rq`): the gene side first, as its distinct chromosomes; exact on any data, since L6 is `SELECT DISTINCT`
+    over the records' variables. 282,154 rows.
+  - L5 (`L5.rq`): the same, then a join of LinkedTCGA-M on `BIND(STR(?lookupChromosome) AS ?chromosome)`, the band
+    `FILTER` unchanged, and a join with the gene side that restores the multiplicities. Exact when every chromosome of
+    LinkedTCGA-M is a string literal (24 values, checked). 190,575 rows.
+  - C5 without `LIMIT` (`C5-nolimit.rq`): LMDB joined on `BIND(STR(?actor_name_en) AS ?actor_name)`. Exact when every
+    `linkedmdb:actor_name` is a string literal (48,737 values, checked). 39,437 rows.
+  - **Checks.** The references were computed on wan apart from the campaign (`/GDD/serval/tmp/truth-rewrite`; 6 min for
+    C5, L5 and L6, most of it for C5 with its `LIMIT 500`). They equal, as bags, the campaign's references (L5 from
+    QLever in 46 min, L6 from Virtuoso, C5 with `LIMIT`), the expected results of the Interoperable Edition (B5, B6),
+    and Virtuoso 7.2.7's answer to C5 as written without `LIMIT` (2026-11-30). The three repetitions of LargeRDFBench,
+    judged again with them (`evaluate.py`; no engine run), give the campaign's `results.csv` and `REPORT.md`, byte for
+    byte: 3,072 runs, no change. C5, which had no reference without `LIMIT`, is now judged against one instead of on
+    the endpoint (`answers_of_graph`), with the same outcomes.
+  - **Published references.** `largerdfbench/truth/reference.tar.xz` holds L6 from `L6.rq` (QLever) in place of
+    Virtuoso's answer, and C5 without `LIMIT` from `C5-nolimit.rq`; `L6.reference-source.txt` is removed. 36 files,
+    1,637,908 rows (35 files and 1,598,471 rows before, + 39,437). L5 and C5 with `LIMIT` keep the campaign's files,
+    equal as bags to the new ones. The archive is built by the same command as before, which rebuilds the former one
+    byte for byte. `largerdfbench/truth/ground-truth.log` ends with the lines of the new computation. The campaign's
+    directory on wan, `output-2026-12`, is unchanged.
 - **The motivating example** (`largerdfbench/motivation-*`): S6 as var-jou and var-uoj queries written by hand
   from S6 as written (`queries/largerdfbench/motivation/`); the generated var-jou and var-uoj S6 are the same
   queries up to layout.

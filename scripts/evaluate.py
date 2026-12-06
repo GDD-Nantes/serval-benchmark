@@ -16,7 +16,9 @@ Outcome of a run (engine as it is, timeout T):
             is never compared. For a query with LIMIT, the answers must be included in the ground truth without LIMIT
             (as multisets: no answer more often than there) and number at most LIMIT, and either fill the LIMIT or be
             all the answers (ties in ORDER BY make the exact prefix engine-dependent). When the ground truth without
-            LIMIT could not be computed (reference/<q>-<form>.graph-nolimit.invalid: LargeRDFBench C5), the inclusion
+            LIMIT could not be computed (reference/<q>-<form>.graph-nolimit.invalid: LargeRDFBench C5 in the
+            campaign of 2026-12; since 2026-12-06 it is computed with queries/largerdfbench/reference/C5-nolimit.rq,
+            scripts/ground_truth.py), the inclusion
             is checked on the endpoint instead: in the answers of the iri query with SERVICE as GRAPH, restricted to
             the run's answers (answers_of_graph, since 2026-12-04; until then in those of the base query,
             answers_of_base, which reads the union of the graphs and can accept a row built from other members). When the query received has a LIMIT that is not its last clause, the

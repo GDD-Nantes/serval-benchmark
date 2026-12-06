@@ -211,7 +211,9 @@ transfers are known ([`tests/README.md`](../tests/README.md)).
 **Correct answers.** The reference answers of a query are those of its iri query (LargeRDFBench: the query as written
 by its authors; FedShop200: the SERVICE-IRI query) with every `SERVICE` evaluated as `GRAPH` on its member, the same for
 all its formulations (`scripts/ground_truth.py`; time limit `reference_timeout`, 1 h per query;
-[main README](../README.md#reference-answers)). In every query of both federations, at most one `SERVICE` clause may
+[main README](../README.md#reference-answers)). LargeRDFBench L5, L6 and C5 without its `LIMIT`, which join two graph
+patterns only through a `FILTER`, are evaluated with rewritten `GRAPH` queries with the same answers
+(`queries/largerdfbench/reference/`, since 2026-12-06). In every query of both federations, at most one `SERVICE` clause may
 address a member with blank nodes, and no reference answer holds one (`truth/blank-nodes.md`), so these are the answers
 of the query; and every service variable is bound by a `VALUES` clause placed before its `SERVICE` clause
 (`scripts/check_values_before.py`), so both readings of `SERVICE` with a variable give them for the Value/Service

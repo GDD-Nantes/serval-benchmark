@@ -46,6 +46,16 @@ with the time limit federations.<fed>.reference_timeout: QLever's timeout parame
 46 min). A query without an iri form in the working directory (the motivation queries S6-jou and S6-uoj) takes
 its query as written, queries/<fed>/as-written/<q>.rq (iri_query).
 
+Rewritten reference queries (since 2026-12-06): queries/<fed>/reference/<q>.rq (for <q>-<form>.graph.json) and
+<q>-nolimit.rq (for .graph-nolimit.json) replace the query with SERVICE as GRAPH when they exist. They are the GRAPH
+query rewritten so that QLever evaluates it within minutes, where the query joins two graph patterns only through a
+FILTER (a theta join): LargeRDFBench L5 and L6, which take 46 min and more than 1 h as written, and C5 without its
+LIMIT, which takes more than 1 h. Each file states why it has the same answers, as bags; a rewriting that holds only
+on some data carries its condition, a line "# condition (string literals): SELECT DISTINCT ?x WHERE { … }" whose
+answers must all be string literals (no language tag, xsd:string), checked on the backend before the rewriting is
+used (rewritten). If the condition fails or cannot be checked, the query with SERVICE as GRAPH is evaluated instead.
+ground-truth.log names the rewritten query used, or why it was not.
+
 Usage: [WORK=dir] [FED=federation] python3 ground_truth.py [endpoint base, default http://localhost:7003/]
   FED  default: the name of WORK's parent directory (OUTPUT/<federation>/truth)
 """
@@ -312,6 +322,35 @@ def iri_query(work, q):
     return written if written.exists() else None
 
 
+XSD_STRING = "http://www.w3.org/2001/XMLSchema#string"
+CONDITION = re.compile(r"^# condition \(string literals\): (.+)$")
+
+
+def rewritten(q, kind, url, seconds):
+    """The rewritten reference query of q for `kind` (graph: queries/<fed>/reference/<q>.rq; graph-nolimit:
+    <q>-nolimit.rq), without its comments, once its conditions hold on the backend; and a note for ground-truth.log.
+    (None, "") if there is none; (None, note) if a condition fails or cannot be checked."""
+    path = HERE.parent / "queries" / FED / "reference" / (f"{q}.rq" if kind == "graph" else f"{q}-nolimit.rq")
+    if not path.exists():
+        return None, ""
+    name = path.relative_to(HERE.parent)
+    lines = path.read_text().splitlines()
+    for line in lines:
+        m = CONDITION.match(line)
+        if not m:
+            continue
+        try:
+            result = json.loads(sparql(m.group(1), url, seconds))
+            values = [t for b in result["results"]["bindings"] for t in b.values()]
+        except (OSError, ValueError, KeyError) as error:
+            return None, f" ({name} not used: its condition could not be checked: {error})"
+        bad = [t for t in values if t.get("type") not in ("literal", "typed-literal") or "xml:lang" in t
+               or t.get("datatype", XSD_STRING) != XSD_STRING]
+        if bad:
+            return None, f" ({name} not used: {len(bad)} of {len(values)} values are not string literals, e.g. {bad[0]})"
+    return "\n".join(line for line in lines if not line.startswith("#")) + "\n", f" (rewritten query {name})"
+
+
 def graph_references(files, url, seconds):
     """The GRAPH references: of each query's iri form (iri_query), copied for its other forms; returns the files they
     cover. A query as written that is not in the working directory is named <q>-svc there (its reference files)."""
@@ -325,10 +364,12 @@ def graph_references(files, url, seconds):
         src = WORK / "queries" / f"{stem}.rq"  # its name in the working directory, for the copies
         q, form = stem.rsplit("-", 1)
         query = as_graph(path.read_text())
-        out = [save(WORK / "reference" / f"{q}-{form}.graph.json", query, url, seconds)]
+        own, why = rewritten(q, "graph", url, seconds)
+        out = [save(WORK / "reference" / f"{q}-{form}.graph.json", own or query, url, seconds) + why]
         if LIMIT.search(query.strip()):
+            own, why = rewritten(q, "graph-nolimit", url, seconds)
             out.append("without LIMIT " + save(WORK / "reference" / f"{q}-{form}.graph-nolimit.json",
-                                                LIMIT.sub("", query.strip()), url, seconds))
+                                                own or LIMIT.sub("", query.strip()), url, seconds) + why)
         note = "" if path.parent == src.parent else f" (the query as written, {path.relative_to(HERE.parent)})"
         print(stem, "(SERVICE as GRAPH)", "; ".join(out) + note, flush=True)
         if src.exists():
