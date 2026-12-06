@@ -47,6 +47,7 @@ engines:
   work_memory_gb: 12
   # the engines, in the order of the runs of each case; comunica addresses the members by path (comunica-dev: the
   # development version of the campaign of 2026-11)
+  # fedx-modified: FeDivers-exec, named fedivers-exec on the pages and in the commands they show (scripts/common.py)
   list: [jena, rdf4j, fedx, fedx-modified, hefquin, comunica, qlever, virtuoso]
 
 federations:

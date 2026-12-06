@@ -45,7 +45,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from common import CONFIG, FORMS, ROOT, base_url, docker_rm, federation, http_get, step, wait_http
+from common import (CONFIG, FORMS, ROOT, base_url, docker_rm, engine_key, federation, http_get, public_key, step,
+                    wait_http)
 import evaluate as ev  # noqa: E402 - its functions only
 import exec_times as xt  # noqa: E402
 import explore as xp  # noqa: E402
@@ -316,7 +317,7 @@ def main():
     p.add_argument("federation")
     p.add_argument("form", choices=sorted(set(FORMS.values())))
     p.add_argument("query")
-    p.add_argument("engines", nargs="*", help="default: every engine of config/config.yaml")
+    p.add_argument("engines", nargs="*", help="default: every engine of config/config.yaml; FeDivers-exec is fedivers-exec")
     p.add_argument("--port", type=int, help="port of the second proxy (default: the federation's proxy port + 100)")
     p.add_argument("--keep", action="store_true", help="keep the temporary directory (answers, errors, log, trace)")
     p.add_argument("-v", "--verbose", action="store_true",
@@ -325,7 +326,7 @@ def main():
     a = p.parse_args()
     fed, form, q = a.federation, a.form, a.query
     f = federation(fed)
-    engines = a.engines or list(CONFIG["engines"]["list"])
+    engines = [engine_key(e) for e in a.engines] or list(CONFIG["engines"]["list"])
     unknown = [e for e in engines if e not in CONFIG["engines"]["list"]]
     if unknown:
         sys.exit(f"unknown engine: {', '.join(unknown)} (config/config.yaml: {', '.join(CONFIG['engines']['list'])})")
@@ -352,7 +353,7 @@ def main():
             os.symlink(str(truth.resolve()), str(work / "reference"))
         h = rx.Harness(work, fed, base=live)  # runs/: members.txt and federation.ttl of the second proxy
         proxy = start_proxy(fed, port, work)
-        step(f"{q}-{form} of {fed}: {' '.join(engines)}; runs in {work}, second proxy on port {port}")
+        step(f"{q}-{form} of {fed}: {' '.join(map(public_key, engines))}; runs in {work}, second proxy on port {port}")
         print(f"query: {work}/queries/{name} (members at {live}); Comunica: queries-paths/{name}; "
               f"FedX: runs/members.txt; HeFQUIN: runs/federation.ttl", flush=True)
         os.chdir(str(work))
@@ -438,14 +439,14 @@ def main():
                                  f"{fmt_time(m['time'] if m['outcome'] == 'correct' else m['process'])}, "
                                  f"{int(m['requests'] or 0)} calls, {fmt_bytes(float(m['mb'] or 0) * 1e6)}"
                                  + (f" (median of {len(each[e])}: {m['outcomes']})" if len(each.get(e, [])) > 1 else ""))
-        table.append([e, outcome, "-" if n is None else str(n), fmt_time(exec_), fmt_time(seconds), str(calls),
+        table.append([public_key(e), outcome, "-" if n is None else str(n), fmt_time(exec_), fmt_time(seconds), str(calls),
                       fmt_bytes(size), rec])
     widths = [max(len(r[i]) for r in table) for i in range(len(head))]
     for r in table:
         print("  ".join(c.ljust(w) if i in (0, 1) else c.rjust(w) for i, (c, w) in enumerate(zip(r, widths))) + "  " + r[-1])
     for e, outcome, _, _, _, _, _, msg, detail in report:
         if msg or detail:
-            print(f"{e}: {outcome}: " + "; ".join(x for x in (msg, detail) if x))
+            print(f"{public_key(e)}: {outcome}: " + "; ".join(x for x in (msg, detail) if x))
     print("\nexecution: from the first request at the proxy to the last answer written (runs with answers); process: "
           "the engine's process, start-up included; the times of a replay are indicative.")
 

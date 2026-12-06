@@ -39,7 +39,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import CONFIG, FORMS, ROOT, path, reported_forms  # noqa: E402
+from common import CONFIG, FORMS, ROOT, engine_key, path, public_key, reported_forms  # noqa: E402
 from summarize import combine, load  # noqa: E402
 from ground_truth import as_graph  # noqa: E402
 
@@ -129,7 +129,7 @@ def build(output, exclude=()):
                            round(float(x["seconds"]), 3), int(x["requests"] or 0), round(float(x["mb"] or 0) * 1e6)]
                           for x in runs] if runs else None])
     return {"federations": [FEDERATIONS.get(f, f) for f in feds], "keys": feds, "forms": FORM_LABELS,
-            "engines": [{"id": e, "label": label, "color": color, "dash": dash} for e, label, color, dash in engines],
+            "engines": [{"id": public_key(e), "label": label, "color": color, "dash": dash} for e, label, color, dash in engines],
             "texts": texts, "rows": rows, "reference": [reference(output, fed) for fed in feds]}
 
 
@@ -367,7 +367,7 @@ def main():
     a = p.parse_args()
     output = Path(a.output) if a.output else path("output")
     to = Path(a.to) if a.to else output / "summary" / "explore"
-    data = build(output, set(a.exclude) | (set() if a.all else UNOFFICIAL))
+    data = build(output, {engine_key(e) for e in a.exclude} | (set() if a.all else UNOFFICIAL))
     if not data["rows"]:
         sys.exit(f"no results in {output}/<federation>/r<k>/")
     to.mkdir(parents=True, exist_ok=True)

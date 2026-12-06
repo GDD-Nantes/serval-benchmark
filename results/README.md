@@ -18,6 +18,9 @@ The answers of the engines, the proxy logs, and the traces stay on the server; t
 | `traces` | the strategies of the engines in the trace sample, inferred from their requests (`scripts/infer_strategy.py features`, 2026-12-04, campaign of 2026-12; `traces/README.md`) |
 | `data-stats` | per member of each federation: triples, subjects, predicates, objects, classes (`scripts/data_stats.py`; LargeRDFBench from its published table; `data-stats/README.md`) |
 
+In the `engine` column of these files, FeDivers-exec has its key in `config/config.yaml`, `fedx-modified`; the pages,
+the explorer, and `scripts/rerun.py` call it `fedivers-exec`.
+
 **Workloads.** LargeRDFBench: its 32 queries as written by its authors (form `svc`), which are its iri
 workload, and the var-jou and var-uoj queries generated from them; FedShop200: iri, var-jou and
 var-uoj. The per-repetition files of LargeRDFBench also hold the runs of its generated `service-iri` queries

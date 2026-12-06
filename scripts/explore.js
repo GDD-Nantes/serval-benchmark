@@ -47,7 +47,10 @@
     data: {label: "Data received", lower: "data received", col: 8, floor: 100, fmt: fmtBytes, tick: tickBytes, axis: "data received per query"}
   };
 
-  function index(id) { for (var i = 0; i < ENG.length; i++) { if (ENG[i].id === id) { return i; } } return 0; }
+  function index(id) {  // fedx-modified: the key of FeDivers-exec in the results, in addresses written before 2026-12-06
+    if (id === "fedx-modified") { id = "fedivers-exec"; }
+    for (var i = 0; i < ENG.length; i++) { if (ENG[i].id === id) { return i; } } return 0;
+  }
   var formsOf = FEDS.map(function () { return []; });
   D.rows.forEach(function (r) { if (formsOf[r[0]].indexOf(r[1]) < 0) { formsOf[r[0]].push(r[1]); } });
   formsOf.forEach(function (f) { f.sort(function (a, b) { return FORM_ORDER.indexOf(a) - FORM_ORDER.indexOf(b); }); });
