@@ -25,6 +25,11 @@ The setting of the campaign of 2026-12 (`results/SETUP.md`), with these differen
   written, var-jou, var-uoj; the generated service-iri queries, which the campaign no longer reports, were not run).
   Evaluation, execution times, failures and traces as in the `Snakefile` (rules `evaluate` and `traces`, with
   `ENGINES=hefquin-serval`).
+- **L4 not up to date.** These runs predate the correction of LargeRDFBench L4 (2026-12-06, `REGEX(STR(?country), …)`,
+  `queries/README.md`). `main` has the correction, and so does this branch since `main` was merged into it. The L4
+  rows of HeFQUIN-serval come from the former query: correct with 0 answers, judged against the former reference of
+  0 rows. The campaign's L4 rows, in `results/`, come from the corrected query (397,204 answers). The rewritten
+  references of C5, L5 and L6 change no outcome of the campaign, and HeFQUIN-serval times out on these three queries.
 
 ## Files
 

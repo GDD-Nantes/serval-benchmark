@@ -4,7 +4,8 @@
 Each DIR has the layout of results/: DIR/<federation>/r<k>/{results,exec-times,failures,trace-runs}.csv. The CSV
 files of the same federation, repetition, and name are concatenated (the header once; the headers must be equal; a pair
 of query, form, and engine in two directories is an error). The reference answers' counts (truth/ground-truth.log) are
-taken from the first DIR. Nothing is written to the DIRs.
+taken from the first DIR that has them, and TO/<federation>/truth/reference.tar.xz is a symbolic link to the first one
+found, for the explorer's reference answers. Nothing is written to the DIRs.
 
 Branch hefquin-serval: the campaign of 2026-12 (results/) and the runs of HeFQUIN-serval (results-hefquin-serval/), then
 the explorer with the nine engines:
@@ -62,6 +63,14 @@ def main():
         if truth:
             (to / fed / "truth").mkdir(parents=True, exist_ok=True)
             shutil.copy(truth, to / fed / "truth" / "ground-truth.log")
+        archive = next((d / fed / "truth" / "reference.tar.xz" for d in dirs
+                        if (d / fed / "truth" / "reference.tar.xz").exists()), None)
+        if archive:
+            link = to / fed / "truth" / "reference.tar.xz"
+            link.parent.mkdir(parents=True, exist_ok=True)
+            if link.is_symlink() or link.exists():
+                link.unlink()
+            link.symlink_to(archive.resolve())
         print(f"{to / fed}: {', '.join(reps)} from {', '.join(str(d) for d in dirs)}")
 
 
