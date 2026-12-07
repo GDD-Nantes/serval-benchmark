@@ -64,6 +64,7 @@ table.doc tbody th { min-width: 9rem; }
 .o-e { background: var(--o-e); } .o-t { background: var(--o-t); } .o-w { background: var(--o-w); }
 .muted { color: var(--dim); }
 sup { font-size: .72em; line-height: 0; }
+p.branch { border-left: 4px solid #1baf7a; background: var(--code); padding: .5rem .8rem; margin: 1rem 0 0; font-size: .92rem; }
 .filter input { font: inherit; font-size: .95rem; padding: .3rem .5rem; margin-left: .4rem; border: 1px solid var(--strong);
   border-radius: 3px; background: var(--bg); color: var(--fg); width: 16rem; max-width: 100%; }
 figure.plot { margin: 1rem 0; padding: .8rem; background: #ffffff; border: 1px solid var(--line); max-width: 66rem; }

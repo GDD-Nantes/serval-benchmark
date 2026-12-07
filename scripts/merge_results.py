@@ -7,10 +7,8 @@ of query, form, and engine in two directories is an error). The reference answer
 taken from the first DIR that has them, and TO/<federation>/truth/reference.tar.xz is a symbolic link to the first one
 found, for the explorer's reference answers. Nothing is written to the DIRs.
 
-Branch hefquin-serval: the campaign of 2026-12 (results/) and the runs of HeFQUIN-serval (results-hefquin-serval/), then
-the explorer with the nine engines:
-  python3 scripts/merge_results.py output-hefquin-serval/merged results results-hefquin-serval
-  python3 scripts/explore.py --output output-hefquin-serval/merged --to output-hefquin-serval/merged/explore
+Branch hefquin-serval: the campaign of 2026-12 (results/) and the runs of HeFQUIN-serval (results-hefquin-serval/), merged
+by scripts/branch_site.py, which then writes the site and the explorer with the nine engines (docs/).
 
 Usage: python3 scripts/merge_results.py TO DIR DIR...
 """

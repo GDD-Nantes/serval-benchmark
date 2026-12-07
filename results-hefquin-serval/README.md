@@ -46,14 +46,15 @@ The setting of the campaign of 2026-12 (`results/SETUP.md`), with these differen
 
 The reference answers are those of the campaign (`results/*/truth/`).
 
-## Explore
+## Site and explorer
 
-The explorer with the nine engines, from `results/` and this directory:
+On this branch, `docs/` holds the companion site and the explorer with nine engines: the eight engines of the campaign
+and HeFQUIN-serval. Every page says that it shows the branch. HeFQUIN-serval is in neither the trace sample (Strategies
+page) nor the runs of the motivating example (Query S6 page). GitHub Pages publishes `main:/docs` only, so these pages
+are read from a clone of the branch: open `docs/index.html`, which needs no server. To build them again from
+`results/` and this directory:
 
-    python3 scripts/merge_results.py output-hefquin-serval/merged results results-hefquin-serval
-    python3 scripts/explore.py --output output-hefquin-serval/merged --to output-hefquin-serval/merged/explore
-
-then open `output-hefquin-serval/merged/explore/index.html`.
+    python3 scripts/branch_site.py
 
 ## Outcome
 

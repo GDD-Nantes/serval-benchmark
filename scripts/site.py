@@ -47,6 +47,16 @@ import summarize  # noqa: E402
 ENGINES = [(e, label, color, dash) for e, label, color, dash in explore.ENGINES
            if e not in explore.UNOFFICIAL and e in CONFIG["engines"]["list"]]
 IDS = [e for e, _, _, _ in ENGINES]
+S6_IDS = [e for e in IDS if e not in {"hefquin-serval"}]  # the engines of the motivating example (BRANCH_ONLY below)
+# Branch hefquin-serval: HeFQUIN-serval (HeFQUIN 0.0.15) was run apart from the campaign, on its queries only, so it is
+# in neither the trace sample (results/traces/) nor the runs of the motivating example S6; the pages say so.
+BRANCH_ONLY = {"hefquin-serval"}
+BRANCH_NOTE = ("<p class=\"branch\"><strong>Branch <code>hefquin-serval</code>.</strong> The campaign of 2026-12 "
+               "(<code>results/</code>, the image <code>serval/engines:2026-12-01</code>) plus HeFQUIN-serval: HeFQUIN "
+               "0.0.15, run apart from the campaign on 2026-12-06 on the same queries, with the same endpoint setting and "
+               "reference answers, in <code>serval/engines:2026-12-06-hefquin-serval</code>, which adds it to the image of "
+               "the campaign (<code>results-hefquin-serval/</code>). HeFQUIN 0.0.15 was released after its developers had "
+               "seen SERVAL, so it is not part of the campaign nor of the paper, which keep HeFQUIN 0.0.14.</p>")
 LABEL = {e: label for e, label, _, _ in ENGINES}
 SERVERS = {"qlever", "virtuoso"}  # SPARQL servers without data, used as clients of the endpoint
 VS_ENGINES = [e for e in IDS if e not in SERVERS]  # the servers reject every Value/Service query
@@ -345,6 +355,7 @@ table.doc tbody th { min-width: 9rem; }
 .o-e { background: var(--o-e); } .o-t { background: var(--o-t); } .o-w { background: var(--o-w); }
 .muted { color: var(--dim); }
 sup { font-size: .72em; line-height: 0; }
+p.branch { border-left: 4px solid #1baf7a; background: var(--code); padding: .5rem .8rem; margin: 1rem 0 0; font-size: .92rem; }
 .filter input { font: inherit; font-size: .95rem; padding: .3rem .5rem; margin-left: .4rem; border: 1px solid var(--strong);
   border-radius: 3px; background: var(--bg); color: var(--fg); width: 16rem; max-width: 100%; }
 figure.plot { margin: 1rem 0; padding: .8rem; background: #ffffff; border: 1px solid var(--line); max-width: 66rem; }
@@ -391,6 +402,7 @@ class Site:
 <header class="site"><div class="wrap"><a class="brand" href="index.html">SERVAL</a>
 <nav aria-label="Site">{nav}</nav>{explore.repo_link()}</div></header>
 <main id="main" class="wrap">
+{BRANCH_NOTE}
 <h1>{title}</h1>
 {body}
 </main>
@@ -993,7 +1005,7 @@ def strategies_page(site):
     import infer_strategy
     import trace_metrics
     features, runs, tmp = trace_sample(site.results)
-    exclude = set(explore.UNOFFICIAL)
+    exclude = set(explore.UNOFFICIAL) | BRANCH_ONLY
     with contextlib.redirect_stdout(io.StringIO()):
         rows = infer_strategy.summary([str(p) for p in features], None, None, exclude)
         trace_metrics.latex([str(p) for p in runs], str(tmp / "work.tex"), exclude)
@@ -1072,7 +1084,8 @@ def strategies_page(site):
     body = ("""<p>What each engine does, as the endpoint sees it. The proxy writes the full text of every request
 (<a href="protocol.html">protocol</a>); <code>scripts/infer_strategy.py</code> classifies the requests of each run against
 its query. The runs are the trace sample: the first run of every LargeRDFBench query and the run of instance a of every
-FedShop200 template (<code>results/traces/</code>).</p>"""
+FedShop200 template (<code>results/traces/</code>). HeFQUIN-serval, run apart from the campaign (branch
+<code>hefquin-serval</code>), is not in the trace sample.</p>"""
             + f'<h2>Strategies</h2>{strategies}<h2 id="work">Cost for the endpoint</h2>{cost}')
     site.page("strategies.html", "Strategies of the engines", body,
               description="SERVAL: strategies of the engines, inferred from their requests")
@@ -1089,10 +1102,10 @@ def s6_page(site, data):
             ("uoj", "var-uoj", motivation)]
     best = {}
     for f, _, src in cols:
-        t = [src[("S6", f, e)]["time"] for e in IDS if ("S6", f, e) in src and src[("S6", f, e)]["outcome"] == "correct"]
+        t = [src[("S6", f, e)]["time"] for e in S6_IDS if ("S6", f, e) in src and src[("S6", f, e)]["outcome"] == "correct"]
         best[f] = min(t) if t else None
     trs, present = [], set()
-    for e in IDS:
+    for e in S6_IDS:
         tds = []
         for f, _, src in cols:
             r = src.get(("S6", f, e))
@@ -1125,7 +1138,8 @@ def s6_page(site, data):
     body = (f"""<p>Query S6 of LargeRDFBench finds the artists based in Germany across four endpoints: Jamendo and SWDFood
 for artists and their locations, GeoNames and NYT for places in Germany. On the data, only Jamendo and GeoNames contribute
 to the answers{answers}. The table shows how the engines execute it as written by the authors of LargeRDFBench, and as
-var-jou and var-uoj queries that keep the same four endpoints.</p>"""
+var-jou and var-uoj queries that keep the same four endpoints. HeFQUIN-serval, run apart from the campaign (branch
+<code>hefquin-serval</code>), did not run them.</p>"""
             + caption(f"LargeRDFBench S6 with the source assignment of its authors, in three formulations "
                       f"({runs_label('largerdfbench')}; timeout {TIMEOUT}\u202fs): execution time (s; "
                       "<a href=\"index.html#setting\">see the setting</a>), HTTP calls to the endpoints, and data received "
@@ -1312,11 +1326,11 @@ def main():
         1 for (q, f, e), r in data[k[1]].items() if f == k[2] and e == k[3] and r["outcome"] == "correct")]
     check("figures: every curve has one point per query answered correctly", not wrong, f"{wrong[:5]}")
     engines, work_rows, per_engine = strategies_page(site)
-    check("strategies: the engines of the site only", engines == set(IDS) and set(work_rows) <= set(LABEL.values()) | {
+    check("strategies: the engines of the site only", engines == set(IDS) - BRANCH_ONLY and set(work_rows) <= set(LABEL.values()) | {
         n for n in (__import__("infer_strategy").NAMES.get(e) for e in IDS) if n}, f"{sorted(engines)}, {work_rows}")
     check("strategies: the same number of runs per engine", len(set(per_engine.values())) == 1, f"{dict(per_engine)}")
     present = s6_page(site, data)
-    check("S6: every engine in the three formulations", len(present) == 3 * len(IDS), f"{len(present)}")
+    check("S6: every engine in the three formulations", len(present) == 3 * len(S6_IDS), f"{len(present)}")
     protocol_page(site)
     setup_page(site)
     check_outcomes(site.results, out)
