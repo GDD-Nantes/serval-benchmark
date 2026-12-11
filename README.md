@@ -270,8 +270,8 @@ QLever, as public endpoints bound their concurrency, and records every request i
 
 ## Citing
 
-SERVAL: Benchmarking the Execution of SPARQL SERVICE Queries. Pascal Molli, Olaf Hartig, Erwan Boisteau Desdevises,
-Gabriela Montoya, Brice Nédelec, Hala Skaf-Molli. Paper in preparation.
+SERVAL: Benchmarking the Execution of SPARQL SERVICE Queries. Pascal Molli, Erwan Boisteau-Desdevises, Gabriela Montoya,
+Hala Skaf-Molli, Olaf Hartig. Paper in preparation.
 
 The resource is archived on Zenodo: <https://doi.org/10.5281/zenodo.25101167> (reserved; the record is published with
 release v1.0).
