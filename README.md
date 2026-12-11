@@ -273,6 +273,9 @@ QLever, as public endpoints bound their concurrency, and records every request i
 SERVAL: Benchmarking the Execution of SPARQL SERVICE Queries. Pascal Molli, Olaf Hartig, Erwan Boisteau Desdevises,
 Gabriela Montoya, Brice Nédelec, Hala Skaf-Molli. Paper in preparation.
 
+The resource is archived on Zenodo: <https://doi.org/10.5281/zenodo.25101167> (reserved; the record is published with
+release v1.0).
+
 ## References
 
 1. M. Saleem, A. Hasnain, A.-C. Ngonga Ngomo. LargeRDFBench: A billion triples benchmark for SPARQL endpoint federation.
