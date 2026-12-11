@@ -306,4 +306,13 @@ Gabriela Montoya, Brice Nédelec, Hala Skaf-Molli. Paper in preparation.
 
 ## Licence
 
-To be decided.
+| Part | Licence |
+|---|---|
+| The code: `scripts/`, `endpoint/`, `engines/`, `tests/`, `Snakefile`, `config/`, and the code of the explorer and of the site in `docs/` | GNU General Public License, version 3 ([`LICENSE`](LICENSE)) |
+| The queries derived from LargeRDFBench: `queries/largerdfbench/` and their copies in `docs/` | GNU Affero General Public License, version 3 ([`queries/largerdfbench/LICENSE`](queries/largerdfbench/LICENSE)), the licence of LargeRDFBench [1]; origin and changes in [`queries/largerdfbench/NOTICE.md`](queries/largerdfbench/NOTICE.md) |
+| The other queries (`queries/fedshop200/`), the reference answers, the results (`results/`) and the documentation | Creative Commons Attribution 4.0 International ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)) |
+
+The default configuration files of the engines copied in `engines/defaults/` keep the licence of their engine
+(`engines/defaults/README.md`). The data are not in this repository: FedShop200 [3] is under CC BY 4.0 on Zenodo.
+
+Copyright 2026, the authors of SERVAL (see Citing).
