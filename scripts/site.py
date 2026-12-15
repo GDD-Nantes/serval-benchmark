@@ -533,7 +533,8 @@ def outcomes_page(site, data):
 FedShop200, a query is an instance of a template); a run is <em>correct</em> when it returns the reference answers, and otherwise
 returns <em>wrong answers</em>, ends with an <em>error</em>, or reaches the <em>timeout</em> of {TIMEOUT}\u202fs. An engine's
 result on a query is its median run. The <em>virtual best engine</em> picks the fastest correct engine of each query.
-Details: <a href="per-query.html">per-query tables</a>; data: <a href="per-query.html#data">CSV files</a>.</p>"""]
+Details: <a href="per-query.html">per-query tables</a>; data: <a href="per-query.html#data">CSV files</a>.
+The three formulations taken together: <a href="best-formulation.html">the virtual best engine over the three formulations</a>.</p>"""]
     for fed, gs in GROUPS.items():
         st = [(title, stats(group_data(data[fed], forms))) for title, _, forms in gs]
         for title, s in st:
@@ -588,6 +589,173 @@ Details: <a href="per-query.html">per-query tables</a>; data: <a href="per-query
     site.page("outcomes.html", "Outcomes per engine and formulation", "\n".join(parts),
               description="SERVAL: outcomes of every engine on LargeRDFBench and FedShop200")
     return out
+
+
+# ---- The virtual best engine over the three formulations
+
+FORM_NAME = {"iri": "iri", "jou": "var-jou", "uoj": "var-uoj"}
+FED_KEY = {"largerdfbench": "lrb", "fedshop200": "fs"}  # the federations in the addresses of the explorer (explore.js)
+
+
+def formulation(fed, form):
+    """iri, jou or uoj: the formulation of a form of a federation (the iri form is svc or pure)."""
+    return "iri" if form == SIRI[fed] else form
+
+
+def best_formulation(data):
+    """{(federation, query): (time, {(engine, formulation)}, {formulation: (time, engine)})} for every query: its
+    fastest correct median run over all engines and the three formulations, with every engine and formulation at that
+    time, and the fastest correct run of each formulation; time None and an empty set if no run is correct."""
+    out = {}
+    for fed in FEDS:
+        for q in sorted({q for q, _, _ in data[fed]}, key=order):
+            best, who, per = None, set(), {}
+            for (q2, f, e), r in data[fed].items():
+                if q2 != q or r["outcome"] != "correct":
+                    continue
+                form, t = formulation(fed, f), r["time"]
+                if form not in per or (t, IDS.index(e)) < (per[form][0], IDS.index(per[form][1])):
+                    per[form] = (t, e)
+                if best is None or t < best:
+                    best, who = t, {(e, form)}
+                elif t == best:
+                    who.add((e, form))
+            out[(fed, q)] = (best, who, per)
+    return out
+
+
+def best_counts(best):
+    """({(engine, formulation): queries}, {engine: queries}, {formulation: queries}): a tie counts for each."""
+    cell, engine, form = Counter(), Counter(), Counter()
+    for _, who, _ in best.values():
+        cell.update(who)
+        engine.update({e for e, _ in who})
+        form.update({f for _, f in who})
+    return cell, engine, form
+
+
+def explorer_link(fed, q, form, text):
+    """A link that opens a query in a formulation in the explorer."""
+    return f'<a href="../index.html#fed={FED_KEY[fed]}&amp;form={form}&amp;q={esc(q)}">{text}</a>'
+
+
+def small(t):
+    return f"{t:.2f}" if t < 10 else f"{t:.0f}"
+
+
+def best_formulation_page(site, data):
+    """Returns (best, counts) for the checks."""
+    best = best_formulation(data)
+    cell, engine, form = best_counts(best)
+    answered = sum(1 for t, _, _ in best.values() if t is not None)
+    total = sum(t for t, _, _ in best.values() if t is not None)
+    ties = sum(1 for _, who, _ in best.values() if len(who) > 1)
+    engines = sorted(IDS, key=lambda e: (-engine[e], IDS.index(e)))
+    forms = list(FORM_NAME)
+
+    def count(e, f):
+        n = cell[(e, f)]
+        return f'<a href="#{e}-{f}">{n}</a>' if n else "0"
+
+    body = ["".join([f'<tr><th scope="row" class="l sticky">{engine_head(e)}</th>']
+                    + [f'<td class="r{" g" if f == "iri" else ""}">{count(e, f)}</td>' for f in forms]
+                    + [f'<td class="r g">{engine[e]}</td></tr>']) for e in engines]
+    body.append('<tr class="rule"><th scope="row" class="l sticky">Virtual best engine</th>%s<td class="r g">%d</td></tr>'
+                % ("".join(f'<td class="r{" g" if f == "iri" else ""}">{form[f]}</td>' for f in forms), answered))
+    parts = [f"""<p>Every query of SERVAL has three formulations: <em>iri</em>, <em>var-jou</em> and <em>var-uoj</em>
+(<a href="index.html">overview</a>). The <a href="outcomes.html">outcomes</a> compare the engines per formulation. This page
+takes the three formulations together: for each of the {len(best)} queries, the <em>virtual best engine over the three
+formulations</em> picks the fastest correct run of all engines and formulations (median runs).</p>""",
+             caption(f"The virtual best engine over the three formulations of the {len(best)} queries "
+                     f"({', '.join(FEDS.values())}): the number of queries on which an engine, with a formulation, is the "
+                     f"fastest correct one of all engines and formulations. The virtual best engine answers {answered} "
+                     f"queries in {total:.0f} s. On {ties} queries, several engines or formulations share the fastest "
+                     f"time: the query counts for each of them, and once in the column Any. {SERVER_NOTE} "
+                     "A number leads to its queries."),
+             '<div class="table-wrap"><table class="results"><thead><tr><th scope="col" class="l sticky">Engine</th>'
+             + "".join(f'<th scope="col" class="r{" g" if f == "iri" else ""}">{FORM_NAME[f]}</th>' for f in forms)
+             + '<th scope="col" class="r g">Any</th></tr></thead><tbody>%s</tbody></table></div>' % "".join(body)]
+
+    # the per-query table
+    parts.append('<h2 id="queries">Per query</h2>')
+    parts.append(caption(
+        "For every query: the engine and the formulation of its fastest correct run, and the fastest correct run of each "
+        "formulation, with its execution time (s; <a href=\"index.html#setting\">see the setting</a>) and its engine. The "
+        "fastest of the three is in bold; --: no engine answers the query correctly in that formulation. A query or a "
+        "time opens the query in the explorer, in that formulation, with the runs of every engine; there, the "
+        "query can be switched to its other formulations. "
+        "Per-engine results: <a href=\"per-query.html\">per-query tables</a> and the <a href=\"../index.html\">explorer</a>."))
+    parts.append(filter_box("query, engine or formulation", "e.g. q05, fedivers or var-jou"))
+    rows = ['<div class="table-wrap"><table class="results" id="results"><thead><tr>'
+            '<th scope="col" class="l sticky">Query</th><th scope="col" class="l g">Fastest engine</th>'
+            '<th scope="col" class="l">Formulation</th>'
+            + "".join(f'<th scope="col" class="r g">{FORM_NAME[f]} (s)</th><th scope="col" class="l">engine</th>' for f in forms)
+            + "</tr></thead>"]
+    for fed in FEDS:
+        rows.append(f'<tbody data-q="{esc(FEDS[fed])}"><tr class="section"><th colspan="{3 + 2 * len(forms)}" scope="colgroup" '
+                    f'class="l sticky" id="q-{fed}">{FEDS[fed]}</th></tr></tbody>')
+        for (fd, q), (t, who, per) in best.items():
+            if fd != fed:
+                continue
+            es = [e for e in IDS if any(w[0] == e for w in who)]
+            fs = [f for f in forms if any(w[1] == f for w in who)]
+            key = " ".join([q, FEDS[fed]] + [LABEL[e] for e in es] + [FORM_NAME[f] for f in fs])
+            tds = []
+            for f in forms:
+                if f in per:
+                    v = explorer_link(fed, q, f, small(per[f][0]))
+                    tds.append('<td class="r g">%s</td><td class="l">%s</td>'
+                               % (f"<strong>{v}</strong>" if per[f][0] == t else v, engine_head(per[f][1])))
+                else:
+                    tds.append('<td class="r g">--</td><td class="l muted">--</td>')
+            rows.append(f'<tbody data-q="{esc(key)}"><tr><th scope="row" class="l sticky">'
+                        f'{explorer_link(fed, q, fs[0] if fs else "iri", esc(q))}</th><td class="l g">{", ".join(engine_head(e) for e in es) or "--"}</td>'
+                        f'<td class="l">{", ".join(FORM_NAME[f] for f in fs) or "--"}</td>{"".join(tds)}</tr></tbody>')
+    rows.append("</table></div>")
+    parts.append("".join(rows))
+
+    # the queries of each cell
+    parts.append('<h2 id="cells">Queries per engine and formulation</h2>')
+    parts.append("<p>The queries counted in each cell of the first table. A query with a tie is in several lists.</p>")
+    for e in engines:
+        for f in forms:
+            qs = [(fd, q) for (fd, q), (_, who, _) in best.items() if (e, f) in who]
+            if not qs:
+                continue
+            lists = "; ".join(f"{FEDS[fed]}: " + ", ".join(explorer_link(fd, q, f, esc(q)) for fd, q in qs if fd == fed)
+                              for fed in FEDS if any(fd == fed for fd, _ in qs))
+            parts.append(f'<h3 id="{e}-{f}">{engine_head(e)}, {FORM_NAME[f]} ({len(qs)})</h3><p>{lists}</p>')
+    none = [f"{q} ({FEDS[fd]})" for (fd, q), (t, _, _) in best.items() if t is None]
+    if none:
+        parts.append(f'<h3 id="unanswered">No engine, no formulation ({len(none)})</h3><p>{esc(", ".join(none))}</p>')
+    parts.append('<p class="more"><a href="outcomes.html">Outcomes</a> · <a href="per-query.html">All per-query tables</a></p>')
+    site.page("best-formulation.html", "The virtual best engine over the three formulations", "\n".join(parts),
+              section="outcomes.html", script=True,
+              description="SERVAL: for every query, the engine and the formulation of its fastest correct run")
+    return best, (cell, engine, form, answered, total)
+
+
+def check_best_formulation(results, best, counts):
+    """The page equals a recomputation from results/summary/cases.csv."""
+    cell, engine, form, answered, total = counts
+    with open(results / "summary" / "cases.csv", encoding="utf-8") as f:
+        cases = [r for r in csv.DictReader(f) if r["engine"] in IDS and r["outcome"] == "correct"
+                 and r["federation"] in FEDS and r["form"] in {x for _, _, fs in GROUPS[r["federation"]] for x in fs}]
+    t = {}
+    for r in cases:
+        k = (r["federation"], r["query"])
+        t[k] = min(t.get(k, float("inf")), float(r["time"]))
+    mine = Counter()
+    for r in cases:
+        if float(r["time"]) == t[(r["federation"], r["query"])]:
+            mine[(r["engine"], formulation(r["federation"], r["form"]))] += 1
+    check("best formulation: the virtual best engine equals a recomputation from results/summary/cases.csv",
+          (len(t), round(sum(t.values()), 3)) == (answered, round(total, 3)), f"site {(answered, total)}, cases.csv {(len(t), sum(t.values()))}")
+    check("best formulation: the count of every engine and formulation equals a recomputation from results/summary/cases.csv",
+          +mine == +cell, f"site {dict(cell)}, cases.csv {dict(mine)}")
+    check("best formulation: every answered query is in the column Any of at least one engine, and once per formulation it wins with",
+          all(who for tt, who, _ in best.values() if tt is not None)
+          and sum(form.values()) >= answered and all(engine[e] <= sum(cell[(e, f)] for f in FORM_NAME) for e in IDS))
 
 
 # ---- Markdown (the documentation of the repository)
@@ -1243,7 +1411,7 @@ def check_links(to):
             dest = (p.parent / path).resolve() if path else p
             if not dest.exists():
                 bad.append(f"{p.name} -> {target}")
-            elif anchor and dest.suffix == ".html":
+            elif anchor and dest.suffix == ".html" and "=" not in anchor:  # with "=": a view of the explorer
                 known = ids.get(dest) or set(re.findall(r'\bid="([^"]+)"', dest.read_text(encoding="utf-8")))
                 if anchor not in known:
                     bad.append(f"{p.name} -> {target} (no anchor)")
@@ -1299,6 +1467,7 @@ def main():
     shown = index_page(site, data)
     check("index: the engines table lists the engines of the site", sorted(shown) == sorted(IDS), f"{shown}")
     out = outcomes_page(site, data)
+    best, best_n = best_formulation_page(site, data)
     for name, (queries, lines, engines) in perquery_pages(site, data).items():
         check(f"{name}: {queries} queries, {lines} rows, {engines} engines", queries > 0 and lines >= queries)
     perquery_index(site)
@@ -1320,6 +1489,7 @@ def main():
     protocol_page(site)
     setup_page(site)
     check_outcomes(site.results, out)
+    check_best_formulation(site.results, best, best_n)
     check_setup(site.results, site.to)
     check_links(site.to)
     check_files(site.to)

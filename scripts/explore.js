@@ -57,8 +57,9 @@
 
   // State, kept in the address so that a view can be shared
   var S = {fed: 0, form: "iri", metric: "time", on: ENG.map(function () { return true; }), a: index("fedx"),
-           b: index("jena"), sort: "query", filter: "", view: "table", group: "template"};
+           b: index("jena"), sort: "query", filter: "", view: "table", group: "template", q: ""};
   var FED_KEYS = ["lrb", "fs"];
+  var opened = "";  // the address of the query in the dialog, if any (fed=..&form=..&q=..): closing it restores the view's
   function readHash() {
     location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
       var p = kv.split("="), k = p[0], v = decodeURIComponent(p[1] || "");
@@ -70,6 +71,7 @@
       if (k === "b" && v) { S.b = index(v); }
       if (k === "view" && (v === "table" || v === "bars")) { S.view = v; }
       if (k === "group" && (v === "template" || v === "instance")) { S.group = v; }
+      if (k === "q") { S.q = v; }  // a query to open, in the federation and the formulation of the address
     });
     if (S.form !== "all" && formsAt(S.fed).indexOf(S.form) < 0) { S.form = formsAt(S.fed)[0]; }
   }
@@ -280,6 +282,7 @@
   var dialog = el("dialog", {"class": "case", "aria-labelledby": "case-title"});
   document.body.appendChild(dialog);
   dialog.addEventListener("click", function (ev) { if (ev.target === dialog) { dialog.close(); } });
+  dialog.addEventListener("close", function () { if (opened) { opened = ""; writeHash(); } });
   function loadQueries(fed, form, done) {
     var key = D.keys[fed] + "/" + form;
     window.SERVAL_QUERIES = window.SERVAL_QUERIES || {};
@@ -386,11 +389,31 @@
       "is that until it failed."}));
     showDialog();
   }
+  function caseRows(fed, form, q) {  // the runs of a query in a form, by engine, whatever the selection
+    var rows = [];
+    D.rows.forEach(function (r) { if (r[0] === fed && r[1] === form && r[2] === q) { rows[r[3]] = r; } });
+    return rows;
+  }
+  // A case: its id in the selection, or {fed, form, q} for a query outside it (another formulation, an address)
   function openCase(id, picked, back) {
-    var sel = selection(), rows = sel.by[id], c = sel.meta[id];
-    if (!rows) { return; }
-    var q = c.q, fed = c.fed, form = c.form;
+    var c = typeof id === "string" ? selection().meta[id] : id;
+    if (!c) { return; }
+    var q = c.q, fed = c.fed, form = c.form, rows = caseRows(fed, form, q);
+    if (!rows.length) { return; }
     dialogHead([q + " \u2014 " + D.forms[form] + ", " + FEDS[fed]]);
+    // the formulations of the query: the dialog moves from one to another
+    var others = formsOf[fed].filter(function (f) { return caseRows(fed, f, q).length; });
+    if (others.length > 1) {
+      dialog.appendChild(el("div", {"class": "case-forms"}, [el("span", {"class": "legend", text: "Formulation"}),
+        el("div", {"class": "seg", role: "group", "aria-label": "Formulation of the query"}, others.map(function (f) {
+          var b = el("button", {type: "button", "aria-pressed": String(f === form), title: SWITCH_TITLES[SWITCH[f]],
+                                text: SWITCH_LABELS[SWITCH[f]]});
+          b.addEventListener("click", function () { if (f !== form) { openCase({fed: fed, form: f, q: q}, picked, back); } });
+          return b;
+        }))]));
+    }
+    opened = "fed=" + FED_KEYS[fed] + "&form=" + SWITCH[form] + "&q=" + encodeURIComponent(q);
+    if (history.replaceState) { history.replaceState(null, "", "#" + opened); }
     if (back) {
       var ret = el("button", {type: "button", "class": "linkish", text: back.text});
       ret.addEventListener("click", back.fn);
@@ -983,6 +1006,10 @@
   }
 
   render();
+  if (S.q && S.fed >= 0) {  // an address with a query: open it in the formulation of the address
+    var asked = formsOf[S.fed].filter(function (f) { return SWITCH[f] === S.form; })[0];
+    if (asked) { openCase({fed: S.fed, form: asked, q: S.q}); }
+  }
   var resized = null, lastWidth = root.clientWidth;
   window.addEventListener("resize", function () {
     clearTimeout(resized);
