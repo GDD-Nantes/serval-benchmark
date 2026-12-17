@@ -273,8 +273,11 @@ QLever, as public endpoints bound their concurrency, and records every request i
 SERVAL: Benchmarking the Execution of SPARQL SERVICE Queries. Pascal Molli, Erwan Boisteau-Desdevises, Gabriela Montoya,
 Hala Skaf-Molli, Olaf Hartig. Paper in preparation.
 
-The resource is archived on Zenodo: <https://doi.org/10.5281/zenodo.25101167> (reserved; the record is published with
-release v1.0).
+The resource is archived on Zenodo: release v1.0 is <https://doi.org/10.5281/zenodo.25101167>, and
+<https://doi.org/10.5281/zenodo.25101166> always resolves to the latest version. The record holds this repository at tag
+`v1.0`, the raw results of the campaign of December 2026 and its three Docker images. It also holds the runs of HeFQUIN
+0.0.15 (tag `v1.0-hefquin-0.0.15`, branch `hefquin-serval`): that release was made after its developers had seen SERVAL,
+so it is not part of the campaign, which keeps HeFQUIN 0.0.14.
 
 ## References
 
