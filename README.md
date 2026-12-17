@@ -1,5 +1,7 @@
 # SERVAL: Benchmarking the Execution of SPARQL SERVICE Queries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25101167.svg)](https://doi.org/10.5281/zenodo.25101167)
+
 SERVAL measures how SPARQL engines execute federated queries whose source assignment is given: every query states, with
 `SERVICE` clauses, which members of the federation answer which part of it. The source assignments are exact (computed on
 the data), so that the measures are about execution, not source selection. SERVAL runs engines as they are, on two frozen
